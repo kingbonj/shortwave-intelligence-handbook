@@ -2,7 +2,7 @@
 
 **For your first analogue broadcast**, use the GA800, RSP1B, a working Debian desktop audio output and **SDRconnect**. The GA800 operates from its controller and has no computer application in this setup. SDRconnect handles tuning, the waterfall, AM detection and recording. Start with the [Debian installation walkthrough](02-linux.md). Add a second programme when you know which input it needs and what you want it to do.
 
-For installation commands and a station check, open the [Debian audio setup lab](23-audiodesk.md) or the [Debian IQ setup lab](24-iqdesk.md).
+On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). For installation commands and a station check, open the [Debian audio setup lab](23-audiodesk.md) or the [Debian IQ setup lab](24-iqdesk.md).
 
 | Go straight to a setup | Go straight to a check |
 | --- | --- |

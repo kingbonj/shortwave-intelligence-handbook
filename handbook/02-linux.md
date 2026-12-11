@@ -2,7 +2,7 @@
 
 Use the [software directory](22-software.md) to distinguish the first-install packages from optional receivers, drivers and decoders.
 
-For hands-on routing after installation, follow the [audio and decoder setup lab](23-audiodesk.md) or the [alternative receiver and IQ setup lab](24-iqdesk.md).
+On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). For hands-on routing after installation, follow the [audio and decoder setup lab](23-audiodesk.md) or the [alternative receiver and IQ setup lab](24-iqdesk.md).
 
 ## 2.1 Check the host
 

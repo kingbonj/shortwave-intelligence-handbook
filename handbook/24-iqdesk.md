@@ -1,6 +1,6 @@
 # Set up the RSP1B IQ path on Debian
 
-Use this chapter when an application needs complex samples from the RSP1B. Begin with a short **file-only** test wherever possible. A known file lets you separate a decoder or display problem from receiver permissions and propagation. The [audio lab](23-audiodesk.md) covers the mandatory SDRconnect setup and programmes that need demodulated audio.
+On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). Use this chapter when an application needs complex samples from the RSP1B. Begin with a short **file-only** test wherever possible. A known file lets you separate a decoder or display problem from receiver permissions and propagation. The [audio lab](23-audiodesk.md) covers the mandatory SDRconnect setup and programmes that need demodulated audio.
 
 Save the [two-carrier IQ WAV](../docs/assets/two-carriers-iq.wav) to Downloads. It is **one second, 48,000 IQ pairs/s, signed 16-bit PCM, left = I, right = Q**. Its two signals are at **+1000 and +1040 Hz** relative to the centre. There is no absolute RF frequency in this file. Loop the recording and zoom the spectrum or use the [printed Python frequency measurement](09-lab.md#section-12) to resolve both peaks. The example is generated mathematically and can be reproduced from that chapter.
 
@@ -101,7 +101,7 @@ Use a new filename for each capture. The conversion applies one gain to both com
 
 ## SDRangel: install a desktop build and play the RSP1B recording
 
-1. The upstream Flatpak offers a file-input route on Debian even when its native SDRplay v3 input is unavailable. Install `sudo apt install flatpak`. If needed add Flathub for your own user, then install and run:
+1. On sid, run `sudo apt install sdrangel` and launch `sdrangel` as your normal user, then continue at step 2. As an alternative, the upstream Flatpak offers a file-input route on Debian even when its native SDRplay v3 input is unavailable. Install `sudo apt install flatpak`. If needed add Flathub for your own user, then install and run:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
@@ -113,15 +113,15 @@ flatpak run org.sdrangel.SDRangel
 3. Stop playback, open the RSP-derived **channel-iq.wav** from the previous exercise, add an **AM Demodulator** receive channel and place its marker on the captured carrier (zero offset in this file). Set about 6 kHz bandwidth and start playback. Hearing the same programme and seeing the playback position advance checks both the sample path and detector. A plain WAV has no reliable RF-centre tag, so use **offset from centre** and your note.
 4. For a native Linux build that exposes a compatible SDRplay source, stop other receiver software, select the v3 or Soapy input that identifies your device, set centre/rate, then reuse the AM channel check. The file recipe also works on the upstream Flatpak without exposing the host’s vendor service to it. [Upstream install and Flatpak hardware limitations](https://github.com/f4exb/sdrangel/wiki/Quick-start) · [Supported File Input formats](https://github.com/f4exb/sdrangel/blob/master/plugins/samplesource/fileinput/readme.md)
 
-## SDR++: install on trixie and compare file and live sources
+## SDR++: install and compare file and live sources
 
-1. Check `apt-cache policy sdrpp`. For Debian 13, one packaged route is **trixie-backports**. If you use backports, configure the trixie-backports source using [Debian’s repository instructions](https://backports.debian.org/Instructions/), run `sudo apt update`, then `sudo apt install -t trixie-backports sdrpp`. Alternatively download the upstream **trixie** build matching `dpkg --print-architecture` from the [SDR++ releases](https://github.com/AlexandreRouma/SDRPlusPlus/releases/tag/nightly). On amd64, from its download directory run `sudo apt install ./sdrpp_debian_trixie_amd64.deb`. The upstream arm64 filename uses `aarch64`. Use one packaging route.
+1. Check `apt-cache policy sdrpp`. On sid, run `sudo apt install sdrpp` using your normal unstable archive and continue at step 2. **Debian 13 only:** one packaged route is **trixie-backports**. If you use backports, configure the trixie-backports source using [Debian’s repository instructions](https://backports.debian.org/Instructions/), run `sudo apt update`, then `sudo apt install -t trixie-backports sdrpp`. Alternatively download the upstream **trixie** build matching `dpkg --print-architecture` from the [SDR++ releases](https://github.com/AlexandreRouma/SDRPlusPlus/releases/tag/nightly). On amd64, from its download directory run `sudo apt install ./sdrpp_debian_trixie_amd64.deb`. The upstream arm64 filename uses `aarch64`. Use one packaging route.
 2. Launch `sdrpp`. Select **File** as source, select the two-carrier WAV, leave Float32 mode off for this PCM16 file, start playback and repeat the short recording as needed. Check the sample rate and positive offsets. Repeat with **channel-iq.wav**, select AM and tune to the carrier. This uses the actual RSP capture without a live hardware module.
 3. For live use stop playback, close SDRconnect, and look for the **SDRplay** source or a **SoapySDR** source in the installed build. Select the RSP1B and an advertised rate, check bias-T off, then start. Tune the same AM broadcast. If no compatible source is listed, inspect the module list and the vendor library. Successful file playback establishes the display and demodulator independently of device access. [SDR++ project and source modules](https://github.com/AlexandreRouma/SDRPlusPlus)
 
 ## Dream: turn a DRM RF channel into a service label and audio
 
-1. The Dream project moved to [Drm-tools/dream](https://github.com/Drm-tools/dream). A package named `dream` was absent from the Debian 13 main/contrib/non-free amd64 indices checked for this guide. The upstream Linux build uses Qt 5 and FDK AAC. On trixie, `libfdk-aac-dev` is in **non-free**. If that component is acceptable for your station, add `non-free` to **Components** in your existing Debian 13 source configuration, run `sudo apt update` and check `apt-cache policy libfdk-aac-dev`. Proceed when APT shows a candidate.
+1. The Dream project moved to [Drm-tools/dream](https://github.com/Drm-tools/dream). A package named `dream` was absent from the Debian 13 main/contrib/non-free amd64 indices checked for this guide. The upstream Linux build uses Qt 5 and FDK AAC. On sid and trixie, `libfdk-aac-dev` is in **non-free**. If that component is acceptable for your station, add `non-free` to **Components** in your existing source configuration for your suite, run `sudo apt update` and check `apt-cache policy libfdk-aac-dev`. Proceed when APT shows a candidate.
 2. Build the reviewed source revision in a working directory. Keep this experimental Debian build separate from system binaries. The upstream [build configuration](https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/dream.pro) and [Linux CI recipe](https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/.github/workflows/build_linux.yaml) describe its dependencies.
 
 ```sh

@@ -2,7 +2,7 @@
 from html import escape
 
 ROUTES = {
-    'Set up the station': [0, 1, 2, 3, 23, 24],
+    'Set up the station': [0, 1, 2, 3, 25, 23, 24],
     'On the air': [21, 4, 5, 11, 12, 15, 20],
     'Measure and record': [6, 9, 13, 14, 16, 19],
     'At the fault bench': [7, 17, 18],

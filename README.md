@@ -41,6 +41,7 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 
 - [23 — Debian audio setup lab](handbook/23-audiodesk.md)
 - [24 — Debian IQ setup lab](handbook/24-iqdesk.md)
+- [25 — Debian sid packages and maintainer builds](handbook/25-sid.md)
 
 [Chapter-by-chapter editorial review for edition 0.5](EDITORIAL-REVIEW.md)
 

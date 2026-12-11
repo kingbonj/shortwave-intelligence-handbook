@@ -1,6 +1,6 @@
 # Set up the RSP1B audio path on Debian
 
-Start here for a first broadcast, a recording or an audio decoder. For another receiver application, a DRM broadcast, a SigMF archive or a programmable receiver, continue to the [IQ setup lab](24-iqdesk.md). The commands target **Debian 13 (trixie)**. Run desktop applications as your ordinary user. Use a terminal on the machine with the receiver attached. These are documented setup procedures; the hardware-dependent checks below are for you to perform at the station.
+Start here for a first broadcast, a recording or an audio decoder. For another receiver application, a DRM broadcast, a SigMF archive or a programmable receiver, continue to the [IQ setup lab](24-iqdesk.md). On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). The stable package examples use Debian 13 (trixie). Run desktop applications as your ordinary user. Use a terminal on the machine with the receiver attached. These are documented setup procedures; the hardware-dependent checks below are for you to perform at the station.
 
 | Goal | Install or use | Handoff | Success looks like |
 | --- | --- | --- | --- |
