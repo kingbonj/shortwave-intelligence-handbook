@@ -56,6 +56,12 @@ After frequency translation, representing a channel as I and Q preserves the dir
 
 For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband extends from −1 MHz to just below +1 MHz. Practical filter transitions reduce the usable edges. Before decimating by four, low-pass filter to fit the new rate of 500,000 pairs/s. Otherwise energy outside the new interval folds into it. This explains why merely retaining every fourth sample can invent a convincing station in the wrong place. [PySDR sampling tutorial](https://pysdr.org/content/sampling)
 
+**One complex sample in the I/Q plane.**
+
+![The horizontal I and vertical Q coordinates locate the tip of a sample vector.](../docs/assets/iq-plane.svg)
+
+Take I = 3 and Q = 4 in arbitrary units. Together they describe a point whose distance from zero is 5. Another sample with I = −3 and Q = 4 has the same magnitude but a different phase. Keeping only magnitude would lose which side of the vertical axis the sample occupied. A sequence of these points can rotate, and its direction distinguishes the two sides of the tuning centre under a stated sign convention. This is the reason the [recording byte budget](14-recordings.md#field-diagram) includes both components.
+
 ## 9.9 Compare noise in a defined bandwidth
 
 A spectrum display can look quieter when you increase FFT length because each bin admits less noise. Doubling FFT length at fixed sample rate halves bin spacing. For white noise, unchanged window type and a display reporting power per bin, expect about 3 dB less noise power per bin. A display normalised to power per hertz behaves differently. Write down the units before interpreting the change.
@@ -146,6 +152,12 @@ PY
 Repeat with a different window length or a smaller gap between the generated tones. Change one quantity per trial. The shorter observation can merge two real tones into a single apparent peak, even though both tones are present in every sample block.
 
 **Reference run of the printed code.** At 1024 samples the peak finder reported one maximum at 984.38 Hz. At 8192 samples it reported maxima at 1001.95 and 1037.11 Hz. Compare those values with the generator’s exact 1000 and 1040 Hz: a peak read at the nearest bin is an estimate. These results come from the generated WAV and describe the analysis code.
+
+### How FFT bin spacing changes
+
+![At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval.](../docs/assets/09-lab.svg)
+
+The marks are possible bin centres. A tone can lie between marks. At 48,000 samples/s, 1,024 samples span about 21 ms and give 46.875 Hz spacing. Using 8,192 samples extends the observation to about 171 ms and gives 5.86 Hz spacing. Two tones 40 Hz apart therefore challenge the short observation. Before running the example, predict how many peaks you will see, then compare with the printed maxima below. A window spreads energy around each tone, so counting bins alone cannot guarantee separation. [PySDR’s windowing examples](https://pysdr.org/content/frequency_domain) show why the observation length and window both belong in a measurement note.
 
 ## 9.13 What the two-peak experiment actually measures
 

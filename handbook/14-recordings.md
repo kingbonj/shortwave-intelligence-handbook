@@ -22,6 +22,12 @@ Open the intended directory in Terminal and run `pwd` followed by `df -h .`. The
 
 If the estimate and trial differ, look first for a count of one component where two were written. Then check whether the recorder saves a decimated stream, whether compression was selected, and whether pre-roll extended the duration. A small header explains a few extra bytes. It rarely explains a factor of two.
 
+### Byte budget for a complex sample
+
+![Two 16-bit components occupy four bytes per complex pair. At two million pairs per second that produces eight million bytes each second.](../docs/assets/14-recordings.svg)
+
+Think of one sample instant as a row with two columns labelled I and Q. Counting only the first column underestimates the space by half. In this raw-format example a 30-second trial should contain about 240 MB of sample data in decimal units. Divide the actual byte count by elapsed seconds and compare. A large disagreement warrants checking the recorded rate and datatype before starting a long capture. [SigMF’s datatype definitions](https://sigmf.org/) distinguish component size, numeric representation and byte order. The [Debian buffer diagram](17-debian.md#field-diagram) explains why ample free space alone cannot guarantee a gap-free file.
+
 ## 14.3 Write a companion note while the station is still tuned
 
 Use a name that sorts in UTC and is safe on common filesystems, for example `20261211T210600Z_7375kHz_AM`. This is a naming example. Keep the recorder’s original file extension and make a plain-text note with the same stem. If the recording was copied from an archive, put the archive’s recording date and your download date in separate fields.

@@ -93,3 +93,9 @@ For dated monitoring reports, archives and current signal schedules, use the [nu
 | A listening slot is 01:00 on Saturday in Japan | Subtract nine hours and adjust the date | 16:00 UTC on Friday |
 
 **Reading a level.** dBm expresses power relative to one milliwatt; 0 dBm is 1 mW. dBFS expresses level relative to a digital full-scale reference. A dB value on its own expresses a ratio. Record the unit shown on the actual display. A numerical conversion from dBFS to antenna-input dBm requires the applicable calibration and receiver settings. [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [Measurement procedures](09-lab.md)
+
+### One dial reading in three units
+
+![The same frequency reads 7.375 MHz, 7 375 kHz or 7 375 000 Hz.](../docs/assets/08-reference.svg)
+
+Read the unit printed **beside** the digits before moving the dial. In a schedule expressed in kHz, the entry 7375 calls for 7.375 MHz on a MHz display. A 5 kHz step from there goes to 7.380 MHz. If you moved to 7.425 MHz instead, you changed by 50 kHz and may have crossed several channels. This is a convenient scale check on an unfamiliar tuning control. Keep the source’s original unit in your log and enter the [detector width separately](13-passband.md#field-diagram). Both fields can be written in kHz but describe different quantities.

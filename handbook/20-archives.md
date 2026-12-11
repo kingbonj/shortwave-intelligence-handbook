@@ -30,6 +30,12 @@ Compare this with a listening log made at a kitchen table. The log might documen
 
 Two recordings of the same transmitted programme can contain identical announcer words while showing different local fading and noise. Two websites hosting the identical recording provide two access points to one observation. If a newer upload has been trimmed, a file hash will differ even when every shared syllable derives from the same capture. Use more than one comparison.
 
+### How two copies can share a single witness
+
+![An archive excerpt and a repost may both descend from one original aircheck, giving two copies of a single observation.](../docs/assets/20-archives.svg)
+
+Play the same ten seconds of both copies and listen for an accidental feature such as a clipped syllable followed by a click. Matching programme words can occur in independent recordings of the same broadcast. Matching cuts and defects at several identical offsets give a stronger reason to suspect a shared source. Another transcode can alter the bytes without altering those events. Draw the two branches on your evidence card and leave the identity of the original recordist open unless documented. The [E03 format exercise](05-signals.md#field-diagram) gives you a known example for distinguishing programme structure from recording defects.
+
 ## 20.4 Compare public broadcasters with clandestine services
 
 Political purpose, editorial independence, transmitter location and secrecy of sponsorship are separate questions. A service can openly name its producers and broadcast to a distant audience through rented transmitter time. A clandestine broadcaster can conceal its site or sponsor while addressing thousands of listeners. A coded transmission and a political news programme can both appear in a shortwave history book for entirely different reasons.

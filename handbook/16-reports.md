@@ -24,6 +24,12 @@ Imagine a steady broadcast with adequate signal, intrusive adjacent speech, litt
 
 Do not compute overall merit by averaging the first four digits. A very strong co-channel programme can make the wanted voice unreadable even when the wanted carrier looks strong and the background is quiet. If the broadcaster asks for a simpler readability description, give the requested format and preserve detailed settings in the private notebook.
 
+### Read a SINPO report one digit at a time
+
+![A worked SINPO score of 43233 records strength 4, interference 3, noise 2, propagation disturbance 3 and overall merit 3.](../docs/assets/16-reports.svg)
+
+Read the third digit aloud as “noise, two”. In the [ITU SINPO system](https://www.itu.int/rec/R-REC-SM.1135-0-199510-I/en), the low number describes poor conditions in that category. It is easy to reverse that sense if you think of the value as an amount of noise. Write a sentence beside it, such as “bursts of noise covered the ends of words, although the carrier remained strong”. The final digit is your overall listening judgement. Averaging the first four would hide which impairment actually cost words. Link a difficult identification to [the evidence behind the station name](16-reports.md#section-1).
+
 ## 16.3 Log what happened when a programme disappeared
 
 Write the last intelligible phrase or programme type, the approximate UTC of loss and what the spectrum did next. Did the carrier vanish abruptly? Did it remain with very little sideband energy? Did the entire waterfall freeze? Did other channels remain audible? These observations lead to different checks.

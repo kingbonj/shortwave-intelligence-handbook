@@ -17,6 +17,12 @@ Demodulated audio contains the output of the chosen receive mode and filter. In-
 
 Only record material you are authorised to receive and retain. Check disk space, time synchronisation and recording metadata before an extended session.
 
+### Where audio and IQ recordings branch
+
+![An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation.](../docs/assets/06-logging.svg)
+
+Suppose the last word of a station name is buried under a whistle. A programme-audio file preserves what your chosen detector and filter produced. You can replay that word slowly, but the frequencies rejected by the filter are gone. If a suitably wide IQ recording retained both sidebands, you can instead retune or select the cleaner one on replay. Before leaving the desk, open the **saved file**, change a tuning control and check what actually changes. Use [the recording budget](14-recordings.md#field-diagram) to choose a sustainable rate. The [SigMF specification](https://sigmf.org/) explains how a dataset and its description can travel together.
+
 ## 6.3 Rehearse a timed capture
 
 SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. Before giving software control, rehearse a two-minute capture of material you may record. Write the intended UTC start and stop, select the local RSP1B, confirm mode and VFO, and start acquisition. Start the recorder separately. At the end stop the recorder first and reopen the file. Record the actual duration and destination. [SDRconnect WebSocket interface](https://sdrplay.com/websocket-api/)

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 222" width="420" height="222" role="img" aria-label="A one-hop HF path through the ionosphere">
+<title>A one-hop HF path through the ionosphere</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="222" rx="5" fill="#f6f7ef"/>
+<rect x="12" y="31" width="396" height="66" rx="5" fill="#d9eae6"/>
+<text x="24" y="56" class="small" text-anchor="start">Ionised region</text>
+<path class="green" d="M37 169 Q210 -60 383 169"/>
+<path class="ink" d="M15 182 Q210 131 405 182"/>
+<circle cx="37" cy="169" r="4" fill="#b14c22"/>
+<circle cx="383" cy="169" r="4" fill="#b14c22"/>
+<text x="18" y="207" class="label" text-anchor="start">Transmitter</text>
+<text x="401" y="207" class="label" text-anchor="end">Receiver</text>
+<text x="210" y="125" class="small" text-anchor="middle">Schematic · heights exaggerated</text>
+</svg>

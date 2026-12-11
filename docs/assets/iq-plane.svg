@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 228" width="420" height="228" role="img" aria-label="One complex sample in the I/Q plane">
+<title>One complex sample in the I/Q plane</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="228" rx="5" fill="#f6f7ef"/>
+<path d="M115 174 L115 26" class="ink" marker-end="url(#a)"/>
+<path d="M46 154 L363 154" class="ink" marker-end="url(#a)"/>
+<text x="99" y="32" class="head" text-anchor="start">Q</text>
+<text x="371" y="160" class="head" text-anchor="start">I</text>
+<path d="M115 154 L255 65" class="ink" marker-end="url(#a)"/>
+<path class="thin" d="M255 67 L255 154" stroke-dasharray="5 5"/>
+<path class="thin" d="M115 65 L255 65" stroke-dasharray="5 5"/>
+<circle cx="255" cy="65" r="4" fill="#b14c22"/>
+<text x="269" y="66" class="head" text-anchor="start">I + jQ</text>
+<text x="114" y="178" class="small" text-anchor="middle">0</text>
+<text x="256" y="178" class="small" text-anchor="middle">I value</text>
+<text x="99" y="70" class="small" text-anchor="end">Q value</text>
+<text x="210" y="206" class="label" text-anchor="middle">Angle = phase · length = magnitude</text>
+</svg>

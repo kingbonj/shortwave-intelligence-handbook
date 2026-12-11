@@ -8,6 +8,12 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 ## First evening · make the station repeatable
 
+### The A–B–A test at the listening desk
+
+![Measure the starting condition, change one setting, and restore the starting condition before deciding whether the change helped.](../docs/assets/10-workbook.svg)
+
+Use the loop’s foot as a pointer and make a removable mark. For each position, listen long enough to transcribe a short phrase. If B sounds clearer but the second A is just as clear, the programme or propagation may have improved during the trial. Repeat on the same channel before keeping the new position. If the result repeats, write the three observations beside the one setting you changed. The same sequence works with a filter preset or RF gain. For a direct application during the workbook, jump to [exercise 12 on the two sidebands](10-workbook.md#exercise-12) or [exercise 19 on small differences](10-workbook.md#exercise-19).
+
 ### 01. Draw the station from the cables on your desk
 
 1. Disconnect the RSP1B’s USB cable. Turn the GA800 controller off and unplug its USB-C charger. On the desk place the loop, controller, BNC-to-BNC lead, BNC-female to SMA-male adaptor and receiver in that order. Set aside the 3.5 mm lead.
@@ -17,7 +23,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Checkpoint.** Trace the signal with your finger from loop to free SMA plug. You should be able to point to the controller output and explain where each device gets power. [Chelegance product photographs](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) · [Hardware guide](01-hardware.md)
 
-
+**Desk diagram.** [Two power paths at the desk](01-hardware.md#field-diagram)
 
 ### 02. Find the receiver in Debian
 
@@ -28,7 +34,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Checkpoint.** A new USB line proves enumeration; a moving waterfall proves the application is streaming. If the first is missing, try a different cable. If only the second is missing, close other receiver applications and reselect the local device. [SDRplay startup sequence](https://sdrplay.com/product/rsp1b/)
 
-
+**Desk diagram.** [What each Debian check proves](02-linux.md#field-diagram)
 
 ### 03. Hear something you can identify
 
@@ -39,7 +45,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** UTC, the displayed frequency, filter width and the words that supported identification. If the waterfall moves but all channels are silent, check the selected desktop output and the receiver’s mute. [SDRplay direct-entry demonstration, 08:05](https://www.youtube.com/watch?v=kHOVAJi1JBs&t=485s)
 
-
+**Desk diagram.** [From loop to loudspeaker](00-first.md#field-diagram)
 
 ### 04. Put names to the controls by ear
 
@@ -50,7 +56,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** one observation per control: what changed on screen, what changed by ear and what stayed steady. If you lost the station, retune using the VFO digits rather than dragging the plot.
 
-
+**Desk diagram.** [One AM station on a waterfall](03-operation.md#field-diagram)
 
 ### 05. Make a bookmark that survives a restart
 
@@ -60,6 +66,8 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 4. Stop acquisition, close SDRconnect normally and reopen it. Select the local receiver, check bias-T off, reopen your list and recall the row. Compare its settings with your notes.
 
 **Checkpoint.** The row must survive a restart and tune the intended frequency. The last-used channel reappearing on startup alone does not test recall. [SDRplay release notes, Stored frequency module](https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf)
+
+**Desk diagram.** [Where audio and IQ recordings branch](06-logging.md#field-diagram)
 
 ## Explore a band · learn to ask better questions
 
@@ -72,7 +80,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** the labelled sketch, UTC start and dial setting. A sketch with only a carrier and no audible programme is a useful reason to try a stronger station.
 
-
+**Desk diagram.** [One AM station on a waterfall](03-operation.md#field-diagram)
 
 ### 07. Find the clearest voice in the room
 
@@ -83,7 +91,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** the six rows and a sketch of the loop orientation. Position and rotation are separate tests. [Antenna comparisons](04-reception.md)
 
-
+**Desk diagram.** [Turn the loop through a noise null](04-reception.md#field-diagram)
 
 ### 08. Hear what a season change does to a bookmark
 
@@ -94,7 +102,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** both source links and distinguish “scheduled” from “heard” in each row.
 
-
+**Desk diagram.** [A one-hop HF path through the ionosphere](12-paths.md#field-diagram)
 
 ### 09. Search for a public time signal
 
@@ -105,7 +113,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Checkpoint.** WWV in Colorado and WWVH in Hawaii share several frequencies. NIST uses different voices and announcement timing so listeners can distinguish the two when both paths are open. Ticks alone cannot distinguish them. Record a positive identity only when the announcement or another documented identifying feature supports it.
 
-
+**Desk diagram.** [Where a received time tick can be delayed](15-time.md#field-diagram)
 
 ### 10. Solve a mystery from the sound archive
 
@@ -115,6 +123,8 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 4. Before looking at the title write the code you think you heard and a distinguishing feature, such as interval music, cadence or a spoken separator. Reveal the label and repeat using a different sample if available.
 
 **Keep** the recording link, prediction, evidence and actual label. These are audio recordings; there is no IQ spectrum to retune in SDRconnect.
+
+**Desk diagram.** [Hear the sequence in the E03 archive](05-signals.md#field-diagram)
 
 ## Controlled comparisons · keep one variable in view
 
@@ -127,7 +137,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** first and fifth frequencies, spacing, UTC and each switch state. If no comb is present, record the clear patch and try a different band. A null result is preferable to labelling an unexplained signal.
 
-
+**Desk diagram.** [Separate site and power changes](11-portable.md#field-diagram)
 
 ### 12. Rescue one sideband
 
@@ -138,7 +148,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Checkpoint.** You should be able to describe which side you rejected and whether speech became easier to follow. If both sides narrowed together, check the asymmetric-filter toggle before repeating.
 
-
+**Desk diagram.** [Read a 6 kHz AM passband](13-passband.md#field-diagram)
 
 ### 13. Map a path across sunset
 
@@ -149,7 +159,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** the two-day table, site, target and schedule. Check whether background noise changed along with reception before attributing a difference to the path. [HF propagation guide](04-reception.md)
 
-
+**Desk diagram.** [A one-hop HF path through the ionosphere](12-paths.md#field-diagram)
 
 ### 14. Decide which recording to keep
 
@@ -161,7 +171,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** both file sizes, actual durations, chosen mode and whether retuning worked. [SDRplay recording and replay demonstration, 08:54](https://www.youtube.com/watch?v=kHOVAJi1JBs&t=534s)
 
-
+**Desk diagram.** [Byte budget for a complex sample](14-recordings.md#field-diagram)
 
 ### 15. Find the first failing link
 
@@ -171,6 +181,8 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 4. Compare the two cases: with volume zero the waterfall should continue; with acquisition stopped new samples should cease. Press **Play**, check the receiver is live and restore the original settings.
 
 **Keep** a three-column table for USB present, fresh waterfall and application audio. If desktop sound fails too, check **Audio → Audio Device** and the Debian output selection before drawing a conclusion. [Fault isolation](07-troubleshooting.md)
+
+**Desk diagram.** [Locate silence with two observations](07-troubleshooting.md#field-diagram)
 
 ## Measurement bench · show how much you know
 
@@ -183,7 +195,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Checkpoint.** Keep both outputs and the exact generated frequencies. If Python reports a missing WAV file, return to the directory printed by the generator. If Terminal shows a continuation prompt, make sure the closing line containing only `PY` was included.
 
-
+**Desk diagram.** [How FFT bin spacing changes](09-lab.md#field-diagram)
 
 ### 17. Identify a spur by moving the centre
 
@@ -194,7 +206,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** centre, wanted RF frequency, suspect RF frequency and RF gain for every row. Restore the original centre and VFO. [Troubleshooting unwanted lines](07-troubleshooting.md)
 
-
+**Desk diagram.** [Compare a fixed carrier and a centre spur](18-cases.md#field-diagram)
 
 ### 18. Put an uncertainty on a frequency reading
 
@@ -205,7 +217,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** nominal frequency, each observation, FFT settings, range and uncertainty. Restore the normal display span. [Frequency measurement procedure](09-lab.md)
 
-
+**Desk diagram.** [How FFT bin spacing changes](09-lab.md#field-diagram)
 
 ### 19. Decide whether a small improvement is real
 
@@ -218,7 +230,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **Keep** all twelve rows. If two visits to A disagree more than the apparent A/B improvement, report that the test did not resolve the difference. [Power and uncertainty](09-lab.md)
 
-
+**Desk diagram.** [The A–B–A test at the listening desk](10-workbook.md#field-diagram)
 
 ### 20. Hand the station to another operator
 
@@ -229,3 +241,5 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 5. Give just the sheet to a second operator, or use it yourself another day. Record the first step where a cable, setting or file path had to be guessed. Add that missing detail and repeat that step.
 
 **Finish** with a handover sheet that another person can follow, the settings actually used and a replay result. If neither target was heard, record whether USB, streaming and audio each passed. [Listening record](06-logging.md) · [Diagnostic guide](07-troubleshooting.md)
+
+**Desk diagram.** [Read a SINPO report one digit at a time](16-reports.md#field-diagram)

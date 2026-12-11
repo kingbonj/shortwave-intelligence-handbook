@@ -29,3 +29,31 @@ Reviewed 11 December 2026. The field test for the writing was whether a reader c
 ## Remaining evidence gaps
 
 A physical GA800/RSP1B session on Debian is still required to document hardware-revision markings, exact controls for a tested software build, real room noise and receiver performance. The examples added in this edition are illustrative calculations or interpretations of generated data. A full-resolution screenshot set and a verified manufacturer-issued standalone GA800 manual remain unavailable in this edition.
+
+## Edition 0.7 illustrated reading pass
+
+Reviewed each chapter for a question that readers had to answer from prose alone. The overview now points directly to all 24 drawings. Search indexes each illustrated explanation and offers example queries. The figures use local assets with alternative text and links to full-size views.
+
+| Chapter | Question addressed in the revision | Main illustration |
+| --- | --- | --- |
+| [00-first](handbook/00-first.md) | Trace RF, USB and recovered sound separately at first power-up. | From loop to loudspeaker |
+| [01-hardware](handbook/01-hardware.md) | Find the DC source on each side before mating the SMA connector. | Two power paths at the desk |
+| [02-linux](handbook/02-linux.md) | Distinguish USB enumeration from an active stream and desktop playback. | What each Debian check proves |
+| [03-operation](handbook/03-operation.md) | Read time and frequency along different axes on a waterfall. | One AM station on a waterfall |
+| [04-reception](handbook/04-reception.md) | Connect the two nulls in an ideal response to an indoor rotation test. | Turn the loop through a noise null |
+| [05-signals](handbook/05-signals.md) | Use the published E03 recording to test a format identification. | Hear the sequence in the E03 archive |
+| [06-logging](handbook/06-logging.md) | Locate the recorder relative to demodulation before choosing a file type. | Where audio and IQ recordings branch |
+| [07-troubleshooting](handbook/07-troubleshooting.md) | Use fresh rows and hiss as independent fault observations. | Locate silence with two observations |
+| [08-reference](handbook/08-reference.md) | Translate a schedule entry into the digits and step size on the dial. | One dial reading in three units |
+| [09-lab](handbook/09-lab.md) | Relate FFT length to observation time and I/Q coordinates to sample magnitude. | How FFT bin spacing changes |
+| [10-workbook](handbook/10-workbook.md) | Give all twenty exercises a diagram to consult at the desk. | The A–B–A test at the listening desk |
+| [11-portable](handbook/11-portable.md) | Separate laptop charger state from the receiving location. | Separate site and power changes |
+| [12-paths](handbook/12-paths.md) | Explain why the listener halfway along a path may miss a station. | A one-hop HF path through the ionosphere |
+| [13-passband](handbook/13-passband.md) | Connect the AM envelope in time to the filter boundaries in frequency. | Read a 6 kHz AM passband |
+| [14-recordings](handbook/14-recordings.md) | Count both components of a complex sample when budgeting space. | Byte budget for a complex sample |
+| [15-time](handbook/15-time.md) | Follow a time marker through the RF path, buffer and speaker. | Where a received time tick can be delayed |
+| [16-reports](handbook/16-reports.md) | Interpret a low SINPO digit using a listening observation. | Read a SINPO report one digit at a time |
+| [17-debian](handbook/17-debian.md) | Distinguish a temporary write backlog from an exhausted disk. | What a recording buffer does during a stall |
+| [18-cases](handbook/18-cases.md) | Work out the different displacements of a centre spur and a mirror. | Compare a fixed carrier and a centre spur |
+| [19-waveform](handbook/19-waveform.md) | Account for the extra zero-crossing sample at the gap boundary. | Locate the silent interval in the test file |
+| [20-archives](handbook/20-archives.md) | Distinguish two copies of an aircheck from independent reception evidence. | How two copies can share a single witness |

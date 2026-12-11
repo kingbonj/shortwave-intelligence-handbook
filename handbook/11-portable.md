@@ -34,6 +34,12 @@ Stop acquisition before disconnecting the receiver. Support the adaptor and pack
 
 A lower floor on an automatically rescaled display can appear just as bright as a high one. Compare the numeric vertical scale before comparing waterfall colours. If either site required a different gain to prevent overload, record two trials: one at the common usable setting and another at each site’s preferred setting.
 
+### Separate site and power changes
+
+![Four trials separate computer charger state from listening position. Compare horizontally for power and vertically for site.](../docs/assets/11-portable.svg)
+
+Here the power column refers to the laptop; the GA800 stays on its own battery throughout. Start at A and compare B at the same desk. Restore A before moving to C. A change from A directly to D alters two things, so a quieter signal there cannot distinguish distance from charger noise. Keep cable layout as similar as the move allows, and check that unplugging the charger leaves the computer awake. Record a nearby clear frequency as well as the wanted programme. The [loop response diagram](04-reception.md#field-diagram) explains why a small accidental rotation can complicate a site comparison.
+
 ## 11.4 Decide which part to move permanently
 
 | Observation across repeated visits | Likely next experiment | Practical decision if it repeats |

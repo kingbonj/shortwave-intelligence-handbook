@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 206" width="420" height="206" role="img" aria-label="Where audio and IQ recordings branch">
+<title>Where audio and IQ recordings branch</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="206" rx="5" fill="#f6f7ef"/>
+<rect x="120" y="13" width="180" height="42" rx="5" fill="#e5f1e8"/>
+<text x="210" y="40" class="head" text-anchor="middle">Tuned sample stream</text>
+<path d="M151 59 L93 97" class="ink" marker-end="url(#a)"/>
+<path d="M269 59 L327 97" class="ink" marker-end="url(#a)"/>
+<rect x="14" y="101" width="178" height="43" rx="5" fill="#e5f1e8"/>
+<rect x="226" y="101" width="180" height="43" rx="5" fill="#e5f1e8"/>
+<text x="103" y="129" class="head" text-anchor="middle">Save IQ pairs</text>
+<text x="316" y="129" class="head" text-anchor="middle">Demodulate</text>
+<text x="103" y="180" class="label" text-anchor="middle">Retune on replay</text>
+<path d="M315 149 L315 164" class="ink" marker-end="url(#a)"/>
+<text x="315" y="189" class="label" text-anchor="middle">Save programme audio</text>
+</svg>

@@ -35,6 +35,12 @@ These examples are taken from non-italic rows in Priyom’s E11 timetable, edite
 
 Notice how 5371 kHz appears in both examples but belongs to different time slots in different months. Keeping season, UTC and weekday together prevents a plausible but mistaken match.
 
+### Hear the sequence in the E03 archive
+
+![The archived E03 transmission progresses from a repeated tune and identifier through chimes and paired groups to its close.](../docs/assets/05-signals.svg)
+
+Try this with the recording on the [Priyom E03 archive page](https://priyom.org/number-stations/english/e03). Listen once for transitions and write rough elapsed times before looking at the format table. On a second pass ask which features survive poor audio. Repetition and the transition from music to voice may still be recognisable after individual digits become indistinct. A short excerpt might begin in the middle, so missing the tune proves little. E03 is listed as inactive. Its archived format is a listening exercise. For a contemporary claim, keep the [dated monitoring report and its provenance](20-archives.md#section-3) alongside your own notes.
+
 ## 5.3 Active voice families
 
 The following profiles carried active status when checked on **11 December 2026**. Identifiers are monitoring-community labels. Operator groupings below follow Priyom’s catalogue. A code can designate a mode within a family, so counting codes will overstate the number of independent operators.

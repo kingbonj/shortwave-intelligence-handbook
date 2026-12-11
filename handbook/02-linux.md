@@ -45,6 +45,12 @@ bash install.sh
 3. Select the local RSP1B and press Play. Fresh waterfall lines show that samples are arriving. Stop and start once more to check that the application can release and reopen the receiver.
 4. Record Debian release, architecture, kernel, software build, hardware revision, date and the result of each check. Continue with the [first-broadcast walkthrough](00-first.md).
 
+### What each Debian check proves
+
+![USB enumeration, a moving waterfall and known-file audio playback test three different layers.](../docs/assets/02-linux.svg)
+
+Run the USB comparison with the same terminal open so both lists remain visible. An added entry means the kernel could read a device descriptor. It still leaves open whether your desktop user can start a sample stream. Press Play and watch for **new** waterfall rows. A stationary trace can be the last frame from an earlier run. Finally, play a familiar local audio file through the intended output. If that succeeds while the receiver display moves silently, move on to SDRconnect’s mute, squelch and demodulation settings. The [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/) covers the host, and the [fault-bench procedure](17-debian.md#section-2) follows a reconnect.
+
 ## 2.4 Isolate a Linux problem
 
 | Observation | Diagnostic and interpretation |

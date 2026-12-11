@@ -42,6 +42,12 @@ If glitches begin during recording, note when they start relative to pressing Re
 
 Compare a saved file twice. If a gap reappears at exactly the same elapsed time, try a different playback output. A file defect follows the timestamp. Resource contention on playback may move with other activity. A successful read of a small test file does not prove sustained operation for a full evening.
 
+### What a recording buffer does during a stall
+
+![Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up.](../docs/assets/17-debian.svg)
+
+Read time from left to right. The climb means new samples are arriving faster than the recorder can finish writing them. The later decline means the backlog is draining. If it hits capacity first, the recording chain may lose samples or stop. A later directory listing can still show plenty of free space. Rehearse the same capture length and destination and note the UTC of any fault. Compare the saved audio at that instant with the live observation. Use the [known-gap audio exercise](19-waveform.md#field-diagram) to practise locating a repeatable discontinuity before attributing one to disk performance.
+
 ## 17.4 Catch a stale device after suspend
 
 Reproduce the sequence deliberately while you can observe it. First stop and restart SDRconnect normally without suspending. Record whether the device can be reopened. Then stop acquisition, suspend the laptop, resume and repeat the USB inventory. Reopen the desktop application and confirm the local device, audio sink and streaming state.

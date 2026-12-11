@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 211" width="420" height="211" role="img" aria-label="Separate site and power changes">
+<title>Separate site and power changes</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="211" rx="5" fill="#f6f7ef"/>
+<rect x="87" y="46" width="143" height="65" rx="5" fill="#e5f1e8"/>
+<rect x="236" y="46" width="161" height="65" rx="5" fill="#e5f1e8"/>
+<rect x="87" y="119" width="143" height="65" rx="5" fill="#e5f1e8"/>
+<rect x="236" y="119" width="161" height="65" rx="5" fill="#e5f1e8"/>
+<text x="154" y="32" class="head" text-anchor="middle">Battery</text>
+<text x="316" y="32" class="head" text-anchor="middle">Charger in use</text>
+<text x="15" y="86" class="head" text-anchor="start">Desk</text>
+<text x="15" y="160" class="head" text-anchor="start">Window</text>
+<text x="158" y="85" class="label" text-anchor="middle">A · reference</text>
+<text x="317" y="85" class="label" text-anchor="middle">B · power test</text>
+<text x="158" y="158" class="label" text-anchor="middle">C · site test</text>
+<text x="316" y="158" class="label" text-anchor="middle">D · both</text>
+</svg>

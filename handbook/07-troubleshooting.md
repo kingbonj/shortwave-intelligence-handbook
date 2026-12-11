@@ -36,6 +36,12 @@ Start at the first checkpoint whose result you do not know. Use the same public 
 | Demodulation | Speech or music varies with the sidebands. | Centre the VFO, select AM, open squelch and check demodulator bandwidth. |
 | Application audio | With the stream running, receiver audio reaches the known working desktop output. | Inspect per-application routing and mute. Reconnect Bluetooth or HDMI outputs only after noting the previously selected device. |
 
+### Locate silence with two observations
+
+![No fresh waterfall points towards acquisition. Fresh rows plus silence point towards the audio path. Fresh rows plus hiss move the investigation towards tuning and RF.](../docs/assets/07-troubleshooting.svg)
+
+Begin with a known local audio file. If it is silent too, check the desktop output and headphones. If it plays, start the receiver and observe the newest waterfall edge for several seconds. Hiss that appears when you open squelch is evidence that audio is getting through. It does not show whether the loop is powered or the intended broadcast is on air. Reuse the [first-broadcast checklist](00-first.md#section-5) for that test. If the waterfall freezes just as a USB event appears, save the event time and use the [Debian reconnect procedure](17-debian.md#section-2).
+
 ## 7.5 Dropouts after several minutes
 
 First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. Note the UTC second when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.

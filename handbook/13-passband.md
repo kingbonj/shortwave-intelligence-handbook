@@ -10,6 +10,12 @@ Narrow the filter to 4 kHz total and the upper edge falls at 7377 kHz. Listen fo
 
 Use the passband calculator below to put numbers on that choice. Its edges are idealised arithmetic limits. Actual attenuation depends on the receiver’s filter shape.
 
+### Read a 6 kHz AM passband
+
+![An AM receiver centred at 6000 kHz with a 6 kHz total filter has nominal edges at 5997 and 6003 kHz.](../docs/assets/13-passband.svg)
+
+Put a 1 kHz test tone on an imaginary AM transmitter at 6000 kHz. It produces sideband components at 5999 and 6001 kHz, both within the shaded region. A 4 kHz tone would put components at 5996 and 6004 kHz, beyond the nominal edges. This is why narrowing a filter can make consonants less distinct even as neighbouring interference falls. Real filter skirts roll off gradually. The sketch marks nominal limits. Use the calculator below to predict the edges at another centre, then compare with the [filter responses illustrated by PySDR](https://pysdr.org/content/filters).
+
 ## 13.2 Keep the useful half of an AM broadcast
 
 For ordinary double-sideband AM, each sideband contains a version of the programme audio. When a higher-frequency neighbour dominates, the wanted lower sideband may remain readable. First tune the carrier correctly in AM and identify which side is occupied by the neighbour. In Aux SP enable asymmetric filter adjustment and pull the upper edge inward. Leave enough of the lower side to preserve the frequencies needed for speech.
@@ -17,6 +23,12 @@ For ordinary double-sideband AM, each sideband contains a version of the program
 Listen to an entire sentence at a fixed volume before deciding. Some sounds that distinguish words carry little energy. A narrow passband can sound pleasantly quiet while removing those sounds. Test a word you could not understand with the wider setting; if it remains unintelligible, the gain in listening comfort has not solved the original problem.
 
 For synchronous AM, the detector uses a local carrier reference locked to the received signal. This can reduce some distortion from selective fading. A carrier too weak or unstable for reliable lock can produce poor results. Compare AM and SAM on the same replayed interval. Repeating the comparison live may simply select different moments in a fade. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
+
+**How an AM carrier carries one tone.**
+
+![The carrier oscillates rapidly while its amplitude follows the slower audio tone.](../docs/assets/am-envelope.svg)
+
+The frequency sketch earlier in this chapter spread the signal out along the dial. Here the horizontal axis is time. Follow the tops of the fast oscillations with your eye. Their outline repeats at the audio tone frequency. An envelope detector recovers that slower change. In a real broadcast many audio frequencies contribute to the outline, and selective fading can distort it. Compare the shape with the [waterfall view of a programme](03-operation.md#field-diagram).
 
 ## 13.3 Hear a tuning error
 

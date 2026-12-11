@@ -6,6 +6,12 @@ The spectrum shows signal strength against frequency; the waterfall shows the sa
 
 The centre frequency locates the span of captured spectrum. The selected receive frequency is the channel you are demodulating. The demodulation filter defines which nearby frequency components are passed to audio. These controls are related but are not the same thing.
 
+### One AM station on a waterfall
+
+![A steady centre line continues through successive rows. Variable-width bands on either side represent changing programme modulation. Time runs down in this sketch.](../docs/assets/03-operation.svg)
+
+Lay a straight edge vertically along the carrier in this schematic. Its frequency stays put while the surrounding occupied bandwidth varies. Now read across just one strip. You are looking at many frequencies at one instant. On the live display, find the edge where new rows arrive before describing which event happened first. A pause in speech can leave the carrier standing. A carrier alone therefore cannot tell you the language, or even that a programme is audible. [PySDR’s spectrogram explanation](https://pysdr.org/content/frequency_domain) shows how successive spectra become an image. Use the [filter-edge diagram](13-passband.md#field-diagram) to relate it to what reaches the speaker.
+
 ## 3.2 First listening exercise
 
 Choose a public shortwave broadcast appropriate to your region and time of day, using a current broadcaster schedule. Tune to its published frequency, select AM and start with a receive filter approximately 6–8 kHz wide in total. This is an illustrative starting range, not an official preset. Reduce the width if adjacent stations interfere, balancing clarity and intelligibility. Adjust RF gain conservatively, especially near strong broadcast transmitters.

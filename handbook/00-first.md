@@ -11,6 +11,12 @@ Start with a charged GA800, the RSP1B, a Debian desktop with working sound and a
 
 **Bench check.** You should be able to trace one RF path from loop to receiver, and a separate USB data path from receiver to computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md)
 
+### From loop to loudspeaker
+
+![The loop supplies RF to the receiver, USB takes samples to Debian, and SDRconnect turns the selected AM channel into audio.](../docs/assets/00-first.svg)
+
+Trace the drawing with a finger and stop at the first place you can verify a change. Unplugging the RSP1B removes a USB device. Starting acquisition adds fresh waterfall rows. Unmuting a tuned AM channel can produce hiss even between programmes. Each observation checks a different part of the chain. If you hear hiss, try a scheduled station before reinstalling anything. If you see a carrier and hear no sound at all, follow the [audio branch of the silence procedure](07-troubleshooting.md#section-4). Use the [RSP1B getting-started material](https://sdrplay.com/product/rsp1b/) to identify the receiver connections.
+
 ## 2. Prepare Debian and install SDRconnect
 
 Open a terminal. Run these commands with the receiver unplugged. Keep the output for comparison.

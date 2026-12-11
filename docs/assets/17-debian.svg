@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" width="420" height="214" role="img" aria-label="What a recording buffer does during a stall">
+<title>What a recording buffer does during a stall</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="214" rx="5" fill="#f6f7ef"/>
+<path class="ink" d="M48 32 L48 164" />
+<path class="ink" d="M48 164 L391 164" />
+<path class="thin" d="M48 49 L387 49" stroke-dasharray="5 5"/>
+<text x="383" y="38" class="small" text-anchor="end">Buffer capacity</text>
+<path class="green" d="M49 145 H100 L205 68 L285 128 H382"/>
+<text x="107" y="190" class="small" text-anchor="middle">Write slows</text>
+<text x="284" y="190" class="small" text-anchor="middle">Writer catches up</text>
+<text x="59" y="23" class="head" text-anchor="start">Queued data</text>
+</svg>

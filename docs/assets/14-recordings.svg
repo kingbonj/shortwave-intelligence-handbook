@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 187" width="420" height="187" role="img" aria-label="Byte budget for a complex sample">
+<title>Byte budget for a complex sample</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="187" rx="5" fill="#f6f7ef"/>
+<rect x="22" y="28" width="182" height="50" rx="5" fill="#e5f1e8"/>
+<rect x="216" y="28" width="182" height="50" rx="5" fill="#e5f1e8"/>
+<text x="113" y="59" class="head" text-anchor="middle">I · 16 bits</text>
+<text x="307" y="59" class="head" text-anchor="middle">Q · 16 bits</text>
+<path class="ink" d="M23 87 v11 H397 v-11"/>
+<text x="210" y="128" class="head" text-anchor="middle">One pair = 32 bits = 4 bytes</text>
+<text x="210" y="162" class="label" text-anchor="middle">2 million pairs/s × 4 bytes = 8 MB/s</text>
+</svg>

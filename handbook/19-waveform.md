@@ -70,6 +70,12 @@ PY
 
 Expect a peak of 9000 counts and a longest zero run of about 2000 samples. A neighbouring sine-wave sample can also land exactly at zero, adding one sample to the count. This small discrepancy is a useful reminder that a threshold detector measures a property of the data, not the event label in the generator.
 
+### Locate the silent interval in the test file
+
+![A 2-second tone envelope drops to zero from 0.80 to 1.05 seconds. The upper and lower lines bound many individual cycles.](../docs/assets/19-waveform.svg)
+
+At full-file scale the 500 Hz cycles are too close together to count. The drawing traces their peak envelope so the gap remains visible. Multiply the intended gap of 0.25 s by 8,000 frames/s to predict 2,000 forced-zero frames. The first tone sample after the gap happens to land on a sine-wave zero, extending the contiguous zero run by one frame in this example. That one-frame difference is a useful check on the code and on what “gap” means. The [Python wave interface](https://docs.python.org/3/library/wave.html) returns frames; for multichannel PCM a frame includes a sample from each channel.
+
 ## 19.4 Interpret three kinds of quiet
 
 | Sample behaviour | Plausible explanation | Best comparison |

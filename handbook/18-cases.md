@@ -42,6 +42,18 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 **Interpretation.** Matching this geometry is evidence for an image-like artefact, including an I/Q imbalance. A single visual symmetry can also occur by chance. Repeat at a third centre and compare with another known reference. [Spur diagnosis](07-troubleshooting.md)
 
+### Compare a fixed carrier and a centre spur
+
+![On a shared RF scale a station stays put across two centre settings, while a centre-related spur follows the new centre.](../docs/assets/18-cases.svg)
+
+Copy down two **absolute RF** readings before and after a centre change. If the centre moves up 10 kHz and a line moves up exactly 10 kHz with it, repeat with a different step. A line that follows the centre is consistent with a zero-offset artefact. By contrast, a real station at a fixed RF frequency appears at a different offset from each new centre. Keep it within the usable span both times. This sketch tests a centre spur. The mirror case in the chapter has a different movement ratio. Use [the unwanted-line procedure](07-troubleshooting.md#section-6) to record enough readings to distinguish them.
+
+**A mirror about a moving centre frequency.**
+
+![A real carrier stays fixed while its reflection moves twice the change in the tuning centre.](../docs/assets/mirror-offset.svg)
+
+In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mirror would be 5 kHz above centre, at 6010 kHz. Move the centre to 6007 kHz. The real carrier is now 7 kHz below centre and its mirror is 7 kHz above, at 6014 kHz. The centre moved 2 kHz while the suspected mirror moved 4 kHz. Keep both in view and write down the absolute readings. Contrast these observations with the [centre spur in the same case](18-cases.md#field-diagram), which moves only as far as the centre.
+
 ## 18.5 A recorder that succeeds with the wrong programme
 
 **At the desk.** The scheduled file exists and is exactly ten minutes long. Playback contains a continuous public broadcast but in the wrong language. The desktop clock was correct.

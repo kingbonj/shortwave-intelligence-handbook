@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 193" width="420" height="193" role="img" aria-label="Locate the silent interval in the test file">
+<title>Locate the silent interval in the test file</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="193" rx="5" fill="#f6f7ef"/>
+<rect x="175" y="50" width="43.75" height="75" rx="5" fill="#f5dfcc"/>
+<path class="thin" d="M35 89 L385 89" />
+<path class="green" d="M35 53 H175 V89 H218.75 V53 H385 M35 125 H175 V89 H218.75 V125 H385"/>
+<text x="35" y="28" class="head" text-anchor="start">Peak envelope · synthetic 500 Hz tone</text>
+<text x="35" y="151" class="small" text-anchor="start">0 s</text>
+<text x="171" y="151" class="small" text-anchor="end">0.80</text>
+<text x="223" y="151" class="small" text-anchor="start">1.05</text>
+<text x="386" y="151" class="small" text-anchor="end">2 s</text>
+<text x="210" y="180" class="small" text-anchor="middle">Flat section = forced zero samples</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 199" width="420" height="199" role="img" aria-label="How FFT bin spacing changes">
+<title>How FFT bin spacing changes</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="199" rx="5" fill="#f6f7ef"/>
+<text x="22" y="40" class="head" text-anchor="start">1 024 samples</text>
+<path class="thin" d="M25 64 L399 64" />
+<path class="ink" d="M30 55 L30 70" />
+<path class="ink" d="M126 55 L126 70" />
+<path class="ink" d="M222 55 L222 70" />
+<path class="ink" d="M318 55 L318 70" />
+<text x="22" y="111" class="head" text-anchor="start">8 192 samples</text>
+<path class="thin" d="M25 135 L399 135" />
+<path class="ink" d="M30 126 L30 141" />
+<path class="ink" d="M42 126 L42 141" />
+<path class="ink" d="M54 126 L54 141" />
+<path class="ink" d="M66 126 L66 141" />
+<path class="ink" d="M78 126 L78 141" />
+<path class="ink" d="M90 126 L90 141" />
+<path class="ink" d="M102 126 L102 141" />
+<path class="ink" d="M114 126 L114 141" />
+<path class="ink" d="M126 126 L126 141" />
+<path class="ink" d="M138 126 L138 141" />
+<path class="ink" d="M150 126 L150 141" />
+<path class="ink" d="M162 126 L162 141" />
+<path class="ink" d="M174 126 L174 141" />
+<path class="ink" d="M186 126 L186 141" />
+<path class="ink" d="M198 126 L198 141" />
+<path class="ink" d="M210 126 L210 141" />
+<path class="ink" d="M222 126 L222 141" />
+<path class="ink" d="M234 126 L234 141" />
+<path class="ink" d="M246 126 L246 141" />
+<path class="ink" d="M258 126 L258 141" />
+<path class="ink" d="M270 126 L270 141" />
+<path class="ink" d="M282 126 L282 141" />
+<path class="ink" d="M294 126 L294 141" />
+<path class="ink" d="M306 126 L306 141" />
+<path class="ink" d="M318 126 L318 141" />
+<path class="ink" d="M330 126 L330 141" />
+<path class="ink" d="M342 126 L342 141" />
+<path class="ink" d="M354 126 L354 141" />
+<path class="ink" d="M366 126 L366 141" />
+<path class="ink" d="M378 126 L378 141" />
+<path class="ink" d="M390 126 L390 141" />
+<text x="22" y="180" class="label" text-anchor="start">Same 48 ksample/s input and frequency span.</text>
+</svg>

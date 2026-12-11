@@ -24,6 +24,12 @@ At the lower end, absorption and the noise at the receiving site can make a retu
 
 Take a sheet of paper and sketch transmitter, receiver and a rough midpoint. Note whether it is daylight, twilight or dark at each during the proposed slot. Choose a lower and higher **scheduled** channel if offered. Write down which you expect to be clearer and why. Keep the prediction even if the opposite happens.
 
+### A one-hop HF path through the ionosphere
+
+![A schematic HF ray curves through an ionised region and returns to Earth some distance from the transmitter.](../docs/assets/12-paths.svg)
+
+Imagine a listener halfway along the ground between the two dots. The ray drawn here passes overhead. The midpoint can receive a weaker signal than the farther endpoint even though it is nearer the transmitter. Other launch angles, additional hops and ground-wave reception can change that outcome. The curve represents gradual refraction through a varying medium. Its height and distance are illustrative. Draw the two endpoints of your own intended path before consulting [NOAA’s D-region absorption map](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap). That product addresses losses along a path. Deciding whether the selected band returns to Earth is a separate question.
+
 ## 12.3 A path diary that can disprove a prediction
 
 Suppose a service lists two simultaneous analogue channels to your region. Check whether the sites, times and languages match. Fix gain and AM bandwidth and listen A–B–A for 30 seconds per interval. Record both the carrier and whether you could follow a sentence. A strong carrier with a competing co-channel voice may be the worse channel.

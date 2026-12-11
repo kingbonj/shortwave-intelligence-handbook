@@ -40,8 +40,22 @@ md = mistune.create_markdown(escape=True, plugins=['table'])
 
 def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
-    text = re.sub(r'\]\((\d{2}-[a-z]+)\.md\)', r'](\1.html)', text)
-    return md(text)
+    text = re.sub(r'\]\((\d{2}-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
+    html = md(text.replace('](../docs/assets/', '](assets/'))
+    def field_figure(match):
+        title, asset, description = match.groups()
+        return (f'<h3 id="field-diagram">{title}</h3>\n<figure class="field-diagram">'
+                f'<img src="{asset}" alt="{description}">'
+                f'<figcaption><a href="{asset}">Open full-size diagram</a></figcaption></figure>')
+    image = r'<p><img src="(assets/[^"]+\.svg)" alt="([^"]+)"\s*/?></p>'
+    html = re.sub(r'<h3>([^<]+)</h3>\s*' + image, field_figure, html)
+    def additional_figure(match):
+        title, asset, description = match.groups()
+        anchor = Path(asset).stem
+        return (f'<h3 id="{anchor}">{title}</h3>\n<figure class="field-diagram">'
+                f'<img src="{asset}" alt="{description}">'
+                f'<figcaption><a href="{asset}">Open full-size diagram</a></figcaption></figure>')
+    return re.sub(r'<p><strong>([^<]+)\.</strong></p>\s*' + image, additional_figure, html)
 
 def nav(active):
     current = ' aria-current="page"' if active == 'index' else ''
@@ -68,11 +82,10 @@ def search_entries(slug, chapter, content):
 def page(active, heading, body, footer=''):
     return f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/reader.js"></script></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.6 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.7 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
-body = home(TITLE, SUBTITLE, CHAPTERS)
-(OUT/'index.html').write_text(page('index','Overview',body), encoding='utf-8')
 search_index = []
+diagram_links = []
 for i,(slug,title,_) in enumerate(CHAPTERS):
     source=(ROOT/'handbook'/f'{slug}.md').read_text(encoding='utf-8')
     previous = CHAPTERS[i-1] if i else None
@@ -82,6 +95,9 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
     foot += f'<a href="{following[0]}.html">{escape(following[1])} →</a>' if following else '<a href="index.html">Return to overview →</a>'
     foot+='</nav>'
     content = render_markdown(source)
+    chapter_figures = re.findall(r'<h3 id="([^"]+)">([^<]+)</h3>\s*<figure', content)
+    for anchor, caption in chapter_figures:
+        diagram_links.append(f'<li><a href="{slug}.html#{anchor}">{caption}</a></li>')
     links = []
     section_number = 0
     for level, label in re.findall(r'<h([23])>([^<]+)</h[23]>', content):
@@ -100,10 +116,17 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
         content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
     search_index.extend(search_entries(slug, title, content))
     if links:
+        links.extend(f'<li><a href="#{anchor}">Diagram · {caption}</a></li>'
+                     for anchor, caption in chapter_figures)
         menu = '<details><summary>Jump to a section</summary><ul>' + ''.join(links) + '</ul></details>'
         content = content.replace('</h1>', '</h1>' + menu, 1)
     article=f'<article><p class="eyebrow">CHAPTER {i:02}</p>{content}</article>'
     (OUT/f'{slug}.html').write_text(page(slug,title,article,foot),encoding='utf-8')
+atlas = ('<section class="diagram-directory" id="diagrams"><h2>Diagram index</h2>'
+         '<p>Choose a drawing to read its worked explanation alongside the operating procedure.</p>'
+         '<ul>' + ''.join(diagram_links) + '</ul></section>')
+body = home(TITLE, SUBTITLE, CHAPTERS).replace('<p class="validation-note"', atlas + '<p class="validation-note"')
+(OUT/'index.html').write_text(page('index','Overview',body), encoding='utf-8')
 browse = []
 for slug, chapter, _ in CHAPTERS:
     sections = (e for e in search_index if e['url'].startswith(slug + '.html#'))
@@ -115,6 +138,8 @@ index_data = json.dumps(search_index, ensure_ascii=False).replace('<', r'\u003c'
 search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
 <div id="search-tools" hidden><label>Chapter <select id="chapter"><option value="">All chapters</option>{options}</select></label>
 <p>Search commands, symptoms or frequencies. Use quotation marks for an exact phrase.</p></div>
+<p>Start with a drawing in the <a href="index.html#diagrams">diagram index</a>, or try
+<a href="search.html?q=centre+spur">centre spur</a> or <a href="search.html?q=FFT+bin">FFT bin</a>.</p>
 <p id="result-status" role="status"></p><ol id="results"></ol>
 <section id="section-directory"><h2>Browse by section</h2>{''.join(browse)}</section>
 <script type="application/json" id="book-index">{index_data}</script>

@@ -30,6 +30,12 @@ For initial commissioning leave the receiver end of the coax disconnected until 
 
 Keep the RSP1B's bias-T disabled for this configuration. The GA800 has its own battery and charging system; do not feed DC into its output unless the specific manufacturer documentation explicitly permits it. Neither device is designed for transmitting. Avoid connection to a transmitting antenna system.
 
+### Two power paths at the desk
+
+![The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled.](../docs/assets/01-hardware.svg)
+
+A bias-T can put DC on the same conductor that carries the incoming radio signal. That is why the power check belongs **before** mating the SMA plug. With the kit unpowered, trace your actual coax from the marked controller output to the receiver end. Compare the controller with the [hardware photographs and manual links](08-reference.md#section-1) if its sockets look alike. Keep the charging lead out of the first listening trial. Reintroducing it later gives you a controlled way to investigate [noise that follows a power supply](11-portable.md#field-diagram).
+
 ## 1.3 Indoor placement
 
 Start with the loop near a window, clear of large metal objects, computers, switching supplies and other electronics. Rotate it slowly while observing the desired signal and neighbouring noise floor. A position giving a lower noise floor may be preferable to one producing greater absolute signal strength. Keep the antenna dry; supplier documentation does not rate the GA800 as waterproof.

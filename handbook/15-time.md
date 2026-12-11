@@ -41,6 +41,12 @@ A different calculation illustrates why propagation cannot be ignored. A path le
 
 For a frequency comparison, measure the carrier itself and the effective FFT bin spacing. At 10 MHz an apparent +10 Hz shift is +1 ppm. If the display bins are 50 Hz apart and you simply select the nearest bin, reporting +1.00 ppm promises more precision than that method provides. Repeat on a second reference and record both warm-up time and short-term scatter. [Receiver measurement bench](09-lab.md)
 
+### Where a received time tick can be delayed
+
+![A time marker passes through propagation, receiver buffering and audio playback before reaching the listener.](../docs/assets/15-time.svg)
+
+Suppose a recorded tick appears 0.2 seconds later than a computer clock display. That single result combines at least the path and processing stages drawn here, plus the uncertainty of the clock and your comparison method. Closing other audio applications or changing a buffer can alter the observed delay while leaving the radio path untouched. For a listening exercise, identify the announced minute and note whether successive ticks are regularly spaced. Keep absolute timing as a separate measurement. Compare the [NIST time-code description](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) with the part of the waveform you actually measured.
+
 ## 15.5 Follow a century-old calibration problem
 
 In 1923 WWV began its standard-frequency service. The practical question was whether stations could keep transmitters on their assigned frequencies. Quartz oscillators were introduced at WWV in 1927. In a modern SDR, the display may offer eight or nine digits even when the last digits describe only the setting requested from software. The older question survives in a new form: what observation supports the digits you wrote down? [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 194" width="420" height="194" role="img" aria-label="Read a 6 kHz AM passband">
+<title>Read a 6 kHz AM passband</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="194" rx="5" fill="#f6f7ef"/>
+<rect x="78" y="53" width="264" height="80" rx="5" fill="#e5f1e8"/>
+<path class="ink" d="M25 132 L395 132" />
+<path class="green" d="M78 130 L112 119 L142 91 L162 112 L184 97 L205 130 M215 130 L236 97 L258 112 L278 91 L308 119 L342 130"/>
+<path class="rust" d="M210 47 L210 132" />
+<text x="210" y="32" class="head" text-anchor="middle">Carrier</text>
+<path class="ink" d="M78 132 L78 141" />
+<text x="78" y="162" class="label" text-anchor="middle">5 997</text>
+<path class="ink" d="M210 132 L210 141" />
+<text x="210" y="162" class="label" text-anchor="middle">6 000</text>
+<path class="ink" d="M342 132 L342 141" />
+<text x="342" y="162" class="label" text-anchor="middle">6 003</text>
+<text x="210" y="185" class="small" text-anchor="middle">RF frequency (kHz)</text>
+</svg>

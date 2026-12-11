@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 222" width="420" height="222" role="img" aria-label="Where a received time tick can be delayed">
+<title>Where a received time tick can be delayed</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="222" rx="5" fill="#f6f7ef"/>
+<rect x="18" y="18" width="384" height="42" rx="5" fill="#e5f1e8"/>
+<circle cx="37" cy="39" r="4" fill="#b14c22"/>
+<text x="54" y="45" class="head" text-anchor="start">Emission</text>
+<text x="158" y="45" class="label" text-anchor="start">Station generates a marker</text>
+<rect x="18" y="69" width="384" height="42" rx="5" fill="#e5f1e8"/>
+<circle cx="37" cy="90" r="4" fill="#b14c22"/>
+<text x="54" y="96" class="head" text-anchor="start">RF path</text>
+<text x="158" y="96" class="label" text-anchor="start">Travel time depends on path</text>
+<rect x="18" y="120" width="384" height="42" rx="5" fill="#e5f1e8"/>
+<circle cx="37" cy="141" r="4" fill="#b14c22"/>
+<text x="54" y="147" class="head" text-anchor="start">SDR buffer</text>
+<text x="158" y="147" class="label" text-anchor="start">Samples await processing</text>
+<rect x="18" y="171" width="384" height="42" rx="5" fill="#e5f1e8"/>
+<circle cx="37" cy="192" r="4" fill="#b14c22"/>
+<text x="54" y="198" class="head" text-anchor="start">Speaker</text>
+<text x="158" y="198" class="label" text-anchor="start">Desktop queues the audio</text>
+<path class="thin" d="M37 39 L37 192" />
+</svg>

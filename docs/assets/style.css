@@ -127,3 +127,10 @@ dialog header { margin-bottom:1.1rem; }
   article h2[id],article h3[id],#library,#passband-tool { scroll-margin-block-start:8rem; }
 }
 @media screen and (max-height:500px) { .mast,.desktop-nav { position:static; } }
+
+.field-diagram { margin: 1rem 0 1.25rem; max-width: 36rem; break-inside: avoid; }
+.field-diagram img { display: block; width: 100%; height: auto; border-radius: .5rem; background: #f6f7ef; }
+.field-diagram figcaption { font-size: .9em; margin-top: .4rem; }
+.diagram-directory { margin-block: 2.5rem; }
+.diagram-directory ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .6rem 1.8rem; padding-inline-start: 1.25rem; }
+#field-diagram, #diagrams { scroll-margin-top: 6rem; }
