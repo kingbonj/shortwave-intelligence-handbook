@@ -1,5 +1,7 @@
 # Official documents and glossary
 
+For a package-by-package lookup, open the [software directory and official project links](22-software.md).
+
 ## 8.1 GA800 antenna and controller
 
 | When you need to… | Open this source | What to check |

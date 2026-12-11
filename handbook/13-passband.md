@@ -1,5 +1,7 @@
 # Inside the passband
 
+For digital broadcasts see the [decoder and input-format directory](22-software.md#section-4).
+
 A shortwave receiver makes three different selections before you hear a word. Its front end admits a region of radio spectrum. Its digital tuning selects a channel inside the captured span. Its demodulator converts the changing radio waveform into something the loudspeaker can reproduce. A control at the wrong stage can make a problem quieter while leaving its cause untouched.
 
 ## 13.1 Draw the edges before choosing a preset

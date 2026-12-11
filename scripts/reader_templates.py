@@ -6,7 +6,7 @@ ROUTES = {
     'On the air': [21, 4, 5, 11, 12, 15, 20],
     'Measure and record': [6, 9, 13, 14, 16, 19],
     'At the fault bench': [7, 17, 18],
-    'Exercises and reference': [10, 8],
+    'Exercises and reference': [22, 10, 8],
 }
 
 
@@ -32,7 +32,7 @@ def home(title, subtitle, chapters):
 <a href="#library">Explore the chapters</a></div></div>
 <figure><img src="assets/two-tone-spectrum.png" width="960" height="562" alt="Computed spectrum with peaks near 1000 and 1040 Hz">
 <figcaption><span>Inside the measurement bench</span><a href="09-lab.html#section-12">Resolve two carriers 40 Hz apart →</a></figcaption></figure></section>
-<nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="#diagrams">Browse 25 diagrams</a>
+<nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse 25 diagrams</a>
 <a href="13-passband.html#passband-tool">Calculate filter edges</a><a href="10-workbook.html">Try the 20 exercises</a></nav>
 <section id="library" class="library"><h2>Chapter library</h2>{chapter_groups(chapters,cards=True)}</section>
 <p class="validation-note">The Debian setup awaits a physical station test. The handbook identifies published specifications, worked examples and synthetic measurements. <a href="08-reference.html">Official documents and glossary</a></p>'''

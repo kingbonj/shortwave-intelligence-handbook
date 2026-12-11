@@ -36,6 +36,7 @@ CHAPTERS = [
     ('19-waveform', 'Inspect an audio recording on Debian', 'Generate a known gap and measure an audio file in standard Python'),
     ('20-archives', 'Read a station archive', 'Trace a recording, compare provenance and build an evidence card'),
     ('21-timetable', 'Signal timetables and frequency lists', 'UTC listening slots, station frequencies and updated schedules'),
+    ('22-software', 'Software directory', 'Receiver applications, decoders, audio tools, Debian commands and official downloads'),
 ]
 md = mistune.create_markdown(escape=True, plugins=['table'])
 

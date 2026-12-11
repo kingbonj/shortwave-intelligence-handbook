@@ -36,6 +36,9 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [19 — Inspect an audio recording on Debian](handbook/19-waveform.md)
 - [20 — Read a station archive](handbook/20-archives.md)
 
+- [21 — Signal timetables and frequency lists](handbook/21-timetable.md)
+- [22 — Software directory](handbook/22-software.md)
+
 [Chapter-by-chapter editorial review for edition 0.5](EDITORIAL-REVIEW.md)
 
 ## Reading on a phone
