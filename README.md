@@ -2,7 +2,7 @@
 
 *An operator's guide to the SDRplay RSP1B, GA800 and Debian Linux*
 
-**Edition 0.1 — working draft · 11 December 2026**
+**Edition 0.2 — working draft · 11 December 2026**
 
 A practical, independent field manual for receive-only shortwave radio, from connecting the equipment to understanding radio signals and maintaining reproducible listening records. No amateur radio transmitting equipment or prior electronics knowledge is assumed.
 
@@ -12,6 +12,7 @@ The reference station consists of an SDRplay RSP1B, a GA800 active receiving loo
 
 Start with [the mobile and desktop web edition](https://kingbonj.github.io/shortwave-intelligence-handbook/), or browse the Markdown chapters:
 
+- [00 — Hear your first broadcast](handbook/00-first.md)
 - [01 — Hardware and assembly](handbook/01-hardware.md)
 - [02 — Debian Linux setup](handbook/02-linux.md)
 - [03 — First reception and receiver controls](handbook/03-operation.md)
@@ -20,6 +21,7 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [06 — Logging, recording and automation](handbook/06-logging.md)
 - [07 — Troubleshooting](handbook/07-troubleshooting.md)
 - [08 — References and glossary](handbook/08-reference.md)
+- [09 — Advanced receiving exercises](handbook/09-lab.md)
 
 ## Publication
 
@@ -47,4 +49,4 @@ Open `http://localhost:8000`.
 - Keep UK-specific regulatory guidance separate from universal radio principles.
 - Use British English, UTC timestamps, and explicit Hz/kHz/MHz units.
 
-This is a starter edition, not a completed or hardware-validated manual. It is independent of SDRplay and the GA800 suppliers. A public reuse licence has not been selected; decide on one before inviting contributions.
+The Debian walkthrough and advanced exercises await physical station testing. It is independent of SDRplay and the GA800 suppliers. A public reuse licence has not been selected; decide on one before inviting contributions.

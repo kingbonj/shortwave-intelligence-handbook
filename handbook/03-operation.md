@@ -27,4 +27,4 @@ Widths are approximate starting points. Display conventions can differ between a
 
 The GA800 is active, so the receiver is already being fed an amplified signal. Maximum gain is not always best. Reduce gain if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.
 
-Exact SDRconnect menu names and preferred settings will be added after version-specific hardware testing.
+For a repeatable gain comparison, sideband selection during fading and FFT interpretation, follow the [advanced receiving exercises](09-lab.md).

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Debian Linux setup | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.1 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.2 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" aria-current="page"><span class="num">02</span><span>Debian Linux setup</span></a>
 <a href="03-operation.html" ><span class="num">03</span><span>First reception and receiver controls</span></a>
@@ -8,31 +9,67 @@
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and signal identification</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
-<a href="08-reference.html" ><span class="num">08</span><span>References and glossary</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 02 / 08</p><h1>Debian Linux setup</h1>
-<h2>2.1 Choose a supported path</h2>
-<p>SDRconnect is the primary software in this handbook. At the December 2026 source check, SDRplay described it as 64-bit software and officially tested Linux on Ubuntu LTS releases through 24.04 LTS. This does not mean that other distributions cannot work; it means that compatibility with them must be established separately.</p>
-<p>Download the installer for the correct architecture from the manufacturer. Read the current instructions and release notes before executing it. Do not reuse installation commands from unrelated RTL-SDR tutorials. SDRplay provides its own software and hardware API; a separate API installation is only needed when the selected application requires it. Follow that application's documentation.</p>
-<h2>2.2 Inspect the host</h2>
-<p>On Debian, record the release, kernel and package architecture before choosing an installer. If the shell cannot find <code>lsusb</code>, install Debian’s <code>usbutils</code> package with <code>apt install usbutils</code> from an administrator shell. Run the following checks as your usual desktop user.</p>
-<pre><code class="language-sh">dpkg --print-architecture
+<a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
+<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 02</p><h1>Debian Linux setup</h1>
+<h2>2.1 Check the host</h2>
+<p>SDRplay lists Ubuntu LTS releases through 24.04 as its tested Linux platforms. Debian is the target of this walkthrough and has not been hardware-tested for this edition. If you are setting up a new computer, use Debian’s installation guide for your architecture and get desktop sound working before adding the radio. <a href="https://www.debian.org/distrib/">Debian installation media and guides</a> · <a href="https://sdrplay.com/sdrconnect/">SDRplay platform requirements</a></p>
+<pre><code class="language-sh">cat /etc/os-release
+dpkg --print-architecture
 uname -m
 uname -r
-cat /etc/os-release
-lsusb
 </code></pre>
-<p>Record the distribution, kernel, CPU architecture and SDRconnect version in your equipment log. Run <code>lsusb</code> before and after connecting the RSP1B to verify enumeration. USB enumeration is not proof that an application has sufficient permissions to use the device.</p>
-<h2>2.3 First launch</h2>
-<p>Follow the vendor's current installer directions. Connect the RSP1B directly to a reliable USB port using a data cable, open SDRconnect, select the receiver and start acquisition. Ensure only one receiver application is attempting to use the device at a time. Use the normal desktop user account rather than launching the application as root as a permanent workaround.</p>
-<p>If the device does not appear, consult <a href="07-troubleshooting.html">Troubleshooting</a>. Do not install untrusted drivers or blindly modify USB permissions.</p>
-<h2>2.4 Other distributions and applications</h2>
-<p>This edition has no hardware test results for Debian. When commissioning a Debian station, record the test date, RSP1B revision, whether SDRconnect lists the receiver and whether acquisition starts. If the installer stops, save its exact diagnostic alongside the host details. Fedora, Arch and openSUSE also require separate testing. Alternative software such as SDR++ and Gqrx may need additional components, including a compatible SDRplay backend. Confirm support for the RSP1B and installed API version before attempting integration.</p>
-<h2>Sources</h2>
-<ul>
-<li><p><a href="https://packages.debian.org/trixie/usbutils">Debian usbutils package</a></p>
-</li>
-<li><p><a href="https://sdrplay.com/sdrconnect/">Official SDRconnect downloads, release notes and supported platforms</a></p>
-</li>
-<li><p><a href="https://sdrplay.com/hardware-api/">SDRplay hardware API</a></p>
-</li>
-</ul>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="01-hardware.html">← Hardware and assembly</a><a href="03-operation.html">First reception and receiver controls →</a></nav><footer class="foot">Independent technical handbook · Edition 0.1 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<p>Use the release name and package architecture in your log. The vendor installer distinguishes x86-64 and AArch64. A 64-bit processor running a 32-bit userland needs a matching 64-bit operating system for this application. Play a local sound file and check the desktop output device.</p>
+<h2>2.2 Install the desktop software</h2>
+<p>Leave the RSP1B disconnected during installation. The commands below describe the Linux installer linked by SDRplay at the December 2026 source check. Recheck its download page when using a later release. Work in your own terminal on the Debian desktop. If the machine uses sudo, install these Debian utilities as follows. With a separate administrator account, ask that administrator to install the packages.</p>
+<pre><code class="language-sh">sudo apt update
+sudo apt install curl ca-certificates usbutils
+</code></pre>
+<p>Download the vendor installer to a newly created directory. Keeping a copy lets you read the licence and installation steps and identify the exact script used.</p>
+<pre><code class="language-sh">workdir=$(mktemp -d)
+cd &quot;$workdir&quot; || exit
+curl --fail --location --show-error --output install.sh https://www.sdrplay.com/software/install.sh
+</code></pre>
+<p>After a successful download, inspect <code>install.sh</code> with a text viewer, then run it interactively. The vendor script inspected for this edition recognises Debian and checks package dependencies in its ordinary path. Try that path first. Read the licence prompt and any package changes. The script requests administrator access for system installation.</p>
+<pre><code class="language-sh">bash install.sh
+</code></pre>
+<p><strong>If a dependency check stops the installation</strong>, record the exact library or package and your Debian release. Check availability with <code>apt-cache policy PACKAGE</code>, replacing <code>PACKAGE</code> with the name in the diagnostic. Review the release-specific package in the Debian archive. SDRplay documents the environment setting <code>NOTSUPPORTED=1</code> for other Linux configurations. This skips the dependency check, so resolve the runtime libraries first. If you have verified them and choose this route, run <code>NOTSUPPORTED=1 bash install.sh</code> from the same directory. Mixing Ubuntu packages into Debian can break dependency resolution. <a href="https://sdrplay.com/sdrconnect/">Vendor installer and release notes</a> · <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference, package management</a></p>
+<h2>2.3 Prove that each layer works</h2>
+<ol>
+<li>Run <code>lsusb</code> with the receiver disconnected. Plug the RSP1B into the computer, run it again and look for the new device. <code>lsusb -t</code> shows the USB tree if a hub is involved.</li>
+<li>Launch <strong>SDRconnect</strong> from the desktop application menu as the normal user. For the installer inspected here, running <code>/opt/sdrconnect/SDRconnect</code> from a desktop terminal also exposes startup diagnostics. Save the first specific error if the application exits.</li>
+<li>Select the local RSP1B and press Play. Fresh waterfall lines show that samples are arriving. Stop and start once more to check that the application can release and reopen the receiver.</li>
+<li>Record Debian release, architecture, kernel, software build, hardware revision, date and the result of each check. Continue with the <a href="00-first.html">first-broadcast walkthrough</a>.</li>
+</ol>
+<h2>2.4 Isolate a Linux problem</h2>
+<table>
+<thead>
+<tr>
+  <th>Observation</th>
+  <th>Diagnostic and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>USB entry appears and disappears</td>
+  <td>Watch the kernel log during one reconnect with <code>journalctl -kf</code> on a systemd host. Use an account with journal access. Repeated disconnects point to the USB path. Press Ctrl+C to finish.</td>
+</tr>
+<tr>
+  <td>USB stays present, application cannot open device</td>
+  <td>Close other receiver software. Check the vendor installer finished installing its device-access rules and reconnect the receiver. Save the access error before changing permissions.</td>
+</tr>
+<tr>
+  <td>Graphical application exits at startup</td>
+  <td>Launch from a desktop terminal. Check the reported missing library against packages for your Debian release. A terminal on a headless host needs a different workflow.</td>
+</tr>
+<tr>
+  <td>Waterfall moves but sound is silent</td>
+  <td>While streaming, select the intended output in the desktop sound controls. Verify another application plays there. Then check the radio’s own mute, squelch and demodulation settings.</td>
+</tr>
+<tr>
+  <td>Trouble begins after an upgrade</td>
+  <td>Record the previous working versions and the new kernel/application versions. Repeat USB detection, streaming and sound checks separately.</td>
+</tr>
+</tbody>
+</table>
+<p>SDRconnect includes the receiver support required for its own workflow. Third-party front ends can require a particular SDRplay hardware API and backend. Check that application’s RSP1B and API compatibility before installing extra components. <a href="https://sdrplay.com/hardware-api/">SDRplay hardware API</a> · <a href="https://packages.debian.org/trixie/usbutils">Debian usbutils</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="01-hardware.html">← Hardware and assembly</a><a href="03-operation.html">First reception and receiver controls →</a></nav><footer class="foot">Independent technical handbook · Edition 0.2 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

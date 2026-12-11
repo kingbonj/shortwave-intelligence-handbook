@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Antennas, interference and propagation | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.1 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.2 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
 <a href="03-operation.html" ><span class="num">03</span><span>First reception and receiver controls</span></a>
@@ -8,7 +9,8 @@
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and signal identification</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
-<a href="08-reference.html" ><span class="num">08</span><span>References and glossary</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 04 / 08</p><h1>Antennas, interference and propagation</h1>
+<a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
+<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 04</p><h1>Antennas, interference and propagation</h1>
 <h2>4.1 The HF environment</h2>
 <p>Shortwave (HF) occupies 3–30 MHz. Ionospheric refraction can permit reception beyond the visual horizon, but the usable frequencies and distances vary with local time, season, solar conditions and the path between transmitting and receiving stations. Lower HF frequencies often become more useful at night, and higher frequencies may work better during daylight; neither rule is universal.</p>
 <p>Absence of a signal on a known frequency does not prove the receiver is faulty. The transmitter may be silent, the schedule may have changed, or propagation may not support the path at that time.</p>
@@ -48,4 +50,41 @@
 </tbody>
 </table>
 <p>Repeat on different days before treating a result as a general finding. No controlled measurements for this handbook's particular reference station have yet been supplied.</p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="03-operation.html">← First reception and receiver controls</a><a href="05-signals.html">Numbers stations and signal identification →</a></nav><footer class="foot">Independent technical handbook · Edition 0.1 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2>4.4 Choose a second band when the first is quiet</h2>
+<p>The band names are approximate wavelengths. A quick conversion is wavelength in metres ≈ 300 divided by frequency in MHz. Thus 6 MHz is near 50 m and 15 MHz near 20 m. Traditional broadcast band names are rounded labels. Tune the broadcaster’s actual frequency.</p>
+<table>
+<thead>
+<tr>
+  <th>Band to try</th>
+  <th>Example dial region</th>
+  <th>Listening experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>49 m</td>
+  <td>Around 6 MHz</td>
+  <td>Try a scheduled regional or international service after dark. Compare with daylight reception.</td>
+</tr>
+<tr>
+  <td>41 m and 31 m</td>
+  <td>Around 7.3 and 9.6 MHz</td>
+  <td>Compare an evening service with a higher band on the same path if the schedule offers parallel transmissions.</td>
+</tr>
+<tr>
+  <td>25 m and 19 m</td>
+  <td>Around 11.8 and 15.3 MHz</td>
+  <td>Try a daytime broadcast aimed at your region. Note whether it fades as either end of the path approaches darkness.</td>
+</tr>
+<tr>
+  <td>16 m</td>
+  <td>Around 17.7 MHz</td>
+  <td>Try a daytime long-distance target. Use a lower scheduled alternative if the band is quiet.</td>
+</tr>
+</tbody>
+</table>
+<p>Daylight absorption can weaken lower HF signals. Higher frequencies can travel well when ionospheric conditions support the path, or pass through the ionosphere when they do not. Consider daylight at both ends and along the path. A parallel broadcast from a different transmitter site changes two variables at once.</p>
+<h2>4.5 Make a noise map of the room</h2>
+<p>Choose a quiet patch beside a public broadcast and leave the receiver settings fixed. Compare the window, desk and an interior wall with the loop orientation unchanged. At each position note the noise pattern and whether the nearby broadcast is intelligible. Then repeat at the best position with the loop turned a quarter-turn. This separates the benefit of placement from the benefit of rotation.</p>
+<p>Switch one nearby light or charger you control off and back on. A comb of evenly spaced lines that disappears and returns with that device provides a repeatable clue. Record the device and cable positions. With impulsive clicks, compare the receiver’s noise blanker at a low setting. With steady hiss, try modest noise reduction and listen for watery speech. Restore the baseline after each comparison. <a href="https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf">SDRplay noise processing application note</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="03-operation.html">← First reception and receiver controls</a><a href="05-signals.html">Numbers stations and signal identification →</a></nav><footer class="foot">Independent technical handbook · Edition 0.2 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

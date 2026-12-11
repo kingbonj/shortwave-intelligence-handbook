@@ -1,38 +1,58 @@
 # Debian Linux setup
 
-## 2.1 Choose a supported path
+## 2.1 Check the host
 
-SDRconnect is the primary software in this handbook. At the December 2026 source check, SDRplay described it as 64-bit software and officially tested Linux on Ubuntu LTS releases through 24.04 LTS. This does not mean that other distributions cannot work; it means that compatibility with them must be established separately.
-
-Download the installer for the correct architecture from the manufacturer. Read the current instructions and release notes before executing it. Do not reuse installation commands from unrelated RTL-SDR tutorials. SDRplay provides its own software and hardware API; a separate API installation is only needed when the selected application requires it. Follow that application's documentation.
-
-## 2.2 Inspect the host
-
-On Debian, record the release, kernel and package architecture before choosing an installer. If the shell cannot find `lsusb`, install Debian’s `usbutils` package with `apt install usbutils` from an administrator shell. Run the following checks as your usual desktop user.
+SDRplay lists Ubuntu LTS releases through 24.04 as its tested Linux platforms. Debian is the target of this walkthrough and has not been hardware-tested for this edition. If you are setting up a new computer, use Debian’s installation guide for your architecture and get desktop sound working before adding the radio. [Debian installation media and guides](https://www.debian.org/distrib/) · [SDRplay platform requirements](https://sdrplay.com/sdrconnect/)
 
 ```sh
+cat /etc/os-release
 dpkg --print-architecture
 uname -m
 uname -r
-cat /etc/os-release
-lsusb
 ```
 
-Record the distribution, kernel, CPU architecture and SDRconnect version in your equipment log. Run `lsusb` before and after connecting the RSP1B to verify enumeration. USB enumeration is not proof that an application has sufficient permissions to use the device.
+Use the release name and package architecture in your log. The vendor installer distinguishes x86-64 and AArch64. A 64-bit processor running a 32-bit userland needs a matching 64-bit operating system for this application. Play a local sound file and check the desktop output device.
 
-## 2.3 First launch
+## 2.2 Install the desktop software
 
-Follow the vendor's current installer directions. Connect the RSP1B directly to a reliable USB port using a data cable, open SDRconnect, select the receiver and start acquisition. Ensure only one receiver application is attempting to use the device at a time. Use the normal desktop user account rather than launching the application as root as a permanent workaround.
+Leave the RSP1B disconnected during installation. The commands below describe the Linux installer linked by SDRplay at the December 2026 source check. Recheck its download page when using a later release. Work in your own terminal on the Debian desktop. If the machine uses sudo, install these Debian utilities as follows. With a separate administrator account, ask that administrator to install the packages.
 
-If the device does not appear, consult [Troubleshooting](07-troubleshooting.md). Do not install untrusted drivers or blindly modify USB permissions.
+```sh
+sudo apt update
+sudo apt install curl ca-certificates usbutils
+```
 
-## 2.4 Other distributions and applications
+Download the vendor installer to a newly created directory. Keeping a copy lets you read the licence and installation steps and identify the exact script used.
 
-This edition has no hardware test results for Debian. When commissioning a Debian station, record the test date, RSP1B revision, whether SDRconnect lists the receiver and whether acquisition starts. If the installer stops, save its exact diagnostic alongside the host details. Fedora, Arch and openSUSE also require separate testing. Alternative software such as SDR++ and Gqrx may need additional components, including a compatible SDRplay backend. Confirm support for the RSP1B and installed API version before attempting integration.
+```sh
+workdir=$(mktemp -d)
+cd "$workdir" || exit
+curl --fail --location --show-error --output install.sh https://www.sdrplay.com/software/install.sh
+```
 
-## Sources
+After a successful download, inspect `install.sh` with a text viewer, then run it interactively. The vendor script inspected for this edition recognises Debian and checks package dependencies in its ordinary path. Try that path first. Read the licence prompt and any package changes. The script requests administrator access for system installation.
 
-- [Debian usbutils package](https://packages.debian.org/trixie/usbutils)
+```sh
+bash install.sh
+```
 
-- [Official SDRconnect downloads, release notes and supported platforms](https://sdrplay.com/sdrconnect/)
-- [SDRplay hardware API](https://sdrplay.com/hardware-api/)
+**If a dependency check stops the installation**, record the exact library or package and your Debian release. Check availability with `apt-cache policy PACKAGE`, replacing `PACKAGE` with the name in the diagnostic. Review the release-specific package in the Debian archive. SDRplay documents the environment setting `NOTSUPPORTED=1` for other Linux configurations. This skips the dependency check, so resolve the runtime libraries first. If you have verified them and choose this route, run `NOTSUPPORTED=1 bash install.sh` from the same directory. Mixing Ubuntu packages into Debian can break dependency resolution. [Vendor installer and release notes](https://sdrplay.com/sdrconnect/) · [Debian Reference, package management](https://www.debian.org/doc/manuals/debian-reference/)
+
+## 2.3 Prove that each layer works
+
+1. Run `lsusb` with the receiver disconnected. Plug the RSP1B into the computer, run it again and look for the new device. `lsusb -t` shows the USB tree if a hub is involved.
+2. Launch **SDRconnect** from the desktop application menu as the normal user. For the installer inspected here, running `/opt/sdrconnect/SDRconnect` from a desktop terminal also exposes startup diagnostics. Save the first specific error if the application exits.
+3. Select the local RSP1B and press Play. Fresh waterfall lines show that samples are arriving. Stop and start once more to check that the application can release and reopen the receiver.
+4. Record Debian release, architecture, kernel, software build, hardware revision, date and the result of each check. Continue with the [first-broadcast walkthrough](00-first.md).
+
+## 2.4 Isolate a Linux problem
+
+| Observation | Diagnostic and interpretation |
+| --- | --- |
+| USB entry appears and disappears | Watch the kernel log during one reconnect with `journalctl -kf` on a systemd host. Use an account with journal access. Repeated disconnects point to the USB path. Press Ctrl+C to finish. |
+| USB stays present, application cannot open device | Close other receiver software. Check the vendor installer finished installing its device-access rules and reconnect the receiver. Save the access error before changing permissions. |
+| Graphical application exits at startup | Launch from a desktop terminal. Check the reported missing library against packages for your Debian release. A terminal on a headless host needs a different workflow. |
+| Waterfall moves but sound is silent | While streaming, select the intended output in the desktop sound controls. Verify another application plays there. Then check the radio’s own mute, squelch and demodulation settings. |
+| Trouble begins after an upgrade | Record the previous working versions and the new kernel/application versions. Repeat USB detection, streaming and sound checks separately. |
+
+SDRconnect includes the receiver support required for its own workflow. Third-party front ends can require a particular SDRplay hardware API and backend. Check that application’s RSP1B and API compatibility before installing extra components. [SDRplay hardware API](https://sdrplay.com/hardware-api/) · [Debian usbutils](https://packages.debian.org/trixie/usbutils)

@@ -27,3 +27,23 @@ The GA800's tune-free design removes one manual operation, but an unattended sta
 
 - [SDRplay hardware API and WebSocket API overview](https://sdrplay.com/hardware-api/)
 - [SDRplay software](https://sdrplay.com/sdrconnect/)
+
+## 6.4 A reusable listening record
+
+Copy this into your private notebook. Fill in the settings when you start, then add the identification evidence while listening. For a failed reception, keep the schedule entry and the symptom.
+
+```text
+UTC start / end:
+Schedule source / season / target area:
+Scheduled frequency / tuned frequency / mode:
+Station as announced / tentative identification:
+Programme detail / UTC of announcement:
+Receiver / software build / Debian release and kernel:
+Loop position and orientation / GA800 power:
+RF gain or gain reduction / AGC / bias-T / notches:
+AM filter width / capture sample rate:
+Interference / noise / fading / speech intelligibility:
+One change made / result / baseline restored:
+```
+
+Use a consistent orientation description such as “plane of loop parallel to window”. A note saying “pointed north” is ambiguous unless you specify the plane or its perpendicular. For storage calculations, playback checks and a worked SINPO report, use the [advanced exercises](09-lab.md).

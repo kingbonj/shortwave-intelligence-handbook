@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>First reception and receiver controls | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.1 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.2 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
 <a href="03-operation.html" aria-current="page"><span class="num">03</span><span>First reception and receiver controls</span></a>
@@ -8,7 +9,8 @@
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and signal identification</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
-<a href="08-reference.html" ><span class="num">08</span><span>References and glossary</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 03 / 08</p><h1>First reception and receiver controls</h1>
+<a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
+<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 03</p><h1>First reception and receiver controls</h1>
 <h2>3.1 What the display means</h2>
 <p>The spectrum shows signal strength against frequency; the waterfall shows the same spectral information over successive time intervals. Brightness or colour depends on display settings. A strong-looking carrier is not necessarily an intelligible signal. Receiver bandwidth, propagation and interference all affect listening quality.</p>
 <p>The centre frequency locates the span of captured spectrum. The selected receive frequency is the channel you are demodulating. The demodulation filter defines which nearby frequency components are passed to audio. These controls are related but are not the same thing.</p>
@@ -50,5 +52,5 @@
 <p>Widths are approximate starting points. Display conventions can differ between applications. Do not interpret mode labels as authorisation to receive particular communications.</p>
 <h2>3.4 Gain and overload</h2>
 <p>The GA800 is active, so the receiver is already being fed an amplified signal. Maximum gain is not always best. Reduce gain if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.</p>
-<p>Exact SDRconnect menu names and preferred settings will be added after version-specific hardware testing.</p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="02-linux.html">← Debian Linux setup</a><a href="04-reception.html">Antennas, interference and propagation →</a></nav><footer class="foot">Independent technical handbook · Edition 0.1 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<p>For a repeatable gain comparison, sideband selection during fading and FFT interpretation, follow the <a href="09-lab.html">advanced receiving exercises</a>.</p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="02-linux.html">← Debian Linux setup</a><a href="04-reception.html">Antennas, interference and propagation →</a></nav><footer class="foot">Independent technical handbook · Edition 0.2 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
