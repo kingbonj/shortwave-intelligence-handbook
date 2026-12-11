@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>References and glossary | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.1 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
+<a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
+<a href="03-operation.html" ><span class="num">03</span><span>First reception and receiver controls</span></a>
+<a href="04-reception.html" ><span class="num">04</span><span>Antennas, interference and propagation</span></a>
+<a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and signal identification</span></a>
+<a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="08-reference.html" aria-current="page"><span class="num">08</span><span>References and glossary</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 08 / 08</p><h1>References and glossary</h1>
+<h2>8.1 Source register</h2>
+<p>Primary and supplier pages consulted for this draft, December 2026. Manufacturer claims are not independent test results. Recheck software versions, product details and legal guidance before making changes.</p>
+<table>
+<thead>
+<tr>
+  <th>Reference</th>
+  <th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://sdrplay.com/product/rsp1b/">SDRplay RSP1B</a></td>
+  <td>Hardware, tuning range, filters, power</td>
+</tr>
+<tr>
+  <td><a href="https://sdrplay.com/sdrconnect/">SDRconnect</a></td>
+  <td>Software downloads, release notes, supported Linux versions</td>
+</tr>
+<tr>
+  <td><a href="https://sdrplay.com/hardware-api/">SDRplay hardware API</a></td>
+  <td>Developer interfaces</td>
+</tr>
+<tr>
+  <td><a href="https://chelegance.com/products/deshibo-ga800-active-loop-antenna/">Chelegance GA800</a></td>
+  <td>Advertised range, tuning and charging</td>
+</tr>
+<tr>
+  <td><a href="https://www.k-po.com/product/deshibo-ga-800/">K-PO GA800</a></td>
+  <td>Example kit contents and connections</td>
+</tr>
+<tr>
+  <td><a href="https://www.wimo.com/en/ga-800-active-receiving-loop-antenna">WiMo GA800</a></td>
+  <td>Impedance, receiving loop, dry-use restriction</td>
+</tr>
+<tr>
+  <td><a href="https://priyom.org/number-stations/station-schedule">Priyom</a></td>
+  <td>Published station research and dynamic UTC schedule</td>
+</tr>
+<tr>
+  <td><a href="https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law">Ofcom</a></td>
+  <td>UK reception and interception guidance</td>
+</tr>
+<tr>
+  <td><a href="https://www.legislation.gov.uk/ukpga/2006/36/section/48">Wireless Telegraphy Act 2006, s.48</a></td>
+  <td>UK statutory provisions</td>
+</tr>
+</tbody>
+</table>
+<h2>8.2 Glossary</h2>
+<table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SDR</td>
+  <td>Software-defined radio</td>
+</tr>
+<tr>
+  <td>HF</td>
+  <td>High frequency, 3–30 MHz</td>
+</tr>
+<tr>
+  <td>RF</td>
+  <td>Radio frequency</td>
+</tr>
+<tr>
+  <td>IQ</td>
+  <td>In-phase and quadrature components of a sampled signal</td>
+</tr>
+<tr>
+  <td>SNR</td>
+  <td>Signal-to-noise ratio</td>
+</tr>
+<tr>
+  <td>AGC</td>
+  <td>Automatic gain control</td>
+</tr>
+<tr>
+  <td>AM</td>
+  <td>Amplitude modulation</td>
+</tr>
+<tr>
+  <td>USB / LSB</td>
+  <td>Upper / lower sideband (in a radio mode context)</td>
+</tr>
+<tr>
+  <td>CW</td>
+  <td>Continuous wave, commonly associated with Morse reception</td>
+</tr>
+<tr>
+  <td>Bias-T</td>
+  <td>Circuit that combines DC power with RF on a coaxial line</td>
+</tr>
+<tr>
+  <td>Waterfall</td>
+  <td>Time-history representation of spectral activity</td>
+</tr>
+<tr>
+  <td>UTC</td>
+  <td>Coordinated Universal Time</td>
+</tr>
+</tbody>
+</table>
+<h2>8.3 Development roadmap</h2>
+<ul>
+<li>Validate hardware assembly against a purchased RSP1B and the exact GA800 package, recording connector photographs and revision details.</li>
+<li>Create tested Linux installation notes for each supported or community-tested distribution.</li>
+<li>Add annotated SDRconnect screenshots and a version-specific operating reference.</li>
+<li>Establish measured indoor reception and USB noise comparisons.</li>
+<li>Build a library of original diagrams and permitted public reference-signal examples.</li>
+<li>Add a printable edition, change history and documented contribution process after licensing is agreed.</li>
+</ul>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="07-troubleshooting.html">← Troubleshooting</a><a href="index.html">Return to overview →</a></nav><footer class="foot">Independent technical handbook · Edition 0.1 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

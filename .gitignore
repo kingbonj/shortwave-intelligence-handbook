@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.iq
+*.wav
+*.flac
+private-logs/

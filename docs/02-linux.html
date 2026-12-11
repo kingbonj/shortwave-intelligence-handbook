@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Debian Linux setup | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.1 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
+<a href="02-linux.html" aria-current="page"><span class="num">02</span><span>Debian Linux setup</span></a>
+<a href="03-operation.html" ><span class="num">03</span><span>First reception and receiver controls</span></a>
+<a href="04-reception.html" ><span class="num">04</span><span>Antennas, interference and propagation</span></a>
+<a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and signal identification</span></a>
+<a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="08-reference.html" ><span class="num">08</span><span>References and glossary</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 02 / 08</p><h1>Debian Linux setup</h1>
+<h2>2.1 Choose a supported path</h2>
+<p>SDRconnect is the primary software in this handbook. At the December 2026 source check, SDRplay described it as 64-bit software and officially tested Linux on Ubuntu LTS releases through 24.04 LTS. This does not mean that other distributions cannot work; it means that compatibility with them must be established separately.</p>
+<p>Download the installer for the correct architecture from the manufacturer. Read the current instructions and release notes before executing it. Do not reuse installation commands from unrelated RTL-SDR tutorials. SDRplay provides its own software and hardware API; a separate API installation is only needed when the selected application requires it. Follow that application's documentation.</p>
+<h2>2.2 Inspect the host</h2>
+<p>On Debian, record the release, kernel and package architecture before choosing an installer. If the shell cannot find <code>lsusb</code>, install Debian’s <code>usbutils</code> package with <code>apt install usbutils</code> from an administrator shell. Run the following checks as your usual desktop user.</p>
+<pre><code class="language-sh">dpkg --print-architecture
+uname -m
+uname -r
+cat /etc/os-release
+lsusb
+</code></pre>
+<p>Record the distribution, kernel, CPU architecture and SDRconnect version in your equipment log. Run <code>lsusb</code> before and after connecting the RSP1B to verify enumeration. USB enumeration is not proof that an application has sufficient permissions to use the device.</p>
+<h2>2.3 First launch</h2>
+<p>Follow the vendor's current installer directions. Connect the RSP1B directly to a reliable USB port using a data cable, open SDRconnect, select the receiver and start acquisition. Ensure only one receiver application is attempting to use the device at a time. Use the normal desktop user account rather than launching the application as root as a permanent workaround.</p>
+<p>If the device does not appear, consult <a href="07-troubleshooting.html">Troubleshooting</a>. Do not install untrusted drivers or blindly modify USB permissions.</p>
+<h2>2.4 Other distributions and applications</h2>
+<p>This edition has no hardware test results for Debian. When commissioning a Debian station, record the test date, RSP1B revision, whether SDRconnect lists the receiver and whether acquisition starts. If the installer stops, save its exact diagnostic alongside the host details. Fedora, Arch and openSUSE also require separate testing. Alternative software such as SDR++ and Gqrx may need additional components, including a compatible SDRplay backend. Confirm support for the RSP1B and installed API version before attempting integration.</p>
+<h2>Sources</h2>
+<ul>
+<li><p><a href="https://packages.debian.org/trixie/usbutils">Debian usbutils package</a></p>
+</li>
+<li><p><a href="https://sdrplay.com/sdrconnect/">Official SDRconnect downloads, release notes and supported platforms</a></p>
+</li>
+<li><p><a href="https://sdrplay.com/hardware-api/">SDRplay hardware API</a></p>
+</li>
+</ul>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="01-hardware.html">← Hardware and assembly</a><a href="03-operation.html">First reception and receiver controls →</a></nav><footer class="foot">Independent technical handbook · Edition 0.1 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

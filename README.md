@@ -1,0 +1,50 @@
+# The Shortwave Intelligence Monitoring Handbook
+
+*An operator's guide to the SDRplay RSP1B, GA800 and Debian Linux*
+
+**Edition 0.1 — working draft · 11 December 2026**
+
+A practical, independent field manual for receive-only shortwave radio, from connecting the equipment to understanding radio signals and maintaining reproducible listening records. No amateur radio transmitting equipment or prior electronics knowledge is assumed.
+
+The reference station consists of an SDRplay RSP1B, a GA800 active receiving loop, a Debian Linux computer and SDRconnect. Alternative software and Linux distributions are treated as separate, explicitly tested configurations, not interchangeable guarantees.
+
+## Read the handbook
+
+Start with [the mobile and desktop web edition](https://kingbonj.github.io/shortwave-intelligence-handbook/), or browse the Markdown chapters:
+
+- [01 — Hardware and assembly](handbook/01-hardware.md)
+- [02 — Debian Linux setup](handbook/02-linux.md)
+- [03 — First reception and receiver controls](handbook/03-operation.md)
+- [04 — Antennas, interference and propagation](handbook/04-reception.md)
+- [05 — Numbers stations and signal identification](handbook/05-signals.md)
+- [06 — Logging, recording and automation](handbook/06-logging.md)
+- [07 — Troubleshooting](handbook/07-troubleshooting.md)
+- [08 — References and glossary](handbook/08-reference.md)
+
+## Publication
+
+The `handbook/` directory is the source of truth. The generated static site lives in `docs/`. No server-side application, account or analytics service is needed to read it.
+
+GitHub Pages serves the site from the `docs/` folder on `main`. After editing a chapter, rebuild the site and commit the generated pages with the source changes.
+
+To rebuild locally after editing a chapter:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/build.py
+python -m http.server 8000 --directory docs
+```
+
+Open `http://localhost:8000`.
+
+## Editorial policy
+
+- Cite original manufacturer documentation where possible. Mark supplier claims and untested operating procedures as such.
+- Distinguish published specifications, recommended starting settings and measurements made on actual equipment.
+- Do not publish private communications or intercepted message contents. Follow the laws that apply to the receiver and operator.
+- Keep UK-specific regulatory guidance separate from universal radio principles.
+- Use British English, UTC timestamps, and explicit Hz/kHz/MHz units.
+
+This is a starter edition, not a completed or hardware-validated manual. It is independent of SDRplay and the GA800 suppliers. A public reuse licence has not been selected; decide on one before inviting contributions.

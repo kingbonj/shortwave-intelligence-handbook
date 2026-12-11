@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Antennas, interference and propagation | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.1 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
+<a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
+<a href="03-operation.html" ><span class="num">03</span><span>First reception and receiver controls</span></a>
+<a href="04-reception.html" aria-current="page"><span class="num">04</span><span>Antennas, interference and propagation</span></a>
+<a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and signal identification</span></a>
+<a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="08-reference.html" ><span class="num">08</span><span>References and glossary</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 04 / 08</p><h1>Antennas, interference and propagation</h1>
+<h2>4.1 The HF environment</h2>
+<p>Shortwave (HF) occupies 3–30 MHz. Ionospheric refraction can permit reception beyond the visual horizon, but the usable frequencies and distances vary with local time, season, solar conditions and the path between transmitting and receiving stations. Lower HF frequencies often become more useful at night, and higher frequencies may work better during daylight; neither rule is universal.</p>
+<p>Absence of a signal on a known frequency does not prove the receiver is faulty. The transmitter may be silent, the schedule may have changed, or propagation may not support the path at that time.</p>
+<h2>4.2 Improve signal-to-noise ratio</h2>
+<p>Test one change at a time. Compare a permitted reference broadcast from two antenna positions, then repeat with different loop orientations. Note the change in signal relative to the nearby noise floor, not just a larger signal reading. The antenna's directional response can help reject a local noise source.</p>
+<p>If possible, compare battery-only antenna operation against USB charging, using the same gain and filter settings. This establishes whether the charging source introduces noise in your specific installation. It does not establish whether indefinite charging is safe; consult the documentation for your unit.</p>
+<p>Common interference sources include LED lighting, chargers, computers, displays and power-line networking. Switch only equipment you can safely control; do not open mains equipment or disconnect protective earth. Keep receiving cables away from mains leads and noisy electronics.</p>
+<h2>4.3 Test record</h2>
+<table>
+<thead>
+<tr>
+  <th>Variable</th>
+  <th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Reference broadcast</td>
+  <td>Frequency, mode and schedule source</td>
+</tr>
+<tr>
+  <td>Time</td>
+  <td>UTC start and end</td>
+</tr>
+<tr>
+  <td>Antenna</td>
+  <td>Position, orientation and power state</td>
+</tr>
+<tr>
+  <td>Receiver</td>
+  <td>Gain, filter width, sample rate, bias-T state</td>
+</tr>
+<tr>
+  <td>Observation</td>
+  <td>Relative noise floor, intelligibility and overload symptoms</td>
+</tr>
+</tbody>
+</table>
+<p>Repeat on different days before treating a result as a general finding. No controlled measurements for this handbook's particular reference station have yet been supplied.</p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="03-operation.html">← First reception and receiver controls</a><a href="05-signals.html">Numbers stations and signal identification →</a></nav><footer class="foot">Independent technical handbook · Edition 0.1 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
