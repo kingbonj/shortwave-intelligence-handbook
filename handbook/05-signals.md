@@ -1,5 +1,7 @@
 # Numbers stations and clandestine radio
 
+[Open the UTC timetables and current frequency-list directory](21-timetable.md).
+
 A voice reading groups, a political programme broadcast from exile, and a transmitter sending a repeating tone raise three different identification questions. For a numbers station, compare the transmission format with a documented recording. For a public programme, look for an announcement and a broadcaster’s schedule. For a repeating tone, begin with its bandwidth and timing and leave its purpose open.
 
 ## 5.1 Where to look, and what each source can tell you

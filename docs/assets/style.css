@@ -134,3 +134,25 @@ dialog header { margin-bottom:1.1rem; }
 .diagram-directory { margin-block: 2.5rem; }
 .diagram-directory ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .6rem 1.8rem; padding-inline-start: 1.25rem; }
 #field-diagram, #diagrams { scroll-margin-top: 6rem; }
+
+.desk-nav { display:flex; gap:1.2rem; justify-content:center; padding:.5rem .8rem; border-bottom:1px solid var(--line); background:var(--panel); font-size:.9rem; }
+.desk-nav a { padding:.2rem; }
+.book-search { position:relative; }
+#quick-results { position:absolute; z-index:8; inset:100% 0 auto; background:var(--panel); border:1px solid var(--line); border-radius:.6rem; padding:.4rem; box-shadow:0 .7rem 2rem #162a2033; max-height:55dvh; overflow-y:auto; }
+#quick-results a { display:block; text-decoration:none; color:var(--text); padding:.55rem; line-height:1.3; }
+#quick-results a:hover,#quick-results [aria-selected=true] { background:var(--accent-soft); }
+#quick-results small { display:block; color:var(--muted); margin-top:.2rem; }
+.section-pin { margin-inline-start:.4rem; background:transparent; color:var(--accent); border:0; cursor:pointer; padding:.3rem .45rem; vertical-align:middle; }
+.section-pin svg { fill:none; }
+.section-pin[aria-pressed=true] svg { fill:currentColor; }
+.bookmark-toast:not(:empty) { position:fixed; bottom:1rem; left:1rem; z-index:6; background:var(--panel); border:1px solid var(--line); border-radius:.5rem; padding:.7rem; }
+.log-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; margin:1rem 0; }
+.log-fields label { display:grid; gap:.35rem; }
+.log-wide { grid-column:1 / -1; }
+.log-fields :is(input,select,textarea),.logbook button { color:var(--text); background:var(--panel); border:1px solid var(--line); font:inherit; border-radius:.45rem; padding:.55rem; min-width:0; }
+.logbook button { cursor:pointer; margin:.3rem .4rem .3rem 0; }
+.logbook button[type=submit] { background:var(--accent-soft); font-weight:bold; }
+#log-history section { border-bottom:1px solid var(--line); padding:.5rem 0; overflow-wrap:anywhere; }
+#log-history p { white-space:pre-wrap; }
+@media print { .desk-nav,.section-pin,#quick-results,.bookmark-toast {display:none} }
+.desk-nav [aria-current=page] { font-weight:700; text-decoration-thickness:2px; }

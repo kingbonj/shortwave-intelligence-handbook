@@ -3,7 +3,7 @@ from html import escape
 
 ROUTES = {
     'Set up the station': [0, 1, 2, 3],
-    'On the air': [4, 5, 11, 12, 15, 20],
+    'On the air': [21, 4, 5, 11, 12, 15, 20],
     'Measure and record': [6, 9, 13, 14, 16, 19],
     'At the fault bench': [7, 17, 18],
     'Exercises and reference': [10, 8],
@@ -26,7 +26,7 @@ def chapter_groups(chapters, active='', cards=False):
 
 def home(title, subtitle, chapters):
     return f'''<section class="cover">
-<div class="cover-copy"><p class="cover-kicker">Operator’s handbook · Edition 0.7</p>
+<div class="cover-copy"><p class="cover-kicker">Operator’s handbook · Edition 0.8</p>
 <h1>{escape(title)}</h1><p>{escape(subtitle)}</p>
 <div class="cover-actions"><a href="00-first.html">Hear your first broadcast <span aria-hidden="true">→</span></a>
 <a href="#library">Explore the chapters</a></div></div>
@@ -46,11 +46,11 @@ PASSBAND = '''<section class="instrument" id="passband-tool"><h3>Passband calcul
 <output id="edges" for="carrier width" aria-live="polite">6 kHz wide · 7372 to 7378 kHz</output>
 <noscript><p>Subtract half the width from the carrier for the lower edge and add it for the upper edge.</p></noscript></section>'''
 
-TOOLS = '''<button class="reader-button" id="open-tools" type="button" hidden>Reading tools</button>
-<dialog id="reader-dialog" aria-labelledby="reader-title"><header><h2 id="reader-title">Reading tools</h2>
+TOOLS = '''<button class="reader-button" id="open-tools" type="button" hidden>Bookmarks</button>
+<dialog id="reader-dialog" aria-labelledby="reader-title"><header><h2 id="reader-title">Bookmarks and reading settings</h2>
 <form method="dialog"><button aria-label="Close reading tools">Close</button></form></header>
 <label class="size-label">Text size <select id="reader-size"><option value="standard">Standard</option>
 <option value="large">Large</option><option value="larger">Extra large</option></select></label>
-<h3>Saved places</h3><p id="current-place"></p><button id="save-place">Save this place</button>
+<h3>Your bookmarks</h3><p id="current-place"></p><button id="save-place">Save this place</button>
 <p id="saved-status" role="status"></p><ul id="saved-places"></ul><p class="device-note">Saved in this browser on this device.</p>
 </dialog>'''

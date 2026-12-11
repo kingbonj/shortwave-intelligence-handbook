@@ -2,7 +2,7 @@
 
 *An operator's guide to the SDRplay RSP1B, GA800 and Debian Linux*
 
-**Edition 0.7 — working draft · 11 December 2026**
+**Edition 0.8 — working draft · 11 December 2026**
 
 A practical, independent field manual for receive-only shortwave radio, from connecting the equipment to understanding radio signals and maintaining reproducible listening records. No amateur radio transmitting equipment or prior electronics knowledge is assumed.
 

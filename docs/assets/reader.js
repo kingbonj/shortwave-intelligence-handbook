@@ -27,7 +27,7 @@
     persist();
   });
   const article = document.querySelector('article');
-  const headings = article ? Array.from(article.querySelectorAll('h2[id], h3[id]')) : [];
+  const headings = article ? Array.from(article.querySelectorAll('h2[id]:not(#entry-title), h3[id]')) : [];
   let place;
   function currentPlace() {
     const file = location.pathname.split('/').pop() || 'index.html';
@@ -37,7 +37,46 @@
       title: heading?.textContent || document.querySelector('main h1')?.textContent || document.title
     };
   }
+  const pins = [];
+  function refreshPins() {
+    for (const {pin, target} of pins) {
+      const saved = state.places.some(item => item.url === target.url);
+      pin.setAttribute('aria-pressed', String(saved));
+      pin.title = (saved ? 'Remove bookmark for ' : 'Bookmark ') + target.title;
+      pin.setAttribute('aria-label', pin.title);
+    }
+  }
+  if (article) {
+    for (const h of [article.querySelector('h1'), ...headings].filter(Boolean)) {
+      const target = {title:h.textContent, url:location.pathname.split('/').pop() + (h.id ? '#' + h.id : '')};
+      const pin = document.createElement('button');
+      pin.type = 'button';
+      pin.className = 'section-pin';
+      pin.innerHTML = '<svg aria-hidden="true" width="16" height="20" viewBox="0 0 16 20"><path d="M3 2h10v15l-5-4-5 4z" stroke="currentColor" stroke-width="1.5"/></svg>';
+      pin.addEventListener('click', () => {
+        const saved = state.places.some(item => item.url === target.url);
+        state.places = state.places.filter(item => item.url !== target.url);
+        if (!saved) state.places.unshift(target);
+        const durable = persist();
+        refreshPins();
+        announce.textContent = durable ? (saved ? 'Bookmark removed.' : 'Bookmark saved on this device.') : 'Browser storage unavailable. Bookmark changes last for this page only.';
+      });
+      h.append(pin);
+      pins.push({pin, target});
+    }
+  }
+  const announce = document.createElement('div');
+  announce.className = 'bookmark-toast';
+  announce.setAttribute('role','status');
+  document.body.append(announce);
+  let toastTimer;
+  new MutationObserver(() => {
+    clearTimeout(toastTimer);
+    if (announce.textContent) toastTimer = setTimeout(() => { announce.textContent = ''; }, 2500);
+  }).observe(announce, {childList:true});
+  refreshPins();
   function drawPlaces() {
+    refreshPins();
     list.replaceChildren();
     for (const item of state.places) {
       const row = document.createElement('li');
@@ -50,7 +89,7 @@
       remove.setAttribute('aria-label', 'Remove ' + item.title);
       remove.addEventListener('click', () => {
         state.places = state.places.filter(p => p.url !== item.url);
-        if (persist()) status.textContent = 'Place removed.';
+        if (persist()) status.textContent = 'Bookmark removed.';
         drawPlaces();
         save.focus();
       });
@@ -58,7 +97,7 @@
       list.append(row);
     }
     save.disabled = state.places.some(p => p.url === place.url);
-    save.textContent = save.disabled ? 'Place saved' : 'Save this place';
+    save.textContent = save.disabled ? 'Bookmark saved' : 'Bookmark this place';
   }
   if (typeof dialog.showModal === 'function') {
     button.hidden = false;
@@ -72,7 +111,7 @@
     save.addEventListener('click', () => {
       if (state.places.some(p => p.url === place.url)) return;
       state.places.unshift(place);
-      if (persist()) status.textContent = 'Place saved on this device.';
+      if (persist()) status.textContent = 'Bookmark saved on this device.';
       drawPlaces();
     });
   }

@@ -1,0 +1,17 @@
+<article class="logbook"><h1>Operator log</h1>
+<p>Keep a listening record on this device. Download a CSV to keep a separate copy or work in a spreadsheet. <a href="21-timetable.html">Find a UTC listening slot</a> · <a href="06-logging.html">Logging guide</a></p>
+<p><a download href="assets/operator-log.csv">Download a blank log sheet</a></p>
+<noscript><p>Use the downloadable sheet to keep a log with JavaScript switched off.</p></noscript>
+<section id="log-workspace" hidden><h2 id="entry-title">New reception</h2>
+<form id="log-entry"><div class="log-fields">
+<label>UTC date and time<input required name="utc" type="datetime-local"></label>
+<label>Frequency (kHz)<input name="frequency" type="number" min="0.001" step="any" required placeholder="7375"></label>
+<label>Mode<select name="mode"><option>AM</option><option>SAM</option><option>USB</option><option>LSB</option><option>CW</option><option>DRM</option><option>Other</option></select></label>
+<label>Station or candidate<input name="station" maxlength="160" placeholder="Unidentified"></label>
+<label>Reception<select name="result"><option>Heard, unidentified</option><option>Tentative identification</option><option>Confirmed identification</option><option>Not heard</option></select></label>
+<label>SINPO (optional)<input name="sinpo" pattern="[1-5]{5}" maxlength="5" placeholder="Example 43334" title="Five digits, each from 1 to 5"></label>
+<label class="log-wide">Antenna and receiver settings<input name="setup" maxlength="500" placeholder="Loop position, gain, filter width"></label>
+<label class="log-wide">What did you hear?<textarea name="notes" rows="3" maxlength="5000" placeholder="UTC of announcement, language, interference or reason for identification"></textarea></label>
+</div><button type="submit">Save entry</button> <button type="button" id="log-cancel" hidden>Cancel edit</button></form>
+<p id="log-status" role="status"></p><h2>Listening history</h2><button id="export-log">Download entries as CSV</button>
+<div id="log-history"></div></section></article><script defer src="assets/logbook.js"></script>

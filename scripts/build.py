@@ -35,6 +35,7 @@ CHAPTERS = [
     ('18-cases', 'Six cases from a listening desk', 'Work through overload, images, disputed identities and failed captures'),
     ('19-waveform', 'Inspect an audio recording on Debian', 'Generate a known gap and measure an audio file in standard Python'),
     ('20-archives', 'Read a station archive', 'Trace a recording, compare provenance and build an evidence card'),
+    ('21-timetable', 'Signal timetables and frequency lists', 'UTC listening slots, station frequencies and updated schedules'),
 ]
 md = mistune.create_markdown(escape=True, plugins=['table'])
 
@@ -63,7 +64,7 @@ def nav(active):
 
 SEARCH_FORM = """<form role="search" action="search.html" class="book-search">
 <input type="search" name="q" aria-label="Search the handbook" placeholder="Search the handbook" autocomplete="off">
-<button type="submit">Search</button></form>"""
+<button type="submit">Search</button><div id="quick-results" hidden></div></form>"""
 
 
 def search_entries(slug, chapter, content):
@@ -80,9 +81,13 @@ def search_entries(slug, chapter, content):
 
 
 def page(active, heading, body, footer=''):
+    shortcuts = [('index', 'index.html#library', 'Chapters'), ('21-timetable', '21-timetable.html', 'Timetables'),
+                 ('operator-log', 'operator-log.html', 'Operator log')]
+    desk_nav = ''.join('<a href="' + url + '"' + (' aria-current="page"' if key == active else '') +
+                       '>' + label + '</a>' for key, url, label in shortcuts)
     return f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/reader.js"></script></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.7 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.8 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
 search_index = []
 diagram_links = []
@@ -127,14 +132,18 @@ atlas = ('<section class="diagram-directory" id="diagrams"><h2>Diagram index</h2
          '<ul>' + ''.join(diagram_links) + '</ul></section>')
 body = home(TITLE, SUBTITLE, CHAPTERS).replace('<p class="validation-note"', atlas + '<p class="validation-note"')
 (OUT/'index.html').write_text(page('index','Overview',body), encoding='utf-8')
+log_body = (ROOT/'scripts'/'operator-log.html').read_text(encoding='utf-8')
+(OUT/'operator-log.html').write_text(page('operator-log','Operator log',log_body), encoding='utf-8')
+search_index.append(dict(chapter='Operator log', title='Operator log', body='Record reception, UTC, frequency, SINPO, antenna setup and observations. Edit logbook entries and export CSV.', url='operator-log.html'))
 browse = []
 for slug, chapter, _ in CHAPTERS:
     sections = (e for e in search_index if e['url'].startswith(slug + '.html#'))
     items = ''.join(f'<li><a href="{escape(e["url"])}">{escape(e["title"])}</a></li>' for e in sections)
     browse.append(f'<details><summary>{escape(chapter)}</summary><ul>{items}</ul></details>')
 
-options = ''.join(f'<option>{escape(chapter)}</option>' for _, chapter, _ in CHAPTERS)
+options = ''.join(f'<option>{escape(chapter)}</option>' for chapter in [c[1] for c in CHAPTERS] + ['Operator log'])
 index_data = json.dumps(search_index, ensure_ascii=False).replace('<', r'\u003c')
+(OUT/'assets'/'book-index.js').write_text('window.handbookIndex = ' + index_data + ';', encoding='utf-8')
 search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
 <div id="search-tools" hidden><label>Chapter <select id="chapter"><option value="">All chapters</option>{options}</select></label>
 <p>Search commands, symptoms or frequencies. Use quotation marks for an exact phrase.</p></div>
@@ -142,8 +151,7 @@ search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
 <a href="search.html?q=centre+spur">centre spur</a> or <a href="search.html?q=FFT+bin">FFT bin</a>.</p>
 <p id="result-status" role="status"></p><ol id="results"></ol>
 <section id="section-directory"><h2>Browse by section</h2>{''.join(browse)}</section>
-<script type="application/json" id="book-index">{index_data}</script>
-<script defer src="assets/search.js"></script></section>'''
+</section>'''
 (OUT/'search.html').write_text(page('search', 'Search', search_body), encoding='utf-8')
 (OUT/'.nojekyll').touch()
 offline_files = sorted([*OUT.glob('*.html'), *OUT.joinpath('assets').glob('*'), OUT/'manifest.webmanifest'])
@@ -156,4 +164,4 @@ for asset in assets:
 worker = worker_template.replace('__REVISION__', digest.hexdigest()[:16])
 worker = worker.replace('__ASSETS__', json.dumps(assets))
 (OUT/'service-worker.js').write_text(worker, encoding='utf-8')
-print(f'Generated {len(CHAPTERS)+2} pages in {OUT}')
+print(f'Generated {len(CHAPTERS)+3} pages in {OUT}')

@@ -1,5 +1,7 @@
 # Logging, recording and automation
 
+[Open your operator log](operator-log.html) to save and edit receptions or export them as a CSV file.
+
 ## 6.1 Keep a reproducible station log
 
 For lawful public broadcasts and authorised reference signals, keep a UTC-based record of frequency, demodulation mode, receiver software version, antenna orientation, gain settings and reception quality. Note the source of the expected frequency and the date on which it was consulted. Use a neutral identifier rather than asserting a station identity you have not established.
