@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>The receiver measurement bench | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/radio-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -11,7 +11,7 @@
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
 <a href="09-lab.html" aria-current="page"><span class="num">09</span><span>The receiver measurement bench</span></a>
-<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 09</p><h1>The receiver measurement bench</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">9.1 Find the gain that preserves intelligibility</a></li><li><a href="#section-2">9.2 Choose a filter by listening to each sideband</a></li><li><a href="#section-3">9.3 Use the waterfall as a measuring instrument</a></li><li><a href="#section-4">9.4 Separate loop directionality from fading</a></li><li><a href="#section-5">9.5 Plan and replay an IQ recording</a></li><li><a href="#section-6">9.6 Write a useful reception report</a></li><li><a href="#section-7">9.7 Rehearse a scheduled session</a></li><li><a href="#section-8">9.8 Follow a channel through the SDR</a></li><li><a href="#section-9">9.9 Compare noise in a defined bandwidth</a></li><li><a href="#section-10">9.10 Measure apparent tuning error</a></li><li><a href="#section-11">9.11 Design a comparison another operator can challenge</a></li><li><a href="#section-12">9.12 A known pair of carriers when the band is quiet</a></li></ul></details>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 09</p><h1>The receiver measurement bench</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">9.1 Find the gain that preserves intelligibility</a></li><li><a href="#section-2">9.2 Choose a filter by listening to each sideband</a></li><li><a href="#section-3">9.3 Use the waterfall as a measuring instrument</a></li><li><a href="#section-4">9.4 Separate loop directionality from fading</a></li><li><a href="#section-5">9.5 Plan and replay an IQ recording</a></li><li><a href="#section-6">9.6 Write a useful reception report</a></li><li><a href="#section-7">9.7 Rehearse a scheduled session</a></li><li><a href="#section-8">9.8 Follow a channel through the SDR</a></li><li><a href="#section-9">9.9 Compare noise in a defined bandwidth</a></li><li><a href="#section-10">9.10 Measure apparent tuning error</a></li><li><a href="#section-11">9.11 Design a comparison another operator can challenge</a></li><li><a href="#section-12">9.12 A known pair of carriers when the band is quiet</a></li><li><a href="#section-13">9.13 What the two-peak experiment actually measures</a></li></ul></details>
 <p>Use a public AM programme you can identify, or your own authorised reference recording. Save a baseline before changing settings. The values below are worked examples. This station has no published measurements yet.</p>
 <h2 id="section-1">9.1 Find the gain that preserves intelligibility</h2>
 <ol>
@@ -118,4 +118,39 @@ PY
 </code></pre>
 <p>Repeat with a different window length or a smaller gap between the generated tones. Change one quantity per trial. The shorter observation can merge two real tones into a single apparent peak, even though both tones are present in every sample block.</p>
 <p><strong>Reference run of the printed code.</strong> At 1024 samples the peak finder reported one maximum at 984.38 Hz. At 8192 samples it reported maxima at 1001.95 and 1037.11 Hz. Compare those values with the generator’s exact 1000 and 1040 Hz: a peak read at the nearest bin is an estimate. These results come from the generated WAV and describe the analysis code.</p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="08-reference.html">← Official documents and glossary</a><a href="10-workbook.html">Twenty experiments at the listening desk →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-13">9.13 What the two-peak experiment actually measures</h2>
+<p>Begin with the true tones written in the generator: 1000 and 1040 Hz. Their separation is exactly 40 Hz by construction. The long-window peak readouts above give 1037.11 − 1001.95 = <strong>35.16 Hz</strong>. A reader reporting “the tones are 35.16 Hz apart” would be recording the bin centres to a hundredth of a hertz, even though the bins are about 5.86 Hz apart.</p>
+<table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Evidence in this trial</th>
+  <th>Defensible answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Are there two local maxima?</td>
+  <td>Two printed entries in the 8192-sample run</td>
+  <td>Yes, at this window length and threshold.</td>
+</tr>
+<tr>
+  <td>Do the two printed maxima give the exact tone separation?</td>
+  <td>Each maximum is read on a frequency grid</td>
+  <td>The grid estimate is about 35 Hz. The file definition gives the exact 40 Hz.</td>
+</tr>
+<tr>
+  <td>Would a larger display fix the short-window result?</td>
+  <td>The short analysis uses only 1024 samples</td>
+  <td>Magnifying that plot changes visibility. A longer observation supplies the finer bin spacing.</td>
+</tr>
+<tr>
+  <td>Does the offset calibrate the RSP1B?</td>
+  <td>The generator and analyser operate entirely on a file</td>
+  <td>It validates the software exercise. A hardware conclusion requires a reference through the receiver.</td>
+</tr>
+</tbody>
+</table>
+<p>For a second run, change only the generator’s first tone from 1000 Hz to 1002 Hz. Predict whether the printed peak will move before regenerating the WAV. A true frequency can change while the reported bin stays the same. Preserve both outputs and record the FFT length with each. This is why a field notebook needs the measurement settings alongside a precise-looking number.</p>
+<p>WWV began its standard-frequency service in 1923. A listener today can still ask the same practical question: how close is my dial? The receiver display adds a second question: how finely did I measure it? NIST describes the station’s early frequency standards, including the adoption of quartz oscillators in 1927. <a href="https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv">NIST history of WWV</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="08-reference.html">← Official documents and glossary</a><a href="10-workbook.html">Twenty experiments at the listening desk →</a></nav><footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

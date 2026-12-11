@@ -75,3 +75,13 @@ For raw IQ playback, first verify the complex sample rate, signedness, width, by
 Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.
 
 If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. [SDRplay support and FAQ](https://sdrplay.com/support/) · [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
+
+## 7.8 Three faults that all sound like silence
+
+| Worked case | Fastest discriminating test | Next action and stopping point |
+| --- | --- | --- |
+| The receiver worked until headphones were unplugged. The waterfall still moves and the carrier has sidebands. | Play a local sound through the desired speakers, then inspect **Audio → Audio Device** in SDRconnect. | Select the same working output and check receiver mute. Once speech returns, preserve the RF settings. |
+| Audio cuts out only during IQ capture. The USB tree remains stable. | Replay twice across the same timestamp. Then compare a short audio capture and IQ capture on the same destination. | A gap at the same file position suggests a capture defect. A gap that moves suggests playback load. Record destination free space and the rate that first fails before testing another disk. |
+| Opening the computer at a new location produces hiss on every bookmark. | Select a currently scheduled public channel on another band, trace the controller output and test hands-off with the loop on battery. | If a different band yields an identifiable programme, the station can receive. Recheck the original path and schedule before replacing the adaptor. |
+
+A useful repair report ends with the test that would expose the fault again. For the headphones case, disconnect and reconnect them once, restore the intended output and confirm the programme returns. For intermittent IQ loss, repeat the original duration and sample rate. A five-second success cannot close a fault first observed after twenty minutes.

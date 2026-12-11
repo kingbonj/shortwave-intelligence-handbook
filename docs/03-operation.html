@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>First reception and receiver controls | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/radio-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -11,7 +11,7 @@
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
 <a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
-<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 03</p><h1>First reception and receiver controls</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">3.1 What the display means</a></li><li><a href="#section-2">3.2 First listening exercise</a></li><li><a href="#section-3">3.3 Demodulation reference</a></li><li><a href="#section-4">3.4 Gain and overload</a></li><li><a href="#section-5">3.5 Work a band from a cold start</a></li><li><a href="#section-6">3.6 Which control should I turn?</a></li><li><a href="#section-7">3.7 Three displays of the same programme</a></li><li><a href="#section-8">3.8 Listen for the identity, then return another day</a></li></ul></details>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 03</p><h1>First reception and receiver controls</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">3.1 What the display means</a></li><li><a href="#section-2">3.2 First listening exercise</a></li><li><a href="#section-3">3.3 Demodulation reference</a></li><li><a href="#section-4">3.4 Gain and overload</a></li><li><a href="#section-5">3.5 Work a band from a cold start</a></li><li><a href="#section-6">3.6 Which control should I turn?</a></li><li><a href="#section-7">3.7 Three displays of the same programme</a></li><li><a href="#section-8">3.8 Listen for the identity, then return another day</a></li><li><a href="#section-9">3.9 Two voices in one filter</a></li></ul></details>
 <h2 id="section-1">3.1 What the display means</h2>
 <p>The spectrum shows signal strength against frequency; the waterfall shows the same spectral information over successive time intervals. Brightness or colour depends on display settings. A strong-looking carrier is not necessarily an intelligible signal. Receiver bandwidth, propagation and interference all affect listening quality.</p>
 <p>The centre frequency locates the span of captured spectrum. The selected receive frequency is the channel you are demodulating. The demodulation filter defines which nearby frequency components are passed to audio. These controls are related but are not the same thing.</p>
@@ -32,6 +32,11 @@
   <td>AM</td>
   <td>Public shortwave broadcasts</td>
   <td>6–8 kHz total</td>
+</tr>
+<tr>
+  <td>SAM</td>
+  <td>Fading AM programme with a recoverable carrier</td>
+  <td>Begin at the AM width so the comparison changes only the detector</td>
 </tr>
 <tr>
   <td>USB</td>
@@ -116,4 +121,8 @@
 <h2 id="section-8">3.8 Listen for the identity, then return another day</h2>
 <p>A station announcement with a name, a language change at a published boundary, or the same programme on a documented parallel frequency can strengthen an identification. A familiar signature tune alone is weaker evidence. A relay can carry someone else’s programme. Record the service you heard and enter the transmitter site only when a dated schedule supports it.</p>
 <p>For a short evening session, keep one bookmark for a dependable public service and one for an unanswered question. Return to the dependable channel at the end. If both receptions have changed, consider propagation or a room noise source before saving a new gain setting. <a href="06-logging.html">Field notebook template</a> · <a href="10-workbook.html">20 listening exercises</a></p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="02-linux.html">← Debian Linux setup</a><a href="04-reception.html">Antennas, interference and propagation →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-9">3.9 Two voices in one filter</h2>
+<p>Imagine a programme centred at 7375 kHz with a strong neighbour at 7380 kHz. With an 8 kHz symmetric AM filter, the upper edge is 7379 kHz. The neighbouring <strong>carrier</strong> is outside, yet the neighbour’s lower sideband can still enter the filter. That explains the puzzling combination of one obvious carrier and two audible voices.</p>
+<p>Keep the wanted VFO at 7375 kHz and look at the upper edge on Aux SP. Narrow from roughly 8 to 6 kHz, then listen to the consonants of the wanted voice. If the neighbour subsides but the wanted speech becomes too dull, restore the wider setting and move only the upper edge inward using asymmetric filtering. Save the clearest phrase and the final edge positions. Put the symmetric preset back before tuning another channel. <a href="https://www.youtube.com/watch?v=IvS3h4ZKxtc">SDRplay asymmetric-filter demonstration</a></p>
+<p>If both voices remain equally centred through all three settings, consider a co-channel broadcast. A frequency filter cannot separate programmes occupying the same spectrum. Try turning the loop or checking a parallel frequency. An identification announcement from the stronger voice establishes only that one of the programmes was present.</p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="02-linux.html">← Debian Linux setup</a><a href="04-reception.html">Antennas, interference and propagation →</a></nav><footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

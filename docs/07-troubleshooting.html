@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Tracing receiver faults | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/radio-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -11,7 +11,7 @@
 <a href="07-troubleshooting.html" aria-current="page"><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
 <a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
-<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 07</p><h1>Tracing receiver faults</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">7.1 Establish a baseline</a></li><li><a href="#section-2">7.2 Collect a useful diagnostic report</a></li><li><a href="#section-3">7.3 When a test is inconclusive</a></li><li><a href="#section-4">7.4 Follow silence through the receive chain</a></li><li><a href="#section-5">7.5 Dropouts after several minutes</a></li><li><a href="#section-6">7.6 Identify an unwanted line without chasing it around the band</a></li><li><a href="#section-7">7.7 Make a fault reproducible for another operator</a></li></ul></details>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 07</p><h1>Tracing receiver faults</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">7.1 Establish a baseline</a></li><li><a href="#section-2">7.2 Collect a useful diagnostic report</a></li><li><a href="#section-3">7.3 When a test is inconclusive</a></li><li><a href="#section-4">7.4 Follow silence through the receive chain</a></li><li><a href="#section-5">7.5 Dropouts after several minutes</a></li><li><a href="#section-6">7.6 Identify an unwanted line without chasing it around the band</a></li><li><a href="#section-7">7.7 Make a fault reproducible for another operator</a></li><li><a href="#section-8">7.8 Three faults that all sound like silence</a></li></ul></details>
 <h2 id="section-1">7.1 Establish a baseline</h2>
 <p>Test with the simplest possible station configuration: receiver connected directly to the computer, GA800 on its own battery, bias-T off, a short coaxial path and one receiver application open. Use a scheduled public broadcast as a reference where reception is plausible.</p>
 <table>
@@ -161,4 +161,32 @@ df -h .
 <h2 id="section-7">7.7 Make a fault reproducible for another operator</h2>
 <p>Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.</p>
 <p>If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. <a href="https://sdrplay.com/support/">SDRplay support and FAQ</a> · <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference</a></p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="06-logging.html">← Logging, recording and automation</a><a href="08-reference.html">Official documents and glossary →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-8">7.8 Three faults that all sound like silence</h2>
+<table>
+<thead>
+<tr>
+  <th>Worked case</th>
+  <th>Fastest discriminating test</th>
+  <th>Next action and stopping point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>The receiver worked until headphones were unplugged. The waterfall still moves and the carrier has sidebands.</td>
+  <td>Play a local sound through the desired speakers, then inspect <strong>Audio → Audio Device</strong> in SDRconnect.</td>
+  <td>Select the same working output and check receiver mute. Once speech returns, preserve the RF settings.</td>
+</tr>
+<tr>
+  <td>Audio cuts out only during IQ capture. The USB tree remains stable.</td>
+  <td>Replay twice across the same timestamp. Then compare a short audio capture and IQ capture on the same destination.</td>
+  <td>A gap at the same file position suggests a capture defect. A gap that moves suggests playback load. Record destination free space and the rate that first fails before testing another disk.</td>
+</tr>
+<tr>
+  <td>Opening the computer at a new location produces hiss on every bookmark.</td>
+  <td>Select a currently scheduled public channel on another band, trace the controller output and test hands-off with the loop on battery.</td>
+  <td>If a different band yields an identifiable programme, the station can receive. Recheck the original path and schedule before replacing the adaptor.</td>
+</tr>
+</tbody>
+</table>
+<p>A useful repair report ends with the test that would expose the fault again. For the headphones case, disconnect and reconnect them once, restore the intended output and confirm the programme returns. For intermittent IQ loss, repeat the original duration and sample rate. A five-second success cannot close a fault first observed after twenty minutes.</p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="06-logging.html">← Logging, recording and automation</a><a href="08-reference.html">Official documents and glossary →</a></nav><footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

@@ -26,7 +26,7 @@ Linux computer  ←──────────── USB data and power ─�
 GA800 controller ← separate USB-C charging connection (as required)
 ```
 
-With equipment unpowered, attach the loop to its controller according to its supplied instructions. Connect the controller's RF output, not its loop input, to the receiver. Seat the connectors without overtightening them. Connect the USB data cable to the computer after installing the relevant software as directed by SDRplay.
+For initial commissioning leave the receiver end of the coax disconnected until you have selected the RSP1B in SDRconnect and confirmed bias-T off. Stop acquisition and disconnect USB power before fitting the SMA plug. With equipment unpowered, attach the loop to its controller according to its supplied instructions. Connect the controller's RF output, not its loop input, to the receiver. Seat the connectors without overtightening them. Connect the USB data cable to the computer after installing the relevant software as directed by SDRplay.
 
 Keep the RSP1B's bias-T disabled for this configuration. The GA800 has its own battery and charging system; do not feed DC into its output unless the specific manufacturer documentation explicitly permits it. Neither device is designed for transmitting. Avoid connection to a transmitting antenna system.
 
@@ -34,7 +34,7 @@ Keep the RSP1B's bias-T disabled for this configuration. The GA800 has its own b
 
 Start with the loop near a window, clear of large metal objects, computers, switching supplies and other electronics. Rotate it slowly while observing the desired signal and neighbouring noise floor. A position giving a lower noise floor may be preferable to one producing greater absolute signal strength. Keep the antenna dry; supplier documentation does not rate the GA800 as waterproof.
 
-The GA800 is advertised as tune-free: it does not require the physical resonant-frequency adjustment associated with the GA450. Its actual sensitivity across the band, USB-powered noise performance and long-term continuous-power behaviour need local validation. Use battery power as an initial noise reference. Do not assume indefinite charging is supported by every hardware revision.
+The GA800 is advertised as tune-free: it does not require the physical resonant-frequency adjustment associated with the GA450. Changing station changes the software tuning. Turning the loop changes how strongly it couples to wanted and unwanted signals. Those two adjustments answer different questions. Its actual sensitivity across the band, USB-powered noise performance and long-term continuous-power behaviour need local validation. Use battery power as an initial noise reference. Do not assume indefinite charging is supported by every hardware revision.
 
 ## Sources
 
@@ -59,3 +59,13 @@ Leave some slack between the desk and the loop. Turning the loop should not twis
 Keep a one-page record of the RF connector chain, host USB port, audio output, Debian version, SDRconnect build and the date of the last successful stream. Add a sketch of the loop showing its plane relative to the window. If the equipment moves, take the record with it. A useful commissioning result is specific enough for a second person to reproduce.
 
 At the end of a session, stop any recording and verify that the file opens. Stop acquisition before unplugging the receiver. Switch off the GA800 and support the adaptor body when undoing the coax. Store the leads so the heavier BNC connector cannot pull sideways on the smaller SMA socket. [Return to the first-broadcast walkthrough](00-first.md)
+
+## 1.5 When touching the cable changes the station
+
+Suppose a weak voice becomes clear when you reach for the controller. There are at least three plausible explanations: your body changed the local electrical environment, the lead moved relative to a noise source, or a connector is intermittent. Leaving your hand on the box gives no way to choose among them.
+
+1. Put the loop on a marked spot, listen hands-off, then bring a hand near the controller without touching it. Return to the initial position. A repeatable change without contact points towards coupling.
+2. With the SMA junction supported and stationary, move a loose section of coax a small distance away from the laptop power lead. If the noise pattern changes repeatedly, preserve the quieter cable route and photograph it.
+3. If ordinary cable movement causes abrupt loss of the whole band, stop acquisition and remove USB power. Inspect the BNC lock and SMA mating surfaces. Substitute one known-good lead or adaptor at a time. A changed noise floor after touching a connector is insufficient evidence of an internal receiver fault.
+
+For a room survey, record the controller position and coax route alongside loop orientation. Two drawings of the same loop can describe quite different receiving stations if one has the lead draped over a charger.

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Hear your first broadcast | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/radio-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" aria-current="page"><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -11,17 +11,17 @@
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
 <a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
-<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 00</p><h1>Hear your first shortwave broadcast on Debian</h1>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 00</p><h1>Hear your first shortwave broadcast on Debian</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">1. Trace the two cables before applying power</a></li><li><a href="#section-2">2. Prepare Debian and install SDRconnect</a></li><li><a href="#section-3">3. Start the receiver and prove samples are arriving</a></li><li><a href="#section-4">4. Choose a transmission you can reasonably hear</a></li><li><a href="#section-5">5. Turn a visible carrier into intelligible audio</a></li><li><a href="#section-6">6. If the first attempt is quiet</a></li></ul></details>
 <p>Start with a charged GA800, the RSP1B, a Debian desktop with working sound and an internet connection for the installer and schedule. The radio programme itself comes through the loop. These are commissioning instructions based on supplier documentation. Reception and installation on this particular station still await a physical test.</p>
-<h2>1. Trace the two cables before applying power</h2>
+<h2 id="section-1">1. Trace the two cables before applying power</h2>
 <ol>
 <li>Set the GA800 controller on a dry surface and turn it off. Identify the connection for the loop and the separate RF output towards the radio using the markings and leaflet supplied with your unit. Charge the controller as directed, then unplug its USB-C charging lead for the listening test.</li>
 <li>Fit the loop to the controller in the configuration shown on your leaflet. If using the separate feeder between loop and controller, trace it end to end. Start with the loop upright near a window and give yourself space to turn it.</li>
 <li>Follow the signal from the controller’s receiver output along the BNC-to-BNC lead. For a lead ending in a male BNC plug, fit a BNC-female to standard SMA-male adaptor. Align the BNC lugs and turn the collar to lock. The SMA end mates with the RSP1B antenna input. Support the cable so its weight does not hang from the SMA socket. The 3.5 mm lead supplied with some kits is for a different receiver input.</li>
-<li>If the receiver has been used before, leave the SMA end disconnected until you have checked the saved bias-T setting in step 3 below. The GA800 uses its own battery. The RSP1B receives power and sends samples through its square USB Type-B socket.</li>
+<li>Leave the SMA end disconnected until you have confirmed the bias-T setting in section 3. The GA800 uses its own battery. The RSP1B receives power and sends samples through its square USB Type-B socket.</li>
 </ol>
 <p><strong>Bench check.</strong> You should be able to trace one RF path from loop to receiver, and a separate USB data path from receiver to computer. The computer’s headphone socket plays audio and has no place in the RF path. <a href="01-hardware.html">Hardware and assembly</a></p>
-<h2>2. Prepare Debian and install SDRconnect</h2>
+<h2 id="section-2">2. Prepare Debian and install SDRconnect</h2>
 <p>Open a terminal. Run these commands with the receiver unplugged. Keep the output for comparison.</p>
 <pre><code class="language-sh">cat /etc/os-release
 dpkg --print-architecture
@@ -31,25 +31,25 @@ date -u
 </code></pre>
 <p>The installer offers x64 and ARM64 builds. On Debian these normally correspond to <code>amd64</code> and <code>arm64</code>. If <code>lsusb</code> is missing, install <code>usbutils</code> from Debian. Play a short sound through the desktop and select the speakers or headphones you will use for the radio.</p>
 <p>Follow the <a href="02-linux.html">Debian installation procedure</a>, then return here. SDRplay specifies Ubuntu LTS for supported Linux operation. Its non-Ubuntu installer option skips dependency checks. A successful download alone tells you nothing about USB access or sound. <a href="https://sdrplay.com/sdrconnect/">SDRconnect downloads and support</a></p>
-<h2>3. Start the receiver and prove samples are arriving</h2>
+<h2 id="section-3">3. Start the receiver and prove samples are arriving</h2>
 <ol>
 <li>Connect the RSP1B directly to the computer with a USB data cable. Run <code>lsusb</code> again and look for a new entry. If nothing changed, try another data cable or port before adjusting software.</li>
 <li>Open SDRconnect as your desktop user. Select the local RSP1B in the device selector at the top left and press <strong>Play</strong>. Watch the waterfall for fresh lines. If the receiver appears in Debian but acquisition fails, close any other programme using the receiver. <a href="https://sdrplay.com/product/rsp1b/">SDRplay startup instructions</a></li>
-<li>Check the RSP1B bias-T is off. If you deferred the RF connection, stop acquisition, disconnect the receiver’s USB power, fit the SMA adaptor finger-tight, then reconnect USB and resume with bias-T off. Switch on the charged GA800 according to its leaflet.</li>
+<li>Check the RSP1B bias-T is off. With the SMA lead still disconnected, stop acquisition, disconnect the receiver’s USB power, fit the SMA adaptor finger-tight, then reconnect USB and resume with bias-T off. Switch on the charged GA800 according to its leaflet.</li>
 <li>Turn the listening volume down, unmute the receiver and disable squelch for this exercise. Bring the volume up gradually. With acquisition running, an empty AM channel normally produces hiss. A moving waterfall and silent headphones point first to audio routing, mute or squelch.</li>
 </ol>
-<h2>4. Choose a transmission you can reasonably hear</h2>
+<h2 id="section-4">4. Choose a transmission you can reasonably hear</h2>
 <p>Read the broadcaster’s season dates, target region, UTC interval, language and transmission mode. Choose analogue shortwave. A digital DRM broadcast needs a decoder and sounds noise-like in ordinary AM. Compare the time with <code>date -u</code> before tuning.</p>
 <p><strong>Worked example for western Europe.</strong> Radio Romania International lists its French service on <strong>7375 kHz, 21:00–21:30 UTC</strong>, from <strong>25 October 2026 to 27 March 2027</strong>. Its published backup is 6030 kHz in the event of transmitter trouble. On a receiver displaying MHz, enter <strong>7.375 MHz</strong>. This is a scheduled opportunity, not a reception report. Outside that season, region or time slot, select a current entry aimed at your area. <a href="https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html">Broadcaster’s winter schedule</a></p>
-<h2>5. Turn a visible carrier into intelligible audio</h2>
+<h2 id="section-5">5. Turn a visible carrier into intelligible audio</h2>
 <ol>
-<li>Select <strong>AM</strong>. Enter the channel frequency on the tuned receiver (VFO). Check the displayed units. Zooming the spectrum changes the view and can leave the listening frequency untouched.</li>
+<li>In the SDRconnect sidebar choose <strong>Control → Mode → AM</strong>. On the VFO readout, hover over the digit you want to change and turn the mouse wheel. Work from the largest digit down. For the 7375 kHz example the Hz display must read <strong>7,375,000</strong>. Zooming the spectrum changes the view and can leave the listening frequency untouched.</li>
 <li>Start with roughly <strong>6 kHz total receive bandwidth</strong>. Centre the filter on the carrier, the narrow line down the middle of a conventional AM signal. Programme audio produces activity either side of that line, often in time with syllables or music.</li>
 <li>Listen for a sentence or musical phrase. If another voice leaks in from the next channel, narrow the filter a little and listen again. If speech is dull and neighbouring channels are clear, widen it. Keep the setting that makes the words easiest to follow.</li>
 <li>Rotate the loop slowly, pause, then return to the starting position. Compare speech against the background at the same volume. Nearby electrical noise may fall more sharply than the programme as you turn the loop.</li>
 <li>Wait for a station announcement. Hearing intelligible programme audio completes the receiver check. Record the station as tentative until an announcement or distinctive programme detail supports its identity.</li>
 </ol>
-<h2>6. If the first attempt is quiet</h2>
+<h2 id="section-6">6. If the first attempt is quiet</h2>
 <table>
 <thead>
 <tr>
@@ -84,5 +84,6 @@ date -u
 </tr>
 </tbody>
 </table>
+<p><strong>At the end of the first ten minutes.</strong> If you heard speech but missed the station name, you have already proved the aerial, sample stream and audio path work together. Leave the controls alone and listen through the next programme boundary. If two scheduled channels produced only hiss, keep the last working checkpoint and start next time with a different band or UTC window. There is no need to repeat installation to investigate an unidentified programme.</p>
 <p>For a first log, write one line with UTC date and time, frequency, AM filter width, antenna position, power state, what you heard and how you identified it. Save the frequency as a bookmark. On the next session, try the same broadcast and change just one setting. <a href="03-operation.html">Receiver controls</a> · <a href="06-logging.html">Station log</a> · <a href="07-troubleshooting.html">Troubleshooting</a></p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="index.html">← Overview</a><a href="01-hardware.html">Hardware and assembly →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="index.html">← Overview</a><a href="01-hardware.html">Hardware and assembly →</a></nav><footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

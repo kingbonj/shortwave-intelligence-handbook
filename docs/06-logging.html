@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Logging, recording and automation | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/radio-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -11,25 +11,26 @@
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
 <a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
-<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 06</p><h1>Logging, recording and automation</h1>
-<h2>6.1 Keep a reproducible station log</h2>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 06</p><h1>Logging, recording and automation</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">6.1 Keep a reproducible station log</a></li><li><a href="#section-2">6.2 Audio and IQ</a></li><li><a href="#section-3">6.3 Rehearse a timed capture</a></li><li><a href="#section-4">Sources</a></li><li><a href="#section-5">6.4 A reusable listening record</a></li><li><a href="#section-6">6.5 Follow one recording from the receiver to the archive</a></li></ul></details>
+<h2 id="section-1">6.1 Keep a reproducible station log</h2>
 <p>For lawful public broadcasts and authorised reference signals, keep a UTC-based record of frequency, demodulation mode, receiver software version, antenna orientation, gain settings and reception quality. Note the source of the expected frequency and the date on which it was consulted. Use a neutral identifier rather than asserting a station identity you have not established.</p>
 <pre><code class="language-csv">utc,frequency_khz,mode,source,antenna_power,quality,notes
 2026-12-11T20:00:00Z,,AM,public broadcaster schedule,battery,,illustrative blank example
 </code></pre>
 <p>The example is a template, not an actual reception log. Private logs and recordings should remain outside the public project repository.</p>
-<h2>6.2 Audio and IQ</h2>
+<h2 id="section-2">6.2 Audio and IQ</h2>
 <p>Demodulated audio contains the output of the chosen receive mode and filter. In-phase and quadrature (IQ) samples retain information about a captured spectrum segment, permitting later signal analysis within that segment. IQ recordings consume substantially more storage; their size depends on sample rate, sample format, channel count and duration.</p>
 <p>Only record material you are authorised to receive and retain. Check disk space, time synchronisation and recording metadata before an extended session.</p>
-<h2>6.3 Future software integration</h2>
-<p>SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. A future chapter will document a tested workflow for scheduling lawful reference broadcasts, tuning, recording and managing receiver state. No automation code or specific API behaviour has been validated in this initial edition.</p>
+<h2 id="section-3">6.3 Rehearse a timed capture</h2>
+<p>SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. Before giving software control, rehearse a two-minute capture of material you may record. Write the intended UTC start and stop, select the local RSP1B, confirm mode and VFO, and start acquisition. Start the recorder separately. At the end stop the recorder first and reopen the file. Record the actual duration and destination. <a href="https://sdrplay.com/websocket-api/">SDRconnect WebSocket interface</a></p>
+<p>For an automated session, require observable evidence at each transition: device available, samples flowing, requested frequency read back, file growing, file closed, and a successful replay. If the device is busy, report the missed slot. If the file stops growing, preserve the partial file and report the last successful time. A start command alone cannot tell you how much of a programme was captured. The <a href="09-lab.html">measurement bench</a> describes the corresponding manual trial.</p>
 <p>The GA800's tune-free design removes one manual operation, but an unattended station still needs verified power stability, thermal behaviour, USB reliability and adequate storage. Do not leave an unverified charging arrangement unattended.</p>
-<h2>Sources</h2>
+<h2 id="section-4">Sources</h2>
 <ul>
 <li><a href="https://sdrplay.com/hardware-api/">SDRplay hardware API and WebSocket API overview</a></li>
 <li><a href="https://sdrplay.com/sdrconnect/">SDRplay software</a></li>
 </ul>
-<h2>6.4 A reusable listening record</h2>
+<h2 id="section-5">6.4 A reusable listening record</h2>
 <p>Copy this into your private notebook. Fill in the settings when you start, then add the identification evidence while listening. For a failed reception, keep the schedule entry and the symptom.</p>
 <pre><code class="language-text">UTC start / end:
 Schedule source / season / target area:
@@ -43,5 +44,40 @@ AM filter width / capture sample rate:
 Interference / noise / fading / speech intelligibility:
 One change made / result / baseline restored:
 </code></pre>
-<p>Use a consistent orientation description such as “plane of loop parallel to window”. A note saying “pointed north” is ambiguous unless you specify the plane or its perpendicular. For storage calculations, playback checks and a worked SINPO report, use the <a href="09-lab.html">advanced exercises</a>.</p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="05-signals.html">← Numbers stations and clandestine radio</a><a href="07-troubleshooting.html">Tracing receiver faults →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<p>Use a consistent orientation description such as “plane of loop parallel to window”. A note saying “pointed north” is ambiguous unless you specify the plane or its perpendicular. For storage calculations, playback checks and reception reporting, use the <a href="09-lab.html">advanced exercises</a>.</p>
+<h2 id="section-6">6.5 Follow one recording from the receiver to the archive</h2>
+<p>Suppose you want to compare the upper and lower sidebands of a public announcement after the programme ends. Record IQ for that question. If you only need to identify a language or hear an interval tune, demodulated audio takes much less space. Write down your question before choosing the recorder mode.</p>
+<table>
+<thead>
+<tr>
+  <th>Illustrative uncompressed format</th>
+  <th style="text-align:right">Bytes each second</th>
+  <th style="text-align:right">30 seconds</th>
+  <th style="text-align:right">10 minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Mono audio, 48,000 samples/s, 16-bit PCM</td>
+  <td style="text-align:right">96,000</td>
+  <td style="text-align:right">2.88 MB</td>
+  <td style="text-align:right">57.6 MB</td>
+</tr>
+<tr>
+  <td>Stereo audio, same rate and encoding</td>
+  <td style="text-align:right">192,000</td>
+  <td style="text-align:right">5.76 MB</td>
+  <td style="text-align:right">115.2 MB</td>
+</tr>
+<tr>
+  <td>IQ, 2 million pairs/s, signed 16-bit I and Q</td>
+  <td style="text-align:right">8,000,000</td>
+  <td style="text-align:right">240 MB</td>
+  <td style="text-align:right">4.8 GB</td>
+</tr>
+</tbody>
+</table>
+<p>These are decimal payload sizes before headers. Check the actual file format and effective rate. A compressed audio file has a different storage model. Check the recording destination with <code>df -h .</code>, make a short trial and calculate bytes per second from its measured length before extending it.</p>
+<p><strong>Worked notebook entry, illustrative.</strong> “21:06–21:08 UTC, 7375 kHz, AM, 6 kHz total. Loop on battery parallel to the window. French speech intelligible except for two fades; no station announcement heard. Candidate from published winter schedule. Retain as tentative.” If a later announcement confirms the service, append the time and words that established it. Keeping the first observation intact explains why your confidence changed.</p>
+<p>After saving a permitted recording, open it, listen near both ends and check that the duration covers the intended interval. For IQ, move the VFO within the captured span and back again to verify replay. Store a text note beside the file with UTC, centre frequency, <strong>listening</strong> frequency, sample format, rate and station identification evidence. To check that a later copy contains the same bytes on Debian, run <code>sha256sum</code> on the original and copy and compare the two digests. A matching digest verifies the copy; replay tests whether the original was useful.</p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="05-signals.html">← Numbers stations and clandestine radio</a><a href="07-troubleshooting.html">Tracing receiver faults →</a></nav><footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

@@ -146,3 +146,18 @@ PY
 Repeat with a different window length or a smaller gap between the generated tones. Change one quantity per trial. The shorter observation can merge two real tones into a single apparent peak, even though both tones are present in every sample block.
 
 **Reference run of the printed code.** At 1024 samples the peak finder reported one maximum at 984.38 Hz. At 8192 samples it reported maxima at 1001.95 and 1037.11 Hz. Compare those values with the generator’s exact 1000 and 1040 Hz: a peak read at the nearest bin is an estimate. These results come from the generated WAV and describe the analysis code.
+
+## 9.13 What the two-peak experiment actually measures
+
+Begin with the true tones written in the generator: 1000 and 1040 Hz. Their separation is exactly 40 Hz by construction. The long-window peak readouts above give 1037.11 − 1001.95 = **35.16 Hz**. A reader reporting “the tones are 35.16 Hz apart” would be recording the bin centres to a hundredth of a hertz, even though the bins are about 5.86 Hz apart.
+
+| Question | Evidence in this trial | Defensible answer |
+| --- | --- | --- |
+| Are there two local maxima? | Two printed entries in the 8192-sample run | Yes, at this window length and threshold. |
+| Do the two printed maxima give the exact tone separation? | Each maximum is read on a frequency grid | The grid estimate is about 35 Hz. The file definition gives the exact 40 Hz. |
+| Would a larger display fix the short-window result? | The short analysis uses only 1024 samples | Magnifying that plot changes visibility. A longer observation supplies the finer bin spacing. |
+| Does the offset calibrate the RSP1B? | The generator and analyser operate entirely on a file | It validates the software exercise. A hardware conclusion requires a reference through the receiver. |
+
+For a second run, change only the generator’s first tone from 1000 Hz to 1002 Hz. Predict whether the printed peak will move before regenerating the WAV. A true frequency can change while the reported bin stays the same. Preserve both outputs and record the FFT length with each. This is why a field notebook needs the measurement settings alongside a precise-looking number.
+
+WWV began its standard-frequency service in 1923. A listener today can still ask the same practical question: how close is my dial? The receiver display adds a second question: how finely did I measure it? NIST describes the station’s early frequency standards, including the adoption of quartz oscillators in 1927. [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Twenty experiments at the listening desk | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/radio-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -11,11 +11,12 @@
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
 <a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
-<a href="10-workbook.html" aria-current="page"><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 10</p><h1>Twenty experiments at the listening desk</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">First evening · make the station repeatable</a></li><li><a href="#section-2">Explore a band · learn to ask better questions</a></li><li><a href="#section-3">Controlled comparisons · keep one variable in view</a></li><li><a href="#section-4">Measurement bench · show how much you know</a></li></ul></details>
+<a href="10-workbook.html" aria-current="page"><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 10</p><h1>Twenty experiments at the listening desk</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">First evening · make the station repeatable</a></li><li><a href="#exercise-01">01. Draw the station from the cables on your desk</a></li><li><a href="#exercise-02">02. Find the receiver in Debian</a></li><li><a href="#exercise-03">03. Hear something you can identify</a></li><li><a href="#exercise-04">04. Put names to the controls by ear</a></li><li><a href="#exercise-05">05. Make a bookmark that survives a restart</a></li><li><a href="#section-2">Explore a band · learn to ask better questions</a></li><li><a href="#exercise-06">06. Make a portrait of a minute of radio</a></li><li><a href="#exercise-07">07. Find the clearest voice in the room</a></li><li><a href="#exercise-08">08. Hear what a season change does to a bookmark</a></li><li><a href="#exercise-09">09. Search for a public time signal</a></li><li><a href="#exercise-10">10. Solve a mystery from the sound archive</a></li><li><a href="#section-3">Controlled comparisons · keep one variable in view</a></li><li><a href="#exercise-11">11. Discover what powers a comb of noise</a></li><li><a href="#exercise-12">12. Rescue one sideband</a></li><li><a href="#exercise-13">13. Map a path across sunset</a></li><li><a href="#exercise-14">14. Decide which recording to keep</a></li><li><a href="#exercise-15">15. Find the first failing link</a></li><li><a href="#section-4">Measurement bench · show how much you know</a></li><li><a href="#exercise-16">16. Resolve two nearby carriers</a></li><li><a href="#exercise-17">17. Identify a spur by moving the centre</a></li><li><a href="#exercise-18">18. Put an uncertainty on a frequency reading</a></li><li><a href="#exercise-19">19. Decide whether a small improvement is real</a></li><li><a href="#exercise-20">20. Hand the station to another operator</a></li></ul></details>
 <p>Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a notebook. The first five exercises build a station you can put away and set up again. Later exercises work best with a short IQ recording you have permission to make and replay. If a broadcast is inaudible, log the attempted path and time. Use a labelled public recording for the listening exercises and mark its origin.</p>
 <p><strong>At the computer.</strong> These instructions use the SDRconnect desktop application on Debian. The handbook on your phone is a reference while you operate the receiver. In the standard layout, <strong>Primary SP</strong> is the main spectrum and waterfall, <strong>Aux SP</strong> shows the selected channel, and the sidebar holds mode, filter and audio controls. If the sidebar is hidden, use the sidebar toggle in Primary SP. The receiver’s Play/Stop starts or stops live samples; the Recording module has its own start/stop control for writing a file. Tool positions can vary with the installed build and layout. <a href="https://www.youtube.com/watch?v=kHOVAJi1JBs">SDRplay control walkthrough</a> · <a href="https://icas.to/sdrplay/sdrconnect/SDRconnectBasics-jpn-2.htm">Illustrated SDRconnect control map from ICAS</a></p>
+<p><strong>Choose a session to suit the conditions.</strong> With a working broadcast and ten minutes, try exercise 04 to learn which control changes the sound. With a quiet band, try 10 using labelled archive audio or 16 using a generated IQ file. If the station cuts out, do 15 while the setup is still in the failing state. Use the section menu to go straight to an exercise. For each trial keep the starting settings, the one thing you changed, the observable result and the setting you restored.</p>
 <h2 id="section-1">First evening · make the station repeatable</h2>
-<h3>01. Draw the station from the cables on your desk</h3>
+<h3 id="exercise-01">01. Draw the station from the cables on your desk</h3>
 <ol>
 <li>Disconnect the RSP1B’s USB cable. Turn the GA800 controller off and unplug its USB-C charger. On the desk place the loop, controller, BNC-to-BNC lead, BNC-female to SMA-male adaptor and receiver in that order. Set aside the 3.5 mm lead.</li>
 <li>Fit the loop to the controller’s loop connection as shown on your unit’s leaflet. Start in the direct-mount configuration if your kit permits it. Align the lugs on each BNC socket with the plug slots, push gently and turn the collar until it stops.</li>
@@ -23,7 +24,7 @@
 <li>Draw the connections you actually made. Use a second colour for the cable between the computer and the RSP1B’s square USB Type-B socket. Mark the separate charging port on the GA800. If your controller differs from the picture, identify its two RF connections from its leaflet before proceeding.</li>
 </ol>
 <p><strong>Checkpoint.</strong> Trace the signal with your finger from loop to free SMA plug. You should be able to point to the controller output and explain where each device gets power. <a href="https://chelegance.com/products/deshibo-ga800-active-loop-antenna/">Chelegance product photographs</a> · <a href="01-hardware.html">Hardware guide</a></p>
-<h3>02. Find the receiver in Debian</h3>
+<h3 id="exercise-02">02. Find the receiver in Debian</h3>
 <ol>
 <li>With the RSP1B unplugged, open <strong>Terminal</strong> from the Debian application menu. Run <code>mkdir -p ~/shortwave-lab</code>, then <code>lsusb &gt; ~/shortwave-lab/usb-before.txt</code>. If Debian reports “command not found”, install the Debian usbutils package as described in <a href="02-linux.html">Debian setup</a>.</li>
 <li>Connect the receiver directly to the computer with the USB data cable. Run <code>lsusb &gt; ~/shortwave-lab/usb-after.txt</code> and then <code>diff -u ~/shortwave-lab/usb-before.txt ~/shortwave-lab/usb-after.txt</code>. Find the new device line marked with a plus sign. Run <code>lsusb -t</code> to view the port tree.</li>
@@ -31,7 +32,7 @@
 <li>Stop acquisition and unplug the receiver’s USB cable. Screw the SMA adaptor from exercise 01 onto the RSP1B finger-tight, supporting the adaptor body. Reconnect USB, select the receiver, start acquisition again and verify bias-T remains off. Switch on the GA800 on battery power.</li>
 </ol>
 <p><strong>Checkpoint.</strong> A new USB line proves enumeration; a moving waterfall proves the application is streaming. If the first is missing, try a different cable. If only the second is missing, close other receiver applications and reselect the local device. <a href="https://sdrplay.com/product/rsp1b/">SDRplay startup sequence</a></p>
-<h3>03. Hear something you can identify</h3>
+<h3 id="exercise-03">03. Hear something you can identify</h3>
 <ol>
 <li>Run <code>date -u</code> in Terminal. Find an analogue broadcast whose UTC interval includes that time and whose target includes your area. Copy its frequency in kHz. The <a href="00-first.html">first-broadcast walkthrough</a> gives a dated western Europe example.</li>
 <li>In SDRconnect select <strong>Control → Mode → AM</strong>. Choose a <strong>Filter Preset</strong> near 6 kHz total width, turn squelch off and set the listening volume low. In <strong>Audio → Audio Device</strong>, choose the output that plays a local sound file.</li>
@@ -39,7 +40,7 @@
 <li>Look for a narrow carrier inside the shaded receive filter, with energy spreading either side as the programme plays. Bring up the audio volume and listen through an announcement. If you hear only hiss, try a second scheduled target before changing gain.</li>
 </ol>
 <p><strong>Keep</strong> UTC, the displayed frequency, filter width and the words that supported identification. If the waterfall moves but all channels are silent, check the selected desktop output and the receiver’s mute. <a href="https://www.youtube.com/watch?v=kHOVAJi1JBs&amp;t=485s">SDRplay direct-entry demonstration, 08:05</a></p>
-<h3>04. Put names to the controls by ear</h3>
+<h3 id="exercise-04">04. Put names to the controls by ear</h3>
 <ol>
 <li>Tune a readable AM talk programme as in exercise 03. Write down the VFO frequency, <strong>Filter Preset</strong>, volume setting and frequency labels at the two sides of the spectrum. Leave the GA800 in place.</li>
 <li>Move the receiver’s audio-volume slider towards minimum while watching the carrier. Listen for quieter speech, then restore the original setting. If the RF trace changes substantially, repeat during a steadier passage.</li>
@@ -47,7 +48,7 @@
 <li>Use the spectrum zoom control to bring more neighbouring channels into view. Compare the axis labels with your notes. Recheck the VFO, then restore the original span.</li>
 </ol>
 <p><strong>Keep</strong> one observation per control: what changed on screen, what changed by ear and what stayed steady. If you lost the station, retune using the VFO digits rather than dragging the plot.</p>
-<h3>05. Make a bookmark that survives a restart</h3>
+<h3 id="exercise-05">05. Make a bookmark that survives a restart</h3>
 <ol>
 <li>Tune an identified public broadcast and write down its VFO, mode and bandwidth. Open the <strong>Frequencies</strong> tab to find the stored-frequency list. SDRplay documents the bottom-right column as its default location from v1.0.6; a customised layout can place it elsewhere.</li>
 <li>Select a personal list or create one in the module. Enable its edit mode and use its add-entry control. Check the new row against the live VFO; if it opens empty, enter the frequency using the units in the column. Give it a name that includes the service and season.</li>
@@ -56,7 +57,7 @@
 </ol>
 <p><strong>Checkpoint.</strong> The row must survive a restart and tune the intended frequency. The last-used channel reappearing on startup alone does not test recall. <a href="https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf">SDRplay release notes, Stored frequency module</a></p>
 <h2 id="section-2">Explore a band · learn to ask better questions</h2>
-<h3>06. Make a portrait of a minute of radio</h3>
+<h3 id="exercise-06">06. Make a portrait of a minute of radio</h3>
 <ol>
 <li>With the GA800 on battery and a public AM programme audible, set a span that includes the carrier and neighbouring channels. In Terminal run <code>date -u</code> and start a one-minute timer on your phone or watch.</li>
 <li>On paper draw a frequency axis centred on the VFO reading. Watch where each <strong>new</strong> waterfall line enters the display and draw an arrow for time. Mark the carrier as a straight line.</li>
@@ -64,7 +65,7 @@
 <li>Compare a quiet interval with a loud one. Find an interval where the carrier persisted as the sidebands faded or spread. If you cannot distinguish them, zoom in around the same carrier and repeat the minute.</li>
 </ol>
 <p><strong>Keep</strong> the labelled sketch, UTC start and dial setting. A sketch with only a carrier and no audible programme is a useful reason to try a stronger station.</p>
-<h3>07. Find the clearest voice in the room</h3>
+<h3 id="exercise-07">07. Find the clearest voice in the room</h3>
 <ol>
 <li>Mark A and B on a dry desk at the same height. Choose one loop orientation, for example its plane parallel to the window. Arrange cable slack so moving the loop between marks will not tug the SMA connector.</li>
 <li>Tune a public AM talk programme. Write down the VFO, filter and RF gain. At A, listen for 20 seconds, note missed words and estimate the height of the carrier above the nearby floor using the spectrum’s vertical scale.</li>
@@ -72,7 +73,7 @@
 <li>Repeat B–A–B. Compare the two sets of observations. If B sounds clearer both times, mark that desk position for later use. If the two A readings disagree strongly, try again on a steadier signal.</li>
 </ol>
 <p><strong>Keep</strong> the six rows and a sketch of the loop orientation. Position and rotation are separate tests. <a href="04-reception.html">Antenna comparisons</a></p>
-<h3>08. Hear what a season change does to a bookmark</h3>
+<h3 id="exercise-08">08. Hear what a season change does to a bookmark</h3>
 <ol>
 <li>In a browser, open a broadcaster’s current and previous seasonal schedules. Locate the <strong>same language, target area and service</strong> in both. Copy the effective dates, weekdays, UTC windows, frequencies and any DRM marking into two rows. <a href="05-signals.html">Schedule directory</a></li>
 <li>Run <code>date -u</code> and select a current analogue slot. During that slot, turn on the GA800, select the RSP1B, press Play and choose AM. Multiply the current kHz entry by 1000 for the VFO readout in Hz.</li>
@@ -80,15 +81,15 @@
 <li>Open the saved entry again and compare its time and units with your two rows. Mark the old entry as historical in your notes. If the frequency stayed the same, look for a changed time or target; an unchanged schedule is also a result.</li>
 </ol>
 <p><strong>Keep</strong> both source links and distinguish “scheduled” from “heard” in each row.</p>
-<h3>09. Search for a public time signal</h3>
+<h3 id="exercise-09">09. Search for a public time signal</h3>
 <ol>
 <li>Choose a public time service that can plausibly reach you. For WWV, two candidate frequencies are <strong>5.000 MHz</strong> and <strong>10.000 MHz</strong>. Check the service’s own identification information; propagation to the UK can be poor. <a href="https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently">NIST broadcast FAQ</a></li>
 <li>Start the local RSP1B with the GA800 on battery. Select AM, open squelch and choose about 6 kHz total bandwidth. Set the VFO digits to <strong>5,000,000 Hz</strong> for the first WWV candidate, or use your selected service’s first published frequency.</li>
 <li>Listen across a minute boundary. Record ticks, tone changes and any voice ID separately. Read the UTC clock and retune to <strong>10,000,000 Hz</strong> or your service’s alternative. Keep the loop and gain fixed.</li>
 <li>Return to the first frequency. Compare all three intervals. If both channels are empty, retune a known public broadcaster to check the receiver and save the time-service attempt as “not heard”.</li>
 </ol>
-<p><strong>Checkpoint.</strong> Ticks alone cannot distinguish stations sharing a frequency. Record a positive identity only when the announcement or another documented identifying feature supports it.</p>
-<h3>10. Solve a mystery from the sound archive</h3>
+<p><strong>Checkpoint.</strong> WWV in Colorado and WWVH in Hawaii share several frequencies. NIST uses different voices and announcement timing so listeners can distinguish the two when both paths are open. Ticks alone cannot distinguish them. Record a positive identity only when the announcement or another documented identifying feature supports it.</p>
+<h3 id="exercise-10">10. Solve a mystery from the sound archive</h3>
 <ol>
 <li>Stop acquisition with <strong>Play/Stop</strong> so radio audio cannot mix with browser playback. Leave the RSP1B disconnected if starting here. In Debian’s sound settings choose the speakers or headphones you intend to use.</li>
 <li>Open the <a href="https://priyom.org/number-stations/english/e03">E03 archive</a> and <a href="https://priyom.org/number-stations/english/e11">E11 archive</a> in separate browser tabs. Use each page’s audio player to hear the opening, then pause. Set both to a comfortable volume.</li>
@@ -97,7 +98,7 @@
 </ol>
 <p><strong>Keep</strong> the recording link, prediction, evidence and actual label. These are audio recordings; there is no IQ spectrum to retune in SDRconnect.</p>
 <h2 id="section-3">Controlled comparisons · keep one variable in view</h2>
-<h3>11. Discover what powers a comb of noise</h3>
+<h3 id="exercise-11">11. Discover what powers a comb of noise</h3>
 <ol>
 <li>Keep the GA800 on battery, place it upright and choose a patch near a public broadcast where several thin lines are visible. Use <strong>Primary SP</strong> zoom until at least five consecutive lines fit on screen. Leave zoom, RF gain and loop position fixed.</li>
 <li>Point the tuning cursor at the first line, read its frequency on the scale or tune the VFO to its centre and copy the readout. Do the same for the fifth. Subtract the two frequencies and divide by four. For example, 40 kHz from the first to fifth line gives 10 kHz spacing.</li>
@@ -105,7 +106,7 @@
 <li>Restore the lamp and return to the original station. Repeat with a second accessory only after writing down the first result. Avoid interrupting the computer or USB receiver power.</li>
 </ol>
 <p><strong>Keep</strong> first and fifth frequencies, spacing, UTC and each switch state. If no comb is present, record the clear patch and try a different band. A null result is preferable to labelling an unexplained signal.</p>
-<h3>12. Rescue one sideband</h3>
+<h3 id="exercise-12">12. Rescue one sideband</h3>
 <ol>
 <li>Find a public AM programme with interference stronger on one side of its carrier. Select AM and a roughly 6 kHz <strong>Filter Preset</strong>. On <strong>Aux SP</strong>, zoom until the carrier and shaded passband edges are easy to distinguish. Leave loop and RF gain fixed.</li>
 <li>Listen for 20 seconds. Note which side contains the neighbour: above the wanted carrier is the upper sideband, below it is the lower. Choose the next narrower AM preset and repeat. Listen for both improved speech and lost treble.</li>
@@ -113,7 +114,7 @@
 <li>Select <strong>SAM</strong> if offered in your build and give the detector time to settle. Compare the cleaner side at similar audio volume. For a fair repeat, replay the same IQ passage using exercise 14. Return to AM and restore the original filter afterwards.</li>
 </ol>
 <p><strong>Checkpoint.</strong> You should be able to describe which side you rejected and whether speech became easier to follow. If both sides narrowed together, check the asymmetric-filter toggle before repeating.</p>
-<h3>13. Map a path across sunset</h3>
+<h3 id="exercise-13">13. Map a path across sunset</h3>
 <ol>
 <li>From one broadcaster’s timetable pick a lower and higher frequency for the same programme, UTC slot and target, ideally from the same transmitter. Use exercise 05 to store them as A and B. Check the slot overlaps local sunset; if it does not, choose another service or document an ordinary time-of-day comparison.</li>
 <li>Mark the GA800’s position and orientation. Select AM and the same filter on both bookmarks. Record the SDRconnect RF gain, then put the controls aside. In a notebook draw columns for UTC, A, B and local noise.</li>
@@ -121,16 +122,16 @@
 <li>Repeat shortly after sunset while the transmissions are still scheduled. Repeat on a second day, reversing A and B order. If a bookmark changes mode or bandwidth, restore the common settings before scoring.</li>
 </ol>
 <p><strong>Keep</strong> the two-day table, site, target and schedule. Check whether background noise changed along with reception before attributing a difference to the path. <a href="04-reception.html">HF propagation guide</a></p>
-<h3>14. Decide which recording to keep</h3>
+<h3 id="exercise-14">14. Decide which recording to keep</h3>
 <ol>
 <li>Open Terminal and run <code>mkdir -p ~/shortwave-lab/recordings</code>, then <code>cd ~/shortwave-lab/recordings</code>, <code>pwd</code> and <code>df -h .</code>. Copy the absolute folder path. In SDRconnect <strong>Preferences</strong>, select that folder as the recording destination. Start the local RSP1B on a public signal you may record.</li>
 <li>Open <strong>Recording</strong> in the lower tool area. In its recording settings choose <strong>IQ</strong>, note the sample rate and encoding if shown, and set pre-roll to zero if enabled. For 16-bit I plus 16-bit Q, multiply pairs/s by 4 and by 30 for the expected bytes. Other encodings require their own byte count.</li>
-<li>Click the recorder’s start control, time 30 seconds, then click its stop control. Leave device acquisition running. Choose <strong>Audio</strong> in the recorder, repeat for 30 seconds and stop. In Terminal run <code>ls -lht</code> to identify the two new files. For exact bytes type <code>stat -c '%s %n' -- </code> followed by each quoted filename.</li>
+<li>Click the recorder’s start control, time 30 seconds, then click its stop control. Leave device acquisition running. Choose <strong>Audio</strong> in the recorder, repeat for 30 seconds and stop. In Terminal run <code>ls -lht</code> to identify the two new files. For exact bytes run <code>stat -c '%s %n' -- &quot;./your-file.wav&quot;</code>, replacing your-file.wav with the actual name. Repeat with the other file.</li>
 <li>Stop live acquisition. Select the IQ file as the playback source using the device/source selector and the file chooser in your build. Start playback; use <strong>IQ Playback</strong> to return to the beginning. Retune slightly within the saved span and change the filter. Restore the original VFO and confirm the same passage returns. Open the audio file with Debian’s audio player and replay it.</li>
 <li>Return the source selector to the local RSP1B before the next live exercise. If no file appears, recheck the destination in Preferences and that you stopped <strong>recording</strong>, then try a five-second clip.</li>
 </ol>
 <p><strong>Keep</strong> both file sizes, actual durations, chosen mode and whether retuning worked. <a href="https://www.youtube.com/watch?v=kHOVAJi1JBs&amp;t=534s">SDRplay recording and replay demonstration, 08:54</a></p>
-<h3>15. Find the first failing link</h3>
+<h3 id="exercise-15">15. Find the first failing link</h3>
 <ol>
 <li>Tune a readable AM programme. Note the application volume position, VFO and current UTC. Play a local sound file briefly through the same desktop output and then stop the file.</li>
 <li>Slide only the SDRconnect volume to zero. Leave the receiver streaming. Run <code>lsusb</code> in Terminal, watch the waterfall for five seconds and briefly replay the local sound file. Record which checks still pass.</li>
@@ -139,7 +140,7 @@
 </ol>
 <p><strong>Keep</strong> a three-column table for USB present, fresh waterfall and application audio. If desktop sound fails too, check <strong>Audio → Audio Device</strong> and the Debian output selection before drawing a conclusion. <a href="07-troubleshooting.html">Fault isolation</a></p>
 <h2 id="section-4">Measurement bench · show how much you know</h2>
-<h3>16. Resolve two nearby carriers</h3>
+<h3 id="exercise-16">16. Resolve two nearby carriers</h3>
 <ol>
 <li>Leave the receiver stopped. Open <a href="09-lab.html">the measurement bench</a>, jump to <strong>9.12</strong>, and open Terminal on Debian. Copy the <strong>entire first shell block</strong>, including its final delimiter, into Terminal. Press Enter. It creates a private temporary directory and writes a one-second IQ WAV containing two tones 40 Hz apart.</li>
 <li>In that same Terminal run <code>pwd</code> and <code>ls -lh two-carriers.wav</code>. Keep this window open so the second command block will find the file.</li>
@@ -147,7 +148,7 @@
 <li>Divide 48000 by each length to get bin spacing. Compare the two values with the 40 Hz separation. To try a closer pair, rerun the first block after editing the generator’s second tone from 1040 to 1020, then rerun the second block in the new directory.</li>
 </ol>
 <p><strong>Checkpoint.</strong> Keep both outputs and the exact generated frequencies. If Python reports a missing WAV file, return to the directory printed by the generator. If Terminal shows a continuation prompt, make sure the closing line containing only <code>PY</code> was included.</p>
-<h3>17. Identify a spur by moving the centre</h3>
+<h3 id="exercise-17">17. Identify a spur by moving the centre</h3>
 <ol>
 <li>Start the local RSP1B, select AM and identify one stable public carrier. Choose a second thin line near it. Open <strong>Primary SP</strong>, zoom out enough to keep both visible and write their absolute RF frequencies and the hardware centre. Use the hardware centre/LO indication for that last value; the VFO is the listening frequency.</li>
 <li>Shift the acquisition centre while retaining the same sample rate. If your layout only shows the VFO, first tune far enough away to force a hardware retune, then tune to a frequency slightly above the original carrier. Use a wide enough captured span to contain the original carrier. Check the new centre/LO value or the centre of the full <strong>unzoomed, unpanned</strong> acquisition span. A zoom or pan alone does not perform this test.</li>
@@ -155,7 +156,7 @@
 <li>Compare the three rows. A line following the centre while the identified carrier stays on its published frequency suggests a centre artefact. If the VFO action keeps recentering the device and you cannot independently verify three centre values, mark the trial inconclusive.</li>
 </ol>
 <p><strong>Keep</strong> centre, wanted RF frequency, suspect RF frequency and RF gain for every row. Restore the original centre and VFO. <a href="07-troubleshooting.html">Troubleshooting unwanted lines</a></p>
-<h3>18. Put an uncertainty on a frequency reading</h3>
+<h3 id="exercise-18">18. Put an uncertainty on a frequency reading</h3>
 <ol>
 <li>For a hardware reading, identify an audible public frequency standard as in exercise 09. Fix the loop and gain, enter its nominal frequency, then open the spectrum display settings and note the effective sample rate, <strong>FFT Size</strong> and window. Zoom until its peak is clear of neighbours. Do not apply a frequency correction.</li>
 <li>With the peak away from the exact capture centre if possible, read its frequency against the calibrated horizontal scale or a frequency marker. Take three readings 20 seconds apart without moving the VFO. Record displayed precision and bin spacing (rate divided by FFT length). A VFO that says exactly 10 MHz only tells you what you requested.</li>
@@ -163,15 +164,16 @@
 <li>Without an audible standard, run exercise 16’s two Python blocks. Use the stronger long-window peak, subtract the known +1000 Hz tone and record the offset in <strong>baseband Hz</strong> alongside the 5.86 Hz bin spacing. Label the result “synthetic file”; the RSP1B was outside this measurement.</li>
 </ol>
 <p><strong>Keep</strong> nominal frequency, each observation, FFT settings, range and uncertainty. Restore the normal display span. <a href="09-lab.html">Frequency measurement procedure</a></p>
-<h3>19. Decide whether a small improvement is real</h3>
+<h3 id="exercise-19">19. Decide whether a small improvement is real</h3>
 <ol>
 <li>Place tape marks for two reproducible GA800 positions, A and B. Use a stable public carrier. Set one RF gain, capture span, FFT size, window and averaging. Write them down and keep the receiver, cable and loop orientation fixed while changing positions.</li>
 <li>With the VFO on the carrier, use the spectrum’s vertical scale to read its peak and the floor in one nearby clear patch. Use the same patch throughout. Subtract floor from peak, e.g. −65 minus −90 gives 25 dB of displayed separation. Keep both raw readings.</li>
 <li>Move the loop in the order <strong>A, B, B, A</strong>, allowing the same settling and observation time at each mark, e.g. ten seconds each. Make the second B a separate observation. Repeat three rounds for twelve rows. Return to the initial position at the end.</li>
 <li>Separate the six A values and six B values. Sort each group. In Debian Calculator average its third and fourth values for its median; subtract smallest from largest for its range. Compare the difference between medians with the repeated readings’ spread. Displayed peak-to-floor separation is a relative metric dependent on FFT settings.</li>
 </ol>
+<p><strong>Check your arithmetic.</strong> For illustrative A readings of 18, 19, 19, 20, 21 and 23 dB, the median is 19.5 dB and the range is 5 dB. Keep the time order in the original log and sort a copy for this calculation.</p>
 <p><strong>Keep</strong> all twelve rows. If two visits to A disagree more than the apparent A/B improvement, report that the test did not resolve the difference. <a href="09-lab.html">Power and uncertainty</a></p>
-<h3>20. Hand the station to another operator</h3>
+<h3 id="exercise-20">20. Hand the station to another operator</h3>
 <ol>
 <li>Select a public programme you may record with at least ten minutes left in its UTC slot. Write a handover sheet with primary and backup kHz, mode, filter, schedule link and intended UTC start/stop. Draw the RF cable path and note the GA800 power state and orientation.</li>
 <li>Have the operator start at the desk with acquisition stopped. Follow the sheet to check the connections, launch SDRconnect, select the local RSP1B, verify bias-T off and press Play. Set AM, enter the primary VFO frequency and confirm a moving waterfall and audible programme. Write down the actual start UTC using <code>date -u</code>.</li>
@@ -180,4 +182,4 @@
 <li>Give just the sheet to a second operator, or use it yourself another day. Record the first step where a cable, setting or file path had to be guessed. Add that missing detail and repeat that step.</li>
 </ol>
 <p><strong>Finish</strong> with a handover sheet that another person can follow, the settings actually used and a replay result. If neither target was heard, record whether USB, streaming and audio each passed. <a href="06-logging.html">Listening record</a> · <a href="07-troubleshooting.html">Diagnostic guide</a></p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="09-lab.html">← The receiver measurement bench</a><a href="index.html">Return to overview →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="09-lab.html">← The receiver measurement bench</a><a href="index.html">Return to overview →</a></nav><footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

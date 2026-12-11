@@ -58,3 +58,17 @@ Two paths from the same transmitter can arrive with slightly different delays. T
 NOAA’s D-Region Absorption Predictions product estimates HF absorption associated with solar X-rays and energetic protons. Read the map’s valid time, units and legend first. Trace the daylight portion of a plausible transmitter-to-receiver path, then compare your reception log with another public service on a substantially different path. A model map describes conditions over a region; your recording also includes transmitter changes, local noise and receiver settings.
 
 Keep the map time in UTC alongside the log. Look for a change over several observations, including a comparison interval when the map was quiet. An isolated missed announcement cannot establish that a solar event caused the loss. [NOAA D-RAP product and interpretation](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)
+
+## 4.8 Read a fade as a sequence of events
+
+These illustrative readings come from a paper exercise using a single public carrier. Use the same FFT, gain and clear patch beside the signal throughout your own trial.
+
+| Loop position | Carrier | Nearby floor | Displayed separation | Audio |
+| --- | ---: | ---: | ---: | --- |
+| A | −65 dBFS | −85 dBFS | 20 dB | Whole sentences |
+| B | −71 dBFS | −95 dBFS | 24 dB | Clearer pauses |
+| Back at A | −66 dBFS | −85 dBFS | 19 dB | Background buzz returns |
+
+At B the wanted signal fell by 6 dB, but the local floor fell by 10 dB. Choosing the largest carrier would have sent you back to A. The 4 dB improvement in displayed separation is worth repeating. The return visit tells you how much the path changed while you moved the loop. Repeat B–A–B before making B the permanent location.
+
+Consider a different observation: with the loop stationary, the carrier drops 12 dB, the floor hardly moves, and the programme recovers half a minute later. Try a parallel channel and note whether its fades coincide. If a dip moves across one sideband as speech becomes rough, compare synchronous AM. If the floor rises across many channels together, revisit the room noise test. Each pattern suggests a different next move, even though all three sound like a weak station.

@@ -79,3 +79,17 @@ Sources reviewed 11 December 2026. Hardware specifications and package lists des
 **After an update.** Save the old working settings and version first. Restart the same local receiver, confirm bias-T off, tune a familiar public AM broadcast and check both stream and sound. If recording matters, save and replay a brief authorised clip. Record which test failed before changing another component. [Debian setup and diagnostics](02-linux.md) · [First-broadcast test](00-first.md)
 
 For dated monitoring reports, archives and current signal schedules, use the [numbers-station and clandestine-radio directory](05-signals.md).
+
+## 8.7 Dial-side conversions
+
+| At the desk | Calculation | Worked result |
+| --- | --- | --- |
+| A broadcaster lists 7375 kHz, but the dial shows Hz | Multiply kHz by 1000 | 7,375,000 Hz, or 7.375 MHz |
+| A band is named in metres | Approximate wavelength in metres = 300 / frequency in MHz | 6 MHz corresponds to about 50 m |
+| A symmetric AM width is marked 6 kHz | Place half the total width each side of the carrier | At 7375 kHz the nominal edges are 7372 and 7378 kHz |
+| The two FFT peaks are several bins apart | Bin spacing = effective complex sample rate / FFT length | 48,000 / 8192 ≈ 5.86 Hz per bin |
+| A calibrated 10 MHz reference appears 20 Hz high | Apparent ppm = offset in Hz × 1,000,000 / nominal Hz | +2 ppm before allowing for uncertainty |
+| The recorder reports pairs/s | Bytes/s = pairs/s × bytes per I/Q pair | 2 million pairs/s × 4 bytes = 8 MB/s |
+| A listening slot is 01:00 on Saturday in Japan | Subtract nine hours and adjust the date | 16:00 UTC on Friday |
+
+**Reading a level.** dBm expresses power relative to one milliwatt; 0 dBm is 1 mW. dBFS expresses level relative to a digital full-scale reference. A dB value on its own expresses a ratio. Record the unit shown on the actual display. A numerical conversion from dBFS to antenna-input dBm requires the applicable calibration and receiver settings. [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [Measurement procedures](09-lab.md)

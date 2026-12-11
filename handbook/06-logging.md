@@ -17,9 +17,11 @@ Demodulated audio contains the output of the chosen receive mode and filter. In-
 
 Only record material you are authorised to receive and retain. Check disk space, time synchronisation and recording metadata before an extended session.
 
-## 6.3 Future software integration
+## 6.3 Rehearse a timed capture
 
-SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. A future chapter will document a tested workflow for scheduling lawful reference broadcasts, tuning, recording and managing receiver state. No automation code or specific API behaviour has been validated in this initial edition.
+SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. Before giving software control, rehearse a two-minute capture of material you may record. Write the intended UTC start and stop, select the local RSP1B, confirm mode and VFO, and start acquisition. Start the recorder separately. At the end stop the recorder first and reopen the file. Record the actual duration and destination. [SDRconnect WebSocket interface](https://sdrplay.com/websocket-api/)
+
+For an automated session, require observable evidence at each transition: device available, samples flowing, requested frequency read back, file growing, file closed, and a successful replay. If the device is busy, report the missed slot. If the file stops growing, preserve the partial file and report the last successful time. A start command alone cannot tell you how much of a programme was captured. The [measurement bench](09-lab.md) describes the corresponding manual trial.
 
 The GA800's tune-free design removes one manual operation, but an unattended station still needs verified power stability, thermal behaviour, USB reliability and adequate storage. Do not leave an unverified charging arrangement unattended.
 
@@ -46,4 +48,20 @@ Interference / noise / fading / speech intelligibility:
 One change made / result / baseline restored:
 ```
 
-Use a consistent orientation description such as “plane of loop parallel to window”. A note saying “pointed north” is ambiguous unless you specify the plane or its perpendicular. For storage calculations, playback checks and a worked SINPO report, use the [advanced exercises](09-lab.md).
+Use a consistent orientation description such as “plane of loop parallel to window”. A note saying “pointed north” is ambiguous unless you specify the plane or its perpendicular. For storage calculations, playback checks and reception reporting, use the [advanced exercises](09-lab.md).
+
+## 6.5 Follow one recording from the receiver to the archive
+
+Suppose you want to compare the upper and lower sidebands of a public announcement after the programme ends. Record IQ for that question. If you only need to identify a language or hear an interval tune, demodulated audio takes much less space. Write down your question before choosing the recorder mode.
+
+| Illustrative uncompressed format | Bytes each second | 30 seconds | 10 minutes |
+| --- | ---: | ---: | ---: |
+| Mono audio, 48,000 samples/s, 16-bit PCM | 96,000 | 2.88 MB | 57.6 MB |
+| Stereo audio, same rate and encoding | 192,000 | 5.76 MB | 115.2 MB |
+| IQ, 2 million pairs/s, signed 16-bit I and Q | 8,000,000 | 240 MB | 4.8 GB |
+
+These are decimal payload sizes before headers. Check the actual file format and effective rate. A compressed audio file has a different storage model. Check the recording destination with `df -h .`, make a short trial and calculate bytes per second from its measured length before extending it.
+
+**Worked notebook entry, illustrative.** “21:06–21:08 UTC, 7375 kHz, AM, 6 kHz total. Loop on battery parallel to the window. French speech intelligible except for two fades; no station announcement heard. Candidate from published winter schedule. Retain as tentative.” If a later announcement confirms the service, append the time and words that established it. Keeping the first observation intact explains why your confidence changed.
+
+After saving a permitted recording, open it, listen near both ends and check that the duration covers the intended interval. For IQ, move the VFO within the captured span and back again to verify replay. Store a text note beside the file with UTC, centre frequency, **listening** frequency, sample format, rate and station identification evidence. To check that a later copy contains the same bytes on Debian, run `sha256sum` on the original and copy and compare the two digests. A matching digest verifies the copy; replay tests whether the original was useful.

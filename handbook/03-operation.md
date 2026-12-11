@@ -17,6 +17,7 @@ Save a frequency bookmark and note its mode, filter width, time and reception qu
 | Mode | Typical use | Starting audio/filter width |
 | --- | --- | --- |
 | AM | Public shortwave broadcasts | 6–8 kHz total |
+| SAM | Fading AM programme with a recoverable carrier | Begin at the AM width so the comparison changes only the detector |
 | USB | Authorised single-sideband voice signals | 2.4–3 kHz |
 | LSB | Authorised single-sideband voice signals | 2.4–3 kHz |
 | CW | Morse practice and permitted amateur signals | 300–700 Hz |
@@ -62,3 +63,11 @@ The receiver can mix the selected channel down to baseband, filter it and recove
 A station announcement with a name, a language change at a published boundary, or the same programme on a documented parallel frequency can strengthen an identification. A familiar signature tune alone is weaker evidence. A relay can carry someone else’s programme. Record the service you heard and enter the transmitter site only when a dated schedule supports it.
 
 For a short evening session, keep one bookmark for a dependable public service and one for an unanswered question. Return to the dependable channel at the end. If both receptions have changed, consider propagation or a room noise source before saving a new gain setting. [Field notebook template](06-logging.md) · [20 listening exercises](10-workbook.md)
+
+## 3.9 Two voices in one filter
+
+Imagine a programme centred at 7375 kHz with a strong neighbour at 7380 kHz. With an 8 kHz symmetric AM filter, the upper edge is 7379 kHz. The neighbouring **carrier** is outside, yet the neighbour’s lower sideband can still enter the filter. That explains the puzzling combination of one obvious carrier and two audible voices.
+
+Keep the wanted VFO at 7375 kHz and look at the upper edge on Aux SP. Narrow from roughly 8 to 6 kHz, then listen to the consonants of the wanted voice. If the neighbour subsides but the wanted speech becomes too dull, restore the wider setting and move only the upper edge inward using asymmetric filtering. Save the clearest phrase and the final edge positions. Put the symmetric preset back before tuning another channel. [SDRplay asymmetric-filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
+
+If both voices remain equally centred through all three settings, consider a co-channel broadcast. A frequency filter cannot separate programmes occupying the same spectrum. Try turning the loop or checking a parallel frequency. An identification announcement from the stronger voice establishes only that one of the programmes was present.

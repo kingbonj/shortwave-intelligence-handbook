@@ -4,6 +4,8 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **At the computer.** These instructions use the SDRconnect desktop application on Debian. The handbook on your phone is a reference while you operate the receiver. In the standard layout, **Primary SP** is the main spectrum and waterfall, **Aux SP** shows the selected channel, and the sidebar holds mode, filter and audio controls. If the sidebar is hidden, use the sidebar toggle in Primary SP. The receiver’s Play/Stop starts or stops live samples; the Recording module has its own start/stop control for writing a file. Tool positions can vary with the installed build and layout. [SDRplay control walkthrough](https://www.youtube.com/watch?v=kHOVAJi1JBs) · [Illustrated SDRconnect control map from ICAS](https://icas.to/sdrplay/sdrconnect/SDRconnectBasics-jpn-2.htm)
 
+**Choose a session to suit the conditions.** With a working broadcast and ten minutes, try exercise 04 to learn which control changes the sound. With a quiet band, try 10 using labelled archive audio or 16 using a generated IQ file. If the station cuts out, do 15 while the setup is still in the failing state. Use the section menu to go straight to an exercise. For each trial keep the starting settings, the one thing you changed, the observable result and the setting you restored.
+
 ## First evening · make the station repeatable
 
 ### 01. Draw the station from the cables on your desk
@@ -101,7 +103,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 3. Listen across a minute boundary. Record ticks, tone changes and any voice ID separately. Read the UTC clock and retune to **10,000,000 Hz** or your service’s alternative. Keep the loop and gain fixed.
 4. Return to the first frequency. Compare all three intervals. If both channels are empty, retune a known public broadcaster to check the receiver and save the time-service attempt as “not heard”.
 
-**Checkpoint.** Ticks alone cannot distinguish stations sharing a frequency. Record a positive identity only when the announcement or another documented identifying feature supports it.
+**Checkpoint.** WWV in Colorado and WWVH in Hawaii share several frequencies. NIST uses different voices and announcement timing so listeners can distinguish the two when both paths are open. Ticks alone cannot distinguish them. Record a positive identity only when the announcement or another documented identifying feature supports it.
 
 
 
@@ -153,7 +155,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 1. Open Terminal and run `mkdir -p ~/shortwave-lab/recordings`, then `cd ~/shortwave-lab/recordings`, `pwd` and `df -h .`. Copy the absolute folder path. In SDRconnect **Preferences**, select that folder as the recording destination. Start the local RSP1B on a public signal you may record.
 2. Open **Recording** in the lower tool area. In its recording settings choose **IQ**, note the sample rate and encoding if shown, and set pre-roll to zero if enabled. For 16-bit I plus 16-bit Q, multiply pairs/s by 4 and by 30 for the expected bytes. Other encodings require their own byte count.
-3. Click the recorder’s start control, time 30 seconds, then click its stop control. Leave device acquisition running. Choose **Audio** in the recorder, repeat for 30 seconds and stop. In Terminal run `ls -lht` to identify the two new files. For exact bytes type `stat -c '%s %n' -- ` followed by each quoted filename.
+3. Click the recorder’s start control, time 30 seconds, then click its stop control. Leave device acquisition running. Choose **Audio** in the recorder, repeat for 30 seconds and stop. In Terminal run `ls -lht` to identify the two new files. For exact bytes run `stat -c '%s %n' -- "./your-file.wav"`, replacing your-file.wav with the actual name. Repeat with the other file.
 4. Stop live acquisition. Select the IQ file as the playback source using the device/source selector and the file chooser in your build. Start playback; use **IQ Playback** to return to the beginning. Retune slightly within the saved span and change the filter. Restore the original VFO and confirm the same passage returns. Open the audio file with Debian’s audio player and replay it.
 5. Return the source selector to the local RSP1B before the next live exercise. If no file appears, recheck the destination in Preferences and that you stopped **recording**, then try a five-second clip.
 
@@ -211,6 +213,8 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 2. With the VFO on the carrier, use the spectrum’s vertical scale to read its peak and the floor in one nearby clear patch. Use the same patch throughout. Subtract floor from peak, e.g. −65 minus −90 gives 25 dB of displayed separation. Keep both raw readings.
 3. Move the loop in the order **A, B, B, A**, allowing the same settling and observation time at each mark, e.g. ten seconds each. Make the second B a separate observation. Repeat three rounds for twelve rows. Return to the initial position at the end.
 4. Separate the six A values and six B values. Sort each group. In Debian Calculator average its third and fourth values for its median; subtract smallest from largest for its range. Compare the difference between medians with the repeated readings’ spread. Displayed peak-to-floor separation is a relative metric dependent on FFT settings.
+
+**Check your arithmetic.** For illustrative A readings of 18, 19, 19, 20, 21 and 23 dB, the median is 19.5 dB and the range is 5 dB. Keep the time order in the original log and sort a copy for this calculation.
 
 **Keep** all twelve rows. If two visits to A disagree more than the apparent A/B improvement, report that the test did not resolve the difference. [Power and uncertainty](09-lab.md)
 

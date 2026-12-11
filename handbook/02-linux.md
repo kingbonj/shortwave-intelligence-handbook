@@ -30,7 +30,7 @@ cd "$workdir" || exit
 curl --fail --location --show-error --output install.sh https://www.sdrplay.com/software/install.sh
 ```
 
-After a successful download, inspect `install.sh` with a text viewer, then run it interactively. The vendor script inspected for this edition recognises Debian and checks package dependencies in its ordinary path. Try that path first. Read the licence prompt and any package changes. The script requests administrator access for system installation.
+After a successful download, use `less install.sh` to inspect the script (press **q** to leave the viewer), then run it interactively. The vendor script inspected for this edition recognises Debian and checks package dependencies in its ordinary path. Try that path first. Read the licence prompt and any package changes. The script requests administrator access for system installation.
 
 ```sh
 bash install.sh
@@ -64,3 +64,18 @@ After the first successful stream, record the desktop output device, the selecte
 Before changing kernel or receiver software, note the current date and versions in your equipment log. After the change, repeat USB detection, stream start, AM audio and a short authorised recording replay. When testing two USB ports, use the same cable. When testing two cables, use the same port. These small controls often save more time than reinstalling software.
 
 If the computer will later be used without a monitor, first verify the desktop workflow in full. Headless acquisition changes the audio path and can leave another process holding the receiver. Record which process is meant to own the device and how you will confirm a completed file. [Streaming and recording diagnostics](07-troubleshooting.md) · [SDRplay support FAQ](https://sdrplay.com/support/)
+
+## 2.6 Build a baseline you can read after an update
+
+Run these read-only checks in a desktop terminal with the receiver connected. Save the output in your private station notebook. On a systemd installation, the final command shows the local clock, UTC and synchronisation status. If that facility is unavailable, record how you checked the time independently.
+
+```sh
+date -u
+cat /etc/os-release
+dpkg --print-architecture
+uname -r
+lsusb -t
+timedatectl status
+```
+
+Add three observations by hand: the SDRconnect version shown by the installed application, the name of the selected sound output, and whether pressing Play produced new waterfall lines. Run the same checklist after a change. For example, the same kernel, USB tree and moving waterfall with a newly selected HDMI audio sink makes the output route a better first suspect than the antenna. A changed kernel alongside a disappearing USB entry calls for the kernel journal around the disconnect. [Clock status fields](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html) · [Fault diagnosis](07-troubleshooting.md)

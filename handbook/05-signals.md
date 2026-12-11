@@ -110,6 +110,12 @@ These are public programmes with named organisations. Their inclusion helps dist
 
 **Archive listening exercise.** Play the beginning of a published E03 sample, then an E11 sample. Write down the feature that lets you distinguish them before the first full group. Next open a Radio Venceremos collection description. Ask what a programme title, producer and broadcast date tell you that a waterfall cannot. Together these exercises test signal recognition and historical attribution separately.
 
+### What survives when a station goes silent?
+
+Consider three objects on a researcher’s desk: an E03 audio clip, E03’s old timetable and the catalogue entry for a Radio Venceremos programme. The tune in the clip can help identify a second recording. The timetable can place a frequency in a period of activity. The programme catalogue can supply a date and production context that nobody could read off the dial. Each preserves a different part of radio history. [E03 profile and archive](https://priyom.org/number-stations/english/e03) · [Radio Venceremos collection](https://archives.lib.utexas.edu/repositories/5/resources/263)
+
+When documenting a discovery, keep three short lines: **I heard** (audible features and timestamp), **the source reports** (archive label, schedule or catalogue attribution), and **still unknown** (for example the transmitter site). If an upload describes a “new broadcast” but the same clip appears in an older archive, compare the opening, duration and distinctive fades. A matching fade in the same syllable is a reason to investigate reuse of the recording. Leave the transmission date unconfirmed until its provenance is established.
+
 ## 5.8 Reception rules in the United Kingdom
 
 Ofcom distinguishes general reception from obtaining information about messages intended for others. Section 48 of the Wireless Telegraphy Act 2006 addresses unauthorised interception and disclosure. A public schedule or a clear signal does not by itself grant permission to intercept, record or share a message. Use publicly released examples for study and consult the applicable regulator elsewhere. [Ofcom guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) · [Section 48](https://www.legislation.gov.uk/ukpga/2006/36/section/48)

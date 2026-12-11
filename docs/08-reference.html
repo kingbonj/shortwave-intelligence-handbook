@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Official documents and glossary | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/radio-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -11,7 +11,7 @@
 <a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" aria-current="page"><span class="num">08</span><span>Official documents and glossary</span></a>
 <a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
-<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 08</p><h1>Official documents and glossary</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">8.1 GA800 antenna and controller</a></li><li><a href="#section-2">8.2 RSP1B and SDRconnect</a></li><li><a href="#section-3">8.3 Debian Linux</a></li><li><a href="#section-4">8.4 Broadcast schedules and UK references</a></li><li><a href="#section-5">8.5 Glossary</a></li><li><a href="#section-6">8.6 Manuals, repairs and software updates</a></li></ul></details>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 08</p><h1>Official documents and glossary</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">8.1 GA800 antenna and controller</a></li><li><a href="#section-2">8.2 RSP1B and SDRconnect</a></li><li><a href="#section-3">8.3 Debian Linux</a></li><li><a href="#section-4">8.4 Broadcast schedules and UK references</a></li><li><a href="#section-5">8.5 Glossary</a></li><li><a href="#section-6">8.6 Manuals, repairs and software updates</a></li><li><a href="#section-7">8.7 Dial-side conversions</a></li></ul></details>
 <h2 id="section-1">8.1 GA800 antenna and controller</h2>
 <table>
 <thead>
@@ -250,4 +250,52 @@
 </table>
 <p><strong>After an update.</strong> Save the old working settings and version first. Restart the same local receiver, confirm bias-T off, tune a familiar public AM broadcast and check both stream and sound. If recording matters, save and replay a brief authorised clip. Record which test failed before changing another component. <a href="02-linux.html">Debian setup and diagnostics</a> · <a href="00-first.html">First-broadcast test</a></p>
 <p>For dated monitoring reports, archives and current signal schedules, use the <a href="05-signals.html">numbers-station and clandestine-radio directory</a>.</p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="07-troubleshooting.html">← Tracing receiver faults</a><a href="09-lab.html">The receiver measurement bench →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-7">8.7 Dial-side conversions</h2>
+<table>
+<thead>
+<tr>
+  <th>At the desk</th>
+  <th>Calculation</th>
+  <th>Worked result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A broadcaster lists 7375 kHz, but the dial shows Hz</td>
+  <td>Multiply kHz by 1000</td>
+  <td>7,375,000 Hz, or 7.375 MHz</td>
+</tr>
+<tr>
+  <td>A band is named in metres</td>
+  <td>Approximate wavelength in metres = 300 / frequency in MHz</td>
+  <td>6 MHz corresponds to about 50 m</td>
+</tr>
+<tr>
+  <td>A symmetric AM width is marked 6 kHz</td>
+  <td>Place half the total width each side of the carrier</td>
+  <td>At 7375 kHz the nominal edges are 7372 and 7378 kHz</td>
+</tr>
+<tr>
+  <td>The two FFT peaks are several bins apart</td>
+  <td>Bin spacing = effective complex sample rate / FFT length</td>
+  <td>48,000 / 8192 ≈ 5.86 Hz per bin</td>
+</tr>
+<tr>
+  <td>A calibrated 10 MHz reference appears 20 Hz high</td>
+  <td>Apparent ppm = offset in Hz × 1,000,000 / nominal Hz</td>
+  <td>+2 ppm before allowing for uncertainty</td>
+</tr>
+<tr>
+  <td>The recorder reports pairs/s</td>
+  <td>Bytes/s = pairs/s × bytes per I/Q pair</td>
+  <td>2 million pairs/s × 4 bytes = 8 MB/s</td>
+</tr>
+<tr>
+  <td>A listening slot is 01:00 on Saturday in Japan</td>
+  <td>Subtract nine hours and adjust the date</td>
+  <td>16:00 UTC on Friday</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading a level.</strong> dBm expresses power relative to one milliwatt; 0 dBm is 1 mW. dBFS expresses level relative to a digital full-scale reference. A dB value on its own expresses a ratio. Record the unit shown on the actual display. A numerical conversion from dBFS to antenna-input dBm requires the applicable calibration and receiver settings. <a href="https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf">RSP1B datasheet</a> · <a href="09-lab.html">Measurement procedures</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="07-troubleshooting.html">← Tracing receiver faults</a><a href="09-lab.html">The receiver measurement bench →</a></nav><footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
