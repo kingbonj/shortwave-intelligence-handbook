@@ -1,4 +1,6 @@
-# Hardware and assembly
+# How the GA800 and RSP1B work
+
+For a first installation, start with the reference station below. To see what each box does to the signal, [follow one AM broadcast through the hardware](01-hardware.md#section-7).
 
 ## 1.1 Reference station
 
@@ -77,3 +79,74 @@ Suppose a weak voice becomes clear when you reach for the controller. There are 
 For a room survey, record the controller position and coax route alongside loop orientation. Two drawings of the same loop can describe quite different receiving stations if one has the lead draped over a charger.
 
 For a controlled comparison between rooms, follow the [portable station field procedure](11-portable.md).
+
+## 1.6 Follow one station from magnetic field to sound
+
+Imagine a broadcaster on **7375 kHz** transmitting a steady **1 kHz** audio tone in conventional AM. In an ideal spectrum you would see energy at 7374, 7375 and 7376 kHz. Only the transmitter is generating that pattern. At your desk it takes four different operations to recover the tone. This example follows them in order.
+
+**Signal path inside the receiving station.**
+
+![The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio.](../docs/assets/hardware-signal-path.svg)
+
+| Where to follow the signal | What physically or numerically changes | Where the 1 kHz tone is hiding |
+| --- | --- | --- |
+| GA800 ring | A changing magnetic flux through the ring induces a voltage. Every signal the loop picks up contributes to that voltage. | In the variation of the RF amplitude. The ring has yet to separate the broadcaster from its neighbours. |
+| Powered GA800 and coax | The active electronics deliver an RF output to the receiver. The cable carries the sum of the signals and noise within the system response. | In sidebands around the carrier. Plugging this feed into a headphone input would skip tuning and detection. |
+| RSP1B tuner and converter | Front-end filtering limits the range entering the receiver. Frequency translation moves the chosen band to a frequency suitable for conversion. The ADC measures the changing voltage at regular intervals. | The station and its sidebands occupy part of the sampled band. Other stations within that band can still be present. |
+| SDRconnect on Debian | Digital tuning shifts the desired channel to the detector. A channel filter admits the carrier and wanted sidebands. The AM detector follows the envelope, and the audio path removes its steady component. | Now it is a 1 kHz audio waveform. The computer’s audio output drives the headphones. |
+
+This is a **functional diagram**. The published specifications identify filters, IF modes and converter performance. They do not establish a component-by-component schematic of the two boxes. The [RSP1B datasheet, page 2](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2) describes the hardware facilities. The [AM envelope drawing](13-passband.md#am-envelope) shows the same signal against time.
+
+## 1.7 What the GA800 ring and amplifier contribute
+
+At 7375 kHz the free-space wavelength is approximately **40.7 m**. The 26 cm ring listed by K-PO has a circumference of about **0.82 m**, roughly one fiftieth of that wavelength. That makes an electrically small loop a useful first model at this frequency. Its geometric area is about **0.053 m²**. Area matters because the induced voltage depends on how rapidly the magnetic flux through that area changes. The loop samples the component of magnetic field passing through its face. Tilting the loop changes that component even when its centre stays in the same place. [GA800 dimensions and kit details](https://www.k-po.com/product/deshibo-ga-800/) · [Small-loop antenna theory](https://www.antenna-theory.com/antennas/smallLoop.php)
+
+**Which way should the hole face?** For an ideal small loop receiving a distant wave, a wave travelling along the axis through the hole has its magnetic field parallel to the loop face. Very little flux crosses the loop in that orientation. A distant source can therefore fall in a null when you point the hole towards it. The strongest response depends on polarisation. A nearby charger is a more complicated source, and skywave signals can arrive by several paths. To suppress a buzz, turn the actual loop to find its minimum by ear, mark that angle, then listen to what happened to the programme. [Loop response drawing](04-reception.md#field-diagram)
+
+**Why give the antenna its own battery?** A small ring develops little signal voltage. Active circuitry can deliver enough RF to the feeder and receiver for the receiver’s own noise to matter less. The battery supplies energy to that circuitry. It cannot selectively amplify a weak announcer while leaving the electrical noise already entering the ring untouched. Chelegance identifies the GA800 as an active, tune-free receiving antenna. Its published material gives no gain-versus-frequency curve, amplifier compression point or circuit schematic from which to calculate this particular unit’s overload margin. Treat a headline gain figure as a supplier rating. [Chelegance GA800 product and controller details](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/)
+
+**Why can moving the feeder change reception?** The intended coax signal is a voltage between the centre conductor and the inside of the shield. Current can also flow along the outside of the shield, coupling to nearby equipment. Moving a lead may therefore change how much local interference enters the station while leaving the wanted distant field nearly unchanged. The 50 Ω marking describes the RF interface. An ordinary DC resistance reading between the connectors cannot establish that the system presents 50 Ω across the band. For a practical separation of cable movement, body coupling and an intermittent plug, use the [cable test](01-hardware.md#section-6).
+
+## 1.8 Which filter acts before overload?
+
+The RSP1B contains automatically selected front-end filters as well as switchable broadcast-band rejection filters. They act on RF. The AM bandwidth control changes the much narrower channel used for listening. The difference matters when an unwanted signal is strong enough to distort an analogue stage. [SDRplay front-end and notch specifications](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2)
+
+| Filter at the desk | RSP1B example | What that means for a station on 7375 kHz |
+| --- | --- | --- |
+| Automatic RF preselector | The listed HF band-pass ranges are 2–12 MHz and 12–30 MHz. A 2 MHz low-pass covers the low end. | 7.375 MHz uses the lower HF band. Another strong broadcaster on 9 MHz also falls inside it. Preselection alone cannot separate these stations. |
+| Switchable MW rejection | Specified rejection exceeds 30 dB over 660–1550 kHz. | A local 1 MHz broadcaster can be reduced before it drives later receiver stages. The same switch also suppresses wanted signals in its rejection range. |
+| Switchable VHF rejection | FM exceeds 50 dB over 85–100 MHz. DAB exceeds 30 dB over 165–230 MHz. | Useful when a powerful broadcast-band signal is implicated. Use the quoted ranges when estimating rejection at a particular frequency. |
+| IF filter | The listed 3 dB bandwidths span 200 kHz to 8 MHz, with discrete settings. | Even the 200 kHz setting can pass many shortwave channels. The 3 dB points describe a response curve with sloping edges. |
+| Software channel filter | A **6 kHz total** AM filter is a listening example. | The nominal edges are 7372 and 7378 kHz. Narrowing the channel can reject a nearby whistle. Distortion already present inside those edges stays audible. |
+
+**Recognise a phantom station.** A nonlinear stage receiving two strong carriers can produce energy at combinations of their frequencies. With hypothetical inputs at 7000 and 7100 kHz, one third-order product falls at twice 7100 minus 7000, or **7200 kHz**. That line can survive a perfectly good software filter centred on 7200 kHz because the unwanted product now occupies the listening channel. Reduce receiver RF gain one step while keeping mode, filter and display settings fixed. A disproportionate fall in the suspect line is evidence worth repeating. If distortion arose in the GA800 before the receiver, lowering RSP1B gain cannot reconstruct the original signal. Try rotating the loop to reduce the strong incoming source and compare again. [Fault-isolation cases](18-cases.md)
+
+## 1.9 What the ADC, IF and USB stream are doing
+
+A tuner lets a converter sample a translated band. This is how a receiver with a maximum ADC sample rate near 10.66 million samples/s can tune a station hundreds of megahertz higher. In **zero IF**, the tuned centre is translated to zero frequency. In **low IF**, the intended signal is offset from zero during conversion. SDRplay lists zero IF for all its IF bandwidths and low IF with the 1.536 MHz IF bandwidth. A line exactly at display centre is one reason to repeat a measurement at a second tuning centre. [RSP1B IF modes](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2) · [Centre-spur comparison](18-cases.md#field-diagram)
+
+The ADC assigns each sample an amplitude code. Faster sampling on this model trades native converter bits for speed. The examples below sit **inside** the manufacturer’s rate ranges, avoiding ambiguity about the transition settings. Rates refer to the ADC. An application can deliver a lower output rate by filtering and decimating the data afterwards. [SDRplay ADC characteristics](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2)
+
+| Example ADC rate | Native resolution | Possible codes per conversion |
+| ---: | ---: | ---: |
+| 4 million samples/s | 14 bits | 16,384 |
+| 7 million samples/s | 12 bits | 4,096 |
+| 9 million samples/s | 10 bits | 1,024 |
+| 10 million samples/s | 8 bits | 256 |
+
+Counting codes tells you how finely a full-scale range is divided. Analogue noise, unwanted signals and available headroom also determine whether weak speech is recoverable. A 16-bit recording can store data from an 8-bit conversion, just as a wide spreadsheet column can hold a short number. The file header cannot tell you how many useful converter bits were available. Record the receiver setup as well as the file format. [IQ storage and replay](14-recordings.md)
+
+**What reaches Debian?** Think of each delivered IQ pair as the coordinates of one rotating point. With the receiver centred on 7400 kHz, the 7375 kHz station is **25 kHz below centre**. Its two tone sidebands are at offsets of −26 and −24 kHz under the convention that increasing RF means increasing offset. The application can select that group and shift it to zero without retuning the hardware, provided all three components lie inside the usable capture. A second virtual receiver can select another station from that same capture. Retuning the physical tuner moves the common window for both. [I/Q plane](09-lab.md#iq-plane) · [SDRplay receiver overview](https://sdrplay.com/product/rsp1b/)
+
+## 1.10 Read specifications as operating limits
+
+| Quantity | How to interpret it at the desk |
+| --- | --- |
+| 0.5 ppm temperature stability of the reference oscillator | A fractional change of 0.5 parts per million corresponds to **5 Hz at 10 MHz**. Stability describes one contribution to uncertainty. Initial offset, warm-up, transmitter error and your method of reading the peak also matter. |
+| Typical receiver noise figure | SDRplay lists 18 dB at 4 MHz and 15 dB at 12 MHz. Noise figure describes degradation of signal-to-noise ratio under reference conditions. It is neither the waterfall floor in dBFS nor a prediction of the noise in your room. |
+| 4.7 V, 100 mA bias-T specification | The RSP1B can place DC onto the RF feed for compatible external equipment. The GA800 has its own power arrangement. Keep bias-T off in this station. |
+| 0 dBm maximum recommended continuous input | This is **1 mW at the receiver input**. Strong-signal distortion can occur well below this limit. It is an input limit, not a target level for testing. |
+
+These values come from the [manufacturer’s RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2). To practise estimating frequency error, use the [receiver measurement bench](09-lab.md#section-10).
+
+**Three controls, one listening test.** Tune a scheduled analogue broadcast and log its UTC, frequency, mode and bandwidth. First rotate the loop, listen to a complete phrase, and return to the mark. Next change RF gain by one step and restore it. Finally narrow only the AM channel filter and restore it. Record a separate observation for each step: change in local buzz, change in unwanted spectral lines, and change in speech brightness. Each adjustment acts at a different point in the drawing. That record gives you a much better starting point for tomorrow’s reception than a single “best gain” setting. [Open the operator log](operator-log.html)

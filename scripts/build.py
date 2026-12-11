@@ -15,7 +15,7 @@ TITLE = 'The Shortwave Intelligence Monitoring Handbook'
 SUBTITLE = "An operator's guide to the SDRplay RSP1B, GA800 and Debian Linux"
 CHAPTERS = [
     ('00-first', 'Hear your first broadcast', 'Connect the loop, start SDRconnect and tune an analogue broadcast'),
-    ('01-hardware', 'Hardware and assembly', 'Connect the reference station'),
+    ('01-hardware', 'How the GA800 and RSP1B work', 'Trace the loop, RF filters, tuner and converter'),
     ('02-linux', 'Debian Linux setup', 'Install software and verify USB detection'),
     ('03-operation', 'First reception and receiver controls', 'Read the spectrum and tune a reference broadcast'),
     ('04-reception', 'Antennas, interference and propagation', 'Improve signal-to-noise ratio'),

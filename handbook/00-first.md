@@ -9,7 +9,7 @@ Start with a charged GA800, the RSP1B, a Debian desktop with working sound and a
 3. Follow the signal from the controller’s receiver output along the BNC-to-BNC lead. For a lead ending in a male BNC plug, fit a BNC-female to standard SMA-male adaptor. Align the BNC lugs and turn the collar to lock. The SMA end mates with the RSP1B antenna input. Support the cable so its weight does not hang from the SMA socket. The 3.5 mm lead supplied with some kits is for a different receiver input.
 4. Leave the SMA end disconnected until you have confirmed the bias-T setting in section 3. The GA800 uses its own battery. The RSP1B receives power and sends samples through its square USB Type-B socket.
 
-**Bench check.** You should be able to trace one RF path from loop to receiver, and a separate USB data path from receiver to computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md)
+**Bench check.** You should be able to trace one RF path from loop to receiver, and a separate USB data path from receiver to computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md) · [What happens to the signal inside each box](01-hardware.md#section-7)
 
 ### From loop to loudspeaker
 

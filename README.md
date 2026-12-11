@@ -13,7 +13,7 @@ The reference station consists of an SDRplay RSP1B, a GA800 active receiving loo
 Start with [the mobile and desktop web edition](https://kingbonj.github.io/shortwave-intelligence-handbook/), or browse the Markdown chapters:
 
 - [00 — Hear your first broadcast](handbook/00-first.md)
-- [01 — Hardware and assembly](handbook/01-hardware.md)
+- [01 — How the GA800 and RSP1B work](handbook/01-hardware.md)
 - [02 — Debian Linux setup](handbook/02-linux.md)
 - [03 — First reception and receiver controls](handbook/03-operation.md)
 - [04 — Antennas, interference and propagation](handbook/04-reception.md)

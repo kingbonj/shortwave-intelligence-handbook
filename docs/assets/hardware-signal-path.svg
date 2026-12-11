@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="494" viewBox="0 0 460 494" role="img" aria-labelledby="title desc">
+<title id="title">From a 7375 kHz carrier to a 1 kHz audio tone</title>
+<desc id="desc">The active loop delivers radio frequency signals to the filtered tuner. The receiver digitises a band. SDRconnect selects and demodulates one channel.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e}.stage{font-size:14px;font-weight:700;letter-spacing:1px}.title{font-size:20px;font-weight:700}.body{font-size:16px}.flow{font-size:15px}</style>
+<rect width="460" height="494" rx="8" fill="#f6f7ef"/>
+<g transform="translate(16 14)">
+<rect width="428" height="87" rx="7" fill="#e0ece1"/>
+<text x="14" y="23" class="stage">GA800 · ANTENNA</text>
+<text x="14" y="50" class="title">Magnetic pickup and RF gain</text>
+<text x="14" y="74" class="body">The ring and amplifier feed the coax.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="#23684f" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">Coax carries wanted and unwanted RF</text>
+</g>
+<g transform="translate(16 140)">
+<rect width="428" height="87" rx="7" fill="#dbe9e4"/>
+<text x="14" y="23" class="stage">RSP1B · ANALOGUE</text>
+<text x="14" y="50" class="title">Select and translate a band</text>
+<text x="14" y="74" class="body">Preselection, gain, tuning and IF filtering.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="#23684f" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">Translated band can contain many stations</text>
+</g>
+<g transform="translate(16 266)">
+<rect width="428" height="87" rx="7" fill="#dbe9e4"/>
+<text x="14" y="23" class="stage">RSP1B · CONVERSION</text>
+<text x="14" y="50" class="title">Digitise the changing voltage</text>
+<text x="14" y="74" class="body">ADC sample rate sets native bit depth.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="#23684f" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">USB samples reach the host processing chain</text>
+</g>
+<g transform="translate(16 392)">
+<rect width="428" height="87" rx="7" fill="#efe5d3"/>
+<text x="14" y="23" class="stage">DEBIAN · SDRCONNECT</text>
+<text x="14" y="50" class="title">Select a channel and recover audio</text>
+<text x="14" y="74" class="body">AM detection reveals the 1 kHz tone.</text>
+
+</g>
+</svg>
