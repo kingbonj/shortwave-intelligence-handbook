@@ -64,3 +64,18 @@ For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.
 | Waterfall | Successive spectra arranged in time. Each new line shows that another display interval has elapsed. |
 
 Sources reviewed 11 December 2026. Hardware specifications and package lists describe the linked versions. The worked exercises are operating procedures awaiting a local station log.
+
+## 8.6 Manuals, repairs and software updates
+
+| Component | Official maintainer material | How to use it |
+| --- | --- | --- |
+| DESHIBO GA800 controller and loop | [Chelegance GA800 resources](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) · [support](https://chelegance.com/support/) · [contact](https://chelegance.com/contact/) | Chelegance’s resources listing describes the user manual as under development. For a revision-specific leaflet or service query, supply the model, seller and controller markings to Chelegance. The manufacturer’s product photographs above help identify the leads. |
+| RSP1B hardware | [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [manufacturer FAQ](https://sdrplay.com/support/) · [repair centres](https://sdrplay.com/device-repairs/) | Use the datasheet for electrical limits and the FAQ for device detection. For suspected hardware damage follow the manufacturer’s repair route. A component-level service manual could not be verified. |
+| SDRconnect desktop | [Current Linux release and installer](https://sdrplay.com/sdrconnect/) · [release notes](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf) | Compare your installed build with the release page and search the notes for the symptom. Record both the version and the build where supplied. Use the release page to find newer notes if the PDF moves. |
+| Third-party applications using the hardware API | [Current hardware API downloads](https://sdrplay.com/hardware-api/) · [API specification v3.15, PDF](https://sdrplay.com/wp-content/uploads/2026/04/SDRplay_API_Specification_v3.15.pdf) | Match the application’s required API version and processor architecture. The specification is versioned, while the downloads page tracks later releases. |
+| Debian system packages | [Security advisories](https://www.debian.org/security/) · [stable errata and point releases](https://www.debian.org/releases/stable/errata) · [package tracker](https://tracker.debian.org/) | Match the advisory to the installed Debian release and package version. Follow a package’s changelog to see which fix entered which release. |
+| Warranty or repeatable receiver fault | [SDRplay support](https://sdrplay.com/support/) · [ticket portal](https://sdrplay.com/tickets) | Include model, OS, architecture, software build, exact symptom and results of a USB cable/port comparison. Keep serial numbers out of public logs. |
+
+**After an update.** Save the old working settings and version first. Restart the same local receiver, confirm bias-T off, tune a familiar public AM broadcast and check both stream and sound. If recording matters, save and replay a brief authorised clip. Record which test failed before changing another component. [Debian setup and diagnostics](02-linux.md) · [First-broadcast test](00-first.md)
+
+For dated monitoring reports, archives and current signal schedules, use the [numbers-station and clandestine-radio directory](05-signals.md).

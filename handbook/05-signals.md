@@ -1,33 +1,115 @@
-# Numbers stations and signal identification
+# Numbers stations and clandestine radio
 
-## 5.1 Historical and technical context
+A voice reading groups, a political programme broadcast from exile, and a transmitter sending a repeating tone raise three different identification questions. For a numbers station, compare the transmission format with a documented recording. For a public programme, look for an announcement and a broadcaster’s schedule. For a repeating tone, begin with its bandwidth and timing and leave its purpose open.
 
-Numbers stations are known for structured transmissions of spoken groups, Morse characters or digital data. Researchers have documented their association with clandestine communications. Other unusual transmissions, including channel markers, are not necessarily numbers stations; a repetitive sound alone is not enough to establish the purpose or identity of a transmission.
+## 5.1 Where to look, and what each source can tell you
 
-The handbook treats this subject as radio history, technical signal recognition and lawful research. Publicly released recordings and published station profiles are useful study material. The legal ability to own a receiver does not automatically authorise interception of all messages that it can receive.
+| Question | Source to open | What to do there |
+| --- | --- | --- |
+| What numbers stations are predicted this week? | [Priyom station calendar](https://priyom.org/number-stations/station-schedule/) | Check the displayed time zone, then follow the station identifier to its profile. Record the applicable day and month. |
+| Has anyone actually reported that signal? | [Numbers & Oddities log databases](https://www.numbersoddities.nl/files.html) | Open the annual CSV, select the station code and compare several dates. The columns distinguish frequency, UTC, mode and contributor. |
+| What changed recently? | [Numbers & Oddities update index](https://www.numbersoddities.nl/whatsnew.html) | Look for a dated log release, newsletter or new recording. On 5 December 2026 the editor listed issue 350, refreshed the 2026 log and added November F06a material. |
+| Where are longer monitoring accounts? | [ENIGMA 2000 newsletter archive](https://numbersoddities.nl/enigma-newsletters.html) | Choose an issue covering the month in question. Look for the individual report and its qualifications. |
+| What does a digital or Morse example sound like? | [Priyom digital index](https://priyom.org/number-stations/digital) · [Morse index](https://priyom.org/number-stations/morse) | Compare a published sample with a second sample in the same family. Use the active and inactive sections separately. |
+| Which public broadcast could share this frequency? | [Shortwave DB](https://shortwavedb.org/) | Compare EiBi, Aoki and HFCC entries against the broadcaster’s own seasonal schedule. Note if two websites reproduce the same underlying list. |
+| Was this station genuinely clandestine? | [University of Texas Radio Venceremos collection](https://archives.lib.utexas.edu/repositories/5/resources/263) · [Hoover broadcast archives](https://www.hoover.org/library-archives/collections/radio-free-europeradio-liberty-records) | Look for production records, institutional provenance and surviving programmes. An unfamiliar language or a foreign transmitter site establishes little by itself. |
 
-## 5.2 Recognise broad signal families
+## 5.2 Follow one entry from calendar to evidence
 
-| Visible or audible characteristic | Possible signal type |
-| --- | --- |
-| Central carrier with symmetric sidebands | Conventional AM |
-| Energy predominantly on one side of a reference frequency | Single sideband |
-| Intermittent narrow carrier | Keyed carrier, possibly Morse |
-| Two or more alternating tones | Possible frequency-shift keying |
-| Broad structured digital pattern | Possible digital multicarrier or other data transmission |
+1. Open the Priyom calendar and note the time zone it displays. Use UTC in your notebook. On Debian, `date -u` gives the current UTC date as well as the hour. Around midnight the weekday can differ from the one on your wall calendar.
+2. Open the station profile and its full schedule. Check the **month column**, weekday, frequency unit and the page’s legend. On the E11 schedule, italic entries are old slots awaiting an update. Convert kHz to MHz by dividing by 1000. [E11 schedule and legend](https://priyom.org/number-stations/english/e11/schedule)
+3. Check the profile’s emission mode. For example, USB means upper sideband here. Use a published recording to learn the cadence of the opening, pauses between groups and closing pattern. Silence between groups should remain audible when comparing examples. [E11 profile and audio](https://priyom.org/number-stations/english/e11)
+4. Open the annual log as a semicolon-delimited table. Search the exact code and compare dates, UTC and frequency. Check whether several websites cite the same contributor. An entry in two databases may represent one observation.
+5. Save your conclusion with its evidence. “Listed for this month”, “reported on this date” and “recognisable in this archive recording” answer different questions. For live reception, check the rules in your jurisdiction first. Published recordings provide a way to do the whole identification exercise offline.
 
-These are recognition clues rather than conclusive identifications. Compare authorised reference signals and published sample recordings, and note alternative explanations. Do not assume a language, operator, agency or cryptographic system based on an ambiguous spectral trace.
+**Worked cross-check.** Priyom’s November/December E11 table lists Monday at 07:45 UTC on 10213 kHz. The Numbers & Oddities log contains an E11 entry at 07:45 UTC on Monday 30 November 2026 on that same frequency in USB. This establishes agreement for one historical slot. To look up next month, return to the relevant month column. [Schedule](https://priyom.org/number-stations/english/e11/schedule) · [Annual observation data](https://www.numbersoddities.nl/Numbers-database-2026.csv)
 
-## 5.3 Public reference material
+### Practice reading a seasonal schedule
 
-Priyom publishes station histories, classifications, recordings and schedules. Its UTC schedule is dynamic and includes region-specific entries that may not be audible in western Europe. Treat scheduled frequencies as dated research metadata, not fixed facts or permission to intercept messages. For learning, begin with publicly released examples and compare them with ordinary public broadcasts and permitted hobby transmissions.
+These examples are taken from non-italic rows in Priyom’s E11 timetable, edited 14 November 2026. All times are UTC. Read across the row again when the month changes. [Full schedule and update date](https://priyom.org/number-stations/english/e11/schedule)
 
-## 5.4 Legal context: United Kingdom
+| Days | UTC | November–December example | March–April comparison |
+| --- | --- | ---: | ---: |
+| Saturday and Sunday | 07:00 | 5371 kHz | 9079 kHz |
+| Monday and Thursday | 13:00 | 4909 kHz | 5371 kHz |
 
-Ofcom distinguishes licence-exempt receiver ownership and general reception from unauthorised interception or disclosure. Section 48 of the Wireless Telegraphy Act 2006 restricts obtaining information about messages not intended for the receiver without lawful authority and certain disclosures of that information. Rules differ internationally. Do not assume that an unencrypted signal or a publicly listed frequency is lawful to intercept, record or share. Refer to the regulator and applicable legislation for the relevant jurisdiction.
+Notice how 5371 kHz appears in both examples but belongs to different time slots in different months. Keeping season, UTC and weekday together prevents a plausible but mistaken match.
 
-## Sources
+## 5.3 Active voice families
 
-- [Priyom: numbers station schedule and station profiles](https://priyom.org/number-stations/station-schedule)
-- [Ofcom: rules on using radio equipment](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law)
-- [Wireless Telegraphy Act 2006, section 48](https://www.legislation.gov.uk/ukpga/2006/36/section/48)
+The following profiles carried active status when checked on **11 December 2026**. Identifiers are monitoring-community labels. Operator groupings below follow Priyom’s catalogue. A code can designate a mode within a family, so counting codes will overstate the number of independent operators.
+
+| Code | Recognition clue | Published reference |
+| --- | --- | --- |
+| E11 | English voice. The spoken separator gave rise to the nickname *Oblique*. Compare the opening with S11a. | [E11 profile, samples and schedule](https://priyom.org/number-stations/english/e11) |
+| S11a | Russian-language voice in the same Polish 11 family. The language of a voice alone cannot establish the transmitter country. | [S11a profile and audio](https://priyom.org/number-stations/slavic/s11a) |
+| E06 | English voice in Priyom’s Russian 6 family. Its catalogue nickname overlaps with E07, so preserve the code when searching logs. | [E06 profile](https://priyom.org/number-stations/english/e06) |
+| E07 | A different English voice format. The profile describes repeated transmissions spaced 20 minutes apart and documents an unusual 2021 voice test. | [E07 profile and recordings](https://priyom.org/number-stations/english/e07) |
+
+## 5.4 Morse and digital families
+
+| Code | Form to compare | What the reference contributes |
+| --- | --- | --- |
+| M01 | Keyed Morse | A narrow keyed carrier can be rendered as a tone in CW mode. Compare the opening rhythm with the [M01 profile](https://priyom.org/number-stations/morse/m01). |
+| M14 | Keyed Morse | Compare a second Morse family and its relationship to voice and digital formats. [M14 profile](https://priyom.org/number-stations/morse/m14) |
+| F01 | Frequency-shift keying (FSK) | Energy moves between tone positions. Use the profile to distinguish a named format from the broad modulation class. [F01 profile](https://priyom.org/number-stations/digital/f01) |
+| F03 | Two-tone and multitone frequency-shift variants | Several recordings are available with their symbol rates and tone spacing. Compare two variants at the same playback speed. [Polish 11 digital reference](https://priyom.org/number-stations/operators/polish-11/digital-modes) |
+| P03 | Phase-shift keying (PSK) | The reference includes both binary and quadrature variants. Their information is carried in phase changes, so counting visible tones is a poor identifier. [P03 reference recordings](https://priyom.org/number-stations/operators/polish-11/digital-modes) |
+| F06a | Digital format appearing in monthly collections | The November 2026 collection provides a dated comparison set. [Monthly files](https://www.numbersoddities.nl/files.html) |
+
+### Quick signal-identification table
+
+| Visible or audible clue | Candidate | What to compare next |
+| --- | --- | --- |
+| Central line with varying energy on both sides | Conventional AM broadcast | Centre an AM passband and listen for intelligible programme audio and an announcement. |
+| Speech energy concentrated on one side | Single-sideband voice | Compare the listed USB or LSB mode and dial frequency. An incorrect sideband makes speech hard to recognise. |
+| A single narrow carrier keyed on and off | Morse or another keyed signal | Compare the rhythm and pauses with a labelled public recording. A steady repeating pulse alone gives little identification evidence. |
+| Two or more alternating narrow tones | Frequency-shift keying | Compare tone spacing and timing with a known sample at the same waterfall scale. |
+| Noise-like occupied channel | Digital broadcast, other data or interference | Check the broadcast schedule for DRM and compare bandwidth and duration before assigning a station name. |
+
+## 5.5 Reported activity with date, frequency and mode
+
+These are selected **contributor reports** from the 2026 Numbers & Oddities CSV, reviewed 11 December. Use them to practise looking up a record or comparing modes. For a future listening window, use the current calendar. [Annual CSV](https://www.numbersoddities.nl/Numbers-database-2026.csv) · [Database index for later years](https://www.numbersoddities.nl/files.html)
+
+| UTC date (2026) | UTC | kHz | Code | Reported mode |
+| --- | --- | ---: | --- | --- |
+| 27 October | 10:48 | 10755 | E06 | USB |
+| 28 November | 10:20 | 16132 | E07 | USB |
+| 29 November | 06:59 | 5465 | M01 | CW |
+| 30 November | 05:10 | 21906 | S11a | USB |
+| 30 November | 05:20 | 10243 | M14 | CW |
+| 30 November | 07:00 | 12177 | F06a | FSK |
+| 30 November | 07:45 | 10213 | E11 | USB |
+| 30 November | 10:15 | 12177 | F01 | FSK |
+| 30 November | 12:25 | 21906 | P03 | PSK |
+
+Two pairs are worth comparing. On 30 November the same 12177 kHz channel carried reports of two different FSK codes three hours and fifteen minutes apart. On 21906 kHz the reports describe voice early in the day and phase-shift keying later. Saving just the frequency in a bookmark would lose the evidence that distinguishes both pairs.
+
+## 5.6 Finding political, exile and cross-border broadcasts
+
+A clandestine broadcaster can conceal its location or sponsor while speaking openly to a large audience. An exile news service can openly identify its editors and lease transmitter time in a third country. Record the programme name, claimed origin, documented producer, relay site and target audience as separate fields. An empty field is preferable to guessing a location from the language.
+
+| Public service to look up | Dated lead | Where to verify or update it |
+| --- | --- | --- |
+| Shiokaze (Sea Breeze) | The December 2026 EiBi-derived B26 listing includes a Wednesday English programme at 13:00 UTC on 6145 kHz aimed at North Korea. Regional lists can differ after a frequency change. | [Seasonal schedule](https://skywavedx.com/shortwave/shiokaze) · [Nagoya DXers Circle, Japanese schedules](https://ndxc.info/japanese/) |
+| Furusato no Kaze | The Nagoya list dated 1 December 2026 includes a daily 01:00–01:30 **JST** slot on 6045 kHz. Subtract nine hours for 16:00–16:30 UTC on the previous UTC date. | [Japanese government programme information](https://www.rachi.go.jp/jp/shisei/radio/index.html) · [Nagoya timetable](https://ndxc.info/japanese/) |
+| Radio Dabanga | The Sudan service publishes an Arabic-language timetable with separate UTC and local-time columns. Check the effective date of the particular table and any later announcement before using a frequency. | [Dabanga’s own broadcast timetable](https://www.dabangasudan.org/ar/broadcasts-ar) |
+
+These are public programmes with named organisations. Their inclusion helps distinguish cross-border broadcasting from historic covert sponsorship. A scheduled listing describes the target audience; reception in Britain may be quite different. For an ambiguous signal, first look up other programmes on the same frequency at the same UTC time. A local buzzing sound or a second voice can also spoil reception. Classify the interference as unexplained until evidence supports a more specific cause.
+
+## 5.7 An archive tour through shortwave history
+
+| Period | Case and why it matters | Evidence to explore |
+| --- | --- | --- |
+| Second World War | British black-propaganda broadcasters such as *Soldatensender Calais* mixed music and familiar service news with material intended to influence German listeners. Entertainment and a convincing station identity were part of the broadcast design. | [University of Cambridge repository, historical study](https://api.repository.cam.ac.uk/server/api/core/bitstreams/6ff3a907-63cd-4677-aea5-40918477dc17/content) |
+| From the 1950s | Radio Free Europe and Radio Liberty produced news and cultural programming for audiences across the Soviet bloc. Hoover describes roughly 10.5 million pages and more than 100,000 sound recordings in its collections. Production papers let a researcher compare what editors intended with what actually aired. | [Hoover Institution collection guide and audio](https://www.hoover.org/library-archives/collections/radio-free-europeradio-liberty-records) |
+| 1981–1992 | During El Salvador’s civil war, Radio Venceremos broadcast news, interviews and analysis twice daily. A digitisation partnership begun in 2010 made surviving material available to later listeners. This is a documented example of a clandestine station addressing a public audience. | [Museo de la Palabra y la Imagen / University of Texas finding aid](https://archives.lib.utexas.edu/repositories/5/resources/263) |
+| 2001–2002 | The FBI account of Ana Montes describes coded instructions received by shortwave. Her arrest in 2001 and guilty plea in 2002 provide evidence for one specific intelligence case. They do not identify the sender of a different recording. | [FBI case history](https://www.fbi.gov/history/cases-and-criminals/ana-montes) |
+| July 2008 | E03, nicknamed *Lincolnshire Poacher* after its musical opening, was last reported that month according to Priyom. Its preserved schedule is a good example of how a detailed, authentic timetable can survive long after a station closes. | [E03 historical profile](https://priyom.org/number-stations/english/e03) · [Former schedule](https://priyom.org/number-stations/english/e03/schedule) |
+| March 2011 | Priyom dates the last E10 reports to this month. Its account traces individual callsigns disappearing over several years. A network can contract gradually, so the date of the last report for one callsign may differ from the date for the family. | [E10 chronology and audio](https://priyom.org/number-stations/english/e10) |
+
+**Archive listening exercise.** Play the beginning of a published E03 sample, then an E11 sample. Write down the feature that lets you distinguish them before the first full group. Next open a Radio Venceremos collection description. Ask what a programme title, producer and broadcast date tell you that a waterfall cannot. Together these exercises test signal recognition and historical attribution separately.
+
+## 5.8 Reception rules in the United Kingdom
+
+Ofcom distinguishes general reception from obtaining information about messages intended for others. Section 48 of the Wireless Telegraphy Act 2006 addresses unauthorised interception and disclosure. A public schedule or a clear signal does not by itself grant permission to intercept, record or share a message. Use publicly released examples for study and consult the applicable regulator elsewhere. [Ofcom guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) · [Section 48](https://www.legislation.gov.uk/ukpga/2006/36/section/48)
