@@ -85,3 +85,5 @@ If the antenna and software were both changed, return one to the known baseline 
 | Opening the computer at a new location produces hiss on every bookmark. | Select a currently scheduled public channel on another band, trace the controller output and test hands-off with the loop on battery. | If a different band yields an identifiable programme, the station can receive. Recheck the original path and schedule before replacing the adaptor. |
 
 A useful repair report ends with the test that would expose the fault again. For the headphones case, disconnect and reconnect them once, restore the intended output and confirm the programme returns. For intermittent IQ loss, repeat the original duration and sample rate. A five-second success cannot close a fault first observed after twenty minutes.
+
+Practise choosing a discriminating test in [six worked fault cases](18-cases.md).

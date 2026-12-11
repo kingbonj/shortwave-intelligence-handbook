@@ -69,3 +69,5 @@ Suppose a weak voice becomes clear when you reach for the controller. There are 
 3. If ordinary cable movement causes abrupt loss of the whole band, stop acquisition and remove USB power. Inspect the BNC lock and SMA mating surfaces. Substitute one known-good lead or adaptor at a time. A changed noise floor after touching a connector is insufficient evidence of an internal receiver fault.
 
 For a room survey, record the controller position and coax route alongside loop orientation. Two drawings of the same loop can describe quite different receiving stations if one has the lead draped over a charger.
+
+For a controlled comparison between rooms, follow the [portable station field procedure](11-portable.md).

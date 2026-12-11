@@ -1,0 +1,55 @@
+# Plan a path across the ionosphere
+
+Start with a city and a time, then find a frequency. Starting with a dial full of carriers and trying to infer where each one came from reverses the easy and difficult parts of the problem. A broadcaster can tell you what it planned; a receiver can tell you what arrived at one place. A good path log brings those two records together.
+
+## 12.1 Read past the frequency column
+
+A shortwave programme may originate in one country, travel over a contribution link and be transmitted from another. The receiving path starts at the **transmitter site**. The station name describes the programme service. The target describes the intended audience. These three places can be thousands of kilometres apart.
+
+| Schedule field | What to copy | Common trap |
+| --- | --- | --- |
+| Season and effective dates | First and last date or season identifier | An archived page can rank highly in a web search. |
+| Days and UTC interval | Both weekday and interval, including midnight crossings | A local Saturday can still be Friday UTC. |
+| Frequency and emission | kHz plus analogue AM or DRM where specified | A digital multiplex sounds noise-like in AM. |
+| Transmitter and target | Site if documented, target region separately | A programme language gives little evidence about transmitter location. |
+| Parallel frequency or reserve | Mark whether simultaneous or used only after a fault | A backup listed beside the main frequency need not carry a regular signal. |
+
+Use the broadcaster’s own current timetable and cross-check coordination data where available. HFCC’s published schedules describe planned frequency use. Their absence or presence alone does not establish what went on air. Record the date you consulted the source. [HFCC public schedule data](https://new.hfcc.org/data/guidepost.phtml)
+
+## 12.2 Predict two plausible bands
+
+At HF, ionospheric electron density, path angle and frequency all matter. A wave travelling obliquely can return to Earth on a path that a vertically travelling wave at the same frequency would penetrate. This is why a local vertical sounding and a long-distance path forecast answer different questions. The maximum usable frequency refers to a particular path and conditions. There is no single MUF for the whole planet.
+
+At the lower end, absorption and the noise at the receiving site can make a returned signal useless for speech. At the upper end, the ionosphere may no longer return sufficient energy along the path. Between these limits lies a range that varies over the day. Broadcasters often choose different frequencies for different UTC windows to follow that range. A high band remaining open after your sunset is quite plausible when much of the path is still sunlit. [Introduction to HF radio propagation, Australian Space Weather Services](https://www.sws.bom.gov.au/Category/Educational/Other%20Topics/Radio%20Communication/Intro%20to%20HF%20Radio.pdf)
+
+Take a sheet of paper and sketch transmitter, receiver and a rough midpoint. Note whether it is daylight, twilight or dark at each during the proposed slot. Choose a lower and higher **scheduled** channel if offered. Write down which you expect to be clearer and why. Keep the prediction even if the opposite happens.
+
+## 12.3 A path diary that can disprove a prediction
+
+Suppose a service lists two simultaneous analogue channels to your region. Check whether the sites, times and languages match. Fix gain and AM bandwidth and listen A–B–A for 30 seconds per interval. Record both the carrier and whether you could follow a sentence. A strong carrier with a competing co-channel voice may be the worse channel.
+
+| Illustrative sequence | Lower channel | Higher channel | What you can infer |
+| --- | --- | --- | --- |
+| Early in the slot | Carrier, speech frequently masked | Clear speech | Higher channel works better **here and now**. |
+| Mid-slot | Stronger wanted speech, some buzz | Deep periodic fades | The preferred channel can change within a programme. |
+| After switching a local lamp off | Buzz vanishes, wanted carrier similar | No obvious change | At least part of the lower-channel disadvantage was local. |
+
+Repeat at the same UTC on another day. Consider programme power, antenna beam, local noise and interference before attributing the entire difference to propagation. If one frequency was transmitted from a different site, you have compared two complete services. You can still select the better programme channel, but cannot isolate a frequency effect.
+
+## 12.4 Read a disturbance report without losing the local evidence
+
+NOAA’s D-RAP product gives modelled HF absorption associated with enhanced solar X-rays and energetic protons. Start with the map timestamp and legend. Compare the affected region with your proposed path; a coloured region on the other side of Earth may have little bearing on your listening session. A path crossing the polar regions deserves a different interpretation from a short mid-latitude path. [NOAA D-region absorption predictions](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)
+
+If several normally readable public signals fade together, try a broadcast on a different path and check whether the local floor changed. Open the desktop clock and verify UTC. Save a reference to the map valid at the time of the observation. A map viewed two hours later might depict a different event. Write “consistent with absorption along the path” until other explanations have been examined.
+
+## 12.5 Disentangle a delayed second voice
+
+A second copy of the same words can come from a relay, a second receiver running through the speakers, a browser stream or propagation over different paths. First close the browser player and mute other desktop sources. Stop acquisition briefly: if the voice continues, the sound has another route. Restart the RSP1B and check the programme returns.
+
+If two voices persist only on-air, note whether they speak identical words at a consistent delay. Inspect whether two carriers are resolvable. Narrow a filter edge and observe which voice changes. A shared channel can carry unrelated programmes; matching language alone is weak evidence. Slow fading or a changing tonal quality may reflect multipath without an audibly distinct second programme.
+
+## 12.6 Turn a missed slot into tomorrow’s plan
+
+A blank band can still narrow the possibilities. If the receiver opens, the floor responds to loop rotation, and a regional public service is readable, a distant target’s absence is a path or scheduling question worth revisiting. If the whole span changes when the controller’s output cable moves, fix the hardware first. If all activity is concentrated on the wrong side of the dial by a factor of 1000, check the frequency units before looking up solar conditions.
+
+Close the log with the next discriminating observation: another UTC slot on the same band, a parallel frequency at the same UTC, or a known reference signal on a different path. Each changes one major variable. Three intentional comparisons tell you more than an hour spent spinning the dial at random.

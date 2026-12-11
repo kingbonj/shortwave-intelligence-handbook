@@ -1,0 +1,53 @@
+# Take the station to a quieter room
+
+A loop by the kitchen window can hear a different shortwave band from the same loop beside a desktop monitor. The receiver has travelled only a few metres. The transmitters have barely changed direction. What changed most was the collection of electric fields, cables and conductors close to the antenna. A useful portable test starts there, before driving to a remote location.
+
+## 11.1 Pack for a question
+
+Choose one question for the outing. “Can I read the evening broadcast more easily away from the desk?” is specific enough to test. “Is this a better antenna site?” leaves the time, path, band and reference signal undefined. Choose a public programme with an interval long enough to set up twice. Copy the schedule, including time zone and season, before disconnecting the computer from the network.
+
+| Pack together | Purpose | Check before leaving |
+| --- | --- | --- |
+| GA800 controller, loop and its identified leads | Preserve the same RF chain | Charge as directed for your controller revision; check it can run on battery. |
+| RSP1B, supported SMA adaptor and USB data cable | Keep the receiver and its digital connection comparable | Assemble once at home and confirm a moving waterfall. |
+| Debian laptop and wired headphones | Remove dependence on an unfamiliar display or audio sink | Test playback and confirm the local RSP1B is the selected source. |
+| Site sketch, pencil and two target entries | Continue the comparison without an internet connection | Write UTC times, kHz, mode, target region and a second band. |
+| Saved baseline settings | Recover from an accidental touch or retune | Record filter width, gain, notches, sample rate and antenna orientation. |
+
+Keep the equipment dry. A feeder long enough to place the loop elsewhere does not confer a weatherproof rating. Begin at another indoor window or a sheltered dry location under your control. Keep the receiver disconnected from transmitting equipment. [Hardware and assembly](01-hardware.md)
+
+## 11.2 Establish the home reference
+
+Run the laptop and GA800 on their batteries for the first comparison if charge allows. Record whether any charger remains connected to the computer, including a powered dock. Select AM, open squelch and tune a known broadcast. Listen hands-off. Note one occupied frequency and one nearby clear patch. Fix the spectrum scale and averaging so a later screenshot means the same thing.
+
+Observe for a minute. Every twenty seconds record whether a whole sentence was intelligible, whether the floor changed and whether the carrier faded. Draw the loop plane relative to the window. An entry reading “parallel to glass, controller on sill, coax drops straight down” is reproducible. “Facing the station” is surprisingly difficult to reconstruct.
+
+Stop acquisition before disconnecting the receiver. Support the adaptor and pack the lead loosely. Photograph the routing if it is the very thing you are testing.
+
+## 11.3 Run the comparison at the second site
+
+1. Listen to the laptop’s local audio before starting SDRconnect. Reconnect the USB receiver and use the same USB port where practical. Select the local RSP1B, check bias-T off and assemble the RF path as in the first-listen procedure.
+2. Restore the recorded mode, filter and gain. Confirm the VFO by reading the digits. A bookmark may also recall settings you did not intend to vary.
+3. Recreate the antenna geometry as closely as the new room permits. Let the cable settle and step back. Run the same minute of observations on the same broadcast.
+4. Try the clear patch at the same offset. Listen for broad hiss, a buzz that changes with activity, or evenly spaced narrow lines. Record what actually changed.
+5. If time permits, return to the first site during the same transmission. If this is impossible, label it a two-site survey and repeat in the opposite site order another day.
+
+A lower floor on an automatically rescaled display can appear just as bright as a high one. Compare the numeric vertical scale before comparing waterfall colours. If either site required a different gain to prevent overload, record two trials: one at the common usable setting and another at each site’s preferred setting.
+
+## 11.4 Decide which part to move permanently
+
+| Observation across repeated visits | Likely next experiment | Practical decision if it repeats |
+| --- | --- | --- |
+| Loop farther from the laptop makes speech clearer; receiver location matters little | Keep loop position fixed and change only USB cable routing | Leave the computer at the desk and use the documented separated-loop arrangement. |
+| Buzz vanishes when the laptop charger is removed and returns when reattached | Repeat on a clear patch and on the programme with loop and gain fixed | Use battery sessions as the quiet reference and log the charging configuration. |
+| Carrier and noise both drop, but speech is easier | Compare their separation at identical FFT and bandwidth settings | Preserve the quieter position even if the signal meter reads lower. |
+| Strongest site alternates on successive passes | Repeat on a second broadcast or shorter move interval | Treat propagation or changing room activity as a confounder. |
+| Band disappears when a connector is nudged | Power down and substitute one lead or adaptor at a time | Resolve the mechanical fault before comparing antenna sites. |
+
+A useful result can be modest. A spot that removes one lighting comb from the 49 m band during evening listening may be valuable even if it changes little elsewhere. Retain the frequency range, room state and observation date with the conclusion.
+
+## 11.5 Return with a usable record
+
+Give each site a neutral name, such as Desk A or Window B. Keep exact household locations out of public reports. Save the original settings and compress your conclusion into three sentences: what improved, the evidence for it, and what changed unintentionally. If the programme ended during the move, keep the trial in the log. It tells you how long your next scheduled window must be.
+
+Before the next visit, replay a short authorised reference clip through the same headphones. It gives you a reminder of the sound you were trying to improve. Playback through the laptop cannot test the antenna, but it can expose a changed audio route that would otherwise invalidate the next listening comparison.

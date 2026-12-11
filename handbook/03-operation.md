@@ -71,3 +71,5 @@ Imagine a programme centred at 7375 kHz with a strong neighbour at 7380 kHz. Wit
 Keep the wanted VFO at 7375 kHz and look at the upper edge on Aux SP. Narrow from roughly 8 to 6 kHz, then listen to the consonants of the wanted voice. If the neighbour subsides but the wanted speech becomes too dull, restore the wider setting and move only the upper edge inward using asymmetric filtering. Save the clearest phrase and the final edge positions. Put the symmetric preset back before tuning another channel. [SDRplay asymmetric-filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 
 If both voices remain equally centred through all three settings, consider a co-channel broadcast. A frequency filter cannot separate programmes occupying the same spectrum. Try turning the loop or checking a parallel frequency. An identification announcement from the stronger voice establishes only that one of the programmes was present.
+
+To calculate the filter edges for any tuned channel and compare detector choices, open [Inside the passband](13-passband.md).

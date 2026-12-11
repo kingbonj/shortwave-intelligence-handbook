@@ -79,3 +79,5 @@ timedatectl status
 ```
 
 Add three observations by hand: the SDRconnect version shown by the installed application, the name of the selected sound output, and whether pressing Play produced new waterfall lines. Run the same checklist after a change. For example, the same kernel, USB tree and moving waterfall with a newly selected HDMI audio sink makes the output route a better first suspect than the antenna. A changed kernel alongside a disappearing USB entry calls for the kernel journal around the disconnect. [Clock status fields](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html) · [Fault diagnosis](07-troubleshooting.md)
+
+For a dated USB baseline and a repeatable suspend or recording fault, use [Debian at the fault bench](17-debian.md).

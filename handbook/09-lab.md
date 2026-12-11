@@ -161,3 +161,5 @@ Begin with the true tones written in the generator: 1000 and 1040 Hz. Their sepa
 For a second run, change only the generator’s first tone from 1000 Hz to 1002 Hz. Predict whether the printed peak will move before regenerating the WAV. A true frequency can change while the reported bin stays the same. Preserve both outputs and record the FFT length with each. This is why a field notebook needs the measurement settings alongside a precise-looking number.
 
 WWV began its standard-frequency service in 1923. A listener today can still ask the same practical question: how close is my dial? The receiver display adds a second question: how finely did I measure it? NIST describes the station’s early frequency standards, including the adoption of quartz oscillators in 1927. [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
+
+Compare a live standard with the [radio clock guide](15-time.md), or inspect a known gap with the [audio waveform lab](19-waveform.md).

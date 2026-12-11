@@ -1,0 +1,48 @@
+# Read the radio clock
+
+A time station makes an unusually generous teacher. Its carrier has a published nominal frequency, some of its audio events recur on a timetable, and its operator describes what those events mean. You can compare a prediction with the sound that actually arrived. It also teaches restraint: the time kept at the transmitter, the time the wave reaches your loop and the time a tick emerges from a Bluetooth speaker are three different instants.
+
+## 15.1 Three standards hiding in one signal
+
+| Feature | Quantity you can investigate | What complicates the observation |
+| --- | --- | --- |
+| RF carrier | Apparent tuning offset relative to a known nominal frequency | Receiver oscillator error, propagation changes, FFT resolution |
+| Audio tone | Recovered audio frequency and demodulator behaviour | Mode, filter edges, resampling and playback sample-rate assumptions |
+| Time mark | Arrival of an identifiable event | Path length, receiver buffering, audio routing and computer clock accuracy |
+
+Choose the feature before choosing the instrument. The dial and FFT are useful for a carrier comparison. A short audio waveform is useful for inspecting tick spacing. Listening to a stream on a phone and comparing it with a local receiver mixes internet buffering with every other delay. Use it for programme identification, and label it as a stream.
+
+## 15.2 Prepare a minute map before tuning
+
+NIST publishes the schedule and signal format for WWV and WWVH. Check their published services and current notices first. WWV uses a male voice and WWVH a female voice in their standard announcements; the announcements occupy different parts of the minute. On shared frequencies that deliberate design can help identify which path is open. Positive reception depends on location. From much of Europe these are ambitious targets. [NIST broadcast FAQ](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
+
+Draw a rectangle divided into sixty seconds. Leave room below it for observations. Mark where you expect a minute boundary, a voice announcement and any distinctive event described in the current format. Align the notebook clock to UTC and record its synchronisation status. Do not reset the computer clock to a perceived tick. A delayed output can make a correct clock look wrong.
+
+With the GA800 on battery, select AM in SDRconnect and open squelch. Start with enough demodulator width to hear speech and ticks clearly. On a candidate channel, listen through several minute boundaries before making an identification. A handful of evenly spaced clicks is only a candidate. Copy the feature that established the station, its frequency and UTC interval. [NIST time-code and broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
+
+## 15.3 Compare two frequencies like a propagation experiment
+
+Select two service frequencies appropriate to the broadcaster and time slot. For WWV/WWVH, 5 and 10 MHz are familiar shared channels. Keep the same mode, filter and antenna orientation. Listen across a minute boundary on A, then B, then A again. Write a short description at each interval. “Ticks audible, voice lost in buzz” contains more information than “weak”.
+
+If the higher-frequency voice is clearer, inspect whether the carrier-to-floor separation also improved. A less noisy part of the dial can make a similar carrier much easier to understand. If the voice changes between frequencies, verify whether you heard the same station on both. Comparing Colorado with Hawaii is a comparison of paths and stations as well as frequency.
+
+| Field result | Next check |
+| --- | --- |
+| Ticks on both channels, no voice ID | Extend the interval and consult the published minute map. |
+| Repeated ticks only on a laptop speaker | Stop acquisition and close any browser audio. Confirm the sound belongs to the local receiver. |
+| Distinct tone or announcement on only one band | Return to the other band at the next comparable minute. Programme format can vary through the hour. |
+| No trace on either frequency | Test a scheduled regional broadcast. Keep the missed paths as a useful record if the station works. |
+
+## 15.4 Measure the limits of your clock experiment
+
+Suppose a tick appears 180 ms later from a wireless speaker than from wired headphones. The transmitter has not moved between these tests. The difference is evidence about playback routing, though operating-system buffering can change too. If you want an absolute arrival time, every significant delay between RF input and your timestamp must be characterised. The simple listening test supplies no such calibration.
+
+A different calculation illustrates why propagation cannot be ignored. A path length of 3000 km divided by approximately 300,000 km/s gives about 10 ms of travel time in free space. An ionospheric path can be longer than the surface distance and can change. This arithmetic gives the scale, not a correction to subtract from a particular recording. [NIST discussion of received time accuracy](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
+
+For a frequency comparison, measure the carrier itself and the effective FFT bin spacing. At 10 MHz an apparent +10 Hz shift is +1 ppm. If the display bins are 50 Hz apart and you simply select the nearest bin, reporting +1.00 ppm promises more precision than that method provides. Repeat on a second reference and record both warm-up time and short-term scatter. [Receiver measurement bench](09-lab.md)
+
+## 15.5 Follow a century-old calibration problem
+
+In 1923 WWV began its standard-frequency service. The practical question was whether stations could keep transmitters on their assigned frequencies. Quartz oscillators were introduced at WWV in 1927. In a modern SDR, the display may offer eight or nine digits even when the last digits describe only the setting requested from software. The older question survives in a new form: what observation supports the digits you wrote down? [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
+
+Try the question on an archive sample if no standard is audible. Identify the format from the publisher’s documentation, time two recurring features within the file and write down the sample’s provenance. You can learn the structure and test your analysis software. An archived file bypasses your loop, RF front end and live path, so keep hardware calibration as a separate future trial.

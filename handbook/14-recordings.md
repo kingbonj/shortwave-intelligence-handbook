@@ -1,0 +1,65 @@
+# Keep recordings that remain intelligible to another operator
+
+A file named recording.wav gives remarkably little away. It might contain a finished mono programme, two audio channels, or two numbers per instant representing a slice of radio spectrum. Even when the file still plays next year, its UTC, tuning and provenance can disappear the moment the notebook is separated from it. This chapter follows an authorised capture from the first byte to a defensible replay.
+
+## 14.1 Choose the smallest capture that answers the question
+
+| Your question | Capture | What to write down before pressing Record |
+| --- | --- | --- |
+| What station name was announced? | Demodulated audio | UTC interval, service candidate, tuned RF frequency and selected mode |
+| Would the other AM sideband have sounded better? | IQ including both sidebands | Centre, tuned frequency, rate, format and filter used during live listening |
+| Was there an adjacent carrier? | IQ wide enough to include both channels | Expected separation and usable capture edges |
+| Did the sound card drop out? | A short controlled recording plus a timed note during live monitoring | Desktop output and UTC of the audible gap |
+| Did a carrier drift during warm-up? | Repeated narrow measurements or suitable IQ intervals | Reference identity, elapsed warm-up time, FFT window and resolution |
+
+A wide IQ file can include signals beyond your intended programme. Choose the narrowest suitable capture and record only material you are authorised to retain. A short trial also makes it practical to inspect every stage of the process before committing a long session.
+
+## 14.2 Estimate, measure and revise the storage budget
+
+For PCM audio, multiply sample rate by channels and bytes per sample. For raw complex samples, use pairs per second and bytes per pair. At 2 million complex pairs/s, 16-bit I plus 16-bit Q consumes 8 million bytes/s. A nominal 30-minute capture needs 14.4 GB before headers or file splitting. If the file uses 32-bit floating point for each component, the same interval needs twice that space.
+
+Open the intended directory in Terminal and run `pwd` followed by `df -h .`. The dot selects the filesystem containing that working directory; checking the home filesystem while writing to a removable drive gives the wrong budget. Record a 30-second trial with the chosen rate and recorder settings. Use the actual file length in bytes divided by actual duration. Multiply that measured rate by the intended session duration. Allow for other writes, filesystem overhead and an orderly stop.
+
+If the estimate and trial differ, look first for a count of one component where two were written. Then check whether the recorder saves a decimated stream, whether compression was selected, and whether pre-roll extended the duration. A small header explains a few extra bytes. It rarely explains a factor of two.
+
+## 14.3 Write a companion note while the station is still tuned
+
+Use a name that sorts in UTC and is safe on common filesystems, for example `20261211T210600Z_7375kHz_AM`. This is a naming example. Keep the recorder’s original file extension and make a plain-text note with the same stem. If the recording was copied from an archive, put the archive’s recording date and your download date in separate fields.
+
+```text
+Source: live local receiver / existing public archive / generated test
+UTC start and end:
+Recorder application and build:
+Receiver model, source and host:
+RF centre / VFO / sample rate:
+Container / encoding / channels or I-Q order:
+Live demodulation mode and filter:
+Antenna position, power, gain and notch state:
+Identification evidence and timestamp inside the file:
+Permission or source terms relevant to retention:
+Replay software, date and result:
+```
+
+For a raw interchange file, byte order, sample type and component order are essential. The Signal Metadata Format describes a structured way of pairing sample data with metadata, including datatype and sample rate. Its specification is useful even if you keep ordinary notes. Giving an existing file a new suffix does not convert its encoding or supply missing metadata. [SigMF specification](https://sigmf.org/)
+
+## 14.4 Verify three different things
+
+1. **Completeness.** Stop the recorder normally. Compare the first and last playable moments with the intended UTC interval. If the first words are already halfway through the announcement, label the recording partial. A correct duration does not establish a correct start time.
+2. **Interpretability.** Replay audio in an audio player. Replay IQ in a source that supports the actual format. For IQ, move the VFO away from and back to the original carrier, then try another filter. A WAV container opening in a music player does not establish correct I/Q interpretation.
+3. **Integrity after copying.** In Debian run `sha256sum -- "original.wav" "copy.wav"` using the two real paths. Compare the digests. Equal digests establish that those bytes match. They cannot establish that the RF frequency or identity in the filename was correct.
+
+Listen once near a quiet interval as well as near the loudest passage. Clipping can become obvious during a peak while dropouts stand out in steady tones. Note where a fault occurs within the file. A glitch at the same playback timestamp through two different outputs is strong evidence that it is present in the captured material.
+
+## 14.5 Interpret a surprisingly plausible wrong replay
+
+Suppose an IQ recording shows the expected carrier but a second reference known to be above it appears below. Before assigning a surprising frequency, check whether the analyser expects I+jQ or the opposite sign convention. Exchanging the components or reversing the sign of one component can mirror frequency orientation. Use a known positive-offset synthetic tone to test the analysis path.
+
+If every offset and duration is wrong by the same factor, inspect the effective sample rate. Playing samples acquired at 48,000 pairs/s as 96,000 pairs/s doubles frequency offsets and halves duration. A correct-looking centre label can hide the mistake because the centre is often metadata supplied separately from the samples.
+
+If the shape looks reasonable but levels are wildly wrong, inspect integer versus float representation and amplitude normalisation. Preserve the original bytes and experiment on a copy. Write down each assumed format rather than trying random combinations until the waterfall looks familiar. [Known two-tone reference](09-lab.md)
+
+## 14.6 Build a listening collection you can search by evidence
+
+Keep separate directories for original captures, derived audio and notes. A filtered replay exported to share with a colleague is a derivative. Record the input filename, time offsets, mode, filter edges and any processing so the result can be reproduced. Retain original timestamps and avoid publishing material for which you lack permission.
+
+An index can start as a small table: UTC, frequency, source, identity confidence, interesting timestamp and filename. Give an uncertain station a neutral label. If a later identification changes, append the evidence rather than silently renaming history. Six well-described examples of fading, overload and adjacent interference make a more useful training collection than hundreds of unexplained recordings.

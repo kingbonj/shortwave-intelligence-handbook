@@ -72,3 +72,5 @@ These illustrative readings come from a paper exercise using a single public car
 At B the wanted signal fell by 6 dB, but the local floor fell by 10 dB. Choosing the largest carrier would have sent you back to A. The 4 dB improvement in displayed separation is worth repeating. The return visit tells you how much the path changed while you moved the loop. Repeat B–A–B before making B the permanent location.
 
 Consider a different observation: with the loop stationary, the carrier drops 12 dB, the floor hardly moves, and the programme recovers half a minute later. Try a parallel channel and note whether its fades coincide. If a dip moves across one sideband as speech becomes rough, compare synchronous AM. If the floor rises across many channels together, revisit the room noise test. Each pattern suggests a different next move, even though all three sound like a weak station.
+
+Build a path diary from an actual schedule with [Plan a path across the ionosphere](12-paths.md).

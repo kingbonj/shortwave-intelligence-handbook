@@ -2,7 +2,7 @@
 
 *An operator's guide to the SDRplay RSP1B, GA800 and Debian Linux*
 
-**Edition 0.5 — working draft · 11 December 2026**
+**Edition 0.6 — working draft · 11 December 2026**
 
 A practical, independent field manual for receive-only shortwave radio, from connecting the equipment to understanding radio signals and maintaining reproducible listening records. No amateur radio transmitting equipment or prior electronics knowledge is assumed.
 
@@ -24,8 +24,23 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [09 — The receiver measurement bench](handbook/09-lab.md)
 
 - [10 — Twenty experiments at the listening desk](handbook/10-workbook.md)
+- [11 — Take the station to a quieter room](handbook/11-portable.md)
+- [12 — Plan a path across the ionosphere](handbook/12-paths.md)
+- [13 — Inside the passband](handbook/13-passband.md)
+- [14 — Preserve and replay a recording](handbook/14-recordings.md)
+- [15 — Read the radio clock](handbook/15-time.md)
+- [16 — Write a reception report](handbook/16-reports.md)
+- [17 — Debian at the fault bench](handbook/17-debian.md)
+- [18 — Six cases from a listening desk](handbook/18-cases.md)
+
+- [19 — Inspect an audio recording on Debian](handbook/19-waveform.md)
+- [20 — Read a station archive](handbook/20-archives.md)
 
 [Chapter-by-chapter editorial review for edition 0.5](EDITORIAL-REVIEW.md)
+
+## Reading on a phone
+
+Use **Reading tools** to save the current section or change text size. These settings stay in the current browser. Once the handbook finishes caching over HTTPS, its pages, section navigation, calculator and search work offline. External references and archive recordings need their original websites.
 
 ## Publication
 

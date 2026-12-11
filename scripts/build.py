@@ -5,6 +5,8 @@ from html import escape, unescape
 import json
 import re
 import mistune
+import hashlib
+from reader_templates import chapter_groups, home, PASSBAND, TOOLS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
@@ -23,6 +25,16 @@ CHAPTERS = [
     ('08-reference', 'Official documents and glossary', 'Manufacturer manuals, software releases, Debian patches and glossary'),
     ('09-lab', 'The receiver measurement bench', 'IQ sampling, FFT resolution, bandwidth, tuning error and uncertainty'),
     ('10-workbook', 'Twenty experiments at the listening desk', 'From a first broadcast to a repeatable measurement campaign'),
+    ('11-portable', 'Take the station to a quieter room', 'Compare receiving sites, power sources and loop placement'),
+    ('12-paths', 'Plan a path across the ionosphere', 'Read a seasonal schedule, predict two bands and test a propagation path'),
+    ('13-passband', 'Inside the passband', 'Explore filter edges, sidebands, synchronous AM and digital broadcasts'),
+    ('14-recordings', 'Preserve and replay a recording', 'Budget storage, identify sample formats and preserve replay evidence'),
+    ('15-time', 'Read the radio clock', 'Identify time signals and distinguish RF, audio and timing measurements'),
+    ('16-reports', 'Write a reception report', 'Use SINPO, separate service from transmitter and preserve uncertainty'),
+    ('17-debian', 'Debian at the fault bench', 'Compare USB, kernel, disk, playback and resume evidence'),
+    ('18-cases', 'Six cases from a listening desk', 'Work through overload, images, disputed identities and failed captures'),
+    ('19-waveform', 'Inspect an audio recording on Debian', 'Generate a known gap and measure an audio file in standard Python'),
+    ('20-archives', 'Read a station archive', 'Trace a recording, compare provenance and build an evidence card'),
 ]
 md = mistune.create_markdown(escape=True, plugins=['table'])
 
@@ -32,11 +44,8 @@ def render_markdown(text):
     return md(text)
 
 def nav(active):
-    links = [f'<a href="index.html" {"aria-current=page" if active=="index" else ""}>Overview</a>']
-    for i,(slug,title,_) in enumerate(CHAPTERS):
-        current='aria-current="page"' if active==slug else ''
-        links.append(f'<a href="{slug}.html" {current}><span class="num">{i:02}</span><span>{escape(title)}</span></a>')
-    return '\n'.join(links)
+    current = ' aria-current="page"' if active == 'index' else ''
+    return f'<a class="home-link" href="index.html"{current}>Handbook overview</a>' + chapter_groups(CHAPTERS, active)
 
 SEARCH_FORM = """<form role="search" action="search.html" class="book-search">
 <input type="search" name="q" aria-label="Search the handbook" placeholder="Search the handbook" autocomplete="off">
@@ -58,11 +67,10 @@ def search_entries(slug, chapter, content):
 
 def page(active, heading, body, footer=''):
     return f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a>{SEARCH_FORM}<span class="version">EDITION 0.5 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters">{nav(active)}</nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.5 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/reader.js"></script></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.6 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
-cards = ''.join(f'<a class="chapter" href="{slug}.html"><span class="num">{i:02}</span><span><strong>{escape(title)}</strong><small>{escape(desc)}</small></span><span aria-hidden="true" class="arrow">→</span></a>' for i,(slug,title,desc) in enumerate(CHAPTERS))
-body = f'''<section class="hero"><p class="eyebrow">RADIO MONITORING / OPERATIONS</p><h1>{escape(TITLE)}</h1><p class="subtitle">{escape(SUBTITLE)}</p><div class="spectrum" aria-hidden="true"><svg viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 88L16 85L32 91L48 81L64 88L80 82L96 90L112 84L128 86L144 79L160 88L176 85L192 89L208 78L224 84L240 87L248 28L256 84L272 83L288 88L304 82L320 89L336 86L352 80L368 88L384 85L400 90L416 77L432 88L448 83L464 90L480 82L488 13L496 80L512 83L528 90L544 85L560 77L576 88L592 84L608 89L624 83L640 85L648 45L656 84L672 81L688 90L704 85L720 88L736 81L752 90L768 83L784 87L800 83" fill="none" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg><span>ILLUSTRATIVE SPECTRUM · NOT LIVE DATA</span></div><p>From the first connection to confident shortwave listening. A practical handbook for a Debian Linux receiving station, with emphasis on signal recognition, interference control and reproducible operating practices.</p><a class="start" href="00-first.html">Hear your first broadcast →</a> <a class="start" href="10-workbook.html">Try the 20 exercises →</a></section><section class="equipment"><div><small>RECEIVER</small><strong>SDRplay RSP1B</strong><span>1 kHz–2 GHz</span></div><div><small>ANTENNA</small><strong>GA800</strong><span>Active receiving loop</span></div><div><small>PLATFORM</small><strong>Debian Linux</strong><span>SDRconnect reference software</span></div></section><section><p class="eyebrow">TABLE OF CONTENTS</p><h2>Operator's handbook</h2><p><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a> · <a href="08-reference.html#section-7">Look up dial conversions</a> · <a href="05-signals.html#section-7">Explore the radio archives</a></p><div class="chapters">{cards}</div></section><section class="status"><h2>Development status</h2><p>The Debian walkthrough is based on published documentation. A physical station test is still pending. For the original specifications and software manuals, open the <a href="08-reference.html">official document register</a>. Local laws govern reception and recording; see the <a href="05-signals.html">signal identification chapter</a> for UK guidance.</p></section>'''
+body = home(TITLE, SUBTITLE, CHAPTERS)
 (OUT/'index.html').write_text(page('index','Overview',body), encoding='utf-8')
 search_index = []
 for i,(slug,title,_) in enumerate(CHAPTERS):
@@ -88,6 +96,8 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
         content = content.replace(f'<{heading}>{label}</{heading}>',
                                   f'<{heading} id="{anchor}">{label}</{heading}>', 1)
         links.append(f'<li><a href="#{anchor}">{label}</a></li>')
+    if slug == '13-passband':
+        content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
     search_index.extend(search_entries(slug, title, content))
     if links:
         menu = '<details><summary>Jump to a section</summary><ul>' + ''.join(links) + '</ul></details>'
@@ -111,4 +121,14 @@ search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
 <script defer src="assets/search.js"></script></section>'''
 (OUT/'search.html').write_text(page('search', 'Search', search_body), encoding='utf-8')
 (OUT/'.nojekyll').touch()
+offline_files = sorted([*OUT.glob('*.html'), *OUT.joinpath('assets').glob('*'), OUT/'manifest.webmanifest'])
+assets = [path.relative_to(OUT).as_posix() for path in offline_files if path.is_file()]
+worker_template = (ROOT/'scripts'/'offline-worker.js').read_text(encoding='utf-8')
+digest = hashlib.sha256(worker_template.encode('utf-8'))
+for asset in assets:
+    digest.update(asset.encode('utf-8'))
+    digest.update((OUT/asset).read_bytes())
+worker = worker_template.replace('__REVISION__', digest.hexdigest()[:16])
+worker = worker.replace('__ASSETS__', json.dumps(assets))
+(OUT/'service-worker.js').write_text(worker, encoding='utf-8')
 print(f'Generated {len(CHAPTERS)+2} pages in {OUT}')
