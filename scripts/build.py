@@ -43,20 +43,25 @@ def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
     text = re.sub(r'\]\((\d{2}-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
     html = md(text.replace('](../docs/assets/', '](assets/'))
-    def field_figure(match):
+    def figure(match, primary=False):
         title, asset, description = match.groups()
-        return (f'<h3 id="field-diagram">{title}</h3>\n<figure class="field-diagram">'
-                f'<img src="{asset}" alt="{description}">'
-                f'<figcaption><a href="{asset}">Open full-size diagram</a></figcaption></figure>')
-    image = r'<p><img src="(assets/[^"]+\.svg)" alt="([^"]+)"\s*/?></p>'
-    html = re.sub(r'<h3>([^<]+)</h3>\s*' + image, field_figure, html)
-    def additional_figure(match):
-        title, asset, description = match.groups()
-        anchor = Path(asset).stem
+        stem = Path(asset).stem
+        anchor = 'field-diagram' if primary else stem
+        viewer = 'view-' + stem
         return (f'<h3 id="{anchor}">{title}</h3>\n<figure class="field-diagram">'
-                f'<img src="{asset}" alt="{description}">'
-                f'<figcaption><a href="{asset}">Open full-size diagram</a></figcaption></figure>')
-    return re.sub(r'<p><strong>([^<]+)\.</strong></p>\s*' + image, additional_figure, html)
+                f'<img src="{asset}" alt="{description}"><figcaption>'
+                f'<button class="enlarge" type="button" popovertarget="{viewer}">Enlarge diagram</button>'
+                f'<a href="{asset}">Open full-size diagram</a></figcaption></figure>'
+                f'<div class="figure-viewer" id="{viewer}" popover role="dialog" aria-label="{title}">'
+                f'<header><strong>{title}</strong><button type="button" popovertarget="{viewer}" '
+                f'popovertargetaction="hide">Close</button></header>'
+                f'<label class="zoom-option"><input type="checkbox"> Magnify drawing</label>'
+                f'<div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing">'
+                f'<img src="{asset}" alt="{description}"></div>'
+                f'<a href="{asset}">Open original drawing</a></div>')
+    image = r'<p><img src="(assets/[^"]+\.svg)" alt="([^"]+)"\s*/?></p>'
+    html = re.sub(r'<h3>([^<]+)</h3>\s*' + image, lambda m: figure(m, primary=True), html)
+    return re.sub(r'<p><strong>([^<]+)\.</strong></p>\s*' + image, figure, html)
 
 def nav(active):
     current = ' aria-current="page"' if active == 'index' else ''
@@ -86,7 +91,7 @@ def page(active, heading, body, footer=''):
     desk_nav = ''.join('<a href="' + url + '"' + (' aria-current="page"' if key == active else '') +
                        '>' + label + '</a>' for key, url, label in shortcuts)
     return f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.8 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
 search_index = []
@@ -121,11 +126,17 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
         content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
     search_index.extend(search_entries(slug, title, content))
     if links:
-        links.extend(f'<li><a href="#{anchor}">Diagram · {caption}</a></li>'
-                     for anchor, caption in chapter_figures)
-        menu = '<details><summary>Jump to a section</summary><ul>' + ''.join(links) + '</ul></details>'
+        figure_ids = {anchor for anchor, _ in chapter_figures}
+        items = ''.join(f'<li><a href="#{anchor}">' + ('Diagram · ' if anchor in figure_ids else '') +
+                        label + '</a></li>' for anchor, label in
+                        re.findall(r'<h[23] id="([^"]+)">([^<]+)</h[23]>', content))
+        menu = '<details class="section-jump"><summary>Jump to a section</summary><ul>' + items + '</ul></details>'
         content = content.replace('</h1>', '</h1>' + menu, 1)
     article=f'<article><p class="eyebrow">CHAPTER {i:02}</p>{content}</article>'
+    if links:
+        article = ('<div class="chapter-layout">' + article +
+                   '<nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul>' +
+                   items + '</ul></nav></div>')
     (OUT/f'{slug}.html').write_text(page(slug,title,article,foot),encoding='utf-8')
 atlas = ('<section class="diagram-directory" id="diagrams"><h2>Diagram index</h2>'
          '<p>Choose a drawing to read its worked explanation alongside the operating procedure.</p>'
