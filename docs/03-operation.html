@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>First reception and receiver controls | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.3 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -8,16 +8,17 @@
 <a href="04-reception.html" ><span class="num">04</span><span>Antennas, interference and propagation</span></a>
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and clandestine radio</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
-<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
-<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 03</p><h1>First reception and receiver controls</h1>
-<h2>3.1 What the display means</h2>
+<a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 03</p><h1>First reception and receiver controls</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">3.1 What the display means</a></li><li><a href="#section-2">3.2 First listening exercise</a></li><li><a href="#section-3">3.3 Demodulation reference</a></li><li><a href="#section-4">3.4 Gain and overload</a></li><li><a href="#section-5">3.5 Work a band from a cold start</a></li><li><a href="#section-6">3.6 Which control should I turn?</a></li><li><a href="#section-7">3.7 Three displays of the same programme</a></li><li><a href="#section-8">3.8 Listen for the identity, then return another day</a></li></ul></details>
+<h2 id="section-1">3.1 What the display means</h2>
 <p>The spectrum shows signal strength against frequency; the waterfall shows the same spectral information over successive time intervals. Brightness or colour depends on display settings. A strong-looking carrier is not necessarily an intelligible signal. Receiver bandwidth, propagation and interference all affect listening quality.</p>
 <p>The centre frequency locates the span of captured spectrum. The selected receive frequency is the channel you are demodulating. The demodulation filter defines which nearby frequency components are passed to audio. These controls are related but are not the same thing.</p>
-<h2>3.2 First listening exercise</h2>
+<h2 id="section-2">3.2 First listening exercise</h2>
 <p>Choose a public shortwave broadcast appropriate to your region and time of day, using a current broadcaster schedule. Tune to its published frequency, select AM and start with a receive filter approximately 6–8 kHz wide in total. This is an illustrative starting range, not an official preset. Reduce the width if adjacent stations interfere, balancing clarity and intelligibility. Adjust RF gain conservatively, especially near strong broadcast transmitters.</p>
 <p>Save a frequency bookmark and note its mode, filter width, time and reception quality. Use the receiver's frequency units consistently: 1 MHz equals 1,000 kHz. A GA800 does not need manual retuning whenever a saved frequency is selected.</p>
-<h2>3.3 Demodulation reference</h2>
+<h2 id="section-3">3.3 Demodulation reference</h2>
 <table>
 <thead>
 <tr>
@@ -50,7 +51,69 @@
 </tbody>
 </table>
 <p>Widths are approximate starting points. Display conventions can differ between applications. Do not interpret mode labels as authorisation to receive particular communications.</p>
-<h2>3.4 Gain and overload</h2>
+<h2 id="section-4">3.4 Gain and overload</h2>
 <p>The GA800 is active, so the receiver is already being fed an amplified signal. Maximum gain is not always best. Reduce gain if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.</p>
 <p>For a repeatable gain comparison, sideband selection during fading and FFT interpretation, follow the <a href="09-lab.html">advanced receiving exercises</a>.</p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="02-linux.html">← Debian Linux setup</a><a href="04-reception.html">Antennas, interference and propagation →</a></nav><footer class="foot">Independent technical handbook · Edition 0.3 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-5">3.5 Work a band from a cold start</h2>
+<p>Start with the <a href="00-first.html">first-broadcast walkthrough</a> if this station has never produced intelligible audio. On later sessions, choose two public programmes from a current schedule, preferably on different bands. Write their UTC windows and frequencies before touching the dial. A second target gives you somewhere sensible to go if the first path is closed.</p>
+<ol>
+<li>Bring up the local receiver, confirm the saved bias-T state, select AM and open squelch. Recall a known broadcast bookmark and verify the units. A bookmark can outlive a seasonal schedule.</li>
+<li>Set the displayed span wide enough to include nearby channels. Look for the carrier and activity on both sides during speech. Centre the <strong>listening filter</strong> on the carrier. Verify the VFO readout after moving the display.</li>
+<li>Narrow the display for closer inspection. Listen with a modest filter width, then widen by one step. If a neighbour breaks through, return one step and note which side of the wanted signal it occupies.</li>
+<li>Give a weak programme time to fade up. Write down a phrase, language or time announcement that supports an identification. If all you hear is a carrier, log that observation and try the second target.</li>
+<li>Save the useful settings with the station name, target area and season. At the next visit check the schedule again before treating silence as a fault.</li>
+</ol>
+<h2 id="section-6">3.6 Which control should I turn?</h2>
+<table>
+<thead>
+<tr>
+  <th>What you want to change</th>
+  <th>Use this control</th>
+  <th>Check afterwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>The station you hear</td>
+  <td>VFO frequency or the tuning cursor</td>
+  <td>The frequency and filter centre moved to the intended carrier.</td>
+</tr>
+<tr>
+  <td>How much of the band you can inspect</td>
+  <td>Display zoom or span</td>
+  <td>The station remains tuned. A zoom change alone may leave acquisition bandwidth unchanged.</td>
+</tr>
+<tr>
+  <td>Adjacent-channel speech</td>
+  <td>Demodulator filter width or sideband selection</td>
+  <td>Compare the same passage for intelligibility and loss of treble.</td>
+</tr>
+<tr>
+  <td>A screen full of false carriers</td>
+  <td>Receiver RF gain or a relevant front-end notch</td>
+  <td>Reduce RF gain one step and check whether the false signals collapse.</td>
+</tr>
+<tr>
+  <td>Loudness in headphones</td>
+  <td>Audio volume and desktop playback level</td>
+  <td>Changing loudness should leave the RF spectrum essentially unchanged.</td>
+</tr>
+<tr>
+  <td>Restoring quiet between strong stations</td>
+  <td>Squelch threshold</td>
+  <td>Turn it off again for weak-signal searches. Fading speech can fall below the threshold.</td>
+</tr>
+<tr>
+  <td>Comfort during deep fading</td>
+  <td>AGC, if available for the selected mode</td>
+  <td>Listen to the gaps. A rapid gain recovery can make background noise surge between words.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">3.7 Three displays of the same programme</h2>
+<p>Imagine a broadcaster transmitting a steady audio tone at 1 kHz in conventional AM. Its RF spectrum contains the carrier and a component 1 kHz either side. The spectrum plot separates those components by frequency. The waterfall shows how long they last. The loudspeaker renders one audible pitch. When speech replaces the tone, a changing range of audio frequencies creates changing sidebands.</p>
+<p>The receiver can mix the selected channel down to baseband, filter it and recover the audio envelope. In single-sideband reception the detector supplies a local carrier reference instead. A small tuning error can therefore leave an AM voice intelligible while making an SSB voice sound unnaturally high or low. Use archived, authorised samples to compare the two. <a href="https://pysdr.org/content/sampling">IQ and sampling diagrams</a> · <a href="https://pysdr.org/content/frequency_domain">Frequency-domain illustrations</a></p>
+<h2 id="section-8">3.8 Listen for the identity, then return another day</h2>
+<p>A station announcement with a name, a language change at a published boundary, or the same programme on a documented parallel frequency can strengthen an identification. A familiar signature tune alone is weaker evidence. A relay can carry someone else’s programme. Record the service you heard and enter the transmitter site only when a dated schedule supports it.</p>
+<p>For a short evening session, keep one bookmark for a dependable public service and one for an unanswered question. Return to the dependable channel at the end. If both receptions have changed, consider propagation or a room noise source before saving a new gain setting. <a href="06-logging.html">Field notebook template</a> · <a href="10-workbook.html">20 listening exercises</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="02-linux.html">← Debian Linux setup</a><a href="04-reception.html">Antennas, interference and propagation →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

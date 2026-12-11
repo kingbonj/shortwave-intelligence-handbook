@@ -2,7 +2,7 @@
 
 *An operator's guide to the SDRplay RSP1B, GA800 and Debian Linux*
 
-**Edition 0.3 — working draft · 11 December 2026**
+**Edition 0.4 — working draft · 11 December 2026**
 
 A practical, independent field manual for receive-only shortwave radio, from connecting the equipment to understanding radio signals and maintaining reproducible listening records. No amateur radio transmitting equipment or prior electronics knowledge is assumed.
 
@@ -21,7 +21,9 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [06 — Logging, recording and automation](handbook/06-logging.md)
 - [07 — Troubleshooting](handbook/07-troubleshooting.md)
 - [08 — References and glossary](handbook/08-reference.md)
-- [09 — Advanced receiving exercises](handbook/09-lab.md)
+- [09 — The receiver measurement bench](handbook/09-lab.md)
+
+- [10 — Twenty experiments at the listening desk](handbook/10-workbook.md)
 
 ## Publication
 

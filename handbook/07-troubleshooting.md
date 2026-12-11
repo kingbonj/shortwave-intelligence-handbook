@@ -1,4 +1,4 @@
-# Troubleshooting
+# Tracing receiver faults
 
 ## 7.1 Establish a baseline
 
@@ -21,3 +21,57 @@ Include distribution and version, architecture, kernel, SDRconnect version, RSP1
 ## 7.3 When a test is inconclusive
 
 Change a single variable, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.
+
+## 7.4 Follow silence through the receive chain
+
+Start at the first checkpoint whose result you do not know. Use the same public AM target while moving between checkpoints.
+
+| Checkpoint | Pass condition | If it fails |
+| --- | --- | --- |
+| Desktop output | A local sound file plays through the intended speakers or headphones. | Select the output and check its mute and volume. Leave the RF chain alone. |
+| USB connection | One entry appears when the RSP1B is connected and stays present. | Try a known data cable and a direct host port. Repeat the before/after comparison. |
+| Device ownership | The desktop application can select the RSP1B and start acquisition. | Close other local receiver clients, including a server instance if one is running. Capture the exact error. |
+| Sample stream | The waterfall adds fresh lines. A tuning change reveals a different part of the spectrum. | Check the selected source and acquisition state. A paused display or file playback can resemble a live receiver. |
+| RF path | A scheduled strong public channel has a carrier and sidebands. | Trace loop, controller power, output lead and adaptor. Check UTC and try a second scheduled band. |
+| Demodulation | Speech or music varies with the sidebands. | Centre the VFO, select AM, open squelch and check demodulator bandwidth. |
+| Application audio | With the stream running, receiver audio reaches the known working desktop output. | Inspect per-application routing and mute. Reconnect Bluetooth or HDMI outputs only after noting the previously selected device. |
+
+## 7.5 Dropouts after several minutes
+
+First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. Note the UTC second when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.
+
+```sh
+date -u
+lsusb -t
+journalctl -k -b --utc --since "10 minutes ago" --no-pager
+df -h .
+```
+
+Run the disk check from the recording destination. On systems using PipeWire with WirePlumber, `wpctl status` lists available sinks and streams. If that command is absent, inspect the desktop sound settings. Redact serial numbers, hostnames and unrelated journal records before sharing diagnostics.
+
+| Repeatable pattern | Next controlled comparison | Evidence worth saving |
+| --- | --- | --- |
+| Receiver disappears from the USB tree at the glitch | Direct port versus hub, then a second data cable on the same port | Re-enumeration messages aligned to the UTC failure time |
+| Audio breaks up, waterfall continues | Replay a known-good local audio file through the same output; try a wired output | Whether all audio or only live SDR audio breaks up |
+| Waterfall and sound stall without a USB reset | Reduce acquisition rate if available, leaving tuned frequency and demodulator width fixed | Whether the lower workload restores continuous streaming |
+| Fault starts only during recording | Compare live listening, audio capture, then brief IQ capture on the same destination | Free space, measured file growth and length of the replayable recording |
+| Fault appears only after sleep | Test one normal stop/start, then one suspend/resume with the same setup | Which stage fails after resume: enumeration, acquisition or output routing |
+
+A system load spike near one audible click is a lead. To test causality, repeat under the lighter setting and restore the original setting once. If the symptom persists during offline playback at exactly the same file position on another output, inspect the recording itself. Variable glitch positions suggest a playback or resource problem.
+
+## 7.6 Identify an unwanted line without chasing it around the band
+
+Keep a known public carrier visible. Record its absolute frequency, the hardware centre frequency and the suspect line. Shift the **hardware centre** slightly and retune the VFO to the original public carrier. Ensure both frequencies remain within the usable span.
+
+- A real carrier should return to the same absolute RF frequency. A line pinned to the centre as the hardware centre moves suggests a centre-related artefact.
+- A strong signal mirrored about the centre can indicate I/Q imbalance. Repeat with a different centre and see whether the candidate’s apparent frequency changes while the real signal stays put.
+- Multiple programme-like signals that collapse when RF gain is reduced suggest overload. If one component overloads the GA800 amplifier first, reducing receiver gain further downstream may have little effect. A negative receiver-gain test leaves that possibility open.
+- A comb of evenly spaced lines that follows a nearby powered device suggests local interference. Change one device you control, then restore it to verify the association.
+
+For raw IQ playback, first verify the complex sample rate, signedness, width, byte order, I/Q ordering and recorded centre frequency. A wrong sample rate stretches the frequency and time scales. Reversed spectral orientation suggests checking I/Q convention. Compare with a known recording before inferring a hardware defect. [IQ interpretation](https://pysdr.org/content/sampling)
+
+## 7.7 Make a fault reproducible for another operator
+
+Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.
+
+If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. [SDRplay support and FAQ](https://sdrplay.com/support/) · [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)

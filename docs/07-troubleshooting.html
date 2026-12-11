@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Troubleshooting | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.3 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Tracing receiver faults | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -8,10 +8,11 @@
 <a href="04-reception.html" ><span class="num">04</span><span>Antennas, interference and propagation</span></a>
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and clandestine radio</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
-<a href="07-troubleshooting.html" aria-current="page"><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="07-troubleshooting.html" aria-current="page"><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
-<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 07</p><h1>Troubleshooting</h1>
-<h2>7.1 Establish a baseline</h2>
+<a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 07</p><h1>Tracing receiver faults</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">7.1 Establish a baseline</a></li><li><a href="#section-2">7.2 Collect a useful diagnostic report</a></li><li><a href="#section-3">7.3 When a test is inconclusive</a></li><li><a href="#section-4">7.4 Follow silence through the receive chain</a></li><li><a href="#section-5">7.5 Dropouts after several minutes</a></li><li><a href="#section-6">7.6 Identify an unwanted line without chasing it around the band</a></li><li><a href="#section-7">7.7 Make a fault reproducible for another operator</a></li></ul></details>
+<h2 id="section-1">7.1 Establish a baseline</h2>
 <p>Test with the simplest possible station configuration: receiver connected directly to the computer, GA800 on its own battery, bias-T off, a short coaxial path and one receiver application open. Use a scheduled public broadcast as a reference where reception is plausible.</p>
 <table>
 <thead>
@@ -51,8 +52,113 @@
 </tr>
 </tbody>
 </table>
-<h2>7.2 Collect a useful diagnostic report</h2>
+<h2 id="section-2">7.2 Collect a useful diagnostic report</h2>
 <p>Include distribution and version, architecture, kernel, SDRconnect version, RSP1B hardware model, GA800 seller/revision, USB cable and topology, antenna position and power state. Include the exact error message and what changed before the problem occurred. Redact identifiers and any private information. Do not upload intercepted communications as diagnostic examples.</p>
-<h2>7.3 When a test is inconclusive</h2>
+<h2 id="section-3">7.3 When a test is inconclusive</h2>
 <p>Change a single variable, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.</p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="06-logging.html">← Logging, recording and automation</a><a href="08-reference.html">Official documents and glossary →</a></nav><footer class="foot">Independent technical handbook · Edition 0.3 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-4">7.4 Follow silence through the receive chain</h2>
+<p>Start at the first checkpoint whose result you do not know. Use the same public AM target while moving between checkpoints.</p>
+<table>
+<thead>
+<tr>
+  <th>Checkpoint</th>
+  <th>Pass condition</th>
+  <th>If it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Desktop output</td>
+  <td>A local sound file plays through the intended speakers or headphones.</td>
+  <td>Select the output and check its mute and volume. Leave the RF chain alone.</td>
+</tr>
+<tr>
+  <td>USB connection</td>
+  <td>One entry appears when the RSP1B is connected and stays present.</td>
+  <td>Try a known data cable and a direct host port. Repeat the before/after comparison.</td>
+</tr>
+<tr>
+  <td>Device ownership</td>
+  <td>The desktop application can select the RSP1B and start acquisition.</td>
+  <td>Close other local receiver clients, including a server instance if one is running. Capture the exact error.</td>
+</tr>
+<tr>
+  <td>Sample stream</td>
+  <td>The waterfall adds fresh lines. A tuning change reveals a different part of the spectrum.</td>
+  <td>Check the selected source and acquisition state. A paused display or file playback can resemble a live receiver.</td>
+</tr>
+<tr>
+  <td>RF path</td>
+  <td>A scheduled strong public channel has a carrier and sidebands.</td>
+  <td>Trace loop, controller power, output lead and adaptor. Check UTC and try a second scheduled band.</td>
+</tr>
+<tr>
+  <td>Demodulation</td>
+  <td>Speech or music varies with the sidebands.</td>
+  <td>Centre the VFO, select AM, open squelch and check demodulator bandwidth.</td>
+</tr>
+<tr>
+  <td>Application audio</td>
+  <td>With the stream running, receiver audio reaches the known working desktop output.</td>
+  <td>Inspect per-application routing and mute. Reconnect Bluetooth or HDMI outputs only after noting the previously selected device.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">7.5 Dropouts after several minutes</h2>
+<p>First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. Note the UTC second when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.</p>
+<pre><code class="language-sh">date -u
+lsusb -t
+journalctl -k -b --utc --since &quot;10 minutes ago&quot; --no-pager
+df -h .
+</code></pre>
+<p>Run the disk check from the recording destination. On systems using PipeWire with WirePlumber, <code>wpctl status</code> lists available sinks and streams. If that command is absent, inspect the desktop sound settings. Redact serial numbers, hostnames and unrelated journal records before sharing diagnostics.</p>
+<table>
+<thead>
+<tr>
+  <th>Repeatable pattern</th>
+  <th>Next controlled comparison</th>
+  <th>Evidence worth saving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Receiver disappears from the USB tree at the glitch</td>
+  <td>Direct port versus hub, then a second data cable on the same port</td>
+  <td>Re-enumeration messages aligned to the UTC failure time</td>
+</tr>
+<tr>
+  <td>Audio breaks up, waterfall continues</td>
+  <td>Replay a known-good local audio file through the same output; try a wired output</td>
+  <td>Whether all audio or only live SDR audio breaks up</td>
+</tr>
+<tr>
+  <td>Waterfall and sound stall without a USB reset</td>
+  <td>Reduce acquisition rate if available, leaving tuned frequency and demodulator width fixed</td>
+  <td>Whether the lower workload restores continuous streaming</td>
+</tr>
+<tr>
+  <td>Fault starts only during recording</td>
+  <td>Compare live listening, audio capture, then brief IQ capture on the same destination</td>
+  <td>Free space, measured file growth and length of the replayable recording</td>
+</tr>
+<tr>
+  <td>Fault appears only after sleep</td>
+  <td>Test one normal stop/start, then one suspend/resume with the same setup</td>
+  <td>Which stage fails after resume: enumeration, acquisition or output routing</td>
+</tr>
+</tbody>
+</table>
+<p>A system load spike near one audible click is a lead. To test causality, repeat under the lighter setting and restore the original setting once. If the symptom persists during offline playback at exactly the same file position on another output, inspect the recording itself. Variable glitch positions suggest a playback or resource problem.</p>
+<h2 id="section-6">7.6 Identify an unwanted line without chasing it around the band</h2>
+<p>Keep a known public carrier visible. Record its absolute frequency, the hardware centre frequency and the suspect line. Shift the <strong>hardware centre</strong> slightly and retune the VFO to the original public carrier. Ensure both frequencies remain within the usable span.</p>
+<ul>
+<li>A real carrier should return to the same absolute RF frequency. A line pinned to the centre as the hardware centre moves suggests a centre-related artefact.</li>
+<li>A strong signal mirrored about the centre can indicate I/Q imbalance. Repeat with a different centre and see whether the candidate’s apparent frequency changes while the real signal stays put.</li>
+<li>Multiple programme-like signals that collapse when RF gain is reduced suggest overload. If one component overloads the GA800 amplifier first, reducing receiver gain further downstream may have little effect. A negative receiver-gain test leaves that possibility open.</li>
+<li>A comb of evenly spaced lines that follows a nearby powered device suggests local interference. Change one device you control, then restore it to verify the association.</li>
+</ul>
+<p>For raw IQ playback, first verify the complex sample rate, signedness, width, byte order, I/Q ordering and recorded centre frequency. A wrong sample rate stretches the frequency and time scales. Reversed spectral orientation suggests checking I/Q convention. Compare with a known recording before inferring a hardware defect. <a href="https://pysdr.org/content/sampling">IQ interpretation</a></p>
+<h2 id="section-7">7.7 Make a fault reproducible for another operator</h2>
+<p>Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.</p>
+<p>If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. <a href="https://sdrplay.com/support/">SDRplay support and FAQ</a> · <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="06-logging.html">← Logging, recording and automation</a><a href="08-reference.html">Official documents and glossary →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

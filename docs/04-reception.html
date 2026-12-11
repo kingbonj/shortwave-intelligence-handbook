@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Antennas, interference and propagation | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.3 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -8,17 +8,18 @@
 <a href="04-reception.html" aria-current="page"><span class="num">04</span><span>Antennas, interference and propagation</span></a>
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and clandestine radio</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
-<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
-<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 04</p><h1>Antennas, interference and propagation</h1>
-<h2>4.1 The HF environment</h2>
+<a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 04</p><h1>Antennas, interference and propagation</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">4.1 The HF environment</a></li><li><a href="#section-2">4.2 Improve signal-to-noise ratio</a></li><li><a href="#section-3">4.3 Test record</a></li><li><a href="#section-4">4.4 Choose a second band when the first is quiet</a></li><li><a href="#section-5">4.5 Make a noise map of the room</a></li><li><a href="#section-6">4.6 Why an overseas broadcaster can beat a nearer one</a></li><li><a href="#section-7">4.7 Read a space-weather map alongside your log</a></li></ul></details>
+<h2 id="section-1">4.1 The HF environment</h2>
 <p>Shortwave (HF) occupies 3–30 MHz. Ionospheric refraction can permit reception beyond the visual horizon, but the usable frequencies and distances vary with local time, season, solar conditions and the path between transmitting and receiving stations. Lower HF frequencies often become more useful at night, and higher frequencies may work better during daylight; neither rule is universal.</p>
 <p>Absence of a signal on a known frequency does not prove the receiver is faulty. The transmitter may be silent, the schedule may have changed, or propagation may not support the path at that time.</p>
-<h2>4.2 Improve signal-to-noise ratio</h2>
+<h2 id="section-2">4.2 Improve signal-to-noise ratio</h2>
 <p>Test one change at a time. Compare a permitted reference broadcast from two antenna positions, then repeat with different loop orientations. Note the change in signal relative to the nearby noise floor, not just a larger signal reading. The antenna's directional response can help reject a local noise source.</p>
 <p>If possible, compare battery-only antenna operation against USB charging, using the same gain and filter settings. This establishes whether the charging source introduces noise in your specific installation. It does not establish whether indefinite charging is safe; consult the documentation for your unit.</p>
 <p>Common interference sources include LED lighting, chargers, computers, displays and power-line networking. Switch only equipment you can safely control; do not open mains equipment or disconnect protective earth. Keep receiving cables away from mains leads and noisy electronics.</p>
-<h2>4.3 Test record</h2>
+<h2 id="section-3">4.3 Test record</h2>
 <table>
 <thead>
 <tr>
@@ -50,7 +51,7 @@
 </tbody>
 </table>
 <p>Repeat on different days before treating a result as a general finding. No controlled measurements for this handbook's particular reference station have yet been supplied.</p>
-<h2>4.4 Choose a second band when the first is quiet</h2>
+<h2 id="section-4">4.4 Choose a second band when the first is quiet</h2>
 <p>The band names are approximate wavelengths. A quick conversion is wavelength in metres ≈ 300 divided by frequency in MHz. Thus 6 MHz is near 50 m and 15 MHz near 20 m. Traditional broadcast band names are rounded labels. Tune the broadcaster’s actual frequency.</p>
 <table>
 <thead>
@@ -84,7 +85,14 @@
 </tbody>
 </table>
 <p>Daylight absorption can weaken lower HF signals. Higher frequencies can travel well when ionospheric conditions support the path, or pass through the ionosphere when they do not. Consider daylight at both ends and along the path. A parallel broadcast from a different transmitter site changes two variables at once.</p>
-<h2>4.5 Make a noise map of the room</h2>
+<h2 id="section-5">4.5 Make a noise map of the room</h2>
 <p>Choose a quiet patch beside a public broadcast and leave the receiver settings fixed. Compare the window, desk and an interior wall with the loop orientation unchanged. At each position note the noise pattern and whether the nearby broadcast is intelligible. Then repeat at the best position with the loop turned a quarter-turn. This separates the benefit of placement from the benefit of rotation.</p>
 <p>Switch one nearby light or charger you control off and back on. A comb of evenly spaced lines that disappears and returns with that device provides a repeatable clue. Record the device and cable positions. With impulsive clicks, compare the receiver’s noise blanker at a low setting. With steady hiss, try modest noise reduction and listen for watery speech. Restore the baseline after each comparison. <a href="https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf">SDRplay noise processing application note</a></p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="03-operation.html">← First reception and receiver controls</a><a href="05-signals.html">Numbers stations and clandestine radio →</a></nav><footer class="foot">Independent technical handbook · Edition 0.3 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-6">4.6 Why an overseas broadcaster can beat a nearer one</h2>
+<p>Some energy reaches nearby receivers along the surface. Some travels upwards and returns after refraction through ionised regions of the atmosphere. Between useful surface coverage and the first returning skywave there can be a skip zone. Distance alone is therefore a poor guide to which programme will sound strongest.</p>
+<p>The path changes over the day. Increasing ionisation can support a higher usable frequency, while absorption lower in the ionosphere can weaken a lower-frequency daytime path. The useful frequency depends on the whole route, its length and angle, and conditions at the time. Compare a broadcaster’s lower and higher parallel channels when its schedule gives the same transmitter site and target. Different antenna beams or powers are still possible confounders.</p>
+<p>Two paths from the same transmitter can arrive with slightly different delays. Their contributions reinforce or cancel differently across the signal bandwidth. During <em>selective fading</em>, a carrier and one sideband may fade differently from the other sideband. Distorted AM speech accompanied by a moving dip across the sidebands is a reason to try synchronous detection or the cleaner sideband. Record which worked and how long the improvement lasted.</p>
+<h2 id="section-7">4.7 Read a space-weather map alongside your log</h2>
+<p>NOAA’s D-Region Absorption Predictions product estimates HF absorption associated with solar X-rays and energetic protons. Read the map’s valid time, units and legend first. Trace the daylight portion of a plausible transmitter-to-receiver path, then compare your reception log with another public service on a substantially different path. A model map describes conditions over a region; your recording also includes transmitter changes, local noise and receiver settings.</p>
+<p>Keep the map time in UTC alongside the log. Look for a change over several observations, including a comparison interval when the map was quiet. An isolated missed announcement cannot establish that a solar event caused the loss. <a href="https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap">NOAA D-RAP product and interpretation</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="03-operation.html">← First reception and receiver controls</a><a href="05-signals.html">Numbers stations and clandestine radio →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

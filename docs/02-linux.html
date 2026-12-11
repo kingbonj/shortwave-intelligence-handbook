@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Debian Linux setup | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.3 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" aria-current="page"><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -8,10 +8,11 @@
 <a href="04-reception.html" ><span class="num">04</span><span>Antennas, interference and propagation</span></a>
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and clandestine radio</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
-<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
-<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 02</p><h1>Debian Linux setup</h1>
-<h2>2.1 Check the host</h2>
+<a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 02</p><h1>Debian Linux setup</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">2.1 Check the host</a></li><li><a href="#section-2">2.2 Install the desktop software</a></li><li><a href="#section-3">2.3 Prove that each layer works</a></li><li><a href="#section-4">2.4 Isolate a Linux problem</a></li><li><a href="#section-5">2.5 Keep a known-good desktop configuration</a></li></ul></details>
+<h2 id="section-1">2.1 Check the host</h2>
 <p>SDRplay lists Ubuntu LTS releases through 24.04 as its tested Linux platforms. Debian is the target of this walkthrough and has not been hardware-tested for this edition. If you are setting up a new computer, use Debian’s installation guide for your architecture and get desktop sound working before adding the radio. <a href="https://www.debian.org/distrib/">Debian installation media and guides</a> · <a href="https://sdrplay.com/sdrconnect/">SDRplay platform requirements</a></p>
 <pre><code class="language-sh">cat /etc/os-release
 dpkg --print-architecture
@@ -19,7 +20,7 @@ uname -m
 uname -r
 </code></pre>
 <p>Use the release name and package architecture in your log. The vendor installer distinguishes x86-64 and AArch64. A 64-bit processor running a 32-bit userland needs a matching 64-bit operating system for this application. Play a local sound file and check the desktop output device.</p>
-<h2>2.2 Install the desktop software</h2>
+<h2 id="section-2">2.2 Install the desktop software</h2>
 <p>Leave the RSP1B disconnected during installation. The commands below describe the Linux installer linked by SDRplay at the December 2026 source check. Recheck its download page when using a later release. Work in your own terminal on the Debian desktop. If the machine uses sudo, install these Debian utilities as follows. With a separate administrator account, ask that administrator to install the packages.</p>
 <pre><code class="language-sh">sudo apt update
 sudo apt install curl ca-certificates usbutils
@@ -33,14 +34,14 @@ curl --fail --location --show-error --output install.sh https://www.sdrplay.com/
 <pre><code class="language-sh">bash install.sh
 </code></pre>
 <p><strong>If a dependency check stops the installation</strong>, record the exact library or package and your Debian release. Check availability with <code>apt-cache policy PACKAGE</code>, replacing <code>PACKAGE</code> with the name in the diagnostic. Review the release-specific package in the Debian archive. SDRplay documents the environment setting <code>NOTSUPPORTED=1</code> for other Linux configurations. This skips the dependency check, so resolve the runtime libraries first. If you have verified them and choose this route, run <code>NOTSUPPORTED=1 bash install.sh</code> from the same directory. Mixing Ubuntu packages into Debian can break dependency resolution. <a href="https://sdrplay.com/sdrconnect/">Vendor installer and release notes</a> · <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference, package management</a></p>
-<h2>2.3 Prove that each layer works</h2>
+<h2 id="section-3">2.3 Prove that each layer works</h2>
 <ol>
 <li>Run <code>lsusb</code> with the receiver disconnected. Plug the RSP1B into the computer, run it again and look for the new device. <code>lsusb -t</code> shows the USB tree if a hub is involved.</li>
 <li>Launch <strong>SDRconnect</strong> from the desktop application menu as the normal user. For the installer inspected here, running <code>/opt/sdrconnect/SDRconnect</code> from a desktop terminal also exposes startup diagnostics. Save the first specific error if the application exits.</li>
 <li>Select the local RSP1B and press Play. Fresh waterfall lines show that samples are arriving. Stop and start once more to check that the application can release and reopen the receiver.</li>
 <li>Record Debian release, architecture, kernel, software build, hardware revision, date and the result of each check. Continue with the <a href="00-first.html">first-broadcast walkthrough</a>.</li>
 </ol>
-<h2>2.4 Isolate a Linux problem</h2>
+<h2 id="section-4">2.4 Isolate a Linux problem</h2>
 <table>
 <thead>
 <tr>
@@ -72,4 +73,8 @@ curl --fail --location --show-error --output install.sh https://www.sdrplay.com/
 </tbody>
 </table>
 <p>SDRconnect includes the receiver support required for its own workflow. Third-party front ends can require a particular SDRplay hardware API and backend. Check that application’s RSP1B and API compatibility before installing extra components. <a href="https://sdrplay.com/hardware-api/">SDRplay hardware API</a> · <a href="https://packages.debian.org/trixie/usbutils">Debian usbutils</a></p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="01-hardware.html">← Hardware and assembly</a><a href="03-operation.html">First reception and receiver controls →</a></nav><footer class="foot">Independent technical handbook · Edition 0.3 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-5">2.5 Keep a known-good desktop configuration</h2>
+<p>After the first successful stream, record the desktop output device, the selected local RSP1B and the SDRconnect build. Close the application normally and reopen it while the reference programme is still on air. Verify which settings persist. A saved frequency, a remembered sound sink and an automatically selected receiver are separate pieces of state.</p>
+<p>Before changing kernel or receiver software, note the current date and versions in your equipment log. After the change, repeat USB detection, stream start, AM audio and a short authorised recording replay. When testing two USB ports, use the same cable. When testing two cables, use the same port. These small controls often save more time than reinstalling software.</p>
+<p>If the computer will later be used without a monitor, first verify the desktop workflow in full. Headless acquisition changes the audio path and can leave another process holding the receiver. Record which process is meant to own the device and how you will confirm a completed file. <a href="07-troubleshooting.html">Streaming and recording diagnostics</a> · <a href="https://sdrplay.com/support/">SDRplay support FAQ</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="01-hardware.html">← Hardware and assembly</a><a href="03-operation.html">First reception and receiver controls →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

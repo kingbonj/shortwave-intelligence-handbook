@@ -42,3 +42,20 @@ The GA800 is advertised as tune-free: it does not require the physical resonant-
 - [Chelegance GA800 specifications](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/)
 - [K-PO GA800 package contents](https://www.k-po.com/product/deshibo-ga-800/)
 - [WiMo GA800 specifications and dry-use requirement](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna)
+
+## 1.4 Commission the station in stages
+
+Leave some slack between the desk and the loop. Turning the loop should not twist the RSP1B’s SMA connector. On a shared desk, label the controller-to-receiver lead at both ends. Put the receiver where you can reach the USB plug without pulling the antenna over. Choose a position you can find again and describe it in your notebook.
+
+| Stage | What to establish | What this lets you diagnose later |
+| --- | --- | --- |
+| Computer alone | Play a local audio file. Record the working output device and comfortable volume. | Silent headphones can be diagnosed before changing RF settings. |
+| Receiver on USB | Compare the USB list before and after connection. Open the local device in SDRconnect. | A stable device entry and a running stream are two separate checkpoints. |
+| Antenna connected | Check bias-T off, power the GA800 from its charged battery and acquire a known public broadcast. | This becomes the reference for checking subsequent placement or cable changes. |
+| Station put away and rebuilt | Stop acquisition, power down and reassemble from your notes. Recall the reference channel during its scheduled window. | A repeatable setup reveals an undocumented adaptor, saved control or power dependency. |
+
+### What to keep with the station
+
+Keep a one-page record of the RF connector chain, host USB port, audio output, Debian version, SDRconnect build and the date of the last successful stream. Add a sketch of the loop showing its plane relative to the window. If the equipment moves, take the record with it. A useful commissioning result is specific enough for a second person to reproduce.
+
+At the end of a session, stop any recording and verify that the file opens. Stop acquisition before unplugging the receiver. Switch off the GA800 and support the adaptor body when undoing the coax. Store the leads so the heavier BNC connector cannot pull sideways on the smaller SMA socket. [Return to the first-broadcast walkthrough](00-first.md)

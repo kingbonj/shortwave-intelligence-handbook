@@ -56,3 +56,11 @@ bash install.sh
 | Trouble begins after an upgrade | Record the previous working versions and the new kernel/application versions. Repeat USB detection, streaming and sound checks separately. |
 
 SDRconnect includes the receiver support required for its own workflow. Third-party front ends can require a particular SDRplay hardware API and backend. Check that application’s RSP1B and API compatibility before installing extra components. [SDRplay hardware API](https://sdrplay.com/hardware-api/) · [Debian usbutils](https://packages.debian.org/trixie/usbutils)
+
+## 2.5 Keep a known-good desktop configuration
+
+After the first successful stream, record the desktop output device, the selected local RSP1B and the SDRconnect build. Close the application normally and reopen it while the reference programme is still on air. Verify which settings persist. A saved frequency, a remembered sound sink and an automatically selected receiver are separate pieces of state.
+
+Before changing kernel or receiver software, note the current date and versions in your equipment log. After the change, repeat USB detection, stream start, AM audio and a short authorised recording replay. When testing two USB ports, use the same cable. When testing two cables, use the same port. These small controls often save more time than reinstalling software.
+
+If the computer will later be used without a monitor, first verify the desktop workflow in full. Headless acquisition changes the audio path and can leave another process holding the receiver. Record which process is meant to own the device and how you will confirm a completed file. [Streaming and recording diagnostics](07-troubleshooting.md) · [SDRplay support FAQ](https://sdrplay.com/support/)

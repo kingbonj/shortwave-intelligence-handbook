@@ -1,4 +1,4 @@
-# Advanced receiving exercises
+# The receiver measurement bench
 
 Use a public AM programme you can identify, or your own authorised reference recording. Save a baseline before changing settings. The values below are worked examples. This station has no published measurements yet.
 
@@ -47,3 +47,102 @@ For a broadcaster that accepts SINPO reports, assign each of **signal strength, 
 Before automating, complete one timed session manually. Write the intended UTC start and stop, verify the clock, select the local RSP1B, confirm bias-T off, tune the broadcast, establish audio and check the destination. Stop and reopen the file before calling the run successful.
 
 For software integration, the hardware API gives applications access to the receiver, while SDRconnect’s WebSocket API exposes application state and controls. Choose one owner for the radio. Read the current streaming state and tuned frequency back after requesting a change. On a missed start, busy device, full disk or failed readback, record the failure and end the attempt. Test with a short authorised recording before extending the duration. [SDRplay hardware API](https://sdrplay.com/hardware-api/) · [SDRconnect WebSocket documentation and examples](https://sdrplay.com/websocket-api/)
+
+## 9.8 Follow a channel through the SDR
+
+At the RSP1B input, the wanted broadcast shares the available input range with every other signal passed by the front end. Filtering and gain ahead of conversion affect what the converter can represent. A clipped waveform creates new spectral components. Turning down the speaker or applying a narrow software filter afterwards cannot recover the lost samples.
+
+After frequency translation, representing a channel as I and Q preserves the direction of rotation of its complex signal. At a centre of 10.000 MHz, carriers at 9.990 and 10.010 MHz lie at −10 and +10 kHz in complex baseband. Keeping the sign lets software distinguish the two. A single real cosine at either offset alone cannot make that distinction.
+
+For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband extends from −1 MHz to just below +1 MHz. Practical filter transitions reduce the usable edges. Before decimating by four, low-pass filter to fit the new rate of 500,000 pairs/s. Otherwise energy outside the new interval folds into it. This explains why merely retaining every fourth sample can invent a convincing station in the wrong place. [PySDR sampling tutorial](https://pysdr.org/content/sampling)
+
+## 9.9 Compare noise in a defined bandwidth
+
+A spectrum display can look quieter when you increase FFT length because each bin admits less noise. Doubling FFT length at fixed sample rate halves bin spacing. For white noise, unchanged window type and a display reporting power per bin, expect about 3 dB less noise power per bin. A display normalised to power per hertz behaves differently. Write down the units before interpreting the change.
+
+To estimate **in-channel SNR**, measure mean power across the chosen channel during a steady reference interval, then estimate noise over an equal bandwidth in a nearby clear region under the same gain and filtering. Convert dB readings to linear power before subtracting. If total power is ten arbitrary units and noise is one, estimated signal power is nine and SNR is 10 log₁₀(9/1), about 9.5 dB. A nearby interfering signal or sloping noise floor invalidates the substitution. Quote the bandwidth and how noise was estimated. [Frequency-domain power and FFT concepts](https://pysdr.org/content/frequency_domain)
+
+A narrow tone between FFT bins spreads into neighbouring bins. Windowing reduces distant leakage at the cost of a wider main lobe. When comparing two close carriers, keep the window fixed for a controlled resolution test. When looking for a weak carrier beside a strong one, compare windows on the same recorded interval and state the trade-off you observed.
+
+## 9.10 Measure apparent tuning error
+
+Choose a documented frequency-standard broadcast that is audible at your location. Identify it positively before using its nominal frequency. If none is audible, practise on an explicitly synthetic IQ tone of known offset and reserve conclusions about the RSP1B oscillator for a hardware test.
+
+1. Let the receiver settle, keep the reference comfortably inside the captured passband and note the warm-up interval. Record centre, sample rate, FFT length and UTC.
+2. Estimate the peak frequency several times over a steady interval. At 10 MHz an apparent offset of +20 Hz corresponds to +2 parts per million: offset divided by nominal frequency, multiplied by one million.
+3. Compare the offset with FFT bin spacing and short-term scatter. With 100 Hz bins and a nearest-bin readout, the display alone cannot substantiate a 20 Hz offset. A stronger result needs finer effective resolution or a validated estimator.
+4. If possible, repeat on a second documented standard. A similar fractional offset strengthens the case for a receiver reference error. Propagation, temperature and signal identification remain sources of uncertainty. Save raw measurements before applying a correction.
+
+Time ticks pose a different question. Their arrival includes path delay and receiver buffering. Comparing a delayed web stream with local audio gives neither a calibrated RF frequency error nor an accurate propagation time. [NIST time and frequency broadcast FAQ](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
+
+## 9.11 Design a comparison another operator can challenge
+
+Before changing settings, write down a hypothesis and a result that would count against it. For example, if a laptop charger supplies the dominant noise, the comb should drop when the charger is unplugged and return when reconnected, with antenna position and receiver gain fixed. Use only equipment that can be switched safely during the test.
+
+Repeat the A/B comparison in reverse order. Record exceptions and preserve one baseline sample. Report the spread between repetitions alongside the typical change. If differences between repeated baseline readings are larger than the claimed improvement, the experiment has not distinguished the configurations. Publish enough settings for another operator to reproduce the procedure with their own lawful test source. [Try the progression of 20 exercises](10-workbook.md)
+
+## 9.12 A known pair of carriers when the band is quiet
+
+For exercises 16 and 18 you can make a mathematical reference on Debian with Python 3. The commands create a temporary directory and a one-second, stereo PCM WAV. In this file the left channel represents I and the right represents Q. It is for offline analysis. No receiver, antenna, transmission or additional Python library is involved.
+
+```sh
+scratch=$(mktemp -d)
+cd "$scratch" || exit
+python3 - <<'PY'
+import cmath
+import math
+import struct
+import wave
+
+rate = 48000
+tones = [(1000, 8000), (1040, 4000)]
+samples = bytearray()
+for n in range(rate):
+    z = sum(amplitude * cmath.exp(2j * math.pi * freq * n / rate)
+            for freq, amplitude in tones)
+    samples.extend(struct.pack("<hh", round(z.real), round(z.imag)))
+
+with wave.open("two-carriers.wav", "wb") as wav:
+    wav.setparams((2, 2, rate, 0, "NONE", "not compressed"))
+    wav.writeframes(samples)
+print("Wrote two-carriers.wav")
+PY
+pwd
+```
+
+In an analyser that explicitly supports stereo I/Q WAV or conversion to complex samples, set I to left, Q to right and the rate to 48,000 pairs/s. The offsets are +1000 and +1040 Hz relative to zero baseband. A normal audio player treats the channels as stereo sound and discards that interpretation. Keep the original file for comparisons.
+
+Compare lengths of 1024 and 8192 samples. The corresponding FFT bin spacings are 46.875 Hz and about 5.86 Hz. At the longer length, the 40 Hz separation spans about 6.8 bins. The second tone’s amplitude is half the first, about 6 dB lower. Peak heights depend on the chosen window and where the tones fall between bins. If both peaks appear at negative offsets, check which sign the analyser uses for Q. A clean recovery verifies this file’s analysis path; it cannot calibrate an RSP1B.
+
+To inspect the same data with standard Python, run this second block from the same temporary directory. It calculates only the Fourier bins around the two tones and prints each local maximum. The Hann window reduces leakage and uses the same convention in both trials. The frequencies printed are bin centres, so expect some rounding away from the generating frequencies.
+
+```sh
+python3 - <<'PY'
+import cmath
+import math
+import struct
+import wave
+
+with wave.open("two-carriers.wav", "rb") as wav:
+    rate = wav.getframerate()
+    raw = wav.readframes(8192)
+samples = [complex(i, q) for i, q in struct.iter_unpack("<hh", raw)]
+for size in (1024, 8192):
+    window = [0.5 - 0.5 * math.cos(2 * math.pi * n / size) for n in range(size)]
+    bins = range(math.floor(900 * size / rate), math.ceil(1150 * size / rate) + 1)
+    peaks = []
+    for k in bins:
+        value = sum(samples[n] * window[n] * cmath.exp(-2j * math.pi * k * n / size)
+                    for n in range(size))
+        peaks.append((k * rate / size, abs(value) / sum(window)))
+    strongest = max(level for _, level in peaks)
+    print(f"{size} samples, bin spacing {rate / size:.2f} Hz")
+    for left, (frequency, level), right in zip(peaks, peaks[1:], peaks[2:]):
+        if left[1] < level > right[1] and level > strongest / 10:
+            print(f"  peak at {frequency:.2f} Hz")
+PY
+```
+
+Repeat with a different window length or a smaller gap between the generated tones. Change one quantity per trial. The shorter observation can merge two real tones into a single apparent peak, even though both tones are present in every sample block.
+
+**Reference run of the printed code.** At 1024 samples the peak finder reported one maximum at 984.38 Hz. At 8192 samples it reported maxima at 1001.95 and 1037.11 Hz. Compare those values with the generator’s exact 1000 and 1040 Hz: a peak read at the nearest bin is an estimate. These results come from the generated WAV and describe the analysis code.

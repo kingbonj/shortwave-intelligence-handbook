@@ -44,3 +44,17 @@ Daylight absorption can weaken lower HF signals. Higher frequencies can travel w
 Choose a quiet patch beside a public broadcast and leave the receiver settings fixed. Compare the window, desk and an interior wall with the loop orientation unchanged. At each position note the noise pattern and whether the nearby broadcast is intelligible. Then repeat at the best position with the loop turned a quarter-turn. This separates the benefit of placement from the benefit of rotation.
 
 Switch one nearby light or charger you control off and back on. A comb of evenly spaced lines that disappears and returns with that device provides a repeatable clue. Record the device and cable positions. With impulsive clicks, compare the receiver’s noise blanker at a low setting. With steady hiss, try modest noise reduction and listen for watery speech. Restore the baseline after each comparison. [SDRplay noise processing application note](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf)
+
+## 4.6 Why an overseas broadcaster can beat a nearer one
+
+Some energy reaches nearby receivers along the surface. Some travels upwards and returns after refraction through ionised regions of the atmosphere. Between useful surface coverage and the first returning skywave there can be a skip zone. Distance alone is therefore a poor guide to which programme will sound strongest.
+
+The path changes over the day. Increasing ionisation can support a higher usable frequency, while absorption lower in the ionosphere can weaken a lower-frequency daytime path. The useful frequency depends on the whole route, its length and angle, and conditions at the time. Compare a broadcaster’s lower and higher parallel channels when its schedule gives the same transmitter site and target. Different antenna beams or powers are still possible confounders.
+
+Two paths from the same transmitter can arrive with slightly different delays. Their contributions reinforce or cancel differently across the signal bandwidth. During *selective fading*, a carrier and one sideband may fade differently from the other sideband. Distorted AM speech accompanied by a moving dip across the sidebands is a reason to try synchronous detection or the cleaner sideband. Record which worked and how long the improvement lasted.
+
+## 4.7 Read a space-weather map alongside your log
+
+NOAA’s D-Region Absorption Predictions product estimates HF absorption associated with solar X-rays and energetic protons. Read the map’s valid time, units and legend first. Trace the daylight portion of a plausible transmitter-to-receiver path, then compare your reception log with another public service on a substantially different path. A model map describes conditions over a region; your recording also includes transmitter changes, local noise and receiver settings.
+
+Keep the map time in UTC alongside the log. Look for a change over several observations, including a comparison interval when the map was quiet. An isolated missed announcement cannot establish that a solar event caused the loss. [NOAA D-RAP product and interpretation](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)

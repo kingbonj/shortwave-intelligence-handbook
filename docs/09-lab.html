@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Advanced receiving exercises | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.3 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>The receiver measurement bench | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" ><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -8,11 +8,12 @@
 <a href="04-reception.html" ><span class="num">04</span><span>Antennas, interference and propagation</span></a>
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and clandestine radio</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
-<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
-<a href="09-lab.html" aria-current="page"><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 09</p><h1>Advanced receiving exercises</h1>
+<a href="09-lab.html" aria-current="page"><span class="num">09</span><span>The receiver measurement bench</span></a>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 09</p><h1>The receiver measurement bench</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">9.1 Find the gain that preserves intelligibility</a></li><li><a href="#section-2">9.2 Choose a filter by listening to each sideband</a></li><li><a href="#section-3">9.3 Use the waterfall as a measuring instrument</a></li><li><a href="#section-4">9.4 Separate loop directionality from fading</a></li><li><a href="#section-5">9.5 Plan and replay an IQ recording</a></li><li><a href="#section-6">9.6 Write a useful reception report</a></li><li><a href="#section-7">9.7 Rehearse a scheduled session</a></li><li><a href="#section-8">9.8 Follow a channel through the SDR</a></li><li><a href="#section-9">9.9 Compare noise in a defined bandwidth</a></li><li><a href="#section-10">9.10 Measure apparent tuning error</a></li><li><a href="#section-11">9.11 Design a comparison another operator can challenge</a></li><li><a href="#section-12">9.12 A known pair of carriers when the band is quiet</a></li></ul></details>
 <p>Use a public AM programme you can identify, or your own authorised reference recording. Save a baseline before changing settings. The values below are worked examples. This station has no published measurements yet.</p>
-<h2>9.1 Find the gain that preserves intelligibility</h2>
+<h2 id="section-1">9.1 Find the gain that preserves intelligibility</h2>
 <ol>
 <li>Tune a readable broadcast. Fix antenna orientation, AM bandwidth, spectrum scale, sample rate and display averaging. Choose a nearby unoccupied patch clear of the programme sidebands.</li>
 <li>Note the carrier level, the nearby displayed floor and whether you can follow a sentence. Reduce receiver RF gain one step. A control labelled <em>gain reduction</em> works in the opposite direction to one labelled <em>gain</em>. Record the displayed setting exactly.</li>
@@ -20,26 +21,101 @@
 <li>If a strong local medium-wave or FM transmitter is suspected, compare the corresponding RSP1B broadcast-band notch on and off at the same gain. Check the target frequency against the datasheet’s filter coverage first. Leave the notch in the position that improves reception on this path.</li>
 </ol>
 <p>A hypothetical carrier at −65 dBFS above a local display floor of −90 dBFS has <strong>25 dB of displayed separation</strong>. That value depends on FFT bin width and averaging. A calibrated in-channel SNR also needs a defined noise bandwidth. Comparing two screenshots with different spans or FFT settings can give a misleading improvement. <a href="https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf">RSP1B datasheet, filter and gain specifications</a></p>
-<h2>9.2 Choose a filter by listening to each sideband</h2>
+<h2 id="section-2">9.2 Choose a filter by listening to each sideband</h2>
 <p>On an AM talk programme, centre the carrier and start at 6 kHz total width. That admits approximately 3 kHz on each side, giving roughly 3 kHz of programme audio bandwidth. Widen to 8 kHz while listening to consonants and music. Note when adjacent-channel speech begins to intrude.</p>
 <p>Try synchronous AM (SAM) during fading. Give the demodulator time to lock to the carrier. Where one sideband overlaps an adjacent station, select the cleaner sideband if available in your build. Compare the same words at similar audio levels. A weak carrier can cause the synchronous detector to lose lock. Return to ordinary AM and include that result in the comparison. <a href="https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf">SDRplay’s description of synchronous AM</a></p>
-<h2>9.3 Use the waterfall as a measuring instrument</h2>
+<h2 id="section-3">9.3 Use the waterfall as a measuring instrument</h2>
 <p>Each horizontal slice is one spectrum estimate. A vertical line recurring at one frequency suggests a carrier. Speech causes changing energy around it. Measure spacing between peaks against the frequency axis before assigning a signal type. Repeated peaks at regular intervals can be a local noise source.</p>
 <p>For an FFT with 4096 points at a complex sample rate of 2.048 million samples/s, the bin spacing is 500 Hz. At the same rate, 16384 points give 125 Hz. A longer analysis window can distinguish close steady carriers but smears short events in time. Window shape and averaging also affect the result. These numbers illustrate the calculation and need not be selectable presets. Repeat a comparison with a saved IQ segment so propagation stays identical between trials.</p>
-<h2>9.4 Separate loop directionality from fading</h2>
+<h2 id="section-4">9.4 Separate loop directionality from fading</h2>
 <p>Mark two repeatable orientations on the table, A and B. Keep the cable, receiver gain, filter and reference frequency fixed. Listen for 20 seconds at A, 20 at B and 20 back at A. During each interval, record how much speech you could follow, plus the wanted signal and neighbouring noise readings. Repeat in reverse order.</p>
 <p>If B consistently lowers the noise while speech remains readable and both A readings agree, B is a useful operating position. If the two A readings differ substantially, fading confounds that trial. Repeat later or use a stronger public station. Indoor reflections and nearby conductors can shift or fill the loop null. A single orientation is poor evidence of a transmitter bearing.</p>
-<h2>9.5 Plan and replay an IQ recording</h2>
+<h2 id="section-5">9.5 Plan and replay an IQ recording</h2>
 <ol>
 <li>Decide what you need to recover. Audio preserves the programme as demodulated. IQ lets you retune and change the filter later within the recorded span. Select a narrow enough span for the intended public broadcast.</li>
 <li>Estimate raw storage as <strong>complex sample rate × bytes per I/Q pair × duration</strong>. Signed 16-bit I and 16-bit Q use four bytes per pair. At 2 million pairs/s, one minute uses about 480 MB and ten minutes about 4.8 GB, before headers. A 14-bit receiver specification does not determine the file encoding.</li>
 <li>Check free space on the actual destination with <code>df -h .</code> from that directory. Record a short authorised sample. Inspect its duration and size, open it for playback and verify that the carrier, sidebands and audio can be recovered.</li>
 <li>Write down centre frequency, tuned frequency, effective sample rate, encoding, software version and UTC start. For raw samples also record byte order and I/Q order. A plausible-looking waterfall with reversed frequency order can indicate an I/Q convention mismatch.</li>
 </ol>
-<h2>9.6 Write a useful reception report</h2>
+<h2 id="section-6">9.6 Write a useful reception report</h2>
 <p>Distinguish interference from noise and fading. A second voice on the channel is interference. A broad hiss or buzzing comb can be noise. A wanted signal that rises and falls over tens of seconds may be fading. Combining all three into “weak” hides the change the next operator should try.</p>
 <p>For a broadcaster that accepts SINPO reports, assign each of <strong>signal strength, interference, noise, propagation disturbance and overall merit</strong> a score from 1 (worst) to 5 (best). Add a sentence in plain language. “Speech readable except during two deep fades” tells the reader more than a bare score. Include target region, UTC interval, frequency and a programme detail that supports the identification. Keep the original observation if a later schedule check changes your conclusion.</p>
-<h2>9.7 Rehearse a scheduled session</h2>
+<h2 id="section-7">9.7 Rehearse a scheduled session</h2>
 <p>Before automating, complete one timed session manually. Write the intended UTC start and stop, verify the clock, select the local RSP1B, confirm bias-T off, tune the broadcast, establish audio and check the destination. Stop and reopen the file before calling the run successful.</p>
 <p>For software integration, the hardware API gives applications access to the receiver, while SDRconnect’s WebSocket API exposes application state and controls. Choose one owner for the radio. Read the current streaming state and tuned frequency back after requesting a change. On a missed start, busy device, full disk or failed readback, record the failure and end the attempt. Test with a short authorised recording before extending the duration. <a href="https://sdrplay.com/hardware-api/">SDRplay hardware API</a> · <a href="https://sdrplay.com/websocket-api/">SDRconnect WebSocket documentation and examples</a></p>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="08-reference.html">← Official documents and glossary</a><a href="index.html">Return to overview →</a></nav><footer class="foot">Independent technical handbook · Edition 0.3 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-8">9.8 Follow a channel through the SDR</h2>
+<p>At the RSP1B input, the wanted broadcast shares the available input range with every other signal passed by the front end. Filtering and gain ahead of conversion affect what the converter can represent. A clipped waveform creates new spectral components. Turning down the speaker or applying a narrow software filter afterwards cannot recover the lost samples.</p>
+<p>After frequency translation, representing a channel as I and Q preserves the direction of rotation of its complex signal. At a centre of 10.000 MHz, carriers at 9.990 and 10.010 MHz lie at −10 and +10 kHz in complex baseband. Keeping the sign lets software distinguish the two. A single real cosine at either offset alone cannot make that distinction.</p>
+<p>For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband extends from −1 MHz to just below +1 MHz. Practical filter transitions reduce the usable edges. Before decimating by four, low-pass filter to fit the new rate of 500,000 pairs/s. Otherwise energy outside the new interval folds into it. This explains why merely retaining every fourth sample can invent a convincing station in the wrong place. <a href="https://pysdr.org/content/sampling">PySDR sampling tutorial</a></p>
+<h2 id="section-9">9.9 Compare noise in a defined bandwidth</h2>
+<p>A spectrum display can look quieter when you increase FFT length because each bin admits less noise. Doubling FFT length at fixed sample rate halves bin spacing. For white noise, unchanged window type and a display reporting power per bin, expect about 3 dB less noise power per bin. A display normalised to power per hertz behaves differently. Write down the units before interpreting the change.</p>
+<p>To estimate <strong>in-channel SNR</strong>, measure mean power across the chosen channel during a steady reference interval, then estimate noise over an equal bandwidth in a nearby clear region under the same gain and filtering. Convert dB readings to linear power before subtracting. If total power is ten arbitrary units and noise is one, estimated signal power is nine and SNR is 10 log₁₀(9/1), about 9.5 dB. A nearby interfering signal or sloping noise floor invalidates the substitution. Quote the bandwidth and how noise was estimated. <a href="https://pysdr.org/content/frequency_domain">Frequency-domain power and FFT concepts</a></p>
+<p>A narrow tone between FFT bins spreads into neighbouring bins. Windowing reduces distant leakage at the cost of a wider main lobe. When comparing two close carriers, keep the window fixed for a controlled resolution test. When looking for a weak carrier beside a strong one, compare windows on the same recorded interval and state the trade-off you observed.</p>
+<h2 id="section-10">9.10 Measure apparent tuning error</h2>
+<p>Choose a documented frequency-standard broadcast that is audible at your location. Identify it positively before using its nominal frequency. If none is audible, practise on an explicitly synthetic IQ tone of known offset and reserve conclusions about the RSP1B oscillator for a hardware test.</p>
+<ol>
+<li>Let the receiver settle, keep the reference comfortably inside the captured passband and note the warm-up interval. Record centre, sample rate, FFT length and UTC.</li>
+<li>Estimate the peak frequency several times over a steady interval. At 10 MHz an apparent offset of +20 Hz corresponds to +2 parts per million: offset divided by nominal frequency, multiplied by one million.</li>
+<li>Compare the offset with FFT bin spacing and short-term scatter. With 100 Hz bins and a nearest-bin readout, the display alone cannot substantiate a 20 Hz offset. A stronger result needs finer effective resolution or a validated estimator.</li>
+<li>If possible, repeat on a second documented standard. A similar fractional offset strengthens the case for a receiver reference error. Propagation, temperature and signal identification remain sources of uncertainty. Save raw measurements before applying a correction.</li>
+</ol>
+<p>Time ticks pose a different question. Their arrival includes path delay and receiver buffering. Comparing a delayed web stream with local audio gives neither a calibrated RF frequency error nor an accurate propagation time. <a href="https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently">NIST time and frequency broadcast FAQ</a></p>
+<h2 id="section-11">9.11 Design a comparison another operator can challenge</h2>
+<p>Before changing settings, write down a hypothesis and a result that would count against it. For example, if a laptop charger supplies the dominant noise, the comb should drop when the charger is unplugged and return when reconnected, with antenna position and receiver gain fixed. Use only equipment that can be switched safely during the test.</p>
+<p>Repeat the A/B comparison in reverse order. Record exceptions and preserve one baseline sample. Report the spread between repetitions alongside the typical change. If differences between repeated baseline readings are larger than the claimed improvement, the experiment has not distinguished the configurations. Publish enough settings for another operator to reproduce the procedure with their own lawful test source. <a href="10-workbook.html">Try the progression of 20 exercises</a></p>
+<h2 id="section-12">9.12 A known pair of carriers when the band is quiet</h2>
+<p>For exercises 16 and 18 you can make a mathematical reference on Debian with Python 3. The commands create a temporary directory and a one-second, stereo PCM WAV. In this file the left channel represents I and the right represents Q. It is for offline analysis. No receiver, antenna, transmission or additional Python library is involved.</p>
+<pre><code class="language-sh">scratch=$(mktemp -d)
+cd &quot;$scratch&quot; || exit
+python3 - &lt;&lt;'PY'
+import cmath
+import math
+import struct
+import wave
+
+rate = 48000
+tones = [(1000, 8000), (1040, 4000)]
+samples = bytearray()
+for n in range(rate):
+    z = sum(amplitude * cmath.exp(2j * math.pi * freq * n / rate)
+            for freq, amplitude in tones)
+    samples.extend(struct.pack(&quot;&lt;hh&quot;, round(z.real), round(z.imag)))
+
+with wave.open(&quot;two-carriers.wav&quot;, &quot;wb&quot;) as wav:
+    wav.setparams((2, 2, rate, 0, &quot;NONE&quot;, &quot;not compressed&quot;))
+    wav.writeframes(samples)
+print(&quot;Wrote two-carriers.wav&quot;)
+PY
+pwd
+</code></pre>
+<p>In an analyser that explicitly supports stereo I/Q WAV or conversion to complex samples, set I to left, Q to right and the rate to 48,000 pairs/s. The offsets are +1000 and +1040 Hz relative to zero baseband. A normal audio player treats the channels as stereo sound and discards that interpretation. Keep the original file for comparisons.</p>
+<p>Compare lengths of 1024 and 8192 samples. The corresponding FFT bin spacings are 46.875 Hz and about 5.86 Hz. At the longer length, the 40 Hz separation spans about 6.8 bins. The second tone’s amplitude is half the first, about 6 dB lower. Peak heights depend on the chosen window and where the tones fall between bins. If both peaks appear at negative offsets, check which sign the analyser uses for Q. A clean recovery verifies this file’s analysis path; it cannot calibrate an RSP1B.</p>
+<p>To inspect the same data with standard Python, run this second block from the same temporary directory. It calculates only the Fourier bins around the two tones and prints each local maximum. The Hann window reduces leakage and uses the same convention in both trials. The frequencies printed are bin centres, so expect some rounding away from the generating frequencies.</p>
+<pre><code class="language-sh">python3 - &lt;&lt;'PY'
+import cmath
+import math
+import struct
+import wave
+
+with wave.open(&quot;two-carriers.wav&quot;, &quot;rb&quot;) as wav:
+    rate = wav.getframerate()
+    raw = wav.readframes(8192)
+samples = [complex(i, q) for i, q in struct.iter_unpack(&quot;&lt;hh&quot;, raw)]
+for size in (1024, 8192):
+    window = [0.5 - 0.5 * math.cos(2 * math.pi * n / size) for n in range(size)]
+    bins = range(math.floor(900 * size / rate), math.ceil(1150 * size / rate) + 1)
+    peaks = []
+    for k in bins:
+        value = sum(samples[n] * window[n] * cmath.exp(-2j * math.pi * k * n / size)
+                    for n in range(size))
+        peaks.append((k * rate / size, abs(value) / sum(window)))
+    strongest = max(level for _, level in peaks)
+    print(f&quot;{size} samples, bin spacing {rate / size:.2f} Hz&quot;)
+    for left, (frequency, level), right in zip(peaks, peaks[1:], peaks[2:]):
+        if left[1] &lt; level &gt; right[1] and level &gt; strongest / 10:
+            print(f&quot;  peak at {frequency:.2f} Hz&quot;)
+PY
+</code></pre>
+<p>Repeat with a different window length or a smaller gap between the generated tones. Change one quantity per trial. The shorter observation can merge two real tones into a single apparent peak, even though both tones are present in every sample block.</p>
+<p><strong>Reference run of the printed code.</strong> At 1024 samples the peak finder reported one maximum at 984.38 Hz. At 8192 samples it reported maxima at 1001.95 and 1037.11 Hz. Compare those values with the generator’s exact 1000 and 1040 Hz: a peak read at the nearest bin is an estimate. These results come from the generated WAV and describe the analysis code.</p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="08-reference.html">← Official documents and glossary</a><a href="10-workbook.html">Twenty experiments at the listening desk →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

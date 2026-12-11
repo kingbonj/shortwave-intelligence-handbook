@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Hardware and assembly | The Shortwave Intelligence Monitoring Handbook</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.3 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><span class="symbol" aria-hidden="true">◉</span><span>SHORTWAVE <span class="muted">/</span> FIELD HANDBOOK</span></a><span class="version">EDITION 0.4 · DRAFT</span></header><div class="shell"><aside class="sidebar"><p class="eyebrow">OPERATOR'S REFERENCE</p><nav aria-label="Chapters"><a href="index.html" >Overview</a>
 <a href="00-first.html" ><span class="num">00</span><span>Hear your first broadcast</span></a>
 <a href="01-hardware.html" aria-current="page"><span class="num">01</span><span>Hardware and assembly</span></a>
 <a href="02-linux.html" ><span class="num">02</span><span>Debian Linux setup</span></a>
@@ -8,10 +8,11 @@
 <a href="04-reception.html" ><span class="num">04</span><span>Antennas, interference and propagation</span></a>
 <a href="05-signals.html" ><span class="num">05</span><span>Numbers stations and clandestine radio</span></a>
 <a href="06-logging.html" ><span class="num">06</span><span>Logging, recording and automation</span></a>
-<a href="07-troubleshooting.html" ><span class="num">07</span><span>Troubleshooting</span></a>
+<a href="07-troubleshooting.html" ><span class="num">07</span><span>Tracing receiver faults</span></a>
 <a href="08-reference.html" ><span class="num">08</span><span>Official documents and glossary</span></a>
-<a href="09-lab.html" ><span class="num">09</span><span>Advanced receiving exercises</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 01</p><h1>Hardware and assembly</h1>
-<h2>1.1 Reference station</h2>
+<a href="09-lab.html" ><span class="num">09</span><span>The receiver measurement bench</span></a>
+<a href="10-workbook.html" ><span class="num">10</span><span>Twenty experiments at the listening desk</span></a></nav><p class="sidebar-note">RSP1B · GA800 · Debian Linux<br>Receive-only field manual</p></aside><main id="content"><article><p class="eyebrow">CHAPTER 01</p><h1>Hardware and assembly</h1><details><summary>Jump to a section</summary><ul><li><a href="#section-1">1.1 Reference station</a></li><li><a href="#section-2">1.2 Connection sequence</a></li><li><a href="#section-3">1.3 Indoor placement</a></li><li><a href="#section-4">Sources</a></li><li><a href="#section-5">1.4 Commission the station in stages</a></li></ul></details>
+<h2 id="section-1">1.1 Reference station</h2>
 <p>The RSP1B is a USB-powered, receive-only radio with a single SMA antenna input. SDRplay specifies continuous tuning from 1 kHz to 2 GHz and a maximum displayed reception span of up to 10 MHz. The GA800 is a compact amplified receiving loop whose advertised coverage is 10 kHz to 159 MHz. The overlap includes the HF band (3–30 MHz); coverage alone does not establish sensitivity or noise performance.</p>
 <table>
 <thead>
@@ -52,7 +53,7 @@
 </tbody>
 </table>
 <p>A suitable ferrite-equipped USB data cable can help reduce conducted interference. Confirm each seller's actual GA800 kit contents before purchasing extra accessories. One distributor lists the BNC–SMA adaptor, two RF output leads, an extension lead and a USB-C charging lead; other product listings give shorter accessory lists.</p>
-<h2>1.2 Connection sequence</h2>
+<h2 id="section-2">1.2 Connection sequence</h2>
 <pre><code class="language-text">GA800 loop → GA800 controller → BNC coax → BNC/SMA adaptor → RSP1B
                                                                │
 Linux computer  ←──────────── USB data and power ───────────────┘
@@ -61,14 +62,50 @@ GA800 controller ← separate USB-C charging connection (as required)
 </code></pre>
 <p>With equipment unpowered, attach the loop to its controller according to its supplied instructions. Connect the controller's RF output, not its loop input, to the receiver. Seat the connectors without overtightening them. Connect the USB data cable to the computer after installing the relevant software as directed by SDRplay.</p>
 <p>Keep the RSP1B's bias-T disabled for this configuration. The GA800 has its own battery and charging system; do not feed DC into its output unless the specific manufacturer documentation explicitly permits it. Neither device is designed for transmitting. Avoid connection to a transmitting antenna system.</p>
-<h2>1.3 Indoor placement</h2>
+<h2 id="section-3">1.3 Indoor placement</h2>
 <p>Start with the loop near a window, clear of large metal objects, computers, switching supplies and other electronics. Rotate it slowly while observing the desired signal and neighbouring noise floor. A position giving a lower noise floor may be preferable to one producing greater absolute signal strength. Keep the antenna dry; supplier documentation does not rate the GA800 as waterproof.</p>
 <p>The GA800 is advertised as tune-free: it does not require the physical resonant-frequency adjustment associated with the GA450. Its actual sensitivity across the band, USB-powered noise performance and long-term continuous-power behaviour need local validation. Use battery power as an initial noise reference. Do not assume indefinite charging is supported by every hardware revision.</p>
-<h2>Sources</h2>
+<h2 id="section-4">Sources</h2>
 <ul>
 <li><a href="https://sdrplay.com/product/rsp1b/">SDRplay RSP1B product page</a></li>
 <li><a href="https://chelegance.com/products/deshibo-ga800-active-loop-antenna/">Chelegance GA800 specifications</a></li>
 <li><a href="https://www.k-po.com/product/deshibo-ga-800/">K-PO GA800 package contents</a></li>
 <li><a href="https://www.wimo.com/en/ga-800-active-receiving-loop-antenna">WiMo GA800 specifications and dry-use requirement</a></li>
 </ul>
-</article><nav class="pager" aria-label="Chapter navigation"><a href="00-first.html">← Hear your first broadcast</a><a href="02-linux.html">Debian Linux setup →</a></nav><footer class="foot">Independent technical handbook · Edition 0.3 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
+<h2 id="section-5">1.4 Commission the station in stages</h2>
+<p>Leave some slack between the desk and the loop. Turning the loop should not twist the RSP1B’s SMA connector. On a shared desk, label the controller-to-receiver lead at both ends. Put the receiver where you can reach the USB plug without pulling the antenna over. Choose a position you can find again and describe it in your notebook.</p>
+<table>
+<thead>
+<tr>
+  <th>Stage</th>
+  <th>What to establish</th>
+  <th>What this lets you diagnose later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Computer alone</td>
+  <td>Play a local audio file. Record the working output device and comfortable volume.</td>
+  <td>Silent headphones can be diagnosed before changing RF settings.</td>
+</tr>
+<tr>
+  <td>Receiver on USB</td>
+  <td>Compare the USB list before and after connection. Open the local device in SDRconnect.</td>
+  <td>A stable device entry and a running stream are two separate checkpoints.</td>
+</tr>
+<tr>
+  <td>Antenna connected</td>
+  <td>Check bias-T off, power the GA800 from its charged battery and acquire a known public broadcast.</td>
+  <td>This becomes the reference for checking subsequent placement or cable changes.</td>
+</tr>
+<tr>
+  <td>Station put away and rebuilt</td>
+  <td>Stop acquisition, power down and reassemble from your notes. Recall the reference channel during its scheduled window.</td>
+  <td>A repeatable setup reveals an undocumented adaptor, saved control or power dependency.</td>
+</tr>
+</tbody>
+</table>
+<h3>What to keep with the station</h3>
+<p>Keep a one-page record of the RF connector chain, host USB port, audio output, Debian version, SDRconnect build and the date of the last successful stream. Add a sketch of the loop showing its plane relative to the window. If the equipment moves, take the record with it. A useful commissioning result is specific enough for a second person to reproduce.</p>
+<p>At the end of a session, stop any recording and verify that the file opens. Stop acquisition before unplugging the receiver. Switch off the GA800 and support the adaptor body when undoing the coax. Store the leads so the heavier BNC connector cannot pull sideways on the smaller SMA socket. <a href="00-first.html">Return to the first-broadcast walkthrough</a></p>
+</article><nav class="pager" aria-label="Chapter navigation"><a href="00-first.html">← Hear your first broadcast</a><a href="02-linux.html">Debian Linux setup →</a></nav><footer class="foot">Independent technical handbook · Edition 0.4 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>
