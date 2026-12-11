@@ -37,6 +37,8 @@ CHAPTERS = [
     ('20-archives', 'Read a station archive', 'Trace a recording, compare provenance and build an evidence card'),
     ('21-timetable', 'Signal timetables and frequency lists', 'UTC listening slots, station frequencies and updated schedules'),
     ('22-software', 'Software directory', 'Receiver applications, decoders, audio tools, Debian commands and official downloads'),
+    ('23-audiodesk', 'Debian audio setup lab', 'Install SDRconnect and route receiver audio into players, editors and decoders'),
+    ('24-iqdesk', 'Debian IQ setup lab', 'Connect alternative receivers, capture complex samples and validate DRM and SigMF handoffs'),
 ]
 md = mistune.create_markdown(escape=True, plugins=['table'])
 

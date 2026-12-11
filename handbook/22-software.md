@@ -2,6 +2,15 @@
 
 **For your first analogue broadcast**, use the GA800, RSP1B, a working Debian desktop audio output and **SDRconnect**. The GA800 operates from its controller and has no computer application in this setup. SDRconnect handles tuning, the waterfall, AM detection and recording. Start with the [Debian installation walkthrough](02-linux.md). Add a second programme when you know which input it needs and what you want it to do.
 
+For installation commands and a station check, open the [Debian audio setup lab](23-audiodesk.md) or the [Debian IQ setup lab](24-iqdesk.md).
+
+| Go straight to a setup | Go straight to a check |
+| --- | --- |
+| [SDRconnect and first broadcast](23-audiodesk.md#section-1) · [Record audio or IQ](23-audiodesk.md#section-2) | [PipeWire monitor](23-audiodesk.md#section-3) · [Audacity, VLC and Python](23-audiodesk.md#section-4) |
+| [fldigi](23-audiodesk.md#section-5) · [WSJT-X](23-audiodesk.md#section-6) · [Dream](24-iqdesk.md#section-6) | [Raw IQ and WAV conversion](24-iqdesk.md#section-3) · [SigMF round trip](24-iqdesk.md#section-7) |
+| [Vendor API and Soapy bridge](24-iqdesk.md#section-1) · [Gqrx](24-iqdesk.md#section-2) · [GNU Radio](24-iqdesk.md#section-3) | [SDRangel](24-iqdesk.md#section-4) · [SDR++](24-iqdesk.md#section-5) · [Headless and WebSocket checks](24-iqdesk.md#section-8) |
+| [Browser, Calc and site build tools](23-audiodesk.md#section-7) | [Debian command lookup](22-software.md#section-5) |
+
 ## Choose software by what goes into it
 
 | What you want to do | Input you have | Software to open | First sign it works |
@@ -10,7 +19,7 @@
 | Revisit an announcement | Demodulated audio file | [Audacity](https://www.audacityteam.org/) or [VLC](https://www.videolan.org/vlc/) | The same words repeat at the same elapsed time. |
 | Retune yesterday’s capture | IQ recording with matching format, rate and centre frequency | The recorder’s own replay facility first. For SDRconnect captures start with [SDRconnect](https://sdrplay.com/sdrconnect/). | Moving the playback tuning changes the channel heard within the captured band. |
 | Read a public amateur digital transmission | Receiver audio or a supported audio recording | [fldigi](https://w1hkj.org/) for modes such as PSK31 and RTTY, or [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html) for FT8 and related weak-signal modes | A known example decodes with the matching mode. |
-| Hear a Digital Radio Mondiale broadcast | A compatible digital IF or IQ feed | [Dream](https://sourceforge.net/projects/drm/) | The decoder synchronises and displays service information. Audio also requires codec support. |
+| Hear a Digital Radio Mondiale broadcast | A compatible digital IF or IQ feed | [Dream](https://github.com/Drm-tools/dream) | The decoder synchronises and displays service information. Audio also requires codec support. |
 | Keep reception notes | UTC, frequency and what you heard | [Handbook operator log](operator-log.html) or [LibreOffice Calc](https://www.libreoffice.org/discover/calc/) | Save a trial entry and reopen it or its exported CSV. |
 
 The RSP1B produces radio samples. Some programmes need those samples; others need sound **after** a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. [See the recording branch diagram](06-logging.md#field-diagram).
@@ -45,7 +54,7 @@ Download release updates from the product’s own page. Save the old and new ver
 
 | Programme or component | What to feed it and what it gives back | Operator check |
 | --- | --- | --- |
-| [Dream DRM receiver](https://sourceforge.net/projects/drm/) | A compatible sampled DRM signal goes in. Synchronisation, service labels and, where the build supports the codec, programme audio come out. | Preserve the whole digital channel. AM-demodulated loudspeaker audio is the wrong handoff. Check the selected build’s input rate, format and codec support before a [scheduled DRM slot](21-timetable.md#section-1). |
+| [Dream DRM receiver](https://github.com/Drm-tools/dream) | A compatible sampled DRM signal goes in. Synchronisation, service labels and, where the build supports the codec, programme audio come out. | Preserve the whole digital channel. AM-demodulated loudspeaker audio is the wrong handoff. Check the selected build’s input rate, format and codec support before a [scheduled DRM slot](21-timetable.md#section-1). |
 | [fldigi](https://w1hkj.org/) | Sound-card digital modem. Feed demodulated audio for the selected supported mode to obtain decoded text. | Choose the matching mode and audio input. Use a known public sample before diagnosing weak RF. |
 | [WSJT-X and user guide](https://wsjt.sourceforge.io/wsjtx.html) | Decodes time-slotted amateur weak-signal modes from audio. | Use receive-only operation. Try a supplied example WAV, then verify UTC synchronisation and the input route before live FT8 reception. |
 | [PipeWire](https://pipewire.org/) and [WirePlumber](https://pipewire.pages.freedesktop.org/wireplumber/) | PipeWire carries desktop audio streams. WirePlumber manages devices and routing policy. [wpctl](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) inspects them. | On a desktop using this stack, run `wpctl status` during playback. Locate the application stream and intended output. |

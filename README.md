@@ -39,6 +39,9 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [21 — Signal timetables and frequency lists](handbook/21-timetable.md)
 - [22 — Software directory](handbook/22-software.md)
 
+- [23 — Debian audio setup lab](handbook/23-audiodesk.md)
+- [24 — Debian IQ setup lab](handbook/24-iqdesk.md)
+
 [Chapter-by-chapter editorial review for edition 0.5](EDITORIAL-REVIEW.md)
 
 ## Reading on a phone

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>Debian IQ setup lab | The Shortwave Intelligence Monitoring Handbook</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a><form role="search" action="search.html" class="book-search">
+<input type="search" name="q" aria-label="Search the handbook" placeholder="Search the handbook" autocomplete="off">
+<button type="submit">Search</button><div id="quick-results" hidden></div></form><button class="reader-button" id="open-tools" type="button" hidden>Bookmarks</button>
+<dialog id="reader-dialog" aria-labelledby="reader-title"><header><h2 id="reader-title">Bookmarks and reading settings</h2>
+<form method="dialog"><button aria-label="Close reading tools">Close</button></form></header>
+<label class="size-label">Text size <select id="reader-size"><option value="standard">Standard</option>
+<option value="large">Large</option><option value="larger">Extra large</option></select></label>
+<h3>Your bookmarks</h3><p id="current-place"></p><button id="save-place">Save this place</button>
+<p id="saved-status" role="status"></p><ul id="saved-places"></ul><p class="device-note">Saved in this browser on this device.</p>
+</dialog></header><nav class="desk-nav" aria-label="Operator shortcuts"><a href="index.html#library">Chapters</a><a href="21-timetable.html">Timetables</a><a href="operator-log.html">Operator log</a></nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters"><a class="home-link" href="index.html">Handbook overview</a><section><h2>Set up the station</h2><div><a href="00-first.html"><span class="num">00</span><span><strong>Hear your first broadcast</strong></span></a><a href="01-hardware.html"><span class="num">01</span><span><strong>How the GA800 and RSP1B work</strong></span></a><a href="02-linux.html"><span class="num">02</span><span><strong>Debian Linux setup</strong></span></a><a href="03-operation.html"><span class="num">03</span><span><strong>First reception and receiver controls</strong></span></a><a href="23-audiodesk.html"><span class="num">23</span><span><strong>Debian audio setup lab</strong></span></a><a href="24-iqdesk.html" aria-current="page"><span class="num">24</span><span><strong>Debian IQ setup lab</strong></span></a></div></section><section><h2>On the air</h2><div><a href="21-timetable.html"><span class="num">21</span><span><strong>Signal timetables and frequency lists</strong></span></a><a href="04-reception.html"><span class="num">04</span><span><strong>Antennas, interference and propagation</strong></span></a><a href="05-signals.html"><span class="num">05</span><span><strong>Numbers stations and clandestine radio</strong></span></a><a href="11-portable.html"><span class="num">11</span><span><strong>Take the station to a quieter room</strong></span></a><a href="12-paths.html"><span class="num">12</span><span><strong>Plan a path across the ionosphere</strong></span></a><a href="15-time.html"><span class="num">15</span><span><strong>Read the radio clock</strong></span></a><a href="20-archives.html"><span class="num">20</span><span><strong>Read a station archive</strong></span></a></div></section><section><h2>Measure and record</h2><div><a href="06-logging.html"><span class="num">06</span><span><strong>Logging, recording and automation</strong></span></a><a href="09-lab.html"><span class="num">09</span><span><strong>The receiver measurement bench</strong></span></a><a href="13-passband.html"><span class="num">13</span><span><strong>Inside the passband</strong></span></a><a href="14-recordings.html"><span class="num">14</span><span><strong>Preserve and replay a recording</strong></span></a><a href="16-reports.html"><span class="num">16</span><span><strong>Write a reception report</strong></span></a><a href="19-waveform.html"><span class="num">19</span><span><strong>Inspect an audio recording on Debian</strong></span></a></div></section><section><h2>At the fault bench</h2><div><a href="07-troubleshooting.html"><span class="num">07</span><span><strong>Tracing receiver faults</strong></span></a><a href="17-debian.html"><span class="num">17</span><span><strong>Debian at the fault bench</strong></span></a><a href="18-cases.html"><span class="num">18</span><span><strong>Six cases from a listening desk</strong></span></a></div></section><section><h2>Exercises and reference</h2><div><a href="22-software.html"><span class="num">22</span><span><strong>Software directory</strong></span></a><a href="10-workbook.html"><span class="num">10</span><span><strong>Twenty experiments at the listening desk</strong></span></a><a href="08-reference.html"><span class="num">08</span><span><strong>Official documents and glossary</strong></span></a></div></section></nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters"><a class="home-link" href="index.html">Handbook overview</a><section><h2>Set up the station</h2><div><a href="00-first.html"><span class="num">00</span><span><strong>Hear your first broadcast</strong></span></a><a href="01-hardware.html"><span class="num">01</span><span><strong>How the GA800 and RSP1B work</strong></span></a><a href="02-linux.html"><span class="num">02</span><span><strong>Debian Linux setup</strong></span></a><a href="03-operation.html"><span class="num">03</span><span><strong>First reception and receiver controls</strong></span></a><a href="23-audiodesk.html"><span class="num">23</span><span><strong>Debian audio setup lab</strong></span></a><a href="24-iqdesk.html" aria-current="page"><span class="num">24</span><span><strong>Debian IQ setup lab</strong></span></a></div></section><section><h2>On the air</h2><div><a href="21-timetable.html"><span class="num">21</span><span><strong>Signal timetables and frequency lists</strong></span></a><a href="04-reception.html"><span class="num">04</span><span><strong>Antennas, interference and propagation</strong></span></a><a href="05-signals.html"><span class="num">05</span><span><strong>Numbers stations and clandestine radio</strong></span></a><a href="11-portable.html"><span class="num">11</span><span><strong>Take the station to a quieter room</strong></span></a><a href="12-paths.html"><span class="num">12</span><span><strong>Plan a path across the ionosphere</strong></span></a><a href="15-time.html"><span class="num">15</span><span><strong>Read the radio clock</strong></span></a><a href="20-archives.html"><span class="num">20</span><span><strong>Read a station archive</strong></span></a></div></section><section><h2>Measure and record</h2><div><a href="06-logging.html"><span class="num">06</span><span><strong>Logging, recording and automation</strong></span></a><a href="09-lab.html"><span class="num">09</span><span><strong>The receiver measurement bench</strong></span></a><a href="13-passband.html"><span class="num">13</span><span><strong>Inside the passband</strong></span></a><a href="14-recordings.html"><span class="num">14</span><span><strong>Preserve and replay a recording</strong></span></a><a href="16-reports.html"><span class="num">16</span><span><strong>Write a reception report</strong></span></a><a href="19-waveform.html"><span class="num">19</span><span><strong>Inspect an audio recording on Debian</strong></span></a></div></section><section><h2>At the fault bench</h2><div><a href="07-troubleshooting.html"><span class="num">07</span><span><strong>Tracing receiver faults</strong></span></a><a href="17-debian.html"><span class="num">17</span><span><strong>Debian at the fault bench</strong></span></a><a href="18-cases.html"><span class="num">18</span><span><strong>Six cases from a listening desk</strong></span></a></div></section><section><h2>Exercises and reference</h2><div><a href="22-software.html"><span class="num">22</span><span><strong>Software directory</strong></span></a><a href="10-workbook.html"><span class="num">10</span><span><strong>Twenty experiments at the listening desk</strong></span></a><a href="08-reference.html"><span class="num">08</span><span><strong>Official documents and glossary</strong></span></a></div></section></nav></details></aside><main id="content"><div class="chapter-layout"><article><p class="eyebrow">CHAPTER 24</p><h1>Set up the RSP1B IQ path on Debian</h1><details class="section-jump"><summary>Jump to a section</summary><ul><li><a href="#section-1">Install the SDRplay runtime and SoapySDRPlay3 bridge</a></li><li><a href="#section-2">Gqrx: tune the same AM broadcast through a different frontend</a></li><li><a href="#section-3">GNU Radio Companion: capture a channel as portable IQ</a></li><li><a href="#section-4">SDRangel: install a desktop build and play the RSP1B recording</a></li><li><a href="#section-5">SDR++: install on trixie and compare file and live sources</a></li><li><a href="#section-6">Dream: turn a DRM RF channel into a service label and audio</a></li><li><a href="#section-7">SigMF and Python: exchange the same capture with its tuning information</a></li><li><a href="#section-8">SDRconnect server, headless WebSocket and the Windows alternative</a></li></ul></details>
+<p>Use this chapter when an application needs complex samples from the RSP1B. Begin with a short <strong>file-only</strong> test wherever possible. A known file lets you separate a decoder or display problem from receiver permissions and propagation. The <a href="23-audiodesk.html">audio lab</a> covers the mandatory SDRconnect setup and programmes that need demodulated audio.</p>
+<p>Save the <a href="assets/two-carriers-iq.wav">two-carrier IQ WAV</a> to Downloads. It is <strong>one second, 48,000 IQ pairs/s, signed 16-bit PCM, left = I, right = Q</strong>. Its two signals are at <strong>+1000 and +1040 Hz</strong> relative to the centre. There is no absolute RF frequency in this file. Loop the recording and zoom the spectrum or use the <a href="09-lab.html#section-12">printed Python frequency measurement</a> to resolve both peaks. The example is generated mathematically and can be reproduced from that chapter.</p>
+<h2 id="section-1">Install the SDRplay runtime and SoapySDRPlay3 bridge</h2>
+<ol>
+<li>Use the ordinary <a href="23-audiodesk.html#section-1">SDRconnect first-signal check</a> first. Note the release and serial locally. Close SDRconnect and any headless receiver process before another frontend opens the same device. With a new frontend, verify bias-T off before attaching the battery-powered GA800.</li>
+<li>Check whether your application already has its required driver. For the Soapy route below, use SDRplay hardware API <strong>3.15 or later compatible v3</strong>. Obtain the Linux installer for your architecture from the <a href="https://sdrplay.com/hardware-api/">vendor hardware API page</a>. Copy the downloaded Linux <code>.run</code> file into an otherwise empty working directory and open a terminal there. Run <code>ls -lh</code> to identify the file. Type <code>chmod u+x ./</code>, complete its filename with Tab, and press Enter. Then type <code>./</code>, complete the same filename and execute it. Follow the licence, library and service installation prompts. Use the installation’s normal library paths. This separate runtime is for the third-party stack.</li>
+<li>Check <code>ldconfig -p | grep sdrplay_api</code> (use <code>/sbin/ldconfig</code> if necessary). Inspect <code>systemctl list-units --all | grep -i sdrplay</code> on a systemd host. If the installer provided a service but it is stopped, use <code>systemctl status UNIT</code> and <code>sudo systemctl start UNIT</code> with its actual unit name. A library listing establishes only that the loader can find it. The device probe below is the next check.</li>
+<li>Install the Debian build tools. Build the upstream bridge against the installed system Soapy library. The private prefix keeps this module identifiable. Run in the same terminal:</li>
+</ol>
+<pre><code class="language-sh">sudo apt install git cmake build-essential libsoapysdr-dev soapysdr-tools
+mkdir -p ~/shortwave-lab/src
+cd ~/shortwave-lab/src || exit
+git clone https://github.com/pothosware/SoapySDRPlay3.git
+cd SoapySDRPlay3 || exit
+git checkout --detach f8cbb81a5215e16da2334bd5215f8d95d50675f1
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX=&quot;$HOME/shortwave-lab/soapy&quot;
+cmake --build build -j2
+cmake --install build
+</code></pre>
+<ol start="5">
+<li>If configuration cannot find the vendor header or shared library, resolve the runtime installation before continuing. Locate the built module and expose its directory to applications started <strong>from this terminal</strong>:</li>
+</ol>
+<pre><code class="language-sh">module=$(find &quot;$HOME/shortwave-lab/soapy&quot; -type f -name '*sdrPlaySupport*.so' -print -quit)
+if [ -n &quot;$module&quot; ]; then
+  export SOAPY_SDR_PLUGIN_PATH=&quot;$(dirname &quot;$module&quot;)${SOAPY_SDR_PLUGIN_PATH:+:$SOAPY_SDR_PLUGIN_PATH}&quot;
+  SoapySDRUtil --info
+  SoapySDRUtil --find=&quot;driver=sdrplay&quot;
+  SoapySDRUtil --probe=&quot;driver=sdrplay&quot;
+else
+  echo &quot;Module missing; inspect the cmake install output.&quot;
+fi
+</code></pre>
+<ol start="6">
+<li>Look for the <strong>sdrplay</strong> factory, your device model or serial and an RX channel with supported rates. If another Soapy installation appears in the search path, compare the ABI and module directory printed by <code>--info</code>. If discovery works but opening fails, check which application owns the device. Open an alternative receiver below only after the probe has exited. Save the module path to your station notes and repeat the export in a new terminal. <a href="https://github.com/pothosware/SoapySDRPlay3">SoapySDRPlay3 source and requirements</a> · <a href="https://github.com/pothosware/SoapySDR">SoapySDR project</a></li>
+</ol>
+<h2 id="section-2">Gqrx: tune the same AM broadcast through a different frontend</h2>
+<ol>
+<li>From the terminal containing the Soapy environment, install <code>sudo apt install gqrx-sdr gr-osmosdr</code> and start <code>gqrx</code>. Open device configuration. Select the discovered SDRplay/Soapy source, or use the gr-osmosdr device string <code>soapy=0,driver=sdrplay</code> for a single matching receiver. With multiple receivers select your own serial. Choose a sample rate reported by the probe, for example <strong>2,400,000 samples/s</strong> if offered.</li>
+<li>Confirm the source opens and bias-T is disabled. Start DSP, set the RF frequency to the same public AM service you verified in SDRconnect and choose AM. Centre the channel filter on the carrier at about 6 kHz total width. Select the normal desktop audio output.</li>
+<li>Tune across the carrier and return. The waterfall should move continuously and the programme should regain clarity. Compare both receivers sequentially at the same UTC and filter width. If Gqrx reports no source but the probe works, inspect the backend selection and ensure Gqrx inherited the module path. <a href="https://gqrx.dk/">Gqrx project</a> · <a href="https://packages.debian.org/trixie/gqrx-sdr">Debian package</a></li>
+</ol>
+<h2 id="section-3">GNU Radio Companion: capture a channel as portable IQ</h2>
+<p>This graph makes a <strong>48 ksample/s complex baseband file</strong> centred on one station. That same file can feed the SDRangel, Dream and SigMF exercises. A frequency shift at source keeps the station away from a possible DC spike.</p>
+<ol>
+<li>Run <code>sudo apt install gnuradio gr-osmosdr python3-numpy</code>. Create <code>~/shortwave-lab/recordings</code>. From your Soapy terminal launch <code>gnuradio-companion</code>. In a new graph set <strong>Generate Options</strong> to <strong>No GUI</strong> and the sample-rate variable <code>samp_rate</code> to <code>2400000</code>. Use this example only if that rate is available in the device probe.</li>
+<li>Add <strong>Osmocom Source</strong>. Enter device arguments <code>soapy=0,driver=sdrplay</code>, output complex, sample rate <code>samp_rate</code>. For a 7.375 MHz broadcast set channel 0 centre frequency to <strong>7350000 Hz</strong>. The station is now <strong>+25000 Hz</strong> within the acquired band. Choose a conservative supported gain and confirm bias-T off. For a different station set hardware centre to its frequency minus 25000 Hz.</li>
+<li>Connect the source to a <strong>Frequency Xlating FIR Filter</strong> set to complex input, complex output, real taps. Set centre frequency to <code>25000</code>, sampling frequency to <code>samp_rate</code>, decimation to <code>50</code> and taps to <code>firdes.low_pass(1.0, samp_rate, 8000, 4000)</code>. Add an <strong>Import</strong> block containing <code>from gnuradio.filter import firdes</code> if the expression is unresolved. This shifts the station to zero, limits its band and produces 48,000 pairs/s.</li>
+<li>Connect filter → <strong>Head</strong> (complex, <strong>2880000</strong> items) → <strong>File Sink</strong> (complex, append off). Use an absolute, previously unused output filename such as <code>/home/YOURNAME/shortwave-lab/recordings/channel.cf32</code>, replacing YOURNAME. Save the graph, generate and execute. After about 60 seconds of acquired data the Head block finishes. The hardware clocks the graph; there is no Throttle block in this live path.</li>
+<li>In the recording directory run <code>stat -c '%s bytes' channel.cf32</code>. Expect <strong>23,040,000 bytes</strong>: 60 × 48000 × 8. Check the console for overflows and save the actual UTC, station centre, channel rate and gain. Exact length proves the number of pairs written. An overflow can still leave a gap in represented time. For a spectrum check, branch the filter output to a <strong>QT GUI Frequency Sink</strong> (complex, bandwidth 48000, centre displayed as zero) and switch Generate Options to <strong>QT GUI</strong>. A tuned AM carrier should be near zero with modulation on either side. <a href="https://wiki.gnuradio.org/index.php/Frequency_Xlating_FIR_Filter">Frequency-translating FIR filter</a> · <a href="https://wiki.gnuradio.org/index.php/GNURadioCompanion">GNU Radio Companion</a></li>
+</ol>
+<p><strong>Rehearse the conversion without the radio.</strong> In a separate empty directory, save the supplied two-carrier WAV as two-carriers-iq.wav. Run this block to make a one-second raw file in precisely the graph’s format. Then run the same conversion and metadata steps as you would on a real capture. For this synthetic file set the SigMF frequency to zero and describe its origin as a simulated baseband pair.</p>
+<pre><code class="language-sh">python3 - &lt;&lt;'PY'
+import wave
+import numpy as np
+with wave.open(&quot;two-carriers-iq.wav&quot;, &quot;rb&quot;) as f:
+    assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (2, 2, 48000)
+    iq = np.frombuffer(f.readframes(f.getnframes()), dtype=&quot;&lt;i2&quot;)
+with open(&quot;channel.cf32&quot;, &quot;xb&quot;) as output:
+    (iq.astype(&quot;&lt;f4&quot;) / 32768).tofile(output)
+PY
+</code></pre>
+<p><strong>Make the portable WAV.</strong> From the directory containing the completed <code>channel.cf32</code>, run the following. The example handles little-endian complex float32 as produced on the Debian amd64/arm64 systems in this guide. It preserves the sample rate and I/Q order while quantising to signed 16-bit PCM. A WAV header stores the sample rate; keep the RF centre in your companion note.</p>
+<pre><code class="language-sh">python3 - &lt;&lt;'PY'
+from pathlib import Path
+import wave
+import numpy as np
+source = Path(&quot;channel.cf32&quot;)
+size = source.stat().st_size
+if size == 0 or size % 8:
+    raise ValueError(&quot;Expected complete complex float32 pairs&quot;)
+samples = np.memmap(source, dtype=&quot;&lt;f4&quot;, mode=&quot;r&quot;)
+if not np.isfinite(samples).all():
+    raise ValueError(&quot;Non-finite sample in capture&quot;)
+peak = float(np.max(np.abs(samples)))
+if peak == 0:
+    raise ValueError(&quot;Capture is all zero&quot;)
+scale = 30000 / peak
+with open(&quot;channel-iq.wav&quot;, &quot;xb&quot;) as output:
+    with wave.open(output, &quot;wb&quot;) as wav:
+        wav.setparams((2, 2, 48000, 0, &quot;NONE&quot;, &quot;PCM&quot;))
+        for start in range(0, len(samples), 96000):
+            chunk = samples[start:start + 96000] * scale
+            wav.writeframesraw(np.rint(chunk).astype(&quot;&lt;i2&quot;).tobytes())
+print(&quot;seconds:&quot;, size / (8 * 48000), &quot;PCM units per input unit:&quot;, scale)
+PY
+</code></pre>
+<p>Use a new filename for each capture. The conversion applies one gain to both components. It preserves relative phase and amplitude but changes the absolute scale. Keep the raw original for quantitative measurements.</p>
+<h2 id="section-4">SDRangel: install a desktop build and play the RSP1B recording</h2>
+<ol>
+<li>The upstream Flatpak offers a file-input route on Debian even when its native SDRplay v3 input is unavailable. Install <code>sudo apt install flatpak</code>. If needed add Flathub for your own user, then install and run:</li>
+</ol>
+<pre><code class="language-sh">flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub org.sdrangel.SDRangel
+flatpak run org.sdrangel.SDRangel
+</code></pre>
+<ol start="2">
+<li>Add a receive device set if one is not open. In its sampling-device selector choose <strong>File Input</strong>. While playback is stopped, use the file chooser to open the <a href="assets/two-carriers-iq.wav">two-carrier IQ WAV</a>. Start the receive device and replay or loop the file. The file-input panel should report <strong>48 kS/s</strong>. The two positive offsets are close enough to merge at coarse FFT resolution.</li>
+<li>Stop playback, open the RSP-derived <strong>channel-iq.wav</strong> from the previous exercise, add an <strong>AM Demodulator</strong> receive channel and place its marker on the captured carrier (zero offset in this file). Set about 6 kHz bandwidth and start playback. Hearing the same programme and seeing the playback position advance checks both the sample path and detector. A plain WAV has no reliable RF-centre tag, so use <strong>offset from centre</strong> and your note.</li>
+<li>For a native Linux build that exposes a compatible SDRplay source, stop other receiver software, select the v3 or Soapy input that identifies your device, set centre/rate, then reuse the AM channel check. The file recipe also works on the upstream Flatpak without exposing the host’s vendor service to it. <a href="https://github.com/f4exb/sdrangel/wiki/Quick-start">Upstream install and Flatpak hardware limitations</a> · <a href="https://github.com/f4exb/sdrangel/blob/master/plugins/samplesource/fileinput/readme.md">Supported File Input formats</a></li>
+</ol>
+<h2 id="section-5">SDR++: install on trixie and compare file and live sources</h2>
+<ol>
+<li>Check <code>apt-cache policy sdrpp</code>. For Debian 13, one packaged route is <strong>trixie-backports</strong>. If you use backports, configure the trixie-backports source using <a href="https://backports.debian.org/Instructions/">Debian’s repository instructions</a>, run <code>sudo apt update</code>, then <code>sudo apt install -t trixie-backports sdrpp</code>. Alternatively download the upstream <strong>trixie</strong> build matching <code>dpkg --print-architecture</code> from the <a href="https://github.com/AlexandreRouma/SDRPlusPlus/releases/tag/nightly">SDR++ releases</a>. On amd64, from its download directory run <code>sudo apt install ./sdrpp_debian_trixie_amd64.deb</code>. The upstream arm64 filename uses <code>aarch64</code>. Use one packaging route.</li>
+<li>Launch <code>sdrpp</code>. Select <strong>File</strong> as source, select the two-carrier WAV, leave Float32 mode off for this PCM16 file, start playback and repeat the short recording as needed. Check the sample rate and positive offsets. Repeat with <strong>channel-iq.wav</strong>, select AM and tune to the carrier. This uses the actual RSP capture without a live hardware module.</li>
+<li>For live use stop playback, close SDRconnect, and look for the <strong>SDRplay</strong> source or a <strong>SoapySDR</strong> source in the installed build. Select the RSP1B and an advertised rate, check bias-T off, then start. Tune the same AM broadcast. If no compatible source is listed, inspect the module list and the vendor library. Successful file playback establishes the display and demodulator independently of device access. <a href="https://github.com/AlexandreRouma/SDRPlusPlus">SDR++ project and source modules</a></li>
+</ol>
+<h2 id="section-6">Dream: turn a DRM RF channel into a service label and audio</h2>
+<ol>
+<li>The Dream project moved to <a href="https://github.com/Drm-tools/dream">Drm-tools/dream</a>. A package named <code>dream</code> was absent from the Debian 13 main/contrib/non-free amd64 indices checked for this guide. The upstream Linux build uses Qt 5 and FDK AAC. On trixie, <code>libfdk-aac-dev</code> is in <strong>non-free</strong>. If that component is acceptable for your station, add <code>non-free</code> to <strong>Components</strong> in your existing Debian 13 source configuration, run <code>sudo apt update</code> and check <code>apt-cache policy libfdk-aac-dev</code>. Proceed when APT shows a candidate.</li>
+<li>Build the reviewed source revision in a working directory. Keep this experimental Debian build separate from system binaries. The upstream <a href="https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/dream.pro">build configuration</a> and <a href="https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/.github/workflows/build_linux.yaml">Linux CI recipe</a> describe its dependencies.</li>
+</ol>
+<pre><code class="language-sh">sudo apt install git build-essential pkg-config qt5-qmake qtbase5-dev qtbase5-dev-tools libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev libfftw3-dev libsndfile1-dev libpulse-dev libpcap-dev libfdk-aac-dev libhamlib-dev libopus-dev libspeexdsp-dev libgps-dev libsoapysdr-dev zlib1g-dev
+mkdir -p ~/shortwave-lab/src
+cd ~/shortwave-lab/src || exit
+git clone https://github.com/Drm-tools/dream.git
+cd dream || exit
+git checkout --detach 7b38ce59637a588960f7f379ca36f1851f68ce6e
+/usr/lib/qt5/bin/qmake dream.pro
+make -j2
+./dream --help
+</code></pre>
+<ol start="3">
+<li>For a worked RF input, choose a <strong>DRM-designated</strong> broadcast in the <a href="21-timetable.html#section-1">timetable</a>. For the dated 9720 kHz example set the GNU Radio hardware centre to <strong>9695000 Hz</strong>, keep the translator at <strong>+25000 Hz</strong>, and capture during the published slot. Use the 48 kHz complex output and WAV conversion above. Choose a fresh filename/directory so the earlier AM capture survives.</li>
+<li>Run Dream from the build directory, using the absolute path of the <strong>new DRM</strong> IQ WAV. Example: <code>./dream -R 48000 -c 5 -f &quot;$HOME/shortwave-lab/recordings/drm/channel-iq.wav&quot;</code>. The project manual defines input selection <strong>5</strong> as positive I/Q at zero IF. If the installed version presents a file-open dialogue instead, select the same file, DRM receive mode and positive zero-IF IQ input. Set its output to the normal sound device. <a href="https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/linux/dream.1">Dream command-line options</a></li>
+<li>Watch acquisition, <strong>FAC</strong>, <strong>SDC</strong>, then the service label and audio. FAC lock indicates that the fast access channel was recovered. A service name indicates further successful decoding. A label with silent audio calls for checking the service type, audio codec, main-channel quality and output route. No lock calls first for checking the scheduled mode, RF centre, capture width and I/Q order. A recording of DRM played through an AM detector has already lost information this decoder needs. The two-carrier test file has no DRM service to decode.</li>
+</ol>
+<h2 id="section-7">SigMF and Python: exchange the same capture with its tuning information</h2>
+<ol>
+<li>Install <code>sudo apt install python3-venv</code>. In the recordings directory create a project environment with <code>python3 -m venv ~/shortwave-lab/sigmf-env</code>, then <code>~/shortwave-lab/sigmf-env/bin/python -m pip install sigmf</code>. The following example uses the <strong>raw cf32</strong> output of the GNU Radio graph. It needs the actual station centre after translation and the <strong>48,000</strong> output rate.</li>
+<li>Run the block below alongside a completed 7375 kHz example capture. Change the frequency if yours differed. It copies the binary samples and writes a small text description in a new directory. Reopening the dataset through the SigMF library checks the association.</li>
+</ol>
+<pre><code class="language-sh">~/shortwave-lab/sigmf-env/bin/python - &lt;&lt;'PY'
+from pathlib import Path
+import json, shutil
+from sigmf import sigmffile
+src = Path(&quot;channel.cf32&quot;)
+if not src.stat().st_size or src.stat().st_size % 8:
+    raise ValueError(&quot;Expected complete complex float32 pairs&quot;)
+folder = Path(&quot;channel-sigmf&quot;)
+folder.mkdir()
+base = folder / &quot;channel&quot;
+shutil.copyfile(src, base.with_suffix(&quot;.sigmf-data&quot;))
+metadata = {
+    &quot;global&quot;: {&quot;core:datatype&quot;: &quot;cf32_le&quot;, &quot;core:sample_rate&quot;: 48000,
+               &quot;core:version&quot;: &quot;1.2.0&quot;, &quot;core:description&quot;: &quot;RSP1B channel after translation&quot;},
+    &quot;captures&quot;: [{&quot;core:sample_start&quot;: 0, &quot;core:frequency&quot;: 7375000}],
+    &quot;annotations&quot;: []
+}
+meta = base.with_suffix(&quot;.sigmf-meta&quot;)
+meta.write_text(json.dumps(metadata, indent=2), encoding=&quot;utf-8&quot;)
+record = sigmffile.fromfile(str(meta))
+print(&quot;pairs:&quot;, record.sample_count, &quot;first four:&quot;, record.read_samples(0, 4))
+PY
+</code></pre>
+<ol start="3">
+<li>For the 60-second capture expect <strong>2,880,000</strong> complex pairs. Open the JSON and read the centre and rate back. A file of the right size can still have swapped channels: use the <a href="09-lab.html#section-12">known positive-frequency pair</a> when comparing an unfamiliar reader. In the handbook’s synthetic check the conversion printed 1.0 seconds, SigMF reopened 48,000 complex pairs and the exported WAV retained peaks at +1000 and +1040 Hz. Add the actual UTC and antenna details to your station log. <a href="https://github.com/sigmf/sigmf-python">SigMF Python library</a> · <a href="https://sigmf.org/">SigMF specification</a></li>
+</ol>
+<h2 id="section-8">SDRconnect server, headless WebSocket and the Windows alternative</h2>
+<ol>
+<li>The same SDRconnect installer provides the vendor components. For a private LAN <strong>SDRconnect client</strong> session, stop local desktop acquisition and run <code>/opt/sdrconnect/SDRconnect --server --help</code> on the Debian receiver host. Review that build’s device/port options and launch <code>/opt/sdrconnect/SDRconnect --server</code> in the foreground. Note its listening port (normally <strong>50000</strong>) and host LAN address. On the listening desktop open SDRconnect, add/select the remote server using that address and port, select its receiver and press Play. Tune a known AM carrier, change the VFO and verify the returned spectrum and audio follow. Stop the server with Ctrl+C when finished. <a href="https://sdrplay.com/sdrconnect/">Vendor software and documentation</a></li>
+<li>For <strong>WebSocket</strong> control or sample events, use the SDRconnect WebSocket facility instead. First use the desktop receiver locally with acquisition already running. Enable the WebSocket service in its settings and note the configured port. Alternatively stop the GUI and run <code>/opt/sdrconnect/SDRconnect_headless --help</code>, then <code>/opt/sdrconnect/SDRconnect_headless --websocket_port=5454</code> if supported by the installed build. Keep the test on your own machine. The headless executable is a separate device owner; a LAN server port speaks a different protocol.</li>
+<li>Install <code>sudo apt install python3-websockets</code>. With SDRconnect already acquiring a known station, run the following local test. It reads the VFO, enables audio and IQ separately, prints the size of one binary frame from each subscription, then disables the subscription. Set the port to the one configured on your host. For an idle headless instance with <strong>only your RSP1B attached</strong>, set <code>headless_start</code> to True to select device index zero and request acquisition first. This example uses a local endpoint configured for plain WebSocket; installations configured for TLS or login need the matching vendor client settings.</li>
+</ol>
+<pre><code class="language-sh">/usr/bin/python3 - &lt;&lt;'PY'
+import json
+from time import monotonic
+from websockets.sync.client import connect
+
+url = &quot;ws://127.0.0.1:5454&quot;
+headless_start = False
+
+def send(ws, event, prop=&quot;&quot;, value=&quot;&quot;):
+    ws.send(json.dumps({&quot;event_type&quot;: event, &quot;property&quot;: prop, &quot;value&quot;: value}))
+
+def wait_for(ws, accept):
+    deadline = monotonic() + 6
+    while monotonic() &lt; deadline:
+        message = ws.recv(timeout=max(0.01, deadline - monotonic()))
+        result = accept(message)
+        if result is not None:
+            return result
+    raise TimeoutError(&quot;No matching response within six seconds&quot;)
+
+def vfo(message):
+    if isinstance(message, str):
+        data = json.loads(message)
+        if data.get(&quot;event_type&quot;) == &quot;get_property_response&quot; and data.get(&quot;property&quot;) == &quot;device_vfo_frequency&quot;:
+            return data[&quot;value&quot;]
+
+with connect(url, compression=None, open_timeout=6) as ws:
+    if headless_start:
+        send(ws, &quot;selected_device&quot;, value=&quot;0&quot;)
+        send(ws, &quot;device_stream_enable&quot;, value=&quot;true&quot;)
+    send(ws, &quot;get_property&quot;, &quot;device_vfo_frequency&quot;)
+    print(&quot;VFO (Hz):&quot;, wait_for(ws, vfo))
+# Use a fresh subscription on each connection so old audio cannot count as IQ.
+for event in (&quot;audio_stream_enable&quot;, &quot;iq_stream_enable&quot;):
+    with connect(url, compression=None, open_timeout=6) as ws:
+        send(ws, event, value=&quot;true&quot;)
+        try:
+            length = wait_for(ws, lambda msg: len(msg) if isinstance(msg, bytes) and msg else None)
+            print(event, &quot;binary frame bytes:&quot;, length)
+        finally:
+            send(ws, event, value=&quot;false&quot;)
+PY
+</code></pre>
+<ol start="4">
+<li><p>Compare the returned frequency with the dial in <strong>Hz</strong>. Non-empty frames while each subscription is enabled are a transport check. For audio playback or IQ analysis, strip the documented binary header and interpret the samples using the encoding and rate specified by your API release. If the VFO reads back but no frames arrive, verify that the device is selected and acquisition is active. Stop the foreground test process when finished. <a href="https://sdrplay.com/websocket-api/">Vendor WebSocket specification, example clients and releases</a></p>
+</li>
+<li><p><strong>SDRuno is a Windows application.</strong> Use SDRconnect for the native Debian workflow. If you also have a Windows station, install the RSP1B-compatible <a href="https://sdrplay.com/sdruno/">SDRuno release</a> there, attach the receiver to that machine, select it, start acquisition and compare the same broadcast. To bring the result back to Debian, transfer an audio WAV and repeat the VLC check. The GA800 itself needs no software install or USB data connection.</p>
+</li>
+</ol>
+</article><nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#section-1">Install the SDRplay runtime and SoapySDRPlay3 bridge</a></li><li><a href="#section-2">Gqrx: tune the same AM broadcast through a different frontend</a></li><li><a href="#section-3">GNU Radio Companion: capture a channel as portable IQ</a></li><li><a href="#section-4">SDRangel: install a desktop build and play the RSP1B recording</a></li><li><a href="#section-5">SDR++: install on trixie and compare file and live sources</a></li><li><a href="#section-6">Dream: turn a DRM RF channel into a service label and audio</a></li><li><a href="#section-7">SigMF and Python: exchange the same capture with its tuning information</a></li><li><a href="#section-8">SDRconnect server, headless WebSocket and the Windows alternative</a></li></ul></nav></div><nav class="pager" aria-label="Chapter navigation"><a href="23-audiodesk.html">← Debian audio setup lab</a><a href="index.html">Return to overview →</a></nav><footer class="foot">Independent technical handbook · Edition 0.8 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>

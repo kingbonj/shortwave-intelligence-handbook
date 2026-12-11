@@ -2,6 +2,8 @@
 
 Use the [software directory](22-software.md) to distinguish the first-install packages from optional receivers, drivers and decoders.
 
+For hands-on routing after installation, follow the [audio and decoder setup lab](23-audiodesk.md) or the [alternative receiver and IQ setup lab](24-iqdesk.md).
+
 ## 2.1 Check the host
 
 SDRplay lists Ubuntu LTS releases through 24.04 as its tested Linux platforms. Debian is the target of this walkthrough and has not been hardware-tested for this edition. If you are setting up a new computer, use Debian’s installation guide for your architecture and get desktop sound working before adding the radio. [Debian installation media and guides](https://www.debian.org/distrib/) · [SDRplay platform requirements](https://sdrplay.com/sdrconnect/)
