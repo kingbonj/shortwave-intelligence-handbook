@@ -3,14 +3,14 @@
 Run build.py first. Requires lxml, pypdf, Playwright and a Chromium browser.
 Set HANDBOOK_BROWSER_CHANNEL to chromium to use Playwright's installed Chromium.
 """
-from base64 import b64encode
+from base64 import b64decode, b64encode
 from html import escape
 from io import BytesIO
 import os
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 from lxml import html
 from playwright.sync_api import sync_playwright
@@ -125,7 +125,7 @@ def assemble():
     ]
     chapters.append('<article id="sources"><p class="eyebrow">REFERENCE</p><h1>Field reading list</h1><p>Use these addresses from a printed copy. Chapter 08 gives the document register and further reading by question.</p>'
                     + field_note('Save the edition behind the address', '<p>A link to a product page may survive several revisions of a manual. Write the document title, revision and page beside a value you use at the bench. That small citation allows another reader to recover the same specification when the download button later points to a newer edition.</p>') + '<dl>'
-                    + ''.join(f'<dt>{escape(name)}</dt><dd>{escape(why)}<br><a href="{url}">{url}</a></dd>' for name,why,url in readings) + '</dl></article>')
+                    + ''.join(f'<dt><a href="{url}">{escape(name)}</a></dt><dd>{escape(why)}</dd>' for name,why,url in readings) + '</dl></article>')
     fields = ['UTC date and time','Frequency and mode','Station or signal','Antenna position and power','Filter width and gain','What you heard','Identification evidence']
     chapters.append('<article id="log-sheet"><p class="eyebrow">FIELD RECORD</p><h1>Operator log sheet</h1>'
                     '<p>Use one sheet per observation. Keep the expected station and the identification you heard as separate entries.</p>'
@@ -146,12 +146,52 @@ def assemble():
     return entries, ''.join(chapters)
 
 
-def document(entries, content, numbers):
+def print_references(content):
+    tree = html.fragment_fromstring(content, create_parent='main')
+    source_numbers, groups = {}, {}
+    for article in tree.findall('article'):
+        chapter = article.get('id')
+        # Most of the frequency appendix consists of data-only pages. Give each
+        # major section its own footer allowance, including the dense directory.
+        if chapter == '26-frequency':
+            part = None
+            first_heading = article.find('h2')
+            for child in list(article):
+                if child.tag == 'h2' and child is not first_heading:
+                    part = html.Element('div', {'class':'print-part', 'data-print-group':child.get('id')})
+                    article.insert(article.index(child), part)
+                if part is not None:
+                    part.append(child)
+        article.set('data-print-group', chapter)
+        for group in [article, *article.findall('div[@class="print-part"]')]:
+            group_id = group.get('data-print-group')
+            group.set('style', 'page:pg-' + group_id)
+            groups[group_id] = chapter
+        for link in article.xpath('.//a[@href]'):
+            url = link.get('href')
+            if not url.startswith(('https://','http://')):
+                continue
+            url = quote(url, safe=":/?#[]@!$&'()*+,;=%-._~")
+            number = source_numbers.setdefault(url, len(source_numbers)+1)
+            group_id = link.xpath('ancestor::*[@data-print-group][1]')[0].get('data-print-group')
+            link.tag = 'span'
+            del link.attrib['href']
+            marker = html.Element('a', {'class':'source-marker','href':f'https://source.invalid/{group_id}/{number}'})
+            marker.text = f'[{number}]'
+            link.append(marker)
+    return ''.join(markup(el) for el in tree), list(source_numbers), groups
+
+
+def document(entries, content, numbers, groups, budgets):
     cover_art = b64encode((DOCS/'assets/station-mark.svg').read_bytes()).decode('ascii')
     page_rules = []
-    for idx,(anchor,name) in enumerate(entries):
+    titles = dict(entries)
+    for group,anchor in groups.items():
+        name = titles[anchor]
         running = (anchor[:2] + '  /  ' if anchor[0].isdigit() else '') + name
-        page_rules.append(f'article[id="{anchor}"] {{ page: part{idx}; }} @page part{idx} {{ @top-right {{ content:"{running}"; }} }}')
+        space = budgets.get(group,0)
+        page_rules.append(f'@page pg-{group} {{ margin-bottom:calc(29mm + {space}pt); @top-right {{ content:"{running}"; }} '
+                          f'@bottom-left {{ padding-top:calc(1mm + {space}pt); }} @bottom-right {{ padding-top:calc(1mm + {space}pt); }} }}')
     content = re.sub(r'data-page-ref="([^"]+)"', lambda match: f'data-page-ref="{match[1]}" data-folio=" · p. {numbers[match[1]]}"' if match[1] in numbers else match[0], content)
     toc = ''.join(f'<li><a href="#{anchor}"><span>{anchor[:2] if anchor[0].isdigit() else "·"}</span>'
                   f'<b>{escape(name)}</b><em>{numbers.get(anchor,"—")}</em></a></li>' for anchor,name in entries)
@@ -163,21 +203,25 @@ def document(entries, content, numbers):
 <section class="contents"><h1>Contents</h1><ol>{toc}</ol></section>{content}
 <section class="cover back"><div class="edition">SHORTWAVE &nbsp; / &nbsp; FIELD HANDBOOK</div><h1>At the listening desk</h1>
 <p class="deck">Opening the station</p><ol class="jacket-check"><li>Follow the loop lead into the battery-powered controller. Confirm that receiver bias-T is off before connecting the RF feed.</li><li>Start the RSP1B stream. Check for fresh waterfall rows, select AM and open the squelch.</li><li>Use a current UTC schedule. Tune the carrier, then listen through an announcement.</li><li>Record the frequency, UTC, mode, filter width and what established the station’s identity.</li></ol>
-<p><a href="{SITE}">kingbonj.github.io/shortwave-intelligence-handbook</a></p>
-<div class="cover-foot">SDRPLAY RSP1B &nbsp; / &nbsp; DESHIBO GA800 &nbsp; / &nbsp; DEBIAN</div></section></html>'''
+<div class="cover-foot"><span class="cover-address">{SITE}</span>SDRPLAY RSP1B &nbsp; / &nbsp; DESHIBO GA800 &nbsp; / &nbsp; DEBIAN</div></section></html>'''
 
 
 def build():
     entries, content = assemble()
-    build_export_model(DOCS, entries, document(entries, content, {}))
+    content, urls, groups = print_references(content)
+    budgets = {}
+    build_export_model(DOCS, entries, document(entries, content, {}, groups, budgets), urls)
     target = DOCS / 'shortwave-handbook.pdf'
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=os.environ.get('HANDBOOK_BROWSER_CHANNEL','chrome'))
         page = browser.new_page()
+        finisher = browser.new_page()
+        finisher.add_script_tag(path=str(DOCS/'assets/pdf/pdf-lib.min.js'))
+        finisher.add_script_tag(path=str(DOCS/'assets/print-sources.js'))
         source = Path(tmp) / 'manual.html'
         numbers = {}
-        for _ in range(8):
-            source.write_text(document(entries, content, numbers), encoding='utf-8')
+        for _ in range(12):
+            source.write_text(document(entries, content, numbers, groups, budgets), encoding='utf-8')
             page.goto(source.as_uri())
             pdf = page.pdf(prefer_css_page_size=True, print_background=True, outline=True, tagged=True)
             reader = PdfReader(BytesIO(pdf))
@@ -185,8 +229,18 @@ def build():
             actual = {anchor:reader.get_destination_page_number(dest)+1 for anchor,dest in locations.items()}
             if any(anchor not in actual for anchor,_ in entries):
                 raise RuntimeError('A contents entry is missing its destination')
-            if numbers == actual:
-                writer = PdfWriter(clone_from=reader)
+            measured = finisher.evaluate('''async ([bytes, urls, budgets]) => {
+                window.pressBook = await PDFLib.PDFDocument.load(bytes,{updateMetadata:false});
+                window.pressNotes = printSources.collect(pressBook,urls);
+                printSources.growBudgets(pressNotes,budgets);
+                return budgets;
+            }''', [b64encode(pdf).decode('ascii'), urls, budgets])
+            if numbers == actual and measured == budgets:
+                finished = finisher.evaluate('''async () => {
+                    await printSources.stamp(pressBook,pressNotes,'#34443c');
+                    return await pressBook.saveAsBase64();
+                }''')
+                writer = PdfWriter(clone_from=PdfReader(BytesIO(b64decode(finished))))
                 mm = 72 / 25.4
                 for sheet in writer.pages:
                     sheet.mediabox = RectangleObject((0, 0, 216 * mm, 303 * mm))
@@ -197,6 +251,7 @@ def build():
                 print(f'{len(reader.pages)} pages written to {target}')
                 break
             numbers = actual
+            budgets = measured
         else:
             raise RuntimeError('Contents pagination did not stabilise')
         browser.close()

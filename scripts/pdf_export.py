@@ -16,7 +16,11 @@ def rich_text(node, inherited=None):
         props['font'] = 'Mono'
     if node.tag == 'a':
         href = node.get('href', '')
-        props['style'] = 'link'
+        if node.get('class') == 'source-marker':
+            # pdfmake applies a 0.58 scale to superscripts.
+            props.update(fontSize=7.3 / 0.58, sup=True)
+        else:
+            props['style'] = 'link'
         props['linkToDestination' if href.startswith('#') else 'link'] = href.lstrip('#')
     spans = []
 
@@ -36,7 +40,7 @@ def rich_text(node, inherited=None):
 
 def block(el):
     tag, cls = el.tag, el.get('class', '')
-    if tag in ('p', 'h1', 'h2', 'h3', 'dt', 'dd', 'a', 'strong'):
+    if tag in ('p', 'h1', 'h2', 'h3', 'dt', 'dd', 'a', 'span', 'strong'):
         style = cls if cls in ('eyebrow', 'chapter-route', 'section-summary') else tag
         obj = {'text': rich_text(el), 'style': style}
         if tag in ('h1', 'h2', 'h3'):
@@ -83,21 +87,26 @@ def block(el):
     return obj
 
 
-def build_export_model(docs, entries, manuscript):
+def build_export_model(docs, entries, manuscript, urls):
     tree = html.fromstring(manuscript)
     articles = []
     for el in tree.xpath('//article'):
-        nodes = [block(child) for child in el]
+        parts = el.findall('div[@class="print-part"]')
+        nodes = [block(child) for child in el if child not in parts]
         # Chapter IDs must resolve to a text node for printed page references.
         heading = next(n for n in nodes if n.get('style') == 'h1')
         heading['id'] = el.get('id')
-        articles.append({'id': el.get('id'), 'nodes': nodes})
+        chapter = el.get('id')
+        articles.append({'id': chapter, 'group': chapter, 'nodes': nodes})
+        for part in parts:
+            articles.append({'id': chapter, 'group': part.get('data-print-group'), 'nodes': [block(child) for child in part]})
     front, back = tree.xpath('//section[contains(@class,"cover")]')
     def cover(el):
         return {'edition': el.find('div').text_content(), 'title': ' '.join(el.find('h1').itertext()),
-                'deck': el.find('p').text_content(), 'foot': el.xpath('./div[@class="cover-foot"]')[0].text_content(),
+                'deck': el.find('p').text_content(), 'foot': ''.join(el.xpath('./div[@class="cover-foot"]/text()')),
+                'address': ''.join(el.xpath('.//span[@class="cover-address"]/text()')),
                 'steps': [li.text_content() for li in el.xpath('./ol/li')]}
-    model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles}
+    model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles, 'sources': urls}
     model['front']['station'] = base64.b64decode(front.find('img').get('src').split(',',1)[1]).decode('utf-8')
     (docs/'assets'/'pdf'/'manual.json').write_text(json.dumps(model, ensure_ascii=False,
                 separators=(',', ':')), encoding='utf-8')
