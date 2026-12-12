@@ -43,6 +43,7 @@ def home(title, subtitle, chapters, station_mark, cover_plot):
 <div class="cover-actions"><a href="00-first.html">Hear your first broadcast <span aria-hidden="true">→</span></a>
 <a href="#library">Explore the chapters</a></div></div>
 <figure class="station-plate">{station_mark}
+<img class="paper-station" src="assets/station-print.png" width="540" height="218" alt="RF coax links the GA800 loop controller to the RSP1B. USB links the receiver to a Debian laptop showing Tux.">
 <figcaption><strong>RF coax</strong> carries the signal from the GA800 controller to the RSP1B. <strong>USB</strong> carries the samples to Debian.</figcaption></figure></section>
 <nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse the diagrams</a>
 <a href="26-frequency.html">Look up a shortwave frequency</a>

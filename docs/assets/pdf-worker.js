@@ -130,7 +130,7 @@ function unpack(node,c,maps) {
   if(node.table) node.table.body=node.table.body.map(row=>row.map(cell=>unpack(cell,c,maps)));
   return node;
 }
-function definition(model,c,maps,paper,budgets) {
+function definition(model,c,maps,paper,budgets,stationImage) {
   const bg = color => ({canvas:[{type:'rect',x:0,y:0,w:width,h:height,color}]});
   const head = name => ({columns:[{text:'SHORTWAVE HANDBOOK',width:'auto'},{text:name,alignment:'right'}],
     fontSize:8,color:c.muted,margin:[edge,24*mm,edge,0]});
@@ -152,9 +152,7 @@ function definition(model,c,maps,paper,budgets) {
       {text:data.title,fontSize:38,bold:true,color:ink,margin:[0,0,0,15]},
       {text:data.deck,fontSize:17,color:ink,margin:[0,0,0,23]}];
     if(front) {
-      const colors = {'#d4e7cf':c.fg,'#a6c99f':c.label,'#172f2b':c.base,'#355449':c.surface};
-      const mark = paper ? data.station : data.station.replace(/#(?:d4e7cf|a6c99f|172f2b|355449)\b/g,hex=>colors[hex]);
-      stack.push({svg:mark.replaceAll('font-family="monospace"','font-family="Mono"'),width:lineWidth,margin:[0,18,0,0]});
+      stack.push({image:stationImage || data.stationImage,width:lineWidth,margin:[0,18,0,0]});
     }
     else stack.push({ol:data.steps.map(text=>({text,margin:[0,0,0,7]})),color:ink});
     const footer={stack:[...(data.address ? [{text:data.address,margin:[0,0,0,3]}] : []),
@@ -215,7 +213,7 @@ async function paginate(model,data,maps) {
       used.add(v.pageReference);
       return {text:String(numbers.get(v.pageReference) || '000'),style:'folio',linkToDestination:v.pageReference};
     });
-    const doc=definition(copy,data.colors,maps,data.family==='paper',budgets);
+    const doc=definition(copy,data.colors,maps,data.family==='paper',budgets,data.stationImage);
     const bytes=await pdfMake.createPdf(doc).getBuffer();
     const book=await PDFLib.PDFDocument.load(bytes,{updateMetadata:false});
     const actual=destinationPages(book);

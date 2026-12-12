@@ -107,6 +107,8 @@ def build_export_model(docs, entries, manuscript, urls):
                 'address': ''.join(el.xpath('.//span[@class="cover-address"]/text()')),
                 'steps': [li.text_content() for li in el.xpath('./ol/li')]}
     model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles, 'sources': urls}
-    model['front']['station'] = base64.b64decode(front.find('img').get('src').split(',',1)[1]).decode('utf-8')
+    model['front']['stationImage'] = front.find('img').get('src')
+    # Installed copies of the previous PDF worker still read the vector field.
+    model['front']['station'] = (docs/'assets/station-mark.svg').read_text(encoding='utf-8')
     (docs/'assets'/'pdf'/'manual.json').write_text(json.dumps(model, ensure_ascii=False,
                 separators=(',', ':')), encoding='utf-8')

@@ -84,11 +84,29 @@
     for (const [key,item] of Object.entries(matches)) if (item) files[key] = await (await item.blob()).arrayBuffer();
     return files;
   }
+  async function themedStationImage(colors) {
+    const response = await fetch('assets/station-mark.svg');
+    if (!response.ok) throw new Error('Cover artwork unavailable');
+    const inks = {'#d4e7cf':colors.fg,'#a6c99f':colors.label,'#172f2b':colors.base,'#355449':colors.surface};
+    const svg = (await response.text()).replace(/#(?:d4e7cf|a6c99f|172f2b|355449)\b/g, hex => inks[hex]);
+    const image = new Image();
+    image.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 4 * image.naturalWidth;
+    canvas.height = 4 * image.naturalHeight;
+    const ctx = canvas.getContext('2d', {alpha:false});
+    ctx.fillStyle = colors.base;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/png');
+  }
   form.addEventListener('submit',async event => {
     event.preventDefault(); invalidate(); const current = revision;
     const options = settings(); create.disabled = true; status.textContent = 'Loading the handbook and font…';
     try {
-      const fonts = await deviceFiles(options.face);
+      const [fonts, stationImage] = await Promise.all([deviceFiles(options.face),
+        options.family === 'paper' ? null : themedStationImage(options.colors).catch(() => null)]);
       if (current !== revision) return;
       worker = new Worker('assets/pdf-worker.js');
       function finish(message) {
@@ -104,7 +122,7 @@
         result.hidden = false; finish(data.pages+' pages ready.'); result.focus();
       };
       worker.onerror = () => finish('The export could not finish. Try a handbook font or download the standard print PDF.');
-      worker.postMessage({...options,fonts},fonts ? Object.values(fonts) : []);
+      worker.postMessage({...options,fonts,stationImage},fonts ? Object.values(fonts) : []);
     } catch { if (current === revision) { create.disabled = false; status.textContent = 'Could not read that font. Choose another face or a font file.'; } }
   });
   invalidate();

@@ -128,7 +128,13 @@ dialog header { margin-bottom:1.1rem; }
   .book-search input { flex:1; width:0; }
   .identity { font-size:1rem; }
 }
-@media print { .reader-button,dialog,.quick-links,.cover figure,.cover-actions { display:none; } .cover { display:block; background:white; color:black; } }
+.station-plate .paper-station { display:none; }
+@media print {
+  .reader-button,dialog,.quick-links,.cover-actions { display:none; }
+  .cover { display:block; background:white; color:black; break-inside:avoid; }
+  .cover .station-plate svg { display:none; }
+  .station-plate .paper-station { display:block; width:100%; max-width:158mm; height:auto; }
+}
 @media screen {
   .mast { position:sticky; top:0; z-index:5; }
   .desktop-nav { top:5rem; max-height:calc(100dvh - 6rem); }
@@ -255,7 +261,7 @@ dialog header { margin-bottom:1.1rem; }
 .bench-preview figcaption p { margin:0; line-height:1.5; }
 .bench-preview figcaption a { font-size:inherit; }
 .station-plate svg { width:100%; height:auto; display:block; }
-.station-plate figcaption { margin-top:1em; font-size:.9em; }
+.station-plate figcaption { display:block; margin-top:1em; font-size:.9em; }
 :root[data-palette] .station-plate [stroke="#d4e7cf"] { stroke:var(--terminal-fg); }
 :root[data-palette] .station-plate [fill="#d4e7cf"] { fill:var(--terminal-fg); }
 :root[data-palette] .station-plate [stroke="#a6c99f"] { stroke:var(--terminal-label); }

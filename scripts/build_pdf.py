@@ -183,7 +183,7 @@ def print_references(content):
 
 
 def document(entries, content, numbers, groups, budgets):
-    cover_art = b64encode((DOCS/'assets/station-mark.svg').read_bytes()).decode('ascii')
+    cover_art = b64encode((DOCS/'assets/station-print.png').read_bytes()).decode('ascii')
     page_rules = []
     titles = dict(entries)
     for group,anchor in groups.items():
@@ -199,7 +199,7 @@ def document(entries, content, numbers, groups, budgets):
 <style>{Path(__file__).with_name("manual.css").read_text(encoding="utf-8")}{"".join(page_rules)}</style>
 <section class="cover front"><div class="edition">FIELD HANDBOOK &nbsp; / &nbsp; EDITION 0.9 &nbsp; / &nbsp; 12 DECEMBER 2026</div>
 <h1>The Shortwave<br>Intelligence<br>Monitoring Handbook</h1><p class="deck">An operator’s guide to the SDRplay RSP1B, GA800 and Debian Linux</p>
-<img class="cover-station" src="data:image/svg+xml;base64,{cover_art}" alt="GA800 loop and controller connected by coax to the RSP1B, then by USB to a Debian laptop showing Tux."><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
+<img class="cover-station" src="data:image/png;base64,{cover_art}" alt="GA800 loop and controller connected by coax to the RSP1B, then by USB to a Debian laptop showing Tux."><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
 <section class="contents"><h1>Contents</h1><ol>{toc}</ol></section>{content}
 <section class="cover back"><div class="edition">SHORTWAVE &nbsp; / &nbsp; FIELD HANDBOOK</div><h1>At the listening desk</h1>
 <p class="deck">Opening the station</p><ol class="jacket-check"><li>Follow the loop lead into the battery-powered controller. Confirm that receiver bias-T is off before connecting the RF feed.</li><li>Start the RSP1B stream. Check for fresh waterfall rows, select AM and open the squelch.</li><li>Use a current UTC schedule. Tune the carrier, then listen through an announcement.</li><li>Record the frequency, UTC, mode, filter width and what established the station’s identity.</li></ol>
@@ -210,10 +210,17 @@ def build():
     entries, content = assemble()
     content, urls, groups = print_references(content)
     budgets = {}
-    build_export_model(DOCS, entries, document(entries, content, {}, groups, budgets), urls)
     target = DOCS / 'shortwave-handbook.pdf'
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=os.environ.get('HANDBOOK_BROWSER_CHANNEL','chrome'))
+        # Flatten the complete station onto its paper-edition ground at 347 dpi.
+        # The website's print view and the two PDF editions share this artwork.
+        plate = browser.new_page(device_scale_factor=4)
+        artwork = (DOCS/'assets/station-mark.svg').read_text(encoding='utf-8')
+        plate.set_content('<style>body{margin:0;background:#172f2b}svg{display:block}</style>' + artwork)
+        plate.locator('svg').screenshot(path=str(DOCS/'assets/station-print.png'))
+        plate.close()
+        build_export_model(DOCS, entries, document(entries, content, {}, groups, budgets), urls)
         page = browser.new_page()
         finisher = browser.new_page()
         finisher.add_script_tag(path=str(DOCS/'assets/pdf/pdf-lib.min.js'))
