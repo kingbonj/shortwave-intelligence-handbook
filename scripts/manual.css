@@ -77,7 +77,10 @@ dd { margin:1mm 0 0; break-inside:avoid; }
 .jacket-check { max-width:144mm; padding-left:9mm; font:13pt/1.45 Georgia,serif; }
 .jacket-check li { padding-left:2mm; margin:5mm 0; }
 .back a { font:11pt Arial,sans-serif; }
-.source-marker { font:7.3pt Arial,sans-serif; vertical-align:super; color:inherit; text-decoration:none; white-space:nowrap; }
+#sources h2 { font-size:13pt; margin:4mm 0 1mm; }
+#sources table { margin:0 0 2mm; }
+#sources td { width:50%; padding:1mm 1.5mm; }
+#sources a[href^="http"] { color:inherit; text-decoration:none; }
 .cover-address { display:block; margin-bottom:2mm; font:8pt Arial,sans-serif; letter-spacing:normal; }
 a[data-folio]::after { content:attr(data-folio); font:8.4pt Arial,sans-serif; white-space:nowrap; }
 .section-summary { break-inside:avoid; break-after:avoid; }

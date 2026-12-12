@@ -16,10 +16,7 @@ def rich_text(node, inherited=None):
         props['font'] = 'Mono'
     if node.tag == 'a':
         href = node.get('href', '')
-        if node.get('class') == 'source-marker':
-            # pdfmake applies a 0.58 scale to superscripts.
-            props.update(fontSize=7.3 / 0.58, sup=True)
-        else:
+        if href.startswith('#'):
             props['style'] = 'link'
         props['linkToDestination' if href.startswith('#') else 'link'] = href.lstrip('#')
     spans = []
@@ -87,26 +84,22 @@ def block(el):
     return obj
 
 
-def build_export_model(docs, entries, manuscript, urls):
+def build_export_model(docs, entries, manuscript):
     tree = html.fromstring(manuscript)
     articles = []
     for el in tree.xpath('//article'):
-        parts = el.findall('div[@class="print-part"]')
-        nodes = [block(child) for child in el if child not in parts]
+        nodes = [block(child) for child in el]
         # Chapter IDs must resolve to a text node for printed page references.
         heading = next(n for n in nodes if n.get('style') == 'h1')
         heading['id'] = el.get('id')
-        chapter = el.get('id')
-        articles.append({'id': chapter, 'group': chapter, 'nodes': nodes})
-        for part in parts:
-            articles.append({'id': chapter, 'group': part.get('data-print-group'), 'nodes': [block(child) for child in part]})
+        articles.append({'id': el.get('id'), 'nodes': nodes})
     front, back = tree.xpath('//section[contains(@class,"cover")]')
     def cover(el):
         return {'edition': el.find('div').text_content(), 'title': ' '.join(el.find('h1').itertext()),
                 'deck': el.find('p').text_content(), 'foot': ''.join(el.xpath('./div[@class="cover-foot"]/text()')),
                 'address': ''.join(el.xpath('.//span[@class="cover-address"]/text()')),
                 'steps': [li.text_content() for li in el.xpath('./ol/li')]}
-    model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles, 'sources': urls}
+    model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles}
     model['front']['stationImage'] = front.find('img').get('src')
     # Installed copies of the previous PDF worker still read the vector field.
     model['front']['station'] = (docs/'assets/station-mark.svg').read_text(encoding='utf-8')

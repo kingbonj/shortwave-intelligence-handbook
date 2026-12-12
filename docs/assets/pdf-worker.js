@@ -1,6 +1,6 @@
 /* The complete manuscript is laid out here so a local font can change line and
    page breaks without blocking the reader or reusing another edition's folios. */
-importScripts('pdf/pdfmake.min.js','pdf/pdf-lib.min.js','print-sources.js');
+importScripts('pdf/pdfmake.min.js','pdf/pdf-lib.min.js');
 // Equal 26 mm text margins inside trim, with a separate 3 mm bleed.
 const mm = 72/25.4, width = 216*mm, height = 303*mm, edge = 29*mm;
 const lineWidth = width-2*edge;
@@ -130,11 +130,11 @@ function unpack(node,c,maps) {
   if(node.table) node.table.body=node.table.body.map(row=>row.map(cell=>unpack(cell,c,maps)));
   return node;
 }
-function definition(model,c,maps,paper,budgets,stationImage) {
+function definition(model,c,maps,paper,stationImage) {
   const bg = color => ({canvas:[{type:'rect',x:0,y:0,w:width,h:height,color}]});
   const head = name => ({columns:[{text:'SHORTWAVE HANDBOOK',width:'auto'},{text:name,alignment:'right'}],
     fontSize:8,color:c.muted,margin:[edge,24*mm,edge,0]});
-  const foot = (n,space=0) => ({text:String(n),alignment:'right',fontSize:8,color:c.muted,margin:[edge,4+space,edge,0]});
+  const foot = n => ({text:String(n),alignment:'right',fontSize:8,color:c.muted,margin:[edge,4,edge,0]});
   const styles={
     h1:{fontSize:24,bold:true,color:c.title,margin:[0,4,0,11]},h2:{fontSize:15,bold:true,color:c.title,margin:[0,12,0,4]},
     h3:{fontSize:12,bold:true,color:c.title,margin:[0,8,0,3]},p:{margin:[0,3,0,4]},
@@ -163,7 +163,7 @@ function definition(model,c,maps,paper,budgets,stationImage) {
     columns:[{text:/^\d/.test(id)?id.slice(0,2):'·',width:20},{text:title,linkToDestination:id,width:'*'},
       {pageReference:id,width:42,noWrap:true,alignment:'right'}],margin:[0,1,0,2],fontSize:9.1}))],header:head('Contents')};
   const titles=new Map(model.entries);
-  const articles=model.articles.map(({id,group,nodes})=>{
+  const articles=model.articles.map(({id,nodes})=>{
     const items=nodes.map(n=>unpack(n,c,maps));
     // Avoid pushing the cursor onto a new, empty page with trailing spacing
     // immediately before the following section's mandatory page break.
@@ -176,16 +176,14 @@ function definition(model,c,maps,paper,budgets,stationImage) {
       h.outline=true; h.outlineText=h.text.map(s=>typeof s==='string'?s:s.text).join('');
       if(h.headlineLevel>1) h.outlineParentId=id;
     }
-    const space=budgets[group] || 0;
-    return {section:items,header:head(titles.get(id)),footer:n=>foot(n,space),
-      pageMargins:[edge,edge,edge,edge+space]};
+    return {section:items,header:head(titles.get(id))};
   });
   pdfMake.addTableLayouts({fieldNote:{hLineWidth:()=>0.7,vLineWidth:()=>0.7,hLineColor:()=>c.fg,vLineColor:()=>c.fg,
     paddingLeft:()=>8,paddingRight:()=>8,paddingTop:()=>4,paddingBottom:()=>4},handbook:{hLineWidth:()=>.55,vLineWidth:()=>0,hLineColor:()=>c.divider,
     paddingLeft:()=>4,paddingRight:()=>4,paddingTop:()=>3,paddingBottom:()=>3}});
   return {info:{title:'The Shortwave Intelligence Monitoring Handbook'},language:'en-GB',
     pageSize:{width,height},pageMargins:[edge,edge,edge,edge],defaultStyle:{font:'Book',fontSize:10,lineHeight:1.14,color:c.fg},
-    background:bg(c.base),footer:n=>foot(n),styles,content:[cover(model.front,true),contents,...articles,cover(model.back,false)]};
+    background:bg(c.base),footer:foot,styles,content:[cover(model.front,true),contents,...articles,cover(model.back,false)]};
 }
 function destinationPages(book) {
   const key=PDFLib.PDFName.of, pages=new Map(book.getPages().map((p,i)=>[p.ref.toString(),i+1]));
@@ -205,7 +203,6 @@ async function paginate(model,data,maps) {
   // Inline folios can change line wrapping. Resolve them against the actual
   // PDF destinations and repeat until this font's printed references agree.
   let numbers=new Map();
-  const budgets={};
   for(let pass=0;pass<12;pass++) {
     const used=new Set();
     const copy=JSON.parse(model,(_key,v)=>{
@@ -213,15 +210,12 @@ async function paginate(model,data,maps) {
       used.add(v.pageReference);
       return {text:String(numbers.get(v.pageReference) || '000'),style:'folio',linkToDestination:v.pageReference};
     });
-    const doc=definition(copy,data.colors,maps,data.family==='paper',budgets,data.stationImage);
+    const doc=definition(copy,data.colors,maps,data.family==='paper',data.stationImage);
     const bytes=await pdfMake.createPdf(doc).getBuffer();
     const book=await PDFLib.PDFDocument.load(bytes,{updateMetadata:false});
     const actual=destinationPages(book);
     if([...used].some(id=>!actual.has(id))) throw new Error('A printed reference has no destination.');
-    const notes=printSources.collect(book,copy.sources);
-    const needsRoom=printSources.growBudgets(notes,budgets);
-    if(!needsRoom && [...used].every(id=>actual.get(id)===numbers.get(id))) {
-      await printSources.stamp(book,notes,data.colors.fg);
+    if([...used].every(id=>actual.get(id)===numbers.get(id))) {
       return {doc,book};
     }
     numbers=actual;
