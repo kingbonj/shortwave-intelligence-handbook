@@ -88,3 +88,12 @@ The PDF build also generates the custom export manuscript from those same chapte
 - Use British English, UTC timestamps, and explicit Hz/kHz/MHz units.
 
 The Debian walkthrough and advanced exercises await physical station testing. It is independent of SDRplay and the GA800 suppliers. A public reuse licence has not been selected; decide on one before inviting contributions.
+
+## Updating the monitoring appendix
+
+The appendix is built from a dated snapshot in `handbook/data/monitoring.json`. A normal handbook build is offline. To fetch a new snapshot, install `lxml` and run `python scripts/refresh_monitoring.py`. Then run `python scripts/build.py`, `python scripts/check_monitoring.py`, the PDF build above, and a final site build to refresh the offline cache. A failed fetch leaves the previous snapshot intact.
+
+The Pages publishing workflow runs daily at 04:23 UTC, on pushes to main, and on manual dispatch. It retrieves the current sources, audits the appendix, builds both PDF formats and deploys the resulting site. The scheduled edition is deployed directly to Pages. The snapshot in a Git checkout carries its own date. GitHub's Actions history shows the last successful publication and any upstream failure.
+
+The calendar distributes exact UTC occurrences over 35 days. The frequency CSV combines calendar, last-used, profile and timetable evidence with dated N&O reports for the preceding 365 days. The cross-border CSV includes every distinct EiBi CLA record plus the named services documented in the chapter. The reader needs no API key. Catalogue and calendar extracts are adapted from [Priyom](https://priyom.org/) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Log statistics come from [Numbers & Oddities](https://www.numbersoddities.nl/files.html). [ENIGMA 2000](http://www.signalshed.com/) supplies designation references. Seasonal data is compiled by [Eike Bierwirth](http://www.eibispace.de/).
+

@@ -65,6 +65,8 @@ NIST’s station record, updated 3 December 2026, includes WWV on 25 MHz at 2.5 
 
 **Section summary.** Read the month column and the status legend before using a community prediction.
 
+Open the [updated UTC calendar](26-frequency.md#section-3) for a particular date, the [frequency appendix](26-frequency.md#section-4) for a dial reading, or the [cross-border broadcast timetable](26-frequency.md#section-5) for public programmes.
+
 These are selected December E11 predictions from the community timetable. Use its current month column and check the legend for retired or uncertain slots before planning a session. Compare any identification with the [profile and recordings](https://priyom.org/number-stations/english/e11) and the [dated observations](05-signals.md#section-5).
 
 | UTC days in December | Start UTC | Frequency and mode | Monitoring reference |

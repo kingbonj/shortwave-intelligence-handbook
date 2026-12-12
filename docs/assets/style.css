@@ -374,3 +374,10 @@ article .chapter-points ul { margin:.25em 0; padding-inline-start:1.35em; }
 .field-note-body p { margin:0; }
 .field-note-body p + p { margin-top:.5em; }
 @media print { .field-note { break-inside:avoid; print-color-adjust:exact; } }
+.register-filter { margin:1em 0; padding:.8em 1em; display:flex; align-items:end; flex-wrap:wrap; gap:.65em; border:1px solid var(--line); border-radius:.4em; background:var(--panel); }
+.register-filter label { display:grid; gap:.3em; max-width:100%; }
+.register-filter :is(input,button) { box-sizing:border-box; max-width:100%; min-height:44px; padding:.4em .65em; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:.3em; }
+.register-filter output { align-self:center; }
+.register-filter[hidden], [id^="register-"] [hidden] { display:none !important; }
+.dial-band h3 { scroll-margin-block-start:7rem; }
+@media print { .register-filter { display:none; } }

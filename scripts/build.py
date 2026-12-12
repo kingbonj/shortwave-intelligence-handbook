@@ -7,6 +7,7 @@ import re
 import mistune
 import hashlib
 from spectrum_figure import write_spectrum
+import monitoring_reference
 from reader_templates import field_note, chapter_groups, home, PASSBAND, TOOLS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +42,7 @@ CHAPTERS = [
     ('23-audiodesk', 'Debian audio setup lab', 'Install SDRconnect and route receiver audio into players, editors and decoders'),
     ('24-iqdesk', 'Debian IQ setup lab', 'Connect alternative receivers, capture complex samples and validate DRM and SigMF handoffs'),
     ('25-sid', 'Run the station on Debian sid', 'Check unstable packages, build missing tools from maintainer source and recover after upgrades'),
+    ('26-frequency', 'Numbers-station frequency appendix', 'Find a UTC slot, identify a signal and check public broadcast schedules'),
 ]
 md = mistune.create_markdown(escape=True, plugins=['table'])
 
@@ -192,11 +194,13 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
     if slug == '13-passband':
         content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
     search_index.extend(search_entries(slug, title, content))
+    if slug == '26-frequency':
+        content = monitoring_reference.render(content, OUT, search_index, title)
     if links:
         figure_ids = {anchor for anchor, _ in chapter_figures}
         items = ''.join(f'<li><a href="#{anchor}">' + ('Diagram · ' if anchor in figure_ids else '') +
                         label + '</a></li>' for anchor, label in
-                        re.findall(r'<h[23] id="([^"]+)">([^<]+)</h[23]>', content))
+                        re.findall(r'<h[23] id="(?!band-)([^"]+)">([^<]+)</h[23]>', content))
         menu = '<details class="section-jump"><summary>Jump to a section</summary><ul>' + items + '</ul></details>'
         content = content.replace('</h1>', '</h1>' + menu, 1)
     article=f'<article><p class="eyebrow">CHAPTER {i:02}</p>{content}</article>'
@@ -204,7 +208,10 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
         article = ('<div class="chapter-layout">' + article +
                    '<nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul>' +
                    items + '</ul></nav></div>')
-    (OUT/f'{slug}.html').write_text(page(slug,title,article,foot),encoding='utf-8')
+    markup = page(slug,title,article,foot)
+    if slug == '26-frequency':
+        markup = markup.replace('</head>', '<script defer src="assets/register.js"></script></head>')
+    (OUT/f'{slug}.html').write_text(markup,encoding='utf-8')
 atlas = ('<section class="diagram-directory" id="diagrams"><h2>Diagram index</h2>'
          '<p>Choose a drawing to read its worked explanation alongside the operating procedure.</p>'
          '<ul>' + ''.join(diagram_links) + '</ul></section>')
