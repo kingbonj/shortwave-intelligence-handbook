@@ -2,11 +2,12 @@
 from html import escape
 
 ROUTES = {
-    'Set up the station': [0, 1, 2, 3, 25, 23, 24],
-    'On the air': [21, 4, 5, 11, 12, 15, 20],
-    'Measure and record': [6, 9, 13, 14, 16, 19],
-    'At the fault bench': [7, 17, 18],
-    'Exercises and reference': [22, 10, 8],
+    'Set up the station': range(0, 4),
+    'Reception and station practice': range(4, 9),
+    'Experiments and propagation': range(9, 14),
+    'Recordings, reports and diagnostics': range(14, 20),
+    'Archives, schedules and software': range(20, 23),
+    'Debian setup labs': range(23, 26),
 }
 
 
@@ -20,11 +21,17 @@ def chapter_groups(chapters, active='', cards=False):
             description = f'<small>{escape(desc)}</small>' if cards else ''
             links.append(f'<a href="{slug}.html"{current}><span class="num">{n:02}</span>'
                          f'<span><strong>{escape(title)}</strong>{description}</span></a>')
-        blocks.append(f'<section><h2>{escape(name)}</h2><div>{"".join(links)}</div></section>')
+        if cards:
+            blocks.append(f'<section id="chapters-{numbers[0]:02}"><h3>{escape(name)}</h3>'
+                          f'<div class="chapter-rows">{"".join(links)}</div></section>')
+        else:
+            blocks.append(f'<section><h2>{escape(name)}</h2><div>{"".join(links)}</div></section>')
     return ''.join(blocks)
 
 
 def home(title, subtitle, chapters):
+    jumps = ''.join(f'<a href="#chapters-{numbers[0]:02}">{numbers[0]:02}–{numbers[-1]:02} · {escape(name)}</a>'
+                    for name, numbers in ROUTES.items())
     return f'''<section class="cover">
 <div class="cover-copy"><p class="cover-kicker">Operator’s handbook · Edition 0.8</p>
 <h1>{escape(title)}</h1><p>{escape(subtitle)}</p>
@@ -41,7 +48,9 @@ def home(title, subtitle, chapters):
 <figcaption><span>Inside the measurement bench</span><a href="09-lab.html#section-12">Resolve two carriers 40 Hz apart →</a></figcaption></figure></section>
 <nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse 25 diagrams</a>
 <a href="13-passband.html#passband-tool">Calculate filter edges</a><a href="10-workbook.html">Try the 20 exercises</a></nav>
-<section id="library" class="library"><h2>Chapter library</h2>{chapter_groups(chapters,cards=True)}</section>
+<section id="library" class="library"><h2>Chapter library</h2>
+<details class="library-jump"><summary>Jump to a chapter group</summary><nav aria-label="Chapter groups">{jumps}</nav></details>
+{chapter_groups(chapters,cards=True)}</section>
 <p class="validation-note">The Debian setup awaits a physical station test. The handbook identifies published specifications, worked examples and synthetic measurements. <a href="08-reference.html">Official documents and glossary</a></p>'''
 
 
