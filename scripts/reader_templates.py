@@ -61,6 +61,9 @@ TOOLS = '''<button class="reader-button" id="open-tools" type="button" hidden>Bo
 <label>Theme family <select id="theme-palette"></select></label>
 <div id="theme-swatches" aria-hidden="true"></div><a id="theme-source" href="https://terminalcolors.com/">Terminal Colors</a>
 </fieldset>
+<label class="size-label">Reading font <select id="reader-font">
+<option value="default">Handbook default</option><option>Roboto</option><option>Open Sans</option>
+<option>Google Sans</option><option>Inter</option><option>Montserrat</option></select></label>
 <label class="size-label">Text size <select id="reader-size"><option value="standard">Standard</option>
 <option value="large">Large</option><option value="larger">Extra large</option></select></label>
 <h3>Your bookmarks</h3><p id="current-place"></p><button id="save-place">Save this place</button>

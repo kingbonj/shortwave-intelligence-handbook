@@ -3,6 +3,33 @@
   const dialog = document.querySelector('#reader-dialog');
   const status = document.querySelector('#saved-status');
   const size = document.querySelector('#reader-size');
+  const font = document.querySelector('#reader-font');
+  const fontKey = 'shortwave-handbook-font';
+  function applyFont(value) {
+    const known = Array.from(font.options).some(option => option.value === value);
+    font.value = known ? value : 'default';
+    const root = document.documentElement;
+    if (font.value === 'default') {
+      delete root.dataset.readingFont;
+      root.style.removeProperty('--reading-family');
+    } else {
+      root.dataset.readingFont = font.value;
+      root.style.setProperty('--reading-family', '"' + font.value + '", system-ui, sans-serif');
+    }
+  }
+  function restoreFont() {
+    try { applyFont(localStorage.getItem(fontKey)); } catch { /* Keep the in-memory setting. */ }
+  }
+  restoreFont();
+  font.addEventListener('change', () => {
+    applyFont(font.value);
+    try { localStorage.setItem(fontKey, font.value); }
+    catch { status.textContent = 'Storage is unavailable. Font changes last for this page only.'; }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === fontKey || event.key === null) restoreFont();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreFont(); });
   const save = document.querySelector('#save-place');
   const list = document.querySelector('#saved-places');
   const storeKey = 'shortwave-handbook-reader-v1';

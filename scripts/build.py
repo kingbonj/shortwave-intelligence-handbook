@@ -120,7 +120,7 @@ def page(active, heading, body, footer=''):
     desk_nav = ''.join('<a href="' + url + '"' + (' aria-current="page"' if key == active else '') +
                        '>' + label + '</a>' for key, url, label in shortcuts)
     return f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/style.css"><script src="assets/palettes.js"></script><script src="assets/theme.js"></script><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/fonts/faces.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/palettes.js"></script><script src="assets/theme.js"></script><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.8 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
 search_index = []
@@ -194,7 +194,7 @@ search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
 </section>'''
 (OUT/'search.html').write_text(page('search', 'Search', search_body), encoding='utf-8')
 (OUT/'.nojekyll').touch()
-offline_files = sorted([*OUT.glob('*.html'), *OUT.joinpath('assets').glob('*'), OUT/'manifest.webmanifest'])
+offline_files = sorted([*OUT.glob('*.html'), *OUT.joinpath('assets').rglob('*'), OUT/'manifest.webmanifest'])
 assets = [path.relative_to(OUT).as_posix() for path in offline_files if path.is_file()]
 worker_template = (ROOT/'scripts'/'offline-worker.js').read_text(encoding='utf-8')
 digest = hashlib.sha256(worker_template.encode('utf-8'))

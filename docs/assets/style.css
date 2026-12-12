@@ -268,3 +268,8 @@ dialog header { margin-bottom:1.1rem; }
 .themed-drawing { display:block; width:100%; overflow:hidden; border-radius:.5rem; }
 .figure-viewer .themed-drawing { max-width:min(100%,62rem); margin-inline:auto; }
 .figure-viewer:has(.zoom-option :checked) .themed-drawing { width:200%; min-width:40rem; max-width:none; }
+
+.size-label + .size-label { margin-top:.6rem; }
+:root[data-reading-font], :root[data-reading-font] :is(h1,h2,h3,h4,button,input,textarea,select,summary) {
+  font-family:var(--reading-family);
+}
