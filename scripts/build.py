@@ -66,10 +66,22 @@ def themed_drawing(asset, description):
             f'<style>svg{{display:block;width:100%;height:auto}}</style>{svg}</template>'
             f'<img src="{asset}" alt="{description}"></div>')
 
+def responsive_table(match):
+    table = match[0]
+    headers = [escape(unescape(re.sub('<[^>]+>', '', cell)), quote=True)
+               for cell in re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)]
+    cells = iter(headers * table.count('</tr>'))
+    table = re.sub(r'<td\b', lambda _: f'<td data-label="{next(cells)}"', table)
+    table = re.sub(r'<th\b', '<th scope="col"', table)
+    return ('<div class="table-block"><label class="table-mode"><input type="checkbox"> Compare columns</label>'
+            '<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table">'
+            + table + '</div></div>')
+
 def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
     text = re.sub(r'\]\((\d{2}-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
     html = md(text.replace('](../docs/assets/', '](assets/'))
+    html = re.sub(r'<table>.*?</table>', responsive_table, html, flags=re.S)
     def figure(match, primary=False):
         title, asset, description = match.groups()
         stem = Path(asset).stem
@@ -77,7 +89,7 @@ def render_markdown(text):
         viewer = 'view-' + stem
         drawing = themed_drawing(asset, description)
         return (f'<h3 id="{anchor}">{title}</h3>\n<figure class="field-diagram">'
-                f'{drawing}<figcaption>'
+                f'{drawing}<figcaption><p class="figure-description">{description}</p>'
                 f'<button class="enlarge" type="button" popovertarget="{viewer}">Enlarge diagram</button>'
                 f'<a href="{asset}">Open full-size diagram</a></figcaption></figure>'
                 f'<div class="figure-viewer" id="{viewer}" popover role="dialog" aria-label="{title}">'
@@ -119,6 +131,7 @@ def page(active, heading, body, footer=''):
                  ('operator-log', 'operator-log.html', 'Operator log')]
     desk_nav = ''.join('<a href="' + url + '"' + (' aria-current="page"' if key == active else '') +
                        '>' + label + '</a>' for key, url, label in shortcuts)
+    desk_nav += '<a href="shortwave-handbook.pdf" download>Download PDF</a>'
     return f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/fonts/faces.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/palettes.js"></script><script src="assets/theme.js"></script><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.8 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
@@ -194,7 +207,7 @@ search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
 </section>'''
 (OUT/'search.html').write_text(page('search', 'Search', search_body), encoding='utf-8')
 (OUT/'.nojekyll').touch()
-offline_files = sorted([*OUT.glob('*.html'), *OUT.joinpath('assets').rglob('*'), OUT/'manifest.webmanifest'])
+offline_files = sorted([*OUT.glob('*.html'), *OUT.glob('shortwave-handbook.pdf'), *OUT.joinpath('assets').rglob('*'), OUT/'manifest.webmanifest'])
 assets = [path.relative_to(OUT).as_posix() for path in offline_files if path.is_file()]
 worker_template = (ROOT/'scripts'/'offline-worker.js').read_text(encoding='utf-8')
 digest = hashlib.sha256(worker_template.encode('utf-8'))

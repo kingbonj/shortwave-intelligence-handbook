@@ -47,7 +47,7 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 
 ## Reading on a phone
 
-Use **Reading tools** to save the current section or change text size. These settings stay in the current browser. Once the handbook finishes caching over HTTPS, its pages, section navigation, calculator and search work offline. External references and archive recordings need their original websites.
+Open **Bookmarks & theme** to save a section or change the reading font and text size. On a phone, **Compare columns** switches a table from labelled records to a scrollable grid. Tap a diagram to enlarge it. **Download PDF** saves the complete print edition, including the contents, all chapters, diagram index and a blank operator log sheet. Once the handbook finishes caching over HTTPS, the PDF and web chapters are available offline. External references and recordings need their original websites.
 
 ## Publication
 
@@ -62,10 +62,14 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/build.py
+python -m pip install lxml pypdf playwright
+python -m playwright install chromium
+HANDBOOK_BROWSER_CHANNEL=chromium python scripts/build_pdf.py
+python scripts/build.py
 python -m http.server 8000 --directory docs
 ```
 
-Open `http://localhost:8000`.
+The second site build includes the new PDF in the offline cache revision. Open `http://localhost:8000`.
 
 ## Editorial policy
 

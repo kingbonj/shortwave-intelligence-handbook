@@ -54,6 +54,11 @@
     persist();
   });
   const article = document.querySelector('article');
+  if ('showPopover' in HTMLElement.prototype) {
+    for (const figure of document.querySelectorAll('.field-diagram')) {
+      figure.querySelector('.themed-drawing')?.addEventListener('click', () => figure.querySelector('.enlarge').click());
+    }
+  }
   const headings = article ? Array.from(article.querySelectorAll('h2[id]:not(#entry-title), h3[id]')) : [];
   let place;
   function currentPlace() {
