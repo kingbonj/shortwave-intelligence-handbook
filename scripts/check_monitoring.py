@@ -58,7 +58,7 @@ assert {(r['kHz'],r['designation'],r['latest_log_date_utc'],r['latest_log_time_u
         for r in frequencies if r['evidence']=='Log'} == log_rows
 dials = sorted({f for f,_,_ in expected},key=Decimal)
 assert article.xpath('//*[@id="register-frequencies"]//tbody/tr/td[1]/text()') == dials
-assert set(map(tuple,data['programmes']['rows'])) == {tuple(r.values()) for r in download('programmes')}
+assert set(map(tuple,data['programmes']['rows'])) == {tuple(v for k,v in r.items() if k not in ('source_url','snapshot_utc')) for r in download('programmes')}
 assert sum(len(cell.text_content().split(', ')) for cell in article.xpath('//*[@id="register-programmes"]//tbody/tr/td[4]')) == len(data['programmes']['rows'])
 assert {r['code'] for r in download('stations')} >= set(data['stations'])
 assert all(len(article.xpath('//*[@id=$anchor]',anchor=href[1:]))==1 for href in set(article.xpath('//a/@href')) if href.startswith('#'))

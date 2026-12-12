@@ -193,7 +193,7 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
         links.append(f'<li><a href="#{anchor}">{label}</a></li>')
     if slug == '13-passband':
         content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
-    search_index.extend(search_entries(slug, title, content))
+    search_index.extend(search_entries(slug, title, re.sub(r'<p>MONITORING-[A-Z]+</p>', '', content)))
     if slug == '26-frequency':
         content = monitoring_reference.render(content, OUT, search_index, title)
     if links:

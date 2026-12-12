@@ -74,8 +74,8 @@ def assemble():
         article = html.fromstring(file.read_text(encoding='utf-8')).xpath('//main//article')[0]
         title = article.findtext('h1')
         entries.append((slug, title))
-        for form in article.xpath('.//form[@class="register-filter"]'):
-            form.drop_tree()
+        for control in article.xpath('.//form[@class="register-filter"] | .//span[@class="register-shortcuts"]'):
+            control.drop_tree()
         for el in article.xpath('.//details[contains(@class,"section-jump")] | .//*[@popover] | .//label[@class="table-mode"] | .//figcaption/button | .//figcaption/a'):
             el.drop_tree()
         for drawing in article.xpath('.//div[@class="themed-drawing"]'):

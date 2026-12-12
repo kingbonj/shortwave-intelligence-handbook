@@ -32,8 +32,11 @@ def chapter_groups(chapters, active='', cards=False):
 
 
 def home(title, subtitle, chapters, cover_plot):
-    jumps = ''.join(f'<a href="#chapters-{numbers[0]:02}">{numbers[0]:02}–{numbers[-1]:02} · {escape(name)}</a>'
-                    for name, numbers in ROUTES.items())
+    jump_links = []
+    for name, numbers in ROUTES.items():
+        label = f'{numbers[0]:02}' if len(numbers) == 1 else f'{numbers[0]:02}–{numbers[-1]:02}'
+        jump_links.append(f'<a href="#chapters-{numbers[0]:02}">{label} · {escape(name)}</a>')
+    jumps = ''.join(jump_links)
     return f'''<section class="cover">
 <div class="cover-copy"><p class="cover-kicker">Operator’s handbook · Edition 0.9</p>
 <h1>{escape(title)}</h1><p>{escape(subtitle)}</p>

@@ -63,11 +63,12 @@ def a(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
-def csv_file(folder, name, headings, rows):
+def csv_file(folder, name, headings, rows, checked, source=''):
     with (folder / (name + '.csv')).open('w', newline='', encoding='utf-8') as stream:
         writer = csv.writer(stream)
-        writer.writerow(headings)
-        writer.writerows(rows)
+        writer.writerow((*headings, 'snapshot_utc', *(('source_url',) if source else ())))
+        for row in rows:
+            writer.writerow((*row, checked, *((source,) if source else ())))
 
 
 def download(name, label):
@@ -129,7 +130,7 @@ def render(content, output, search_index, chapter):
             evidence[dial]['Calendar'].add(code)
         if last:
             evidence[last]['Last used'].add(code)
-    csv_file(folder,'calendar',('date_utc','start_utc','station','scheduled_kHz','last_used_kHz','mode_and_qualifiers','source_summary'),events)
+    csv_file(folder,'calendar',('date_utc','start_utc','station','scheduled_kHz','last_used_kHz','mode_and_qualifiers','source_summary'),events,start,CALENDAR)
     schedule_owners = defaultdict(set)
     for code,s in stations.items():
         if s['schedule']:
@@ -153,13 +154,16 @@ def render(content, output, search_index, chapter):
         where = escape(dial + ' kHz' if dial and dial != 'Various' else 'Variable or unlisted')
         if s['schedule']:
             where += '<br>' + a(s['schedule'],'Timetable and legend')
+        station_slots = a('?'+urlencode({'calendar':code})+'#section-3','Find UTC slots')
+        station_dials = a('?'+urlencode({'frequencies':code})+'#section-4','Look up dials')
+        where += f'<span class="register-shortcuts"><br>{station_slots} · {station_dials}</span>'
         directory.append([a(s['url'],code) + ('<br>'+escape(s['name']) if s['name'] else ''),
                           escape(status), escape(s['mode'] or 'See profile'), escape(cue), where])
         directory_csv.append((code,s['name'],s['index'],s['profile'],s['mode'],cue,dial,s['url'],s['schedule']))
     for code in calendar_only:
         directory.append([escape(code),'Calendar only','See calendar','Format awaits catalogue identification.',a(CALENDAR,'Calendar')])
         directory_csv.append((code,'','calendar only','','','Format awaits catalogue identification.','',CALENDAR,''))
-    csv_file(folder,'stations',('code','name','index_status','profile_status','mode','recognition','profile_kHz','profile_url','timetable_url'),directory_csv)
+    csv_file(folder,'stations',('code','name','index_status','profile_status','mode','recognition','profile_kHz','profile_url','timetable_url'),directory_csv,start)
     for code,name,index,status,mode,cue,dial,url,schedule in directory_csv:
         query = urlencode({'stations':code})
         search_index.append(dict(chapter=chapter,title=f'{code} · {name or "Station recognition"}',
@@ -192,14 +196,20 @@ def render(content, output, search_index, chapter):
         summary = []
         for kind,codes in evidence[dial].items():
             for code in sorted(codes):
-                frequency_rows.append((dial,code,kind,'','','',''))
+                source_url = CALENDAR
+                if kind == 'Timetable':
+                    source_url = stations[code.split('/')[0]]['schedule']
+                elif kind == 'Profile':
+                    source_url = stations[code]['url']
+                frequency_rows.append((dial,code,kind,'','','','',source_url))
             summary.append(f'{kind} · {escape(", ".join(sorted(codes)))}')
         recent = []
         for code,n,day,utc,mode in sorted(reports[dial]):
-            frequency_rows.append((dial,code,'Log',day,utc,mode,n))
+            source_url = next((url for url in logs['urls'] if url.endswith(day[:4]+'.csv')), ARCHIVE)
+            frequency_rows.append((dial,code,'Log',day,utc,mode,n,source_url))
             recent.append(f'{escape(code)} · {escape(day)} {escape(utc)} {escape(mode)} · ×{n}')
         bands[int(Decimal(dial)//1000)].append([escape(dial),'<br>'.join(summary) or '—','<br>'.join(recent) or '—'])
-    csv_file(folder,'frequencies',('kHz','designation','evidence','latest_log_date_utc','latest_log_time_utc','latest_log_mode','source_log_count'),frequency_rows)
+    csv_file(folder,'frequencies',('kHz','designation','evidence','latest_log_date_utc','latest_log_time_utc','latest_log_mode','source_log_count','source_url'),frequency_rows,start)
     band_links = ' · '.join(a(f'#band-{k}',f'{k} MHz') for k in bands)
     band_html = ''.join(f'<div class="dial-band"><h3 id="band-{k}">{k} to under {k+1} MHz</h3>'
         + table(f'{k} MHz frequency index',['Dial kHz','Priyom evidence','N&O latest UTC · mode · count'],rows) + '</div>' for k,rows in bands.items())
@@ -217,7 +227,12 @@ def render(content, output, search_index, chapter):
     prog_rows = defaultdict(set)
     for name,itu,utc,days,lang,target,first,last,dial,site,persist in programmes['rows']:
         prog_rows[name,itu,utc,days,lang,target,first,last,site,persist].add(dial)
-    csv_file(folder,'programmes',('programme','country_or_CLA','interval_utc','day_code','language','target','start_DDMM','end_DDMM_or_last_report','kHz','site_code','persistence_code'),programmes['rows'])
+    csv_file(folder,'programmes',('programme','country_or_CLA','interval_utc','day_code','language','target','start_DDMM','end_DDMM_or_last_report','kHz','site_code','persistence_code'),programmes['rows'],start,programmes['url'])
+    for name in sorted({r[0] for r in programmes['rows']}):
+        query = urlencode({'programmes':name})
+        search_index.append(dict(chapter=chapter,title=name+' · Broadcast timetable',
+                                 body='UTC intervals, frequencies, language, target and seasonal flags.',
+                                 url=f'26-frequency.html?{query}#section-5'))
     broadcast = []
     for (name,itu,utc,days,lang,target,first,last,site,persist),freqs in sorted(prog_rows.items()):
         ordered = sorted(freqs,key=Decimal)
