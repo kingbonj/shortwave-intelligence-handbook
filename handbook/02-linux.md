@@ -4,7 +4,7 @@
 
 Use the [software directory](22-software.md) to distinguish the first-install packages from optional receivers, drivers and decoders.
 
-On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). For hands-on routing after installation, follow the [audio and decoder setup lab](23-audiodesk.md) or the [alternative receiver and IQ setup lab](24-iqdesk.md).
+This is the installation route for SDRconnect on Debian, including sid. If a sid dependency is unavailable, follow the [package diagnostic](25-sid.md#section-1) for that component. With a working installation, pick up at [first tune](00-first.md#section-3), [audio routing](23-audiodesk.md#section-3) or [IQ and alternative receivers](24-iqdesk.md#section-1).
 
 ## 2.1 Check the host
 
@@ -39,7 +39,7 @@ Use the release name and **package architecture** in your log. The vendor instal
 
 ```sh
 sudo apt update
-sudo apt install curl ca-certificates usbutils
+sudo apt install curl ca-certificates usbutils less
 ```
 
 Download the vendor installer to a newly created directory. Keeping a copy lets you read the licence and installation steps and identify the exact script used.

@@ -199,6 +199,38 @@ To calculate the filter edges for any tuned channel and compare detector choices
 - Move one filter edge and listen for a change in just one voice.
 - If both signals overlap spectrally, narrowing alone may not separate them.
 
+## 3.10 Listening atlas for a busy dial
+
+**Section summary.** Listen for one feature you could describe to another operator. All five clips use an original four-second, three-note interval signal. They model what reaches the audio output. You can hear them on ordinary speakers with the receiver packed away.
+
+LISTENING-PLAYERS
+
+Start at a comfortable volume with A. Pick any other letter and listen once before reading its row. Can you still follow the tune? Is there energy in the gaps? The timing of the change matters as much as its sound.
+
+### Five views of the same interval tune
+
+![Five aligned spectrograms of the audio clips showing a reference tune, fading, a steady interfering tone, a harmonic comb and an upward frequency shift.](../docs/assets/listening-strips.svg)
+
+**Figure reading.** Each strip runs from zero to four seconds left to right and from zero to 2 kHz bottom to top. Dark ink marks stronger audio components on the same level scale. The rising stairs in A are successive notes. In B the stairs grow pale around two seconds. In C a horizontal line cuts across the rests. In D several equally spaced lines persist. E moves the staircase upwards while preserving its rhythm.
+
+| Clip | Audible or visible clue | One useful action at the receiver |
+| --- | --- | --- |
+| A · Clean programme | Notes at 500, 750 and 1,000 Hz with short rests. The sequence starts again. | Find a recognisable detail before moving a control. |
+| B · Fade | The middle of the phrase sinks towards the noise and comes back at its original pitches. | Let one phrase finish. Raising audio volume also raises the audible noise. |
+| C · Neighbour | A continuous 1,450 Hz whistle survives every programme rest. | Try the opposite sideband or move the nearer passband edge. Compare the same phrase if you have IQ replay. |
+| D · Comb | A buzz fills the rests. Its spectrum has lines at 250 Hz intervals. | Look for regularly spaced RF lines, then switch one nearby accessory off. Several different sources can give the same audio clue. |
+| E · Tuning error | Every note is 200 Hz higher. The gaps and the 250 Hz steps remain. | On a live SSB signal move the VFO slightly and listen for natural pitch. The file illustrates the pitch shift of a sideband detector. |
+
+> [!NOTE]
+> **The whistle continues when the announcer takes a breath**
+>
+> A programme pause lets your ear pick out a continuous component. It also gives you a clean interval in which to put a spectrogram cursor on the line. Music can bury exactly the same line when the programme resumes. Listen across one such boundary before deciding which control to move.
+
+**Key points · Listening atlas**
+
+- A sound that tracks programme level suggests a different check from one that persists through the rests.
+- These synthetic clips give you a vocabulary for reception. Several physical causes can produce similar sounds.
+
 **Chapter key points**
 
 - Keep the detector and width beside the dial frequency whenever you save a station.

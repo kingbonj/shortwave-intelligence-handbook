@@ -45,7 +45,7 @@ def home(title, subtitle, chapters, station_mark, cover_plot):
 <figure class="station-plate">{station_mark}
 <img class="paper-station" src="assets/station-print.png" width="540" height="218" alt="RF coax links the GA800 loop controller to the RSP1B. USB links the receiver to a Debian laptop showing Tux.">
 <figcaption><strong>RF coax</strong> carries the signal from the GA800 controller to the RSP1B. <strong>USB</strong> carries the samples to Debian.</figcaption></figure></section>
-<nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse the diagrams</a>
+<nav aria-label="Quick reference" class="quick-links"><a href="desk-card.html">First broadcast desk card</a><a href="desk-index.html">Symptom and subject index</a><a href="21-timetable.html#section-1">What can I hear tonight?</a><a href="03-operation.html#section-10">Listening atlas</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse the diagrams</a>
 <a href="26-frequency.html">Look up a shortwave frequency</a>
 <a href="13-passband.html#passband-tool">Calculate filter edges</a><a href="10-workbook.html">Try the 20 exercises</a></nav>
 <section id="library" class="library"><h2>Chapter library</h2>
@@ -54,7 +54,7 @@ def home(title, subtitle, chapters, station_mark, cover_plot):
 <figure class="bench-preview"><h2>Can you see both carriers?</h2>{cover_plot}
 <figcaption><p>The test file contains two tones at +1,000 and +1,040 Hz, marked by the dashed lines. Each dot is one measured frequency bin. With 21 ms of samples you see one peak. With 171 ms you can pick out the weaker tone on the right, 6.76 dB below the stronger one.</p>
 <a href="09-lab.html#two-carrier-spectrum">Read the plot and repeat the experiment →</a></figcaption></figure>
-<p class="validation-note">The Debian setup awaits a physical station test. The handbook identifies published specifications, worked examples and synthetic measurements. <a href="08-reference.html">Official documents and glossary</a></p>'''
+<p class="validation-note">The setup follows manufacturer documentation. Each stage has an observable checkpoint. Audio examples and file measurements are labelled where they are used. <a href="08-reference.html">Official documents and glossary</a></p>'''
 
 
 def field_note(title, body):

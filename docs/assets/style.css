@@ -396,3 +396,10 @@ article .chapter-points ul { margin:.25em 0; padding-inline-start:1.35em; }
 .register-filter[hidden], [id^="register-"] [hidden] { display:none !important; }
 .dial-band h3 { scroll-margin-block-start:7rem; }
 @media print { .register-filter { display:none; } }
+
+.listening-clips { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.8rem; list-style:none; padding:0; }
+.listening-clips li { border:1px solid var(--line); padding:.7rem; }
+.listening-clips label,.listening-clips audio { display:block; width:100%; margin-bottom:.3rem; }
+#broadcast-planner output { flex-basis:100%; }
+#broadcast-planner output ul { margin:.25rem; }
+#broadcast-planner[hidden] { display:none; }

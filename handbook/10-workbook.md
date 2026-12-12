@@ -1,4 +1,4 @@
-# Twenty experiments at the listening desk
+# Twenty operating skills at the listening desk
 
 **Chapter route.** Start with a working sound output and the hardware disconnected. The exercises progress from tracing real cables to an independent handover of the whole station.
 
@@ -6,7 +6,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 **At the computer.** These instructions use the SDRconnect desktop application on Debian. The handbook on your phone is a reference while you operate the receiver. In the standard layout, **Primary SP** is the main spectrum and waterfall, **Aux SP** shows the selected channel, and the sidebar holds mode, filter and audio controls. If the sidebar is hidden, use the sidebar toggle in Primary SP. The receiver’s Play/Stop starts or stops live samples; the Recording module has its own start/stop control for writing a file. Tool positions can vary with the installed build and layout. [SDRplay control walkthrough](https://www.youtube.com/watch?v=kHOVAJi1JBs) · [Illustrated SDRconnect control map from ICAS](https://icas.to/sdrplay/sdrconnect/SDRconnectBasics-jpn-2.htm)
 
-**Choose a session to suit the conditions.** With a working broadcast and ten minutes, try exercise 04 to learn which control changes the sound. With a quiet band, try 10 using labelled archive audio or 16 using a generated IQ file. If the station cuts out, do 15 while the setup is still in the failing state. Use the section menu to go straight to an exercise. For each trial keep the starting settings, the one thing you changed, the observable result and the setting you restored.
+**Choose a session to suit the conditions.** With a working broadcast and ten minutes, try exercise 04 to learn which control changes the sound. With a quiet band, try 10 using labelled archive audio or 16 using a generated IQ file. If the station cuts out, do 15 while the setup is still in the failing state. Use the section menu to go straight to an exercise. Choose a skill when you need it. Stop at its checkpoint. A short observation, a sketch or a saved setting is usually enough.
 
 ## First evening · make the station repeatable
 
@@ -156,9 +156,9 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 1. Mark A and B on a dry desk at the same height. Choose one loop orientation, for example its plane parallel to the window. Arrange cable slack so moving the loop between marks will not tug the SMA connector.
 2. Tune a public AM talk programme. Write down the VFO, filter and RF gain. At A, listen for 20 seconds, note missed words and estimate the height of the carrier above the nearby floor using the spectrum’s vertical scale.
 3. Move the GA800 to B without rotating it. Keep the receiver and cable route as steady as possible. Repeat for 20 seconds, then return to A for another 20 seconds. Do not readjust volume to compensate.
-4. Repeat B–A–B. Compare the two sets of observations. If B sounds clearer both times, mark that desk position for later use. If the two A readings disagree strongly, try again on a steadier signal.
+4. Compare the two visits to A with the single visit to B. Keep B if words were easier there and the return to A brought back the difficulty. If the two A results differ substantially, leave the choice open.
 
-**Keep** the six rows and a sketch of the loop orientation. Position and rotation are separate tests. [Antenna comparisons](04-reception.md)
+**Keep** one useful phrase or noise description beside each position. [Antenna comparisons](04-reception.md)
 
 **Desk diagram.** [Turn the loop through a noise null](04-reception.md#field-diagram)
 
@@ -242,7 +242,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 1. Keep the GA800 on battery, place it upright and choose a patch near a public broadcast where several thin lines are visible. Use **Primary SP** zoom until at least five consecutive lines fit on screen. Leave zoom, RF gain and loop position fixed.
 2. Point the tuning cursor at the first line, read its frequency on the scale or tune the VFO to its centre and copy the readout. Do the same for the fifth. Subtract the two frequencies and divide by four. For example, 40 kHz from the first to fifth line gives 10 kHz spacing.
 3. Choose one accessory you own, such as a desk lamp. Switch it off, on and off again while the receiver keeps streaming. At each change watch where the new waterfall lines enter. Note whether the whole comb changes together.
-4. Restore the lamp and return to the original station. Repeat with a second accessory only after writing down the first result. Avoid interrupting the computer or USB receiver power.
+4. Restore the lamp and return to the original station. Write down whether that one change moved the comb. Avoid interrupting the computer or USB receiver power.
 
 **Keep** first and fifth frequencies, spacing, UTC and each switch state. If no comb is present, record the clear patch and try a different band. A null result is preferable to labelling an unexplained signal.
 
@@ -278,14 +278,14 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 ### 13. Map a path across sunset
 
-**Section summary.** Build a time series across sunset rather than relying on one strong peak.
+**Section summary.** Compare two bands now and use sunset along the path to plan a later tune.
 
 1. From one broadcaster’s timetable pick a lower and higher frequency for the same programme, UTC slot and target, ideally from the same transmitter. Use exercise 05 to store them as A and B. Check the slot overlaps local sunset; if it does not, choose another service or document an ordinary time-of-day comparison.
 2. Mark the GA800’s position and orientation. Select AM and the same filter on both bookmarks. Record the SDRconnect RF gain, then put the controls aside. In a notebook draw columns for UTC, A, B and local noise.
-3. About 20 minutes before sunset recall A, listen for 30 seconds, recall B for 30 seconds and return to A. For each interval mark “clear sentence”, “occasional words”, “carrier only” or “absent”. Use `date -u` for each observation.
-4. Repeat shortly after sunset while the transmissions are still scheduled. Repeat on a second day, reversing A and B order. If a bookmark changes mode or bandwidth, restore the common settings before scoring.
+3. Recall A, listen long enough for a phrase, then recall B. Mark each as “clear sentence”, “occasional words”, “carrier only” or “absent”. Write the UTC and note which end of the path is near sunset.
+4. Use the path map to choose a band for a later slot. A second visit at dusk is an optional way to test that prediction. For a daytime session, finish by noting what result would make you revise it.
 
-**Keep** the two-day table, site, target and schedule. Check whether background noise changed along with reception before attributing a difference to the path. [HF propagation guide](04-reception.md)
+**Keep** the two band entries and your prediction. A single comparison gives you a listening choice. A claim about sunset would need observations across the change in daylight. [HF propagation guide](04-reception.md)
 
 **Desk diagram.** [A one-hop HF path through the ionosphere](12-paths.md#field-diagram)
 
@@ -388,15 +388,15 @@ If a candidate line is a mirror image of a fixed carrier, their midpoint lies at
 **Section summary.** Separate display precision from the uncertainty of the observation.
 
 1. For a hardware reading, identify an audible public frequency standard as in exercise 09. Fix the loop and gain, enter its nominal frequency, then open the spectrum display settings and note the effective sample rate, **FFT Size** and window. Zoom until its peak is clear of neighbours. Do not apply a frequency correction.
-2. With the peak away from the exact capture centre if possible, read its frequency against the calibrated horizontal scale or a frequency marker. Take **three readings 20 seconds apart** without moving the VFO. Record displayed precision and bin spacing (rate divided by FFT length). A VFO that says exactly 10 MHz only tells you what you requested.
+2. With the peak away from the exact capture centre if possible, read its frequency against the calibrated horizontal scale or a frequency marker. Read the peak once and note whether it wanders over the next few seconds. Record displayed precision and bin spacing (rate divided by FFT length). A VFO that says exactly 10 MHz only tells you what you requested.
 3. In Debian Calculator, subtract nominal Hz from each measured value. Divide that difference by nominal Hz, then multiply by 1,000,000. For a 10,000,020 Hz reading of a 10,000,000 Hz standard the apparent offset is +2 ppm. If your bin spacing or time variation exceeds 20 Hz, say so alongside the result.
 4. Without an audible standard, run exercise 16’s two Python blocks. Use the stronger long-window peak, subtract the known +1000 Hz tone and record the offset in **baseband Hz** alongside the 5.86 Hz bin spacing. Label the result “synthetic file”; the RSP1B was outside this measurement.
 
-**Keep** nominal frequency, each observation, FFT settings, range and uncertainty. Restore the normal display span. [Frequency measurement procedure](09-lab.md)
+**Keep** the nominal and observed frequencies, bin spacing and visible drift. Restore the normal display span. [Frequency measurement procedure](09-lab.md)
 
 **Desk diagram.** [How FFT bin spacing changes](09-lab.md#field-diagram)
 
-Five measurements that agree closely can all inherit the same offset from a receiver clock. Their spread tells you about repeatability over those observations. Comparison with a suitable reference addresses accuracy. Give the spread and the reference separately so the next reader can see which uncertainty you actually tested.
+A stable-looking peak can inherit an offset from the receiver clock. Its movement during a short observation tells you about short-term stability. Comparison with a suitable reference addresses accuracy. Give the spread and the reference separately so the next reader can see which uncertainty you actually tested.
 
 **Key points · 18. Put an uncertainty on a frequency reading**
 
@@ -409,40 +409,32 @@ Five measurements that agree closely can all inherit the same offset from a rece
 
 1. Place tape marks for two reproducible GA800 positions, A and B. Use a stable public carrier. Set one RF gain, capture span, FFT size, window and averaging. Write them down and keep the receiver, cable and loop orientation fixed while changing positions.
 2. With the VFO on the carrier, use the spectrum’s vertical scale to read its peak and the floor in one nearby clear patch. Use the same patch throughout. Subtract floor from peak, e.g. −65 minus −90 gives 25 dB of displayed separation. Keep both raw readings.
-3. Move the loop in the order **A, B, B, A**, allowing the same settling and observation time at each mark, e.g. ten seconds each. Make the second B a separate observation. Repeat three rounds for twelve rows. Return to the initial position at the end.
-4. Separate the six A values and six B values. Sort each group. In Debian Calculator average its third and fourth values for its median; subtract smallest from largest for its range. Compare the difference between medians with the repeated readings’ spread. Displayed peak-to-floor separation is a relative metric dependent on FFT settings.
+3. Try **A → B → A** once, pausing just long enough to read the same peak and noise patch each time. Check whether moving back restores the original reading. The return gives you a measure of how much the signal changed while you were moving.
+4. **Worked decision.** Suppose A reads 18 dB, B reads 21 dB, then A reads 22 dB. The return to A changed by 4 dB while the apparent advantage of B was only 3 dB. Write “position advantage unresolved” and keep the more convenient position. You can work this example on paper if the band is quiet.
 
-**Check your arithmetic.** For illustrative A readings of 18, 19, 19, 20, 21 and 23 dB, the median is 19.5 dB and the range is 5 dB. Keep the time order in the original log and **sort a copy** for this calculation.
-
-**Keep** all twelve rows. If two visits to A disagree more than the apparent A/B improvement, report that the test did not resolve the difference. [Power and uncertainty](09-lab.md)
+**Keep** three values and one decision. A marginal reading is a good reason to leave a comfortable station alone. [Power and uncertainty](09-lab.md)
 
 **Desk diagram.** [The A–B–A test at the listening desk](10-workbook.md#field-diagram)
 
 **Key points · 19. Decide whether a small improvement is real**
 
 - Keep the negative trials in the log.
-- Report the range alongside the preferred setting.
+- Use the return to A to judge how much the signal changed.
 
-### 20. Hand the station to another operator
+### 20. Leave a station card you can use tomorrow
 
-**Section summary.** Test whether another operator can reproduce your successful station.
+**Section summary.** Turn a working tune into a short set of instructions you can use yourself.
 
-1. Select a public programme you may record with at least ten minutes left in its UTC slot. Write a handover sheet with primary and backup kHz, mode, filter, schedule link and intended UTC start/stop. Draw the RF cable path and note the GA800 power state and orientation.
-2. Have the operator start at the desk with acquisition stopped. Follow the sheet to check the connections, launch SDRconnect, select the local RSP1B, verify bias-T off and press **Play**. Set AM, enter the primary VFO frequency and confirm a moving waterfall and audible programme. Write down the actual start UTC using `date -u`.
-3. Select the recording directory and format as in exercise 14. Check `df -h .` in that directory. For the same mode and rate, multiply the measured size of a 30-second trial by 20 to estimate ten minutes. Start the recorder and note its running indication. If the primary is absent, try the documented backup and log the switch time.
-4. Stop the **recorder** at the planned finish, then stop **acquisition**. Find the file with `ls -lht` and replay its beginning and end using the appropriate IQ or audio player. Write down the actual duration, identification evidence and any interruption.
-5. Give just the sheet to a second operator, or use it yourself another day. Record the first step where a cable, setting or file path had to be guessed. Add that missing detail and repeat that step.
+1. Choose an existing broadcast bookmark or the two-carrier IQ file. Copy just the settings needed to reopen it. For a broadcast, include UTC, kHz, mode, width and antenna power. For a file, include the filename, sample rate and I/Q order.
+2. Put the receiver in its ordinary stopped state, or close the file. Use your card to open the saved source once. With a scheduled broadcast listen for programme audio. With the example IQ file look for peaks near +1,000 and +1,040 Hz using the longer window.
+3. Add the first detail you had to look up. If reception has faded, write the last successful checkpoint and the next check. This is enough to finish the skill on your own.
 
-**Finish** with a handover sheet that another person can follow, the settings actually used and a replay result. If neither target was heard, record whether USB, streaming and audio each passed. [Listening record](06-logging.md) · [Diagnostic guide](07-troubleshooting.md)
+**Example card.** Two-carrier file, 48,000 complex pairs/s, left I and right Q. Open using the chapter 09 analysis, use 8,192 samples and check the two positive offsets. If they appear on the negative side, check the channel order. [Replay and file checks](14-recordings.md#section-4)
 
-**Desk diagram.** [Read a SINPO report one digit at a time](16-reports.md#field-diagram)
+**Key points · 20. Leave a station card**
 
-**Key points · 20. Hand the station to another operator**
-
-- Leave one wiring sketch and a known reference observation.
-- Ask the next operator to record the first ambiguous instruction.
-
-**Build the final handover from earlier evidence.** Take the wiring sketch from exercise 01, the saved frequency from 05 and the uncertainty note from 18. Give the next operator those three records and a known IQ file. Ask them to predict where the two test carriers will appear before touching the live radio. If the file test succeeds but live reception fails, keep the handover focused on the physical station, backend or path.
+- Record one recognisable result beside the settings.
+- A precise file path or frequency unit can save a second setup from scratch.
 
 **Key points · Measurement bench · show how much you know**
 

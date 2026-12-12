@@ -2,7 +2,7 @@
 
 **Chapter route.** Begin with the current archive for your architecture. Use a maintainer build when the required component is missing, then prove it by opening the device or a known file.
 
-Start with the receiver you want to use. To hear a first broadcast in SDRconnect, you need the vendor desktop application. To open the same receiver in a Soapy application, you also need the vendor API and a bridge built for your installed Soapy ABI. To decode audio from an already working receiver, you can go straight to the [audio routing lab](23-audiodesk.md#section-3).
+Start with the receiver you want to use. To hear a first broadcast in SDRconnect, follow the [vendor desktop installation in chapter 02](02-linux.md#section-2). Return here if a package or backend is missing. To open the same receiver in a Soapy application, you also need the vendor API and a bridge built for your installed Soapy ABI. To decode audio from an already working receiver, you can go straight to the [audio routing lab](23-audiodesk.md#section-3).
 
 ## Check what your sid machine can install today
 

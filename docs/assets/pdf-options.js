@@ -103,7 +103,7 @@
   }
   form.addEventListener('submit',async event => {
     event.preventDefault(); invalidate(); const current = revision;
-    const options = settings(); create.disabled = true; status.textContent = 'Loading the handbook and font…';
+    const options = {...settings(),volume:form.querySelector('#pdf-volume').value}; create.disabled = true; status.textContent = 'Loading the handbook and font…';
     try {
       const [fonts, stationImage] = await Promise.all([deviceFiles(options.face),
         options.family === 'paper' ? null : themedStationImage(options.colors).catch(() => null)]);
@@ -118,7 +118,7 @@
         url = URL.createObjectURL(new Blob([data.pdf],{type:'application/pdf'}));
         const face = options.face === 'file' ? uploaded.name.replace(/\.[^.]+$/,'') : options.face.replace(/^device:/,'');
         result.href = url;
-        result.download = ['shortwave-handbook',options.family,options.mode,face].join('-').replace(/[^\w.-]+/g,'-')+'.pdf';
+        result.download = ['shortwave-handbook',options.volume,options.family,options.mode,face].join('-').replace(/[^\w.-]+/g,'-')+'.pdf';
         result.hidden = false; finish(data.pages+' pages ready.'); result.focus();
       };
       worker.onerror = () => finish('The export could not finish. Try a handbook font or download the standard print PDF.');

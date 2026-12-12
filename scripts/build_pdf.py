@@ -6,6 +6,7 @@ Set HANDBOOK_BROWSER_CHANNEL to chromium to use Playwright's installed Chromium.
 from base64 import b64encode
 from html import escape
 from io import BytesIO
+import json
 import os
 import re
 from pathlib import Path
@@ -36,8 +37,8 @@ WORKSHEET_FIELDS = (
     'Noise spacing and the change that reproduced it', 'Upper and lower sideband observations',
     'UTC, frequency and daylight along the path', 'Expected size, actual bytes and playback',
     'Last working stage and first failing stage', 'Expected tones, bin spacing and measured separation',
-    'Two centre frequencies and two absolute readings', 'Reference, repeated offsets and uncertainty',
-    'A / B / A readings, spread and decision', 'Second operator’s result and the step to revise',
+    'Two centre frequencies and two absolute readings', 'Reference, observed frequency and uncertainty',
+    'A / B / A readings and decision', 'Source, expected cue and the detail to add',
 )
 
 
@@ -49,6 +50,11 @@ def prepare_workbook(article):
         f'<li><a href="#{h.get("id").split("--",1)[1]}" data-page-ref="{h.get("id")}">{escape(h.text_content())}</a></li>'
         for h in headings) + '</ol></nav>'
     article.find('h2').addprevious(html.fragment_fromstring(index))
+    layouts = {
+        1: 'sketch', 7: ('At A', 'At B', 'Back at A'), 13: ('UTC and band A', 'UTC and band B', 'Next band'),
+        14: ('File and format', 'Expected size', 'Replay cue'), 18: ('Reference Hz', 'Observed Hz', 'Bin spacing Hz'),
+        19: ('A · dB', 'B · dB', 'Return A · dB'), 20: ('Source and setting', 'Expected cue', 'Detail to add'),
+    }
     for heading,field in zip(headings, WORKSHEET_FIELDS, strict=True):
         number = int(heading.get('id')[-2:])
         if number in (6,11,16):
@@ -59,19 +65,55 @@ def prepare_workbook(article):
         end = heading.xpath('following-sibling::div[@class="section-points"][1]')[0]
         if number in (5,10,15,20):
             end = end.xpath('following-sibling::div[@class="section-points"][1]')[0]
+        layout = layouts.get(number)
+        if layout == 'sketch':
+            space = '<div class="sketch-space"></div>'
+        elif layout:
+            space = '<table><thead><tr>' + ''.join(f'<th>{name}</th>' for name in layout) + '</tr></thead><tbody><tr>' + '<td>&#160;</td>' * len(layout) + '</tr></tbody></table>'
+        else:
+            space = '<div></div><div></div>'
         end.addnext(html.fragment_fromstring(
-            f'<div class="worksheet-notes"><strong>{escape(field)}</strong><div></div><div></div><div></div></div>'))
+            f'<div class="worksheet-notes"><strong>{escape(field)}</strong>{space}</div>'))
 
 
-def assemble():
+VOLUMES = {
+    'manual': ('Complete handbook', 'shortwave-handbook.pdf'),
+    'field': ('Field manual', 'shortwave-field-manual.pdf'),
+    'supplement': ('Frequency supplement', 'shortwave-frequency-supplement.pdf'),
+}
+
+
+def assemble(volume):
+
     chapters, entries, diagrams = [], [], []
-    files = sorted(DOCS.glob('[0-9][0-9]-*.html'))
+    files = [DOCS/'desk-card.html', *sorted(DOCS.glob('[0-9][0-9]-*.html')), DOCS/'desk-index.html']
+    if volume == 'supplement':
+        files = [DOCS/'26-frequency.html']
     slugs = {file.stem for file in files}
     for file in files:
         slug = file.stem
         # Normalise line endings before serialisation. CRLF doubled by a second
         # Windows text write otherwise inserts empty lines in printed commands.
         article = html.fromstring(file.read_text(encoding='utf-8')).xpath('//main//article')[0]
+        for widget in article.xpath('.//*[@data-screen-only] | .//audio'):
+            widget.drop_tree()
+        for link in article.xpath('.//a[contains(@href,".csv")]'):
+            paragraph = link.getparent()
+            if paragraph.tag == 'p' and paragraph.text_content().strip() == link.text_content().strip():
+                paragraph.drop_tree()
+            else:
+                link.tail = (link.tail or '').lstrip(' ·')
+                link.drop_tree()
+        if volume == 'field' and slug == '26-frequency':
+            for register_id, label in [('register-calendar', 'Predictions by UTC'), ('register-frequencies', 'Dials in ascending kHz'), ('register-programmes', 'Cross-border broadcast rows')]:
+                register = article.get_element_by_id(register_id)
+                register.getparent().replace(register, html.fragment_fromstring(
+                    f'<p id="{register_id}"><strong>{label}.</strong> Use the dated Frequency supplement for the full table. The same table is searchable in the web edition.</p>'))
+            for jump in article.xpath('.//p[a[starts-with(@href,"#band-")]]'):
+                jump.drop_tree()
+        if slug == 'desk-card':
+            article.find('p[@class="chapter-route"]').drop_tree()
+            article.get_element_by_id('section-2').set('class','worksheet-start')
         title = article.findtext('h1')
         entries.append((slug, title))
         for control in article.xpath('.//form[@class="register-filter"] | .//span[@class="register-shortcuts"]'):
@@ -108,7 +150,11 @@ def assemble():
             dest = link.get('href')[1:]
             if dest.split('--')[0] != slug:
                 link.set('data-page-ref', dest)
-        chapters.append(markup(article))
+        rendered = markup(article)
+        if slug == '26-frequency':
+            location = 'in the dated Frequency supplement' if volume == 'field' else 'in the UTC table'
+            rendered = rendered.replace('Open the calendar below, filter by that date,', f'Find that date {location},')
+        chapters.append(rendered)
     for anchor, name in [('drawings','Diagram index'),('sources','Source directory'),('log-sheet','Operator log sheet'),('station-card','Station baseline card')]:
         entries.append((anchor,name))
     chapters.append('<article id="drawings"><p class="eyebrow">REFERENCE</p><h1>Diagram index</h1>'
@@ -166,10 +212,22 @@ def assemble():
                     '<p>Complete this after a successful reception. Keep it with the kit and use the same settings for the first test after moving the station or upgrading Debian.</p>'
                     + field_note('A baseline needs an observable result', '<p>Alongside the settings, describe one result you could recognise again. A test file whose two peaks reappear at known offsets checks replay. Speech recovered from a scheduled broadcast exercises more of the station. Keep both results if you want the card to distinguish a failed file path from a change at the antenna.</p>')
                     + ''.join(f'<div class="log-field">{field}</div>' for field in fields) + '</article>')
-    return entries, ''.join(chapters)
+    tree = html.fragment_fromstring(''.join(chapters), create_parent='main')
+    if volume == 'supplement':
+        for article in tree.xpath('./article[@id="drawings" or @id="station-card"]'):
+            article.drop_tree()
+        section_entries = [(h.get('id'), h.text_content()) for h in tree.xpath('./article[@id="26-frequency"]/h2')]
+        entries = [entries[0], *section_entries, ('sources','Source directory'), ('log-sheet','Operator log sheet')]
+    # A separately bound volume can only send readers to folios it contains.
+    ids = set(tree.xpath('.//@id'))
+    for link in tree.xpath('.//a[starts-with(@href,"#")]'):
+        dest = link.get('href')[1:]
+        if dest not in ids:
+            link.drop_tag()
+    return entries, ''.join(markup(article) for article in tree)
 
 
-def document(entries, content, numbers):
+def document(entries, content, numbers, volume, snapshot):
     cover_art = b64encode((DOCS/'assets/station-print.png').read_bytes()).decode('ascii')
     page_rules = []
     for anchor, name in entries:
@@ -177,12 +235,17 @@ def document(entries, content, numbers):
         page_rules.append(f'article[id="{anchor}"] {{ page:pg-{anchor}; }} '
                           f'@page pg-{anchor} {{ @top-right {{ content:"{running}"; }} }}')
     content = re.sub(r'data-page-ref="([^"]+)"', lambda match: f'data-page-ref="{match[1]}" data-folio=" · p. {numbers[match[1]]}"' if match[1] in numbers else match[0], content)
-    toc = ''.join(f'<li><a href="#{anchor}"><span>{anchor[:2] if anchor[0].isdigit() else "·"}</span>'
+    toc = ''.join(f'<li><a href="#{anchor}"><span>{"§" if "--" in anchor else anchor[:2] if anchor[0].isdigit() else "·"}</span>'
                   f'<b>{escape(name)}</b><em>{numbers.get(anchor,"—")}</em></a></li>' for anchor,name in entries)
-    return f'''<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>{TITLE}</title>
+    cover_title = 'The Shortwave<br>Intelligence<br>Monitoring Handbook'
+    deck = 'An operator’s guide to the SDRplay RSP1B, GA800 and Debian Linux'
+    if volume == 'supplement':
+        cover_title = 'Shortwave<br>Frequency Supplement'
+        deck = f'Station recognition, UTC predictions and dial tables · Source snapshot {snapshot}'
+    return f'''<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>{TITLE} · {VOLUMES[volume][0]}</title>
 <style>{Path(__file__).with_name("manual.css").read_text(encoding="utf-8")}{"".join(page_rules)}</style>
-<section class="cover front"><div class="edition">FIELD HANDBOOK &nbsp; / &nbsp; EDITION 0.9 &nbsp; / &nbsp; 12 DECEMBER 2026</div>
-<h1>The Shortwave<br>Intelligence<br>Monitoring Handbook</h1><p class="deck">An operator’s guide to the SDRplay RSP1B, GA800 and Debian Linux</p>
+<section class="cover front"><div class="edition">{VOLUMES[volume][0].upper()} &nbsp; / &nbsp; EDITION 0.9 &nbsp; / &nbsp; {snapshot}</div>
+<h1>{cover_title}</h1><p class="deck">{deck}</p>
 <img class="cover-station" src="data:image/png;base64,{cover_art}" alt="GA800 loop and controller connected by coax to the RSP1B, then by USB to a Debian laptop showing Tux."><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
 <section class="contents"><h1>Contents</h1><ol>{toc}</ol></section>{content}
 <section class="cover back"><div class="edition">SHORTWAVE &nbsp; / &nbsp; FIELD HANDBOOK</div><h1>At the listening desk</h1>
@@ -191,8 +254,7 @@ def document(entries, content, numbers):
 
 
 def build():
-    entries, content = assemble()
-    target = DOCS / 'shortwave-handbook.pdf'
+    snapshot = json.loads((DOCS.parent/'handbook/data/monitoring.json').read_text(encoding='utf-8'))['checked']
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=os.environ.get('HANDBOOK_BROWSER_CHANNEL','chrome'))
         # Flatten the complete station onto its paper-edition ground at 347 dpi.
@@ -202,33 +264,50 @@ def build():
         plate.set_content('<style>body{margin:0;background:#172f2b}svg{display:block}</style>' + artwork)
         plate.locator('svg').screenshot(path=str(DOCS/'assets/station-print.png'))
         plate.close()
-        build_export_model(DOCS, entries, document(entries, content, {}))
-        page = browser.new_page()
-        source = Path(tmp) / 'manual.html'
-        numbers = {}
-        for _ in range(12):
-            source.write_text(document(entries, content, numbers), encoding='utf-8')
-            page.goto(source.as_uri())
-            pdf = page.pdf(prefer_css_page_size=True, print_background=True, outline=True, tagged=True)
-            reader = PdfReader(BytesIO(pdf))
-            locations = {name.lstrip('/'):dest for name,dest in reader.named_destinations.items()}
-            actual = {anchor:reader.get_destination_page_number(dest)+1 for anchor,dest in locations.items()}
-            if any(anchor not in actual for anchor,_ in entries):
-                raise RuntimeError('A contents entry is missing its destination')
-            if numbers == actual:
-                writer = PdfWriter(clone_from=reader)
-                mm = 72 / 25.4
-                for sheet in writer.pages:
-                    sheet.mediabox = RectangleObject((0, 0, 216 * mm, 303 * mm))
-                    sheet.cropbox = sheet.bleedbox = sheet.mediabox
-                    sheet.trimbox = RectangleObject((3 * mm, 3 * mm, 213 * mm, 300 * mm))
-                with target.open('wb') as output:
-                    writer.write(output)
-                print(f'{len(reader.pages)} pages written to {target}')
-                break
-            numbers = actual
-        else:
-            raise RuntimeError('Contents pagination did not stabilise')
+        for volume, (_, filename) in VOLUMES.items():
+            target = DOCS / filename
+            entries, content = assemble(volume)
+            build_export_model(DOCS, entries, document(entries, content, {}, volume, snapshot), volume)
+            page = browser.new_page()
+            source = Path(tmp) / 'manual.html'
+            numbers = {}
+            for _ in range(12):
+                source.write_text(document(entries, content, numbers, volume, snapshot), encoding='utf-8')
+                page.goto(source.as_uri())
+                pdf = page.pdf(prefer_css_page_size=True, print_background=True, outline=True, tagged=True)
+                reader = PdfReader(BytesIO(pdf))
+                locations = {name.lstrip('/'):dest for name,dest in reader.named_destinations.items()}
+                actual = {anchor:reader.get_destination_page_number(dest)+1 for anchor,dest in locations.items()}
+                if any(anchor not in actual for anchor,_ in entries):
+                    raise RuntimeError('A contents entry is missing its destination')
+                if numbers == actual:
+                    if len(reader.pages) % 2:
+                        # The last printed face is the outside back cover. Add a
+                        # usable inside cover without moving any chapter folios.
+                        manuscript = source.read_text(encoding='utf-8')
+                        notes = '<section class="inside-jacket"><h1>Listening notes</h1>' + '<div></div>' * 16 + '</section>'
+                        manuscript = manuscript.replace('<section class="cover back">', notes + '<section class="cover back">')
+                        source.write_text(manuscript, encoding='utf-8')
+                        page.reload()
+                        pdf = page.pdf(prefer_css_page_size=True, print_background=True, outline=True, tagged=True)
+                        final_reader = PdfReader(BytesIO(pdf))
+                        if len(final_reader.pages) != len(reader.pages) + 1:
+                            raise RuntimeError('Inside-cover leaf did not occupy one page')
+                        reader = final_reader
+                    writer = PdfWriter(clone_from=reader)
+                    mm = 72 / 25.4
+                    for sheet in writer.pages:
+                        sheet.mediabox = RectangleObject((0, 0, 216 * mm, 303 * mm))
+                        sheet.cropbox = sheet.bleedbox = sheet.mediabox
+                        sheet.trimbox = RectangleObject((3 * mm, 3 * mm, 213 * mm, 300 * mm))
+                    with target.open('wb') as output:
+                        writer.write(output)
+                    print(f'{len(reader.pages)} pages written to {target}')
+                    break
+                numbers = actual
+            else:
+                raise RuntimeError('Contents pagination did not stabilise')
+            page.close()
         browser.close()
 
 

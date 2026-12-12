@@ -2,7 +2,7 @@
 
 **Chapter route.** Make a working tune in SDRconnect, then record and replay a short file before routing audio between applications. A known decoder sample makes the final live test easier to interpret.
 
-Start here for a first broadcast, a recording or an audio decoder. For another receiver application, a DRM broadcast, a SigMF archive or a programmable receiver, continue to the [IQ setup lab](24-iqdesk.md). On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). The stable package examples use Debian 13 (trixie). Run desktop applications as your ordinary user. Use a terminal on the machine with the receiver attached. These are documented setup procedures; the hardware-dependent checks below are for you to perform at the station.
+Start here when you want to record, play or decode audio. A new station begins at the [first broadcast desk card](desk-card.md). If SDRconnect already plays a programme, jump to [recording a file](23-audiodesk.md#section-2) or [routing live audio](23-audiodesk.md#section-3). Debian 13 (trixie) supplies the stable package examples. Sid users can check an optional package in the [sid guide](25-sid.md#section-1).
 
 | Goal | Install or use | Handoff | Success looks like |
 | --- | --- | --- | --- |
@@ -12,34 +12,25 @@ Start here for a first broadcast, a recording or an audio decoder. For another r
 | Inspect samples or decode DRM | GNU Radio, SigMF, Dream, alternative SDR frontends | Complex samples retaining I and Q | Two test carriers on the expected side of centre |
 | Keep a log | Browser, optionally Calc | Reception details → local entry → CSV | Reopened entry preserves UTC and frequency |
 
-## Install SDRconnect and prove the first signal
+## Pick up from a working receiver
 
-**Section summary.** Install the vendor receiver first, then test hardware selection, acquisition and a scheduled AM signal.
+**Section summary.** Establish which source you can already hear before choosing a recorder or decoder.
 
-1. Run `cat /etc/os-release`, `dpkg --print-architecture` and `uname -r`. The reference paths are 64-bit amd64 or arm64. Play a local sound through the intended headphones. Leave the RSP1B disconnected while installing. SDRplay lists Ubuntu LTS as its tested Linux platform. Check its [current requirements, installer and release notes](https://sdrplay.com/sdrconnect/).
-2. Run the following in one terminal. The last command opens the downloaded installer for inspection. Press **q** to leave the viewer.
+| Your starting point | Open next | Move on when |
+| --- | --- | --- |
+| No receiver application yet | [Install SDRconnect on Debian](02-linux.md#section-2) | The application starts as your desktop user. |
+| SDRconnect opens but the antenna is still loose | [Connect and start reception](00-first.md#section-3) | The battery-powered loop is connected with receiver bias-T off and new waterfall rows appear. |
+| You hear a public programme | [Record a short WAV](23-audiodesk.md#section-2) | The same phrase plays back from disk. |
+| A decoder is open but its meter is still | [Route the receiver stream](23-audiodesk.md#section-3) | Muting just SDRconnect also quiets that meter. |
 
-```sh
-sudo apt update
-sudo apt install curl ca-certificates usbutils less
-install_dir=$(mktemp -d)
-cd "$install_dir" || exit
-curl -fL --show-error -o install.sh https://www.sdrplay.com/software/install.sh
-less install.sh
-```
-
-3. Run `bash install.sh` in that directory and follow its installation prompts. If a dependency fails, save its exact name and inspect `apt-cache policy PACKAGE`. The [Debian installer walkthrough](02-linux.md#section-2) explains the vendor’s distribution checks. Keep logs of the actual build and architecture.
-4. Run `lsusb`, attach the RSP1B by USB, and run it again. Open SDRconnect, choose the local RSP1B, start acquisition and verify **bias-T off**. Stop, disconnect USB power and attach the charged GA800 with its own controller. Reconnect and start acquisition as in the [wiring walkthrough](00-first.md#section-3).
-5. Choose a currently scheduled analogue broadcaster. For the published winter 2026 evening western-Europe example, select **7375 kHz**, AM, roughly **6 kHz total bandwidth**, squelch off, during its listed UTC window. Confirm your computer’s UTC with `date -u`. Tune a few kHz off and return. Listen for speech or music to clear as the filter returns to the carrier. [Current listening slots](21-timetable.md)
-
-**First failure to investigate:** no new USB entry means check the USB data path. A new entry and stationary waterfall means check device selection, permissions or another process holding the RSP. Fresh waterfall and silence means check mute, squelch and the selected desktop output. Hiss with no carrier warrants another scheduled frequency.
+If the receiver hears only hiss, you can still learn the audio handoff using the supplied [RTTY audio exercise](23-audiodesk.md#section-5). Return to a scheduled broadcast when the live path is available.
 
 > [!NOTE]
 > **A live waterfall and a silent application**
 >
 > The SDR can continue to deliver IQ even when the desktop routes its audio to an unplugged output. Use the application’s mute control and watch the playback stream in the mixer as you toggle it. Seeing that stream respond connects a specific receiver instance to a named audio destination, an important check on a machine with several outputs.
 
-**Key points · Install SDRconnect and prove the first signal**
+**Key points · Working receiver**
 
 - Match the binary to the host CPU and check desktop sound separately.
 - A moving waterfall and a recognisable programme establish different milestones.

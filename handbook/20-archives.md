@@ -285,6 +285,28 @@ The trail changes in the May 2014 issue of *Numbers & Oddities*. On page 3, edit
 - For a historical question, begin with the item closest to the event and record whose observation it preserves.
 - For current monitoring, use the [dated frequency appendix](26-frequency.md) and check the source’s observation or validity period.
 
+## 20.13 Radio Venceremos, from the evening news to the archive
+
+**Section summary.** Follow a broadcaster through a station history, a programme recording and a later interview with one of its voices. Each answers a different listening question.
+
+On 10 January 1981 a new station spoke from Morazán during the Salvadoran civil war. One of its voices was Carlos Henríquez Consalvi, known on air as *Santiago*. Radio Venceremos spoke for the Farabundo Martí National Liberation Front. Its first audience knew things a listener today has to reconstruct: the political significance of hearing that voice on the dial, the other accounts of the war available that evening, and what it meant for a resident to speak publicly. A finding aid can supply some of that setting before you play a surviving file. [University of Texas collection history](https://archives.lib.utexas.edu/repositories/5/resources/263)
+
+The programming grew beyond battlefield bulletins. Residents of Morazán spoke in interviews, listeners sent letters, and music and poetry shared airtime with news. The historical note also records that survivor Rufina Amaya gave early testimony about the massacre at El Mozote on Radio Venceremos. A presenter reading a report, an eyewitness remembering an event and a listener’s letter each stand in a different relationship to what happened. The distinction matters even when one announcer introduces all three. [Collection history and bibliography](https://archives.lib.utexas.edu/repositories/5/resources/263)
+
+**Listen at a change of voice.** In the digital collection choose one Spanish-language programme. Let a speaker finish and listen through the transition. Musical punctuation or a change of room sound can reveal how the programme was put together. Copy a few words if you can make them out. A reader who does not speak Spanish can still mark the elapsed time and describe the transition. Open the catalogue description afterwards to see which details it explains. The physical repository is the Museo de la Palabra y la Imagen in San Salvador. [Benson collection listening guide](https://curriculum.llilasbenson.utexas.edu/sources/sources-mupi-radio-venceremos/)
+
+> [!NOTE]
+> **What fits on a cassette, and what fits in an archive**
+>
+> Consalvi later remembered carrying cassettes containing weeks of programmes. Saving yesterday’s material occupied space on a person’s back while there was still another broadcast to make. That recollection gives a physical meaning to a gap in a collection. A programme had to be recorded, carried, kept and eventually identified before a researcher could hear it. In his later interview you can also hear the broadcaster looking back and choosing which moments to tell a new audience about. [Consalvi’s recollection, Universidad de El Salvador](https://www.ues.edu.sv/wp-content/uploads/sites/20/2025/02/Libro_para_UIGCS.pdf#page=257) · [Santiago on Línea Abierta](https://americanarchive.org/catalog/cpb-aacip-bdab9d52b8d)
+
+The 1992 peace accords changed the station’s place in public life. Decades later, digitisation brought some of its sound to listeners far beyond its original coverage. The finding aid records 432 digital audio files and gives 1981–1986 as the creation dates of the material it describes. One number counts files, the other dates a collection. Neither tells you how many broadcasts a particular household could hear. Give a programme its item identifier and keep the later interview on a separate line. That leaves room for the history of what went out over the air and the history of what people chose to remember. [Archival scope and dates](https://archives.lib.utexas.edu/repositories/5/resources/263) · [Museum and digitisation partnership](https://hrdi.lib.utexas.edu/hrdi/mupi-es/)
+
+**Key points · Radio Venceremos**
+
+- The programme, its surviving copy and a later oral history each have their own date and speaker.
+- A change of voice is a good place to start asking whose words the archive preserves.
+
 **Chapter key points**
 
 - Keep audible features, attribution and catalogue identifiers in separate fields.

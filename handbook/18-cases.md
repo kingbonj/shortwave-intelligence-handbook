@@ -1,4 +1,4 @@
-# Six cases from a paper listening desk
+# Decisions at the listening desk
 
 **Chapter route.** Read the symptom of each case and choose a second test before reading its interpretation. Compare your choice with what the observation can actually establish.
 
@@ -165,6 +165,32 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 
 - Check path illumination and a second scheduled band.
 - Avoid assigning a whole-band outage from one missed programme.
+
+## 18.7 Choose a filter when a whistle covers the programme
+
+**Section summary.** Use one known audio example to decide which filter to try. These measurements describe the supplied file, which you can reopen on any computer.
+
+Open clip C in the [listening atlas](03-operation.md#section-10). Play the first second. A low note gives way to a higher one, but a thin high note continues through the gap. Turning down the speaker makes both quieter. On a live station this could be a tone in the programme, an adjacent carrier beating with yours, or local interference. A recording of detected audio preserves the sound each explanation must account for.
+
+**Read one interval.** Open the [original WAV](../docs/assets/listen-neighbour.wav) in Audacity. Use the selection toolbar in seconds to select 0.320–0.400 s on the mono track. Open **Analyze → Plot Spectrum**. Choose a Hann window and size 512. At 8,000 samples/s the bins are 15.625 Hz apart. Look for a line near 1.45 kHz. Move the selection to the middle of the first note and the 500 Hz component returns. The generator added the whistle at 0.14 of full-scale peak, about −17 dBFS. The window and a tone between bins can change the height you read.
+
+| Decision | What the evidence allows |
+| --- | --- |
+| Preserve this three-note tune | Its highest wanted note is 1 kHz. A low-pass transition between 1 and 1.45 kHz can attenuate the whistle. A comparable cut on speech may discard useful consonants. |
+| Locate the interference on a live AM channel | Return to the same phrase in an IQ recording. Listen to each sideband at similar volume. A whistle on only one side makes the other side a practical choice. |
+| Only detected audio survives | Save the interval and describe the tone. Its audio frequency alone cannot identify the side of the RF carrier on which it originated. |
+
+**Field decision.** Keep the side or width that restores the words. Record which edge you moved. With only detected audio, keep the interference description beside the file so the next listener knows what can still be checked.
+
+> [!NOTE]
+> **A tone can fall between two cursors**
+>
+> At 8 kHz and 512 samples the closest bin centres to 1,450 Hz are 1,437.5 and 1,453.125 Hz. The second is nearer. A peak marker there is compatible with the known whistle. A frequency readout with three decimals still inherits the window’s resolving power.
+
+**Key points · Choosing the filter**
+
+- A programme rest gives you a clean interval in which to locate a persistent tone.
+- An audio spectrum can guide a listening choice even when the RF cause is uncertain.
 
 **Chapter key points**
 

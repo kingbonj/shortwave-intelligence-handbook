@@ -7,6 +7,7 @@ import re
 import mistune
 import hashlib
 from spectrum_figure import write_spectrum
+from listening_atlas import write_atlas
 import monitoring_reference
 from reader_templates import field_note, chapter_groups, home, PASSBAND, TOOLS
 
@@ -26,7 +27,7 @@ CHAPTERS = [
     ('07-troubleshooting', 'Tracing receiver faults', 'Isolate silence, USB dropouts, overload, spurs and playback errors'),
     ('08-reference', 'Official documents and glossary', 'Manufacturer manuals, software releases, Debian patches and glossary'),
     ('09-lab', 'The receiver measurement bench', 'IQ sampling, FFT resolution, bandwidth, tuning error and uncertainty'),
-    ('10-workbook', 'Twenty experiments at the listening desk', 'From a first broadcast to a repeatable measurement campaign'),
+    ('10-workbook', 'Twenty operating skills at the listening desk', 'Choose a short skill for the job at hand, from tuning to replay'),
     ('11-portable', 'Take the station to a quieter room', 'Compare receiving sites, power sources and loop placement'),
     ('12-paths', 'Plan a path across the ionosphere', 'Read a seasonal schedule, predict two bands and test a propagation path'),
     ('13-passband', 'Inside the passband', 'Explore filter edges, sidebands, synchronous AM and digital broadcasts'),
@@ -34,7 +35,7 @@ CHAPTERS = [
     ('15-time', 'Read the radio clock', 'Identify time signals and distinguish RF, audio and timing measurements'),
     ('16-reports', 'Write a reception report', 'Use SINPO, separate service from transmitter and preserve uncertainty'),
     ('17-debian', 'Debian at the fault bench', 'Compare USB, kernel, disk, playback and resume evidence'),
-    ('18-cases', 'Six cases from a listening desk', 'Work through overload, images, disputed identities and failed captures'),
+    ('18-cases', 'Decisions at the listening desk', 'Work through overload, images, disputed identities and failed captures'),
     ('19-waveform', 'Inspect an audio recording on Debian', 'Generate a known gap and measure an audio file in standard Python'),
     ('20-archives', 'Read a station archive', 'Trace a recording, compare provenance and build an evidence card'),
     ('21-timetable', 'Signal timetables and frequency lists', 'UTC listening slots, station frequencies and updated schedules'),
@@ -58,7 +59,7 @@ def themed_drawing(asset, description):
     }
     tokens = {colour: token for token, colours in roles.items() for colour in colours}
     svg = (OUT / asset).read_text(encoding='utf-8')
-    svg = re.sub(r'#([0-9a-fA-F]{6})\b', lambda m: f'var(--{tokens[m[1].lower()]},{m[0]})', svg)
+    svg = re.sub(r'#([0-9a-fA-F]{6})\b', lambda m: f'var(--{tokens[m[1].lower()]},{m[0]})' if m[1].lower() in tokens else m[0], svg)
     # The waterfall uses the ink colour as a plot background in the original.
     svg = svg.replace('fill="var(--terminal-fg,#17392e)"', 'fill="var(--terminal-surface,#17392e)"')
     # Some exact terminal palettes give panel and paper the same colour.
@@ -82,7 +83,7 @@ def responsive_table(match):
 
 def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
-    text = re.sub(r'\]\((\d{2}-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
+    text = re.sub(r'\]\(((?:\d{2}|desk)-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
     html = md(text.replace('](../docs/assets/', '](assets/'))
     html = re.sub(r'<blockquote>\s*<p>\[!NOTE\]\s*<strong>(.*?)</strong></p>\s*(.*?)</blockquote>',
                   lambda match: field_note(match[1], match[2].strip()), html, flags=re.S)
@@ -163,11 +164,13 @@ def page(active, heading, body, footer=''):
 <body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/station-badge.svg" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
 write_spectrum(OUT / 'assets')
+write_atlas(OUT / 'assets')
 search_index = []
 diagram_links = []
-for i,(slug,title,_) in enumerate(CHAPTERS):
+desk_pages = [('desk-card', 'First broadcast desk card', ''), ('desk-index', 'Symptom and subject index', '')]
+for i,(slug,title,_) in enumerate(CHAPTERS + desk_pages):
     source=(ROOT/'handbook'/f'{slug}.md').read_text(encoding='utf-8')
-    previous = CHAPTERS[i-1] if i else None
+    previous = CHAPTERS[i-1] if 0 < i < len(CHAPTERS) else None
     following = CHAPTERS[i+1] if i+1 < len(CHAPTERS) else None
     foot='<nav class="pager" aria-label="Chapter navigation">'
     foot += f'<a href="{previous[0]}.html">← {escape(previous[1])}</a>' if previous else '<a href="index.html">← Overview</a>'
@@ -193,6 +196,16 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
         links.append(f'<li><a href="#{anchor}">{label}</a></li>')
     if slug == '13-passband':
         content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
+    if slug == '03-operation':
+        clips = ('reference', 'fade', 'neighbour', 'comb', 'tuning')
+        players = ''.join(f'<li><label>Clip {letter}<audio controls preload="none" aria-label="Clip {letter}" src="assets/listen-{kind}.wav"></audio></label> '
+                          f'<a href="assets/listen-{kind}.wav" download>Save clip {letter}</a></li>'
+                          for letter, kind in zip('ABCDE', clips))
+        content = content.replace('<p>LISTENING-PLAYERS</p>', f'<ol class="listening-clips" data-screen-only>{players}</ol>')
+    if slug == '21-timetable':
+        content = content.replace('<p>BROADCAST-PLANNER</p>', '<form id="broadcast-planner" class="register-filter" data-screen-only hidden data-start="2026-10-25" data-end="2027-03-27">'
+            '<label>Broadcast target<select name="region"></select></label><label>UTC date and time<input type="datetime-local" name="utc"></label>'
+            '<button type="button">Use current UTC</button><output aria-live="polite"></output></form>')
     search_index.extend(search_entries(slug, title, re.sub(r'<p>MONITORING-[A-Z]+</p>', '', content)))
     if slug == '26-frequency':
         content = monitoring_reference.render(content, OUT, search_index, title)
@@ -203,12 +216,15 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
                         re.findall(r'<h[23] id="(?!band-)([^"]+)">([^<]+)</h[23]>', content))
         menu = '<details class="section-jump"><summary>Jump to a section</summary><ul>' + items + '</ul></details>'
         content = content.replace('</h1>', '</h1>' + menu, 1)
-    article=f'<article><p class="eyebrow">CHAPTER {i:02}</p>{content}</article>'
+    kicker = f'CHAPTER {i:02}' if i < len(CHAPTERS) else 'DESK REFERENCE'
+    article=f'<article><p class="eyebrow">{kicker}</p>{content}</article>'
     if links:
         article = ('<div class="chapter-layout">' + article +
                    '<nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul>' +
                    items + '</ul></nav></div>')
     markup = page(slug,title,article,foot)
+    if slug == '21-timetable':
+        markup = markup.replace('</head>', '<script defer src="assets/broadcast-planner.js"></script></head>')
     if slug == '26-frequency':
         markup = markup.replace('</head>', '<script defer src="assets/register.js"></script></head>')
     (OUT/f'{slug}.html').write_text(markup,encoding='utf-8')
@@ -225,12 +241,12 @@ log_body = (ROOT/'scripts'/'operator-log.html').read_text(encoding='utf-8')
 (OUT/'operator-log.html').write_text(page('operator-log','Operator log',log_body), encoding='utf-8')
 search_index.append(dict(chapter='Operator log', title='Operator log', body='Record reception, UTC, frequency, SINPO, antenna setup and observations. Edit logbook entries and export CSV.', url='operator-log.html'))
 browse = []
-for slug, chapter, _ in CHAPTERS:
+for slug, chapter, _ in CHAPTERS + desk_pages:
     sections = (e for e in search_index if e['url'].startswith(slug + '.html#'))
     items = ''.join(f'<li><a href="{escape(e["url"])}">{escape(e["title"])}</a></li>' for e in sections)
     browse.append(f'<details><summary>{escape(chapter)}</summary><ul>{items}</ul></details>')
 
-options = ''.join(f'<option>{escape(chapter)}</option>' for chapter in [c[1] for c in CHAPTERS] + ['Operator log'])
+options = ''.join(f'<option>{escape(chapter)}</option>' for chapter in [c[1] for c in CHAPTERS + desk_pages] + ['Operator log'])
 index_data = json.dumps(search_index, ensure_ascii=False).replace('<', r'\u003c')
 (OUT/'assets'/'book-index.js').write_text('window.handbookIndex = ' + index_data + ';', encoding='utf-8')
 search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
@@ -245,7 +261,7 @@ search_body = f'''<section class="lookup"><h1>Search the handbook</h1>
 pdf_options = (ROOT/'scripts'/'pdf-options.html').read_text(encoding='utf-8')
 (OUT/'pdf.html').write_text(page('pdf', 'Print the handbook', pdf_options), encoding='utf-8')
 (OUT/'.nojekyll').touch()
-offline_files = sorted([*OUT.glob('*.html'), *OUT.glob('shortwave-handbook.pdf'), *OUT.joinpath('assets').rglob('*'), OUT/'manifest.webmanifest'])
+offline_files = sorted([*OUT.glob('*.html'), *OUT.glob('shortwave-*.pdf'), *OUT.joinpath('assets').rglob('*'), OUT/'manifest.webmanifest'])
 assets = [path.relative_to(OUT).as_posix() for path in offline_files if path.is_file()]
 worker_template = (ROOT/'scripts'/'offline-worker.js').read_text(encoding='utf-8')
 digest = hashlib.sha256(worker_template.encode('utf-8'))
@@ -255,4 +271,4 @@ for asset in assets:
 worker = worker_template.replace('__REVISION__', digest.hexdigest()[:16])
 worker = worker.replace('__ASSETS__', json.dumps(assets))
 (OUT/'service-worker.js').write_text(worker, encoding='utf-8')
-print(f'Generated {len(CHAPTERS)+4} pages in {OUT}')
+print(f'Generated {len(CHAPTERS)+len(desk_pages)+4} pages in {OUT}')

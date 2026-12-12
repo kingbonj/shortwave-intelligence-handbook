@@ -104,3 +104,17 @@ a[data-folio]::after { content:attr(data-folio); font:8.4pt Arial,sans-serif; wh
 article .field-note p { margin:0; }
 .field-note .field-note-title { padding:1.4mm 3mm; background:#304e42; color:white; font-weight:bold; line-height:1.25; }
 .field-note-body { padding:2mm 3mm; font-size:9.7pt; line-height:1.36; }
+
+.worksheet-notes .sketch-space { height:34mm; border:1px solid #9eafa4; }
+.worksheet-notes table { margin:2mm 0; table-layout:fixed; }
+.worksheet-notes td { height:10mm; border:1px solid #9eafa4; }
+article[id="desk-card"] figure img { max-height:44mm; }
+article[id="desk-index"] td { padding:1.3mm; }
+
+article[id="desk-card"] h2 { margin:3mm 0 1mm; }
+article[id="desk-card"] h3 { margin:2mm 0 1mm; }
+article[id="desk-card"] .section-points { margin:2mm 0; }
+article[id="desk-card"] figcaption p { margin:1mm 0; }
+.inside-jacket { break-before:page; }
+.inside-jacket div { height:11mm; border-bottom:.5pt solid #acb9b0; }
+[id="03-operation--listening-strips"] ~ .table-block table th:first-child { min-width:19mm; }

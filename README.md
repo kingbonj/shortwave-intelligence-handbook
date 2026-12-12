@@ -6,7 +6,7 @@
 
 A practical, independent field manual for receive-only shortwave radio, from connecting the equipment to understanding radio signals and maintaining reproducible listening records. No amateur radio transmitting equipment or prior electronics knowledge is assumed.
 
-The reference station consists of an SDRplay RSP1B, a GA800 active receiving loop, a Debian Linux computer and SDRconnect. The reference setup on Debian awaits a physical station test. The chapters identify manufacturer specifications, recommended starting settings and synthetic measurements separately.
+The reference station consists of an SDRplay RSP1B, a GA800 active receiving loop, a Debian Linux computer and SDRconnect. The physical setup follows the manufacturer material and uses observable checkpoints. The chapters identify manufacturer specifications, recommended starting settings and synthetic measurements separately.
 
 ## Read the handbook
 
@@ -23,7 +23,7 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [08 — References and glossary](handbook/08-reference.md)
 - [09 — The receiver measurement bench](handbook/09-lab.md)
 
-- [10 — Twenty experiments at the listening desk](handbook/10-workbook.md)
+- [10 — Twenty operating skills at the listening desk](handbook/10-workbook.md)
 - [11 — Take the station to a quieter room](handbook/11-portable.md)
 - [12 — Plan a path across the ionosphere](handbook/12-paths.md)
 - [13 — Inside the passband](handbook/13-passband.md)
@@ -31,7 +31,7 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [15 — Read the radio clock](handbook/15-time.md)
 - [16 — Write a reception report](handbook/16-reports.md)
 - [17 — Debian at the fault bench](handbook/17-debian.md)
-- [18 — Six cases from a listening desk](handbook/18-cases.md)
+- [18 — Decisions at the listening desk](handbook/18-cases.md)
 
 - [19 — Inspect an audio recording on Debian](handbook/19-waveform.md)
 - [20 — Read a station archive](handbook/20-archives.md)
@@ -51,7 +51,7 @@ Open **Bookmarks & theme** to save a section or change the reading font and text
 
 ## Print and bind the manual
 
-Open **Download PDF** for the standard file or a custom edition. To carry the site's colours and typeface into the manual, leave the two reading preferences selected and choose **Generate complete PDF**, then **Save your PDF**. You can also pick a different palette, light or dark appearance, and typeface just for the book. **Show installed fonts** is available in browsers that support local font access. On other devices, choose a handbook font or supply a local TTF or OTF file. Fonts and generation stay on the device. The contents and cross-references follow the chosen font's pagination. Once the site has finished caching, both export routes work offline.
+Open **Download PDF** for the field manual, the replaceable dated frequency supplement, or the complete handbook. Each is available as a standard file or a custom edition. To carry the site's colours and typeface into the manual, leave the two reading preferences selected and choose **Generate PDF**, then **Save your PDF**. You can also pick a different palette, light or dark appearance, and typeface just for the book. **Show installed fonts** is available in browsers that support local font access. On other devices, choose a handbook font or supply a local TTF or OTF file. Fonts and generation stay on the device. The contents and cross-references follow the chosen font's pagination. Once the site has finished caching, the downloads and custom exports work offline.
 
 Supply the print file at **100% scale**. Each sheet measures **216 × 303 mm** including **3 mm bleed** around an **A4 trim of 210 × 297 mm**. The main text has **equal 26 mm margins** inside trim. Running headers and page numbers stay at least **20 mm from every trimmed edge**. Single pages are in reading order for double-sided, long-edge binding.
 
@@ -87,7 +87,7 @@ The PDF build also generates the custom export manuscript from those same chapte
 - Keep UK-specific regulatory guidance separate from universal radio principles.
 - Use British English, UTC timestamps, and explicit Hz/kHz/MHz units.
 
-The Debian walkthrough and advanced exercises await physical station testing. It is independent of SDRplay and the GA800 suppliers. A public reuse licence has not been selected; decide on one before inviting contributions.
+The supplied audio and IQ examples can be replayed without hardware. It is independent of SDRplay and the GA800 suppliers. A public reuse licence has not been selected; decide on one before inviting contributions.
 
 ## Station artwork
 

@@ -28,7 +28,7 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(cacheName);
     // Revalidate the published manual online. The complete precached edition
     // remains available offline, including when a viewer requests a byte range.
-    if (path === new URL('shortwave-handbook.pdf', root).pathname) {
+    if (path.endsWith('.pdf')) {
       try {
         const response = await fetch(event.request, {cache:'no-cache'});
         if (response.status === 200) {

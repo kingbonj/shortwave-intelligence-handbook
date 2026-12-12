@@ -66,7 +66,11 @@ def block(el):
         obj = {'stack': [{'drawing': svg}, {'text': rich_text(el.find('figcaption')),
                                              'style': 'caption'}], 'unbreakable': True}
     elif cls in ('log-field', 'worksheet-notes'):
-        obj = {'field': el.text_content().strip(), 'worksheet': cls == 'worksheet-notes'}
+        if el.find('table') is not None:
+            obj = {'stack': [block(el.find('strong')), block(el.find('table'))], 'unbreakable': True}
+        else:
+            obj = {'field': el.text_content().strip(), 'worksheet': cls == 'worksheet-notes',
+                   'sketch': el.find('div[@class="sketch-space"]') is not None}
     elif cls in ('chapter-points', 'section-points'):
         obj = {'stack': [block(c) for c in el], 'style': 'points', 'unbreakable': True}
     elif cls == 'worksheet-index':
@@ -84,7 +88,7 @@ def block(el):
     return obj
 
 
-def build_export_model(docs, entries, manuscript):
+def build_export_model(docs, entries, manuscript, volume='manual'):
     tree = html.fromstring(manuscript)
     articles = []
     for el in tree.xpath('//article'):
@@ -103,5 +107,5 @@ def build_export_model(docs, entries, manuscript):
     model['front']['stationImage'] = front.find('img').get('src')
     # Installed copies of the previous PDF worker still read the vector field.
     model['front']['station'] = (docs/'assets/station-mark.svg').read_text(encoding='utf-8')
-    (docs/'assets'/'pdf'/'manual.json').write_text(json.dumps(model, ensure_ascii=False,
+    (docs/'assets'/'pdf'/f'{volume}.json').write_text(json.dumps(model, ensure_ascii=False,
                 separators=(',', ':')), encoding='utf-8')

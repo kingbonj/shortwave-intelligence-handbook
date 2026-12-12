@@ -1,10 +1,14 @@
 <section class="pdf-options"><h1>Print the handbook</h1>
 <p>The complete manual trims to A4. The text has equal 26 mm margins. Running headers and page numbers stay at least 20 mm from the trimmed edges for spiral binding. The file measures 216 × 303 mm with 3 mm bleed on every side. Supply it to your printer at <strong>actual size</strong>.</p>
-<p><a href="shortwave-handbook.pdf" download>Download the standard print PDF</a></p>
-<p>Both editions include a short source directory near the back. It groups the main websites for equipment, software, broadcast schedules and station archives.</p>
+<ul class="print-volumes">
+<li><a href="shortwave-field-manual.pdf" download>Field manual</a> · Operating chapters, illustrated desk card, listening skills, history and station recognition.</li>
+<li><a href="shortwave-frequency-supplement.pdf" download>Frequency supplement</a> · Dated predictions, dial index, programme schedules and their sources. Replace this volume when the lists change.</li>
+<li><a href="shortwave-handbook.pdf" download>Complete handbook</a> · The field manual and full reference tables in one book.</li>
+</ul>
 <form id="pdf-options" hidden>
 <h2>Custom PDF</h2>
 <div class="pdf-choices">
+<label>Volume<select id="pdf-volume"><option value="manual">Complete handbook</option><option value="field">Field manual</option><option value="supplement">Frequency supplement</option></select></label>
 <label>Theme<select id="pdf-theme"><option value="reader">Current reading theme</option><option value="paper">Print edition</option></select></label>
 <label>Appearance<select id="pdf-mode"><option value="reader">Current reading mode</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label>Typeface<select id="pdf-font"><option value="reader">Current reading font</option><option value="default">Print serif</option></select></label>
@@ -13,7 +17,7 @@
 <label>Use a font file <input id="pdf-file" type="file" accept=".ttf,.otf"></label></div>
 <p class="device-note">Device fonts stay in this browser. You can also choose a TrueType or OpenType file. If your font is missing a bold or italic face, the print serif supplies that style. Commands retain a monospaced face.</p>
 <div id="pdf-sample"><small>Print preview</small><strong>The listening desk</strong><span>7.375 MHz · AM · 21:00 UTC</span></div>
-<button id="pdf-create" type="submit">Generate complete PDF</button>
+<button id="pdf-create" type="submit">Generate PDF</button>
 <p id="pdf-status" role="status" aria-live="polite"></p>
 <a id="pdf-result" hidden download>Save your PDF</a>
 </form></section><script src="assets/pdf-options.js" defer></script>

@@ -2,6 +2,8 @@
 
 **Chapter route.** Lay out the cables first. Work forward from a USB device, to moving samples, to a carrier, and finally to the voice that identifies a broadcast.
 
+For a two-page route through the setup, open the [illustrated desk card](desk-card.md). Use this chapter when a fitting, signal or software check needs a fuller explanation.
+
 Clear a dry patch of desk and lay out the GA800, RSP1B and loose leads with **both USB cables unplugged**. Keep the loop and controller together for the first test. Once you hear a programme, you can move the loop and judge whether the new position improves reception. You need the internet for the installer and timetable. The broadcast itself comes through the loop.
 
 ## 1. Trace the two cables before applying power
@@ -74,19 +76,7 @@ Trace the drawing with a finger and stop at the first place you can verify a cha
 
 **Section summary.** Prepare the computer while the radio is still unplugged so that you can recognise the change when it appears.
 
-Open a terminal. Run these commands with the receiver unplugged. Keep the output for comparison.
-
-```sh
-cat /etc/os-release
-dpkg --print-architecture
-uname -r
-lsusb
-date -u
-```
-
-The installer offers x64 and ARM64 builds. On Debian these normally correspond to `amd64` and `arm64`. If `lsusb` is missing, install `usbutils` from Debian. Play a short sound through the desktop and select the speakers or headphones you will use for the radio.
-
-Follow the [Debian installation procedure](02-linux.md), then return here. SDRplay specifies Ubuntu LTS for supported Linux operation. Its non-Ubuntu installer option skips dependency checks. A successful download alone tells you nothing about USB access or sound. [SDRconnect downloads and support](https://sdrplay.com/sdrconnect/)
+If you already see a live waterfall in SDRconnect, go straight to the bias-T and connection checks below. For a new installation, first play a familiar file through the intended headphones. Follow [chapter 02 from host identification through installation](02-linux.md#section-1), then return here with the receiver unplugged. Run `lsusb` once before plugging it in so the new entry will be easy to recognise.
 
 > [!NOTE]
 > **The installer and the radio have different lifetimes**

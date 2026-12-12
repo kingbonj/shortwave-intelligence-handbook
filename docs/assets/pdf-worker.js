@@ -105,7 +105,9 @@ function unpack(node,c,maps) {
   }
   if(node.drawing) return {svg:resolveDrawing(node.drawing,c,maps.normal),fit:[335,310],font:'Book',margin:[0,4,0,2]};
   if(node.field) {
-    const rows=node.worksheet?3:1;
+    if(node.sketch) return {unbreakable:true,stack:[{text:node.field,bold:true,fontSize:9,margin:[0,6,0,3]},
+      {canvas:[{type:'rect',x:0,y:0,w:lineWidth-1,h:95,lineColor:c.divider,lineWidth:.7}]}]};
+    const rows=node.worksheet?2:1;
     return {unbreakable:true,stack:[{text:node.field,bold:true,fontSize:9,margin:[0,8,0,2]},
       {canvas:Array.from({length:rows},(_,i)=>({type:'line',x1:0,x2:lineWidth-1,y1:(i+1)*(node.worksheet?14:37),
         y2:(i+1)*(node.worksheet?14:37),lineColor:c.divider,lineWidth:.7}))}]};
@@ -160,7 +162,7 @@ function definition(model,c,maps,paper,stationImage) {
     return {section:stack,header:null,footer,background:bg(paper?'#172f2b':c.base)};
   }
   const contents={section:[{text:'Contents',style:'h1'},...model.entries.map(([id,title])=>({
-    columns:[{text:/^\d/.test(id)?id.slice(0,2):'·',width:20},{text:title,linkToDestination:id,width:'*'},
+    columns:[{text:id.includes('--')?'§':/^\d/.test(id)?id.slice(0,2):'·',width:20},{text:title,linkToDestination:id,width:'*'},
       {pageReference:id,width:42,noWrap:true,alignment:'right'}],margin:[0,1,0,2],fontSize:9.1}))],header:head('Contents')};
   const titles=new Map(model.entries);
   const articles=model.articles.map(({id,nodes})=>{
@@ -225,7 +227,7 @@ async function paginate(model,data,maps) {
 }
 onmessage=async ({data})=>{
   try {
-    const [maps,model]=await Promise.all([loadFonts(data.face,data.fonts),fetchOK('pdf/manual.json').then(r=>r.text())]);
+    const [maps,model]=await Promise.all([loadFonts(data.face,data.fonts),fetchOK('pdf/'+({field:'field',supplement:'supplement'}[data.volume] || 'manual')+'.json').then(r=>r.text())]);
     postMessage({message:'Laying out chapters, diagrams and page references…'});
     const {doc,book}=await paginate(model,data,maps);
     if(book.getPageCount()%2) {

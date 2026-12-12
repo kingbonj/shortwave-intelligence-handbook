@@ -10,6 +10,10 @@ Use the **UTC date** as well as the time. The tables below were checked on **12 
 
 Radio Romania International publishes these French-service slots for **25 October 2026 to 27 March 2027**. Select a primary frequency to start a log entry with the station, mode and frequency filled in. **Tune the primary first**. The reserve is for transmitter faults and may be quiet during normal service. [Original schedule and reserve frequencies](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) · [Seasonal updates and transmitter notices](https://www.rri.ro/en/useful-information-en/how-to-listen)
 
+**What can I hear tonight?** Choose from the RRI and IRRS schedules below. Read from your region to the UTC interval and primary AM dial. Listen for the station name or compare the programme with the broadcaster’s own audio. A second slot gives you another chance if the first path is quiet. For other regions or a new season, look up a public service aimed at you in [EiBi’s schedules](http://www.eibispace.de/) or the [schedule directory](21-timetable.md#section-4).
+
+BROADCAST-PLANNER
+
 | Daily UTC | Target | Primary kHz | Reserve kHz | Primary mode |
 | --- | --- | ---: | ---: | --- |
 | 02:00–03:00 | Canada | [7410 kHz](operator-log.html?frequency=7410&mode=AM&station=RRI) | 7220 | AM |
@@ -19,6 +23,16 @@ Radio Romania International publishes these French-service slots for **25 Octobe
 | 11:00–12:00 | Maghreb | [17640 kHz](operator-log.html?frequency=17640&mode=AM&station=RRI) | 15200 | AM |
 | 17:00–18:00 | Western Europe | [9720 kHz](operator-log.html?frequency=9720&mode=DRM&station=RRI) | 7220 | DRM digital |
 | 21:00–21:30 | Western Europe | [7375 kHz](operator-log.html?frequency=7375&mode=AM&station=RRI) | 6030 | AM |
+
+IRRS also publishes analogue services for this season. These rows give alternatives within the planner’s common window of 25 October 2026 to 27 March 2027. Most programmes have an internet parallel on Nexus. On a shared channel, listen through a programme boundary or compare the same item on that stream. [NEXUS-IBA winter schedule and parallel audio](https://www.nexus.org/member-services/radio-and-tv/schedules/b26-schedule/)
+
+| IRRS UTC | Days UTC | Listening regions within the beam | Primary kHz | Language |
+| --- | --- | --- | ---: | --- |
+| 19:00–20:00 | Daily | Western Europe, Maghreb, Middle East | 7290 | English |
+| 10:30–13:00 | Sun | Western Europe, Maghreb, Middle East | 9510 | English |
+| 16:00–16:30 | Thu | India | 15425 | English |
+| 16:00–16:30 | Mon Tue Wed Fri Sat | East Africa | 15425 | Oromo |
+| 16:00–16:30 | Sun | East Africa | 15425 | Tigrinya |
 
 For the evening European service, enter **7.375 MHz**, select AM and listen across the start of the programme. If the primary is quiet, check the reserve, then look up a second broadcaster on a different band. For the 17:00 slot use a DRM-capable decoder to recover audio. An AM detector can make a digital transmission sound like noise.
 
