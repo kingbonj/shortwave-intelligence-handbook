@@ -46,7 +46,7 @@ def home(title, subtitle, chapters, station_mark, cover_plot):
 <img class="paper-station" src="assets/station-print.png" width="540" height="218" alt="RF coax links the GA800 loop controller to the RSP1B. USB links the receiver to a Debian laptop showing Tux.">
 <figcaption><strong>RF coax</strong> carries the signal from the GA800 controller to the RSP1B. <strong>USB</strong> carries the samples to Debian.</figcaption></figure></section>
 <nav aria-label="Quick reference" class="quick-links"><a href="desk-card.html">First broadcast desk card</a><a href="desk-index.html">Symptom and subject index</a><a href="21-timetable.html#section-1">What can I hear tonight?</a><a href="03-operation.html#section-10">Listening atlas</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse the diagrams</a>
-<a href="26-frequency.html">Look up a shortwave frequency</a>
+<a href="practice.html">Tune the offline practice broadcast</a><a href="26-frequency.html">Look up a shortwave frequency</a>
 <a href="13-passband.html#passband-tool">Calculate filter edges</a><a href="10-workbook.html">Try the 20 exercises</a></nav>
 <section id="library" class="library"><h2>Chapter library</h2>
 <details class="library-jump"><summary>Jump to a chapter group</summary><nav aria-label="Chapter groups">{jumps}</nav></details>

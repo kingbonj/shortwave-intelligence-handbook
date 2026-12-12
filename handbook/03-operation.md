@@ -35,6 +35,26 @@ Lay a straight edge vertically along the carrier in this schematic. Its frequenc
 - Frequency runs across the spectrum. Successive waterfall rows represent time.
 - Colour scale and zoom can change appearances without changing reception.
 
+### Find the controls on a first tune
+
+![Annotated receiver map with play and audio controls across the top, the tuned dial above the main spectrum and waterfall, and the filter controls and Aux SP to the right.](../docs/assets/sdrconnect-map.svg)
+
+**Figure reading.** Follow the numbers on this schematic of the desktop workspace. The peak is a hypothetical AM carrier at 7.375 MHz. The shaded band extends 3 kHz to either side. The right-hand close view enlarges that same channel. SDRconnect remembers layouts, so find a panel by its label if yours is docked elsewhere.
+
+This map uses **SDRconnect 1.0.12, build 136f71c1e**. Check the version in your title bar. This release groups sidebar panels by category and gives the keypad its own expandable panel. The controls can occupy different positions in compact view. [SDRplay release notes, page 2](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf#page=2) · [SDRplay’s introduction with the workspace on screen](https://www.youtube.com/watch?v=kHOVAJi1JBs)
+
+1. Beside **Play**, select the local **RSP1B**. Verify bias-T is off as described on the desk card, then start acquisition. Watch the leading edge of the waterfall for new rows.
+2. Find the **frequency digits** on the primary display. Roll the wheel over a digit or use the keypad to set your chosen carrier. For the example, the digits must read **7,375,000 Hz**. Compare the highlighted tuning cursor with the peak.
+3. Find the **shaded filter** on the primary spectrum. Its centre line should run through the peak of the carrier. If the peak sits near one edge, check the dial before changing the width.
+4. In the **receiver controls**, choose **AM**, set the demodulator filter close to **6 kHz** and open squelch. Watch the filter edges on the spectrum. Zoom changes how large they look on screen. The filter setting changes what gets through to the detector.
+5. Find the **speaker** control on the toolbar. Unmute and raise the volume gently. If the waterfall moves but there is silence, check the selected desktop output. RF gain in device settings changes the signal entering the receiver. Headphone volume changes the listening level.
+6. Open **Aux SP** for a closer view. Narrow the filter one step and watch its edges move towards the carrier. Restore the original width. The station dial should still read the same frequency.
+
+**Key points · Control map**
+
+- Fresh waterfall rows, a centred filter and an audible programme check different stages of the receiver.
+- Look up your build when the toolbar or sidebar differs from the drawing.
+
 ## 3.2 First listening exercise
 
 **Section summary.** Begin on a scheduled analogue broadcast and make the control changes audible.
@@ -204,6 +224,8 @@ To calculate the filter edges for any tuned channel and compare detector choices
 **Section summary.** Listen for one feature you could describe to another operator. All five clips use an original four-second, three-note interval signal. They model what reaches the audio output. You can hear them on ordinary speakers with the receiver packed away.
 
 LISTENING-PLAYERS
+
+On paper, the sound companion is at **kingbonj.github.io/shortwave-intelligence-handbook/practice.html**. Its listening-atlas link opens all five clips. It also carries a complete [offline practice broadcast and worked log](practice.html).
 
 Start at a comfortable volume with A. Pick any other letter and listen once before reading its row. Can you still follow the tune? Is there energy in the gaps? The timing of the change matters as much as its sound.
 

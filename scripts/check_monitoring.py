@@ -7,6 +7,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 from lxml import html
+from broadcast_schedule import season_dates
+from edition_changes import compare,baseline
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT/'handbook/data/monitoring.json').read_text(encoding='utf8'))
@@ -62,5 +64,18 @@ assert set(map(tuple,data['programmes']['rows'])) == {tuple(v for k,v in r.items
 assert sum(len(cell.text_content().split(', ')) for cell in article.xpath('//*[@id="register-programmes"]//tbody/tr/td[4]')) == len(data['programmes']['rows'])
 assert {r['code'] for r in download('stations')} >= set(data['stations'])
 assert all(len(article.xpath('//*[@id=$anchor]',anchor=href[1:]))==1 for href in set(article.xpath('//a/@href')) if href.startswith('#'))
-print(f'Checked {len(calendar):,} UTC occurrences, {len(dials):,} distinct dials, {len(log_rows):,} log groups and {len(data["programmes"]["rows"]):,} broadcast rows.')
+planner=json.loads((folder/'broadcasts.json').read_text(encoding='utf8'))
+assert planner==data['planner'] and len(download('broadcasts'))==len(planner['rows'])
+assert tuple(map(str,season_dates(planner['season'])))==(planner['start'],planner['end'])
+assert season_dates('B26')[1]+timedelta(days=1)==season_dates('A27')[0]
+assert season_dates('A27')[1]+timedelta(days=1)==season_dates('B27')[0]
+assert json.loads((folder/'edition.json').read_text(encoding='utf8'))==json.loads(json.dumps(baseline(data)))
+assert len(download('changes'))==len(data['changes']['rows'])
+# A rolling calendar must report the changed dial, never the two boundary days.
+def example_edition(day,slots):
+    return dict(checked=day,window=2,records=[['UTC prediction','Example',stamp+' 12:00',dial,'source'] for stamp,dial in slots])
+old=example_edition('2026-12-11',[('2026-12-11','6000'),('2026-12-12','6000')])
+new=example_edition('2026-12-12',[('2026-12-12','6100'),('2026-12-13','6100')])
+assert compare(old,new,'fixture')['rows']==[('UTC prediction','Example','2026-12-12 12:00','Revised','6000','6100','source')]
+print(f'Checked {len(calendar):,} UTC occurrences, {len(dials):,} distinct dials, {len(log_rows):,} log groups, {len(data["programmes"]["rows"]):,} broadcast rows and {len(planner["rows"]):,} daily AM finder entries.')
 

@@ -36,16 +36,82 @@
 
 | Subject | Go to |
 | --- | --- |
-| AM filter edges and VFO units | [Passband arithmetic](13-passband.md#section-1) |
-| Bias-T and connector identification | [First broadcast desk card](desk-card.md#section-1) |
-| Debian sid package or local build | [Installation routes](25-sid.md#section-2) |
-| FFT resolution and nearby carriers | [Two-carrier spectrum](09-lab.md#two-carrier-spectrum) |
-| Gain, fading and audible interference | [Listening atlas](03-operation.md#section-10) |
-| IQ file rate, format and centre | [Exchange IQ with SigMF](24-iqdesk.md#section-7) |
-| Numbers-station designations and recordings | [Recognition guide](26-frequency.md#section-2) |
-| Reception logs and identification confidence | [Writing a reception report](16-reports.md#section-1) |
-| Timetables for a listening region | [Daily public broadcasts](21-timetable.md#section-1) |
-| UTC minute markers | [Radio clock](15-time.md#section-2) |
+| ADC (analogue-to-digital converter) | [What reaches the USB stream](01-hardware.md#section-10) |
+| AGC (automatic gain control) | [Choose a control by its effect](03-operation.md#section-6) |
+| AM, detector and bandwidth | [Calculate both passband edges](13-passband.md#section-1) |
+| Antenna orientation | [Turn the loop through a noise null](04-reception.md#field-diagram) |
+| Archive, identifying a recording | [Trace copies to their source](20-archives.md#section-3) |
+| Asymmetric filtering | [Keep the clearer sideband](13-passband.md#section-2) |
+| Audio routing, PipeWire | [Connect a receiver to a decoder](23-audiodesk.md#section-3) |
+| Aux SP, channel display | [SDRconnect control map](03-operation.md#sdrconnect-map) |
+| Backup, operator log | [Save and restore a listening record](06-logging.md#section-5) |
+| Band choice, day and night | [Compare two plausible paths](12-paths.md#section-2) |
+| Bias-T, power on coax | [Check before connecting the loop](desk-card.md#section-1) |
+| BNC, bayonet connector | [Identify the receiver lead](desk-card.md#connector-key) |
+| Broadcast finder | [Choose a regional AM service](21-timetable.md#section-1) |
+| Buffer, stalled recording | [Distinguish disk speed from free space](17-debian.md#section-3) |
+| Calibration, ppm | [Read apparent tuning error](09-lab.md#section-10) |
+| Calendar, predicted transmission | [Find a dated UTC slot](26-frequency.md#section-3) |
+| Carrier, tuning cursor | [Read the waterfall](03-operation.md#field-diagram) |
+| Centre spur, mirror image | [Retune to distinguish two artefacts](18-cases.md#mirror-offset) |
+| Charging lead, GA800 | [Trace the separate power paths](00-first.md#section-1) |
+| Chimes, historical interval signal | [Read the E03 archive sequence](05-signals.md#field-diagram) |
+| Clock, UTC ticks | [Prepare a minute map](15-time.md#section-2) |
+| Co-channel voices | [Two programmes in one filter](03-operation.md#section-9) |
+| Comb noise | [Find a local source](04-reception.md#section-5) |
+| Confidence, service and transmitter | [Identify each separately](16-reports.md#section-1) |
+| CSV, moving a log to another device | [Restore and compare entries](06-logging.md#section-5) |
+| Debian sid, unavailable package | [Choose a package or maintainer build](25-sid.md#section-2) |
+| Decoder input, silent meter | [Trace the RadioFeed monitor](23-audiodesk.md#decoder-audio-route) |
+| Demodulation, detector choice | [Compare modes](03-operation.md#section-3) |
+| Disk stalls, recording dropouts | [Check write throughput](17-debian.md#section-3) |
+| DRM (Digital Radio Mondiale) | [Feed complex samples to Dream](24-iqdesk.md#section-6) |
+| ENIGMA designations | [Recognise station families](26-frequency.md#section-2) |
+| Fading, audible examples | [Compare the listening atlas clips](03-operation.md#section-10) |
+| FFT bins, resolution | [Resolve two carriers](09-lab.md#two-carrier-spectrum) |
+| Filter edges, adjacent speech | [Compare the two sidebands](13-passband.md#section-2) |
+| Frequency appendix, changes | [Compare editions](26-frequency.md#edition-changes) |
+| Frequency units, Hz/kHz/MHz | [Read a single dial in three units](08-reference.md#field-diagram) |
+| Gain reduction, overload | [Find the gain that preserves speech](09-lab.md#section-1) |
+| GNU Radio, channel recording | [Make portable IQ](24-iqdesk.md#section-3) |
+| Gqrx, device discovery | [Verify the SoapySDR bridge](24-iqdesk.md#section-1) |
+| Headphones silent | [Trace the audio path](07-troubleshooting.md#section-4) |
+| Identification, evidence | [Separate a programme ID from a site](16-reports.md#section-1) |
+| Intermodulation | [Locate the stage before overload](01-hardware.md#section-9) |
+| Ionosphere, path prediction | [Compare bands along a path](12-paths.md#section-2) |
+| IQ, rate and channel order | [Diagnose plausible but incorrect playback](14-recordings.md#section-5) |
+| Log, worked example | [Compare the practice entry](practice.html#section-2) |
+| Loop null | [Compare noise and wanted audio](04-reception.md#field-diagram) |
+| Mirror, reversed IQ | [Measure the peak displacement](18-cases.md#mirror-offset) |
+| Morse and digital families | [Compare identification cues](05-signals.md#section-4) |
+| Noise floor, bandwidth | [Compare noise in a defined bandwidth](09-lab.md#section-9) |
+| Numbers stations, recognition | [Station directory](26-frequency.md#section-2) |
+| Operator log, CSV restore | [Transfer listening records](06-logging.md#section-5) |
+| Overload, false carriers | [Test a gain change](18-cases.md#section-1) |
+| Passband, useful half | [Select a sideband](13-passband.md#section-2) |
+| PipeWire, monitor source | [Connect the audio stream](23-audiodesk.md#section-3) |
+| Practice station, offline | [Tune the synthetic broadcast](practice.html#section-1) |
+| Propagation, missed slot | [Plan the next listening window](12-paths.md#section-6) |
+| Receiver sample stream | [Prove samples are arriving](00-first.md#section-3) |
+| Recording, storage budget | [Estimate IQ file size](14-recordings.md#section-2) |
+| Replay, pitch error | [Check format and rate](14-recordings.md#section-5) |
+| RF gain | [Compare gain settings](09-lab.md#section-1) |
+| RTTY, reference message | [Set up fldigi](23-audiodesk.md#section-5) |
+| Sample rate, IQ file | [Record the tuning metadata](24-iqdesk.md#section-7) |
+| SDRconnect, control locations | [Find the dial and controls](03-operation.md#sdrconnect-map) |
+| Sideband, upper or lower | [Choose the useful half](13-passband.md#section-2) |
+| SigMF metadata | [Exchange a recording](24-iqdesk.md#section-7) |
+| SINPO report | [Score the audible impairments](16-reports.md#section-2) |
+| SMA connector, centre pin | [Identify matching connectors](desk-card.md#connector-key) |
+| SoapySDR, module discovery | [Open the receiver bridge](24-iqdesk.md#section-1) |
+| Squelch, silent audio | [Follow silence through the chain](07-troubleshooting.md#section-4) |
+| Stale device after suspend | [Recover the receiver](17-debian.md#section-4) |
+| Timetable, second broadcast | [Find an alternate AM dial](21-timetable.md#section-1) |
+| USB enumeration | [Trace one reconnect](17-debian.md#section-2) |
+| UTC date, overnight slots | [Read dated calendar entries](26-frequency.md#section-3) |
+| VFO, tuned frequency | [Locate the digits](03-operation.md#sdrconnect-map) |
+| Waterfall, frozen image | [Check for new sample rows](00-first.md#section-3) |
+| Window length, FFT | [Compare two observation lengths](09-lab.md#section-13) |
 
 > [!NOTE]
 > **One number needs two units**

@@ -88,6 +88,7 @@ def assemble(volume):
 
     chapters, entries, diagrams = [], [], []
     files = [DOCS/'desk-card.html', *sorted(DOCS.glob('[0-9][0-9]-*.html')), DOCS/'desk-index.html']
+    files.insert(files.index(DOCS/'00-first.html')+1, DOCS/'practice.html')
     if volume == 'supplement':
         files = [DOCS/'26-frequency.html']
     slugs = {file.stem for file in files}
@@ -126,6 +127,9 @@ def assemble(volume):
             asset = DOCS / img.get('src')
             img.set('src', 'data:image/svg+xml;base64,' + b64encode(asset.read_bytes()).decode())
             drawing.getparent().replace(drawing, img)
+        for listing in article.xpath('.//details[@class="planner-list"]'):
+            listing.find('summary').tag='h3'
+            listing.drop_tag()
         for art in article.xpath('.//div[@class="figure-art"]'):
             art.drop_tag()
         for el in article.xpath('.//h3[@id][following-sibling::*[not(@class="section-summary")][1][self::figure]]'):
@@ -219,7 +223,9 @@ def assemble(volume):
                             'or the season shown on a schedule. Those details let you trace an old setting or UTC entry '
                             'after the site replaces its download.</p>'))
     chapters.append(''.join(parts) + '</article>')
-    fields = ['UTC date and time','Frequency and mode','Station or signal','Antenna position and power','Filter width and gain','What you heard','Identification evidence']
+    fields = ['UTC date and time','Frequency and mode','Programme or signal and identification confidence',
+              'Antenna position and power','Filter width and gain','What you heard',
+              'Evidence · transmitter site and confidence']
     chapters.append('<article id="log-sheet"><p class="eyebrow">FIELD RECORD</p><h1>Operator log sheet</h1>'
                     '<p>Use one sheet per observation. Keep the expected station and the identification you heard as separate entries.</p>'
                     + field_note('Midnight in the notebook', '<p>If you tune in at 23:58 UTC and hear an identification at 00:03, the identification belongs to the following date. Give the event its full date, or write the start date plus elapsed time. A search by weekday can otherwise put a perfectly good reception in the wrong schedule.</p>')
@@ -277,7 +283,7 @@ def document(entries, content, numbers, volume, snapshot):
 <img class="cover-station" src="data:image/png;base64,{cover_art}" alt="GA800 loop and controller connected by coax to the RSP1B, then by USB to a Debian laptop showing Tux."><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
 <section class="contents"><h1>Contents</h1><ol>{toc}</ol></section>{content}
 <section class="cover back"><div class="edition">{back_edition}</div>{back_copy}
-<div class="cover-foot">WEB EDITION<span class="cover-address">{SITE}</span></div></section></html>'''
+<div class="cover-foot">WEB EDITION<span class="cover-address">{SITE}</span><span class="cover-credit">Maintained by kingbonj · Corrections</span><a class="cover-corrections" href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">github.com/kingbonj/shortwave-intelligence-handbook/issues</a></div></section></html>'''
 
 
 def build():

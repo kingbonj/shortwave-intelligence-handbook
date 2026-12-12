@@ -1,5 +1,13 @@
 # Editorial review · Edition 0.9
 
+## Operator and print checks, 12 December 2026
+
+The first-reception route now offers a local recording for a quiet band or an unopened receiver. In a browser, replaying its IQ at the file centre produced near silence. Tuning 8 kHz higher recovered the AM programme. A second browser profile restored the exported log, including a multiline note and independent programme and site identifications. Reimporting the same file left the entry count unchanged.
+
+The seasonal finder was checked with a current slot, a future slot and a date outside the source season. The printed and JavaScript-free tables give daily examples for each listed target. With network access disabled after the service worker had installed, the handbook still served the finder, both practice WAVs and the field manual.
+
+The subject index now has 76 entries alongside 11 symptom lookups. The printed SDRconnect map reference was followed to the diagram in the complete and field editions. All three standard volumes and three browser-generated volumes were checked for their cover credit, correction address, trim and bleed. These checks cover file playback, software behaviour and publication. Reception with a physical GA800 and RSP1B remains untested.
+
 ## Review of 12 December 2026
 
 All 26 chapters were reviewed against three questions. Can a new operator reach a recognisable checkpoint? Can an experienced operator trace a numerical claim to its assumptions? Can a reader follow an uncertain or surprising observation into an independent source? Each chapter now has a reading route and closing checkpoints. Each section and exercise opens with its purpose and ends with two observations or decisions to retain.

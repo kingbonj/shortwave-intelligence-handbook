@@ -161,10 +161,12 @@ function definition(model,c,maps,paper,stationImage) {
       stack.push({text:glyphRuns(paragraph,maps.normal),fontSize:12.5,lineHeight:1.24,color:ink,margin:[0,0,0,12]});
     }
     const footer=front ? {text:glyphRuns(data.foot,maps.normal),fontSize:8,color:accent,margin:[edge,4,edge,0]} : null;
-    if(!front) stack.push({absolutePosition:{x:edge,y:height-edge-35},stack:[
+    if(!front) stack.push({absolutePosition:{x:edge,y:height-edge-(data.credit?68:35)},stack:[
       {canvas:[{type:'line',x1:0,y1:0,x2:lineWidth,y2:0,lineWidth:.6,lineColor:accent}],margin:[0,0,0,6]},
       {text:data.foot,fontSize:8,bold:true,color:accent},
-      {text:data.address,fontSize:9.5,color:accent,margin:[0,3,0,0]}]});
+      {text:data.address,fontSize:9.5,color:accent,margin:[0,3,0,0]},
+      ...(data.credit?[{text:data.credit,fontSize:9,bold:true,color:accent,margin:[0,7,0,2]},
+        {text:data.corrections.replace('https://',''),link:data.corrections,fontSize:9,color:accent}]:[])]});
     return {section:stack,header:null,footer,background:bg(paper?'#172f2b':c.base)};
   }
   const contents={section:[{text:'Contents',style:'h1'},...model.entries.map(([id,title])=>({

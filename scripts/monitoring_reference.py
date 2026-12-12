@@ -9,6 +9,7 @@ from html import escape
 from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlencode
+import edition_changes
 
 SOURCE = Path(__file__).resolve().parents[1] / 'handbook/data/monitoring.json'
 CALENDAR = 'https://priyom.org/number-stations/station-schedule'
@@ -116,6 +117,21 @@ def render(content, output, search_index, chapter):
     start = date.fromisoformat(data['checked'])
     end = start + timedelta(days=data['window']-1)
     pieces = {}
+    baseline=edition_changes.baseline(data)
+    (folder/'edition.json').write_text(json.dumps(baseline,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    changes=data['changes']
+    changes_rows=changes['rows']
+    csv_file(folder,'changes',('kind','station','UTC_slot','change','previous_listing','current_listing','source'),
+             changes_rows,data['checked'])
+    overlap=(f'Calendar comparisons cover {changes["start"]} through {changes["end"]} UTC.'
+             if changes['start']<=changes['end'] else 'The two calendar windows have no dates in common.')
+    intro=(f'<p>Compared the {escape(changes["origin"])} of {changes["previous"]} with {changes["current"]}. '
+           f'{overlap} Dates entering or leaving the rolling window do not count as schedule changes.</p>')
+    display=[[escape(name)+'<br>'+escape(kind),escape(slot) or '—',escape(action),escape(before) or '—',
+              escape(after) or '—',a(url,'Original listing')] for kind,name,slot,action,before,after,url in changes_rows[:40]]
+    pieces['CHANGES']=intro+(table('Changed source listings',['Station / evidence','UTC','Change','Previous','Current','Source'],display)
+        if display else '<p>No changed listings in the compared records.</p>')+f'<p>{len(changes_rows):,} differences. '+(
+        'The table shows the first 40. ' if len(changes_rows)>40 else '')+download('changes','Download all changes (CSV)')+'.</p>'
     evidence = defaultdict(lambda: defaultdict(set))
     directory = []
     directory_csv = []

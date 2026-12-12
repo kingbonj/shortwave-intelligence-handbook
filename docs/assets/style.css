@@ -449,6 +449,14 @@ article .chapter-points ul { margin:.25em 0; padding-inline-start:1.35em; }
 .chapter-layout article .listening-clips { padding-inline-start:0; }
 .chapter-layout article .listening-clips li { margin:0; padding:.6em; }
 .listening-clips audio { display:block; width:100%; margin:.25em 0; }
+.practice-player { max-inline-size:38rem; padding:1em; margin-block:1em; border:1px solid var(--rule); border-radius:.6em; }
+.practice-player form:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:.75em; }
+.practice-player input { width:8em; }
+.practice-player output { flex-basis:100%; }
+.practice-player audio { width:100%; margin:.5em 0; }
+.practice-player button,.practice-player input { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--rule); border-radius:.35em; padding:.4em .65em; }
+.logbook #import-log { display:block; max-inline-size:100%; }
+@media print { .practice-player {display:none;} }
 #broadcast-planner label { min-width:0; grid-template-columns:minmax(0,1fr); }
 #broadcast-planner select { font:inherit; min-height:44px; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:.3em; }
 #broadcast-planner output { flex-basis:100%; }

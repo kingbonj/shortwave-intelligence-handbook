@@ -42,8 +42,9 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [23 — Debian audio setup lab](handbook/23-audiodesk.md)
 - [24 — Debian IQ setup lab](handbook/24-iqdesk.md)
 - [25 — Debian sid packages and maintainer builds](handbook/25-sid.md)
+- [26 — Numbers-station frequency appendix and changes since the previous edition](handbook/26-frequency.md)
 
-[Chapter-by-chapter editorial review for edition 0.5](EDITORIAL-REVIEW.md)
+[Editorial reviews](EDITORIAL-REVIEW.md) · [Offline practice broadcast](https://kingbonj.github.io/shortwave-intelligence-handbook/practice.html) · [Report a correction to the maintainer, kingbonj](https://github.com/kingbonj/shortwave-intelligence-handbook/issues)
 
 ## Reading on a phone
 
@@ -96,6 +97,8 @@ The station mark follows the radio path from the GA800 loop and controller throu
 After editing `docs/assets/station-mark.svg`, run `python scripts/prepare_station_icons.py` with Pillow, Playwright and Chrome installed to rebuild the compact badge and launcher icons. The regular site and PDF builds use the checked-in artwork.
 
 ## Updating the monitoring appendix
+
+The seasonal AM finder reads regular daily records for named public broadcasters from the current EiBi CSV. The season code sets the March and October validity boundaries. The change report compares Priyom predictions on overlapping dates, station profile/timetable frequencies and the selected EiBi programme listings. The refresh reads the previous successful Pages edition from `assets/monitoring/edition.json`; its first deployment uses the dated repository snapshot as a labelled starting point. Readers can download the complete differences as CSV.
 
 The appendix is built from a dated snapshot in `handbook/data/monitoring.json`. A normal handbook build is offline. To fetch a new snapshot, install `lxml` and run `python scripts/refresh_monitoring.py`. Then run `python scripts/build.py`, `python scripts/check_monitoring.py`, the PDF build above, and a final site build to refresh the offline cache. A failed fetch leaves the previous snapshot intact.
 

@@ -4,6 +4,8 @@
 
 For a two-page route through the setup, open the [illustrated desk card](desk-card.md). Use this chapter when a fitting, signal or software check needs a fuller explanation.
 
+Before the kit arrives you can [tune the offline practice broadcast](practice.html), hear a spoken station name and compare your first log with the worked entry. At the receiver, keep the [annotated SDRconnect control map](03-operation.md#sdrconnect-map) open alongside the instructions.
+
 Clear a dry patch of desk and lay out the GA800, RSP1B and loose leads with **both USB cables unplugged**. Keep the loop and controller together for the first test. Once you hear a programme, you can move the loop and judge whether the new position improves reception. You need the internet for the installer and timetable. The broadcast itself comes through the loop.
 
 ## 1. Trace the two cables before applying power
@@ -114,6 +116,8 @@ If you already see a live waterfall in SDRconnect, go straight to the bias-T and
 **Section summary.** A useful first target has a published time, a plausible path to your location and an analogue programme.
 
 Read the broadcaster’s season dates, target region, UTC interval, language and transmission mode. Choose analogue shortwave. A digital DRM broadcast needs a decoder and sounds noise-like in ordinary AM. Compare the time with `date -u` before tuning.
+
+Start with the [regional first-broadcast finder](21-timetable.md#section-1). Choose your target, use the current UTC time and take the first AM dial it offers. Keep the alternative beside it. The worked example below preserves the original season and dial for practising the controls.
 
 **Worked example for western Europe.** Radio Romania International lists its French service on **7375 kHz, 21:00–21:30 UTC**, from **25 October 2026 to 27 March 2027**. Its published backup is 6030 kHz in the event of transmitter trouble. On a receiver displaying MHz, enter **7.375 MHz**. This is a scheduled opportunity, not a reception report. Outside that season, region or time slot, select a current entry aimed at your area. [Broadcaster’s winter schedule](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html)
 

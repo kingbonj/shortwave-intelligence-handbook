@@ -12,6 +12,8 @@ from pathlib import Path
 from urllib.parse import quote, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from lxml import html
+from broadcast_schedule import candidates, season_dates
+import edition_changes
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'handbook' / 'data' / 'monitoring.json'
@@ -245,16 +247,23 @@ def read_logs(today, stations):
             'counts':dict(stats), 'rows':[list(k)+v for k,v in sorted(summary.items(), key=lambda x:(Decimal(x[0][2]),x[0][:2]))]}
 
 
-def programmes():
+def programmes(today):
     root = page(EIBI)
-    href = next(a for a in root.xpath('//a/@href') if re.fullmatch(r'(?:dx/)?sked-[ab]\d\d\.csv', a, re.I))
+    files = [a for a in root.xpath('//a/@href') if re.fullmatch(r'(?:dx/)?sked-[ab]\d\d\.csv',a,re.I)]
+    if not files:
+        raise ValueError('EiBi seasonal CSV missing')
+    def priority(path):
+        start,end=season_dates(path[-7:-4])
+        return (start<=today<=end,start<=today,start)
+    href=max(files,key=priority)
     url = local_url(EIBI, href)
     reader = csv.reader(get(url).decode('cp1252').splitlines(), delimiter=';')
     head = next(reader)
     if not (head[0].startswith('kHz') and head[4].startswith('Station')):
         raise ValueError('Unrecognised EiBi header')
+    source_rows=list(reader)
     rows = set()
-    for r in reader:
+    for r in source_rows:
         if len(r)<11 or (r[3]!='CLA' and r[4] not in EXTRA_PROGRAMMES):
             continue
         dial = frequency(r[0])
@@ -263,7 +272,8 @@ def programmes():
         rows.add((r[4],r[3],r[1],r[2],r[5],r[6],r[9],r[10],dial,r[7],r[8]))
     if not rows:
         raise ValueError('EiBi returned no selected services')
-    return {'url':url,'season':href[-7:-4].upper(),'rows':sorted(rows)}
+    season=href[-7:-4].upper()
+    return {'url':url,'season':season,'rows':sorted(rows)}, candidates(source_rows,season,url)
 
 
 def snapshot(today):
@@ -284,8 +294,9 @@ def snapshot(today):
         tables = dict(zip(schedule_urls, pool.map(schedule_channels, schedule_urls)))
     calendar = read_calendar(today)
     logs = read_logs(today, stations)
+    services, planner=programmes(today)
     return {'schema':1,'checked':today.isoformat(),'window':WINDOW,'stations':dict(sorted(stations.items())),
-            'calendar':calendar,'tables':tables,'logs':logs,'programmes':programmes(),
+            'calendar':calendar,'tables':tables,'logs':logs,'programmes':services,'planner':planner,
             'enigma':{'list':local_url(ENIGMA,quote(doc.get('href'),safe='/%')),'label':clean(doc),'notices':notice}}
 
 
@@ -294,6 +305,8 @@ if __name__ == '__main__':
     parser.add_argument('--as-of',type=date.fromisoformat,default=datetime.now(timezone.utc).date())
     opts = parser.parse_args()
     data = snapshot(opts.as_of)
+    old,origin=edition_changes.previous(json.loads(OUT.read_text(encoding='utf8')))
+    data['changes']=edition_changes.compare(old,edition_changes.baseline(data),origin)
     OUT.parent.mkdir(exist_ok=True)
     temp = OUT.with_suffix('.tmp')
     temp.write_text(json.dumps(data, ensure_ascii=False, separators=(',',':'))+'\n',encoding='utf8')

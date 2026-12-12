@@ -2,6 +2,8 @@
 
 **Chapter route.** Start with a UTC appointment if you want to hear a station. Start with the frequency index if you already have something on the waterfall. For speech and music aimed at a public audience, use the separate cross-border programme timetable.
 
+[See changes since the previous edition](26-frequency.md#edition-changes). Each change links to the original listing.
+
 MONITORING-SNAPSHOT
 
 ## From a listing to a listening session
@@ -103,6 +105,12 @@ MONITORING-PROGRAMMES
 For designations or activity reported since this edition, open the [current ENIGMA 2000 newsletter](http://www.signalshed.com/newsletters/CEN.pdf), the [ENIGMA issue archive](https://priyom.org/enigma-2000) or [Numbers & Oddities reports and recordings](https://www.numbersoddities.nl/).
 
 MONITORING-SOURCES
+
+### What changed since the previous edition?
+
+MONITORING-CHANGES
+
+Compare the **station and UTC** with your bookmark, then read the old and new source wording. A last-used dial and a predicted dial carry different meanings. If a time moves, the old slot can appear as removed and the new slot as added. A removed listing describes the publisher’s records. It cannot establish that a transmitter closed. The comparison covers Priyom calendar slots, timetable and profile frequencies, and the selected EiBi broadcast rows. Recent reception counts remain in the frequency index.
 
 > [!NOTE]
 > **Why a complete extraction still has a boundary**

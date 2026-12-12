@@ -103,6 +103,10 @@ The GA800's tune-free design removes one manual operation, but an unattended sta
 
 **Section summary.** Design a record with stable units and separate fields for observations and inferences.
 
+In the [operator log](operator-log.html), record **programme identification** and **site identification** separately. Hearing a broadcaster name itself can confirm the programme while the relay remains unknown. If you name a tentative or corroborated site, record the independent source and UTC interval in your notes.
+
+**Move the log to another device.** Download entries as CSV and keep the original file. On the second device open the operator log, choose **Restore entries from a handbook CSV**, and select that file. Compare the import count and open one entry with punctuation or a multiline note. Importing the same file again should report duplicates. Earlier eight-column exports leave the site unknown. If an entry was edited independently on both devices, compare the two retained versions before deciding which one to keep.
+
 Copy this into your private notebook. Fill in the settings when you start, then add the identification evidence while listening. For a failed reception, keep the schedule entry and the symptom.
 
 ```text

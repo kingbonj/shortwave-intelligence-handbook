@@ -9,6 +9,7 @@ import hashlib
 from spectrum_figure import write_spectrum
 from listening_atlas import write_atlas
 import monitoring_reference
+import broadcast_schedule
 from reader_templates import field_note, chapter_groups, home, PASSBAND, TOOLS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,13 +167,14 @@ def page(active, heading, body, footer=''):
     desk_nav += '<a href="pdf.html"' + (' aria-current="page"' if active == 'pdf' else '') + '>Download PDF</a>'
     return f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" type="image/svg+xml" href="assets/station-badge.svg?v=2"><link rel="apple-touch-icon" href="assets/station-maskable-192.png?v=2"><link rel="stylesheet" href="assets/fonts/faces.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/palettes.js"></script><script src="assets/theme.js"></script><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/station-badge.svg" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/station-badge.svg" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance. <a href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">Corrections · kingbonj</a></footer></main></div></body></html>'''
 
 write_spectrum(OUT / 'assets')
 write_atlas(OUT / 'assets')
 search_index = []
 diagram_links = []
-desk_pages = [('desk-card', 'First broadcast desk card', ''), ('desk-index', 'Symptom and subject index', '')]
+desk_pages = [('desk-card', 'First broadcast desk card', ''), ('desk-index', 'Symptom and subject index', ''),
+              ('practice', 'Tune a practice broadcast', '')]
 for i,(slug,title,_) in enumerate(CHAPTERS + desk_pages):
     source=(ROOT/'handbook'/f'{slug}.md').read_text(encoding='utf-8')
     previous = CHAPTERS[i-1] if 0 < i < len(CHAPTERS) else None
@@ -199,6 +201,10 @@ for i,(slug,title,_) in enumerate(CHAPTERS + desk_pages):
         content = content.replace(f'<{heading}>{label}</{heading}>',
                                   f'<{heading} id="{anchor}">{label}</{heading}>', 1)
         links.append(f'<li><a href="#{anchor}">{label}</a></li>')
+    if slug == '26-frequency':
+        content=content.replace('<h3>What changed since the previous edition?</h3>', '<h3 id="edition-changes">What changed since the previous edition?</h3>')
+    if slug == 'practice':
+        content = content.replace('<p>PRACTICE-RECEIVER</p>', (ROOT/'scripts/practice-player.html').read_text(encoding='utf-8'))
     if slug == '13-passband':
         content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
     if slug == '03-operation':
@@ -208,9 +214,9 @@ for i,(slug,title,_) in enumerate(CHAPTERS + desk_pages):
                           for letter, kind in zip('ABCDE', clips))
         content = content.replace('<p>LISTENING-PLAYERS</p>', f'<ul class="listening-clips" data-screen-only>{players}</ul>')
     if slug == '21-timetable':
-        content = content.replace('<p>BROADCAST-PLANNER</p>', '<form id="broadcast-planner" class="register-filter" data-screen-only hidden data-start="2026-10-25" data-end="2027-03-27">'
-            '<label>Broadcast target<select name="region"></select></label><label>UTC date<input type="date" name="day"></label><label>UTC time<input type="time" name="clock" step="60"></label>'
-            '<button type="button">Use current UTC</button><output aria-live="polite"></output></form>')
+        data=json.loads(monitoring_reference.SOURCE.read_text(encoding='utf-8'))
+        planner=broadcast_schedule.render(data,OUT/'assets/monitoring')
+        content=content.replace('<p>BROADCAST-PLANNER</p>',re.sub(r'<table>.*?</table>',responsive_table,planner,flags=re.S))
     search_index.extend(search_entries(slug, title, re.sub(r'<p>MONITORING-[A-Z]+</p>', '', content)))
     if slug == '26-frequency':
         content = monitoring_reference.render(content, OUT, search_index, title)
@@ -228,6 +234,8 @@ for i,(slug,title,_) in enumerate(CHAPTERS + desk_pages):
                    '<nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul>' +
                    items + '</ul></nav></div>')
     markup = page(slug,title,article,foot)
+    if slug == 'practice':
+        markup = markup.replace('</head>', '<script defer src="assets/practice.js"></script></head>')
     if slug == '21-timetable':
         markup = markup.replace('</head>', '<script defer src="assets/broadcast-planner.js"></script></head>')
     if slug == '26-frequency':

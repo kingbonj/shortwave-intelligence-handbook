@@ -1,0 +1,254 @@
+target,service,language,daily_start_UTC,daily_end_UTC,AM_kHz,valid_from,valid_through,source
+Africa,Voice of Turkey,French,1830,1930,9865,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,BBC,English,0500,0700,9915,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,BBC,French,0600,0629,12095,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,BBC,French,0700,0729,15490,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,BBC,French,1800,1830,13790,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,NHK Radio Japan,French,2100,2120,9510,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,NHK Radio Japan,Japanese,1900,2100,9510,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0500,0600,7390,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0500,0600,9750,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0500,0600,11700,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0600,0700,11700,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0600,0700,13740,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0700,0800,15300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0700,0800,17850,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0800,0900,17620,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0900,1000,17620,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,0900,1000,21680,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,1200,1300,21580,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,1200,1300,21680,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,1700,1800,15300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,1700,1800,17850,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,1800,1900,15300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,1800,1900,17850,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Africa,Radio France Int.,French,1900,2000,13740,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central America,NHK Radio Japan,Japanese,0500,0650,9770,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central America,Radio Romania Int.,Spanish,0300,0400,7325,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central America,Radio Romania Int.,Spanish,0300,0400,7380,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Asia,Radio Romania Int.,Russian,1400,1500,9605,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Central Asia,Radio Romania Int.,Russian,1400,1500,11620,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,KBS World Radio,Mandarin,1100,1200,6095,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,KBS World Radio,Mandarin,2300,2400,7215,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1000,1100,6180,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1200,1300,6180,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1300,1400,6180,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1400,1500,6075,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1400,1500,6145,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1400,1500,6180,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1500,1600,6075,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1500,1600,6145,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1600,1700,6075,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,1600,1700,6145,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+China,Radio Taiwan Int.,Mandarin,2200,2400,6075,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+East Africa,BBC,English,0500,0600,17690,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+East Africa,BBC,English,0600,0700,15490,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+East Africa,Radio France Int.,French,0400,0500,9790,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+East Africa,Radio France Int.,French,0400,0500,11700,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+East Africa,Radio Romania Int.,English,1200,1300,21470,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern Europe,BBC,Russian,1700,1730,11965,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern Europe,KBS World Radio,Russian,1800,1900,6040,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern Europe,Radio Romania Int.,Russian,0530,0600,7330,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern Europe,Radio Romania Int.,Russian,0530,0600,7440,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern Europe,Radio Romania Int.,Russian,1600,1630,7440,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern Europe,Radio Romania Int.,Russian,1600,1630,9460,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Radio Romania Int.,English,0100,0200,7325,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Radio Romania Int.,English,2130,2200,7250,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Radio Romania Int.,French,0200,0300,7220,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Radio Romania Int.,French,0200,0300,7410,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Radio Romania Int.,Romanian,0100,0200,7420,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Radio Romania Int.,Romanian,0100,0300,7250,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Radio Romania Int.,Romanian,0200,0300,7300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Eastern North America,Voice of Turkey,English,2300,2400,5960,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,KBS World Radio,French,2100,2200,3955,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,KBS World Radio,German,2000,2100,3955,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,KBS World Radio,Korean,0700,0800,9870,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,KBS World Radio,Korean,1600,1700,7275,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,NHK Radio Japan,Russian,0430,0450,6165,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,Radio Romania Int.,Romanian,1300,1400,9570,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,Voice of Turkey,German,1230,1330,15270,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,Voice of Turkey,German,1830,1930,5945,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Europe,Voice of Turkey,Italian,1230,1300,11970,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,KBS World Radio,English,0100,0200,9580,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,KBS World Radio,English,0500,0600,9580,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Japanese,0200,0450,15195,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Japanese,0700,0950,11825,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Japanese,1000,1350,9750,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Japanese,1700,1900,9560,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Japanese,2200,0100,11955,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,0510,0530,11830,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,0630,0650,11830,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,1020,1040,9490,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,1100,1120,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,1140,1200,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,1220,1240,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,1300,1320,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,1340,1350,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Korean,1510,1530,9765,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,0610,0630,11830,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1000,1020,9490,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1040,1050,9490,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1120,1140,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1200,1220,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1240,1300,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1320,1340,6190,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1400,1420,9750,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Mandarin,1530,1550,9765,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Russian,0430,0450,11870,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Russian,0540,0600,11870,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,NHK Radio Japan,Russian,0930,0950,9585,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Romania Int.,Mandarin,0500,0530,15520,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Romania Int.,Mandarin,0500,0530,15620,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Romania Int.,Mandarin,1330,1400,9580,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,0000,0100,9490,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,0400,0600,11815,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1000,1100,9555,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1000,1100,9595,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1000,1100,9610,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1000,1100,9660,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1000,1100,9885,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1000,1100,11885,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1100,1200,6105,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1100,1200,9885,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1100,1200,11605,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1100,1200,11610,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1100,1200,11730,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1200,1300,9680,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1300,1400,6105,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1300,1400,7430,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1300,1400,9660,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1300,1400,9680,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1400,1500,9660,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1500,1600,7300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,1500,1600,9660,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,2200,2400,6105,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Radio Taiwan Int.,Mandarin,2200,2400,9900,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Far East,Voice of Turkey,Mandarin,1200,1300,17775,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Indonesia,BBC,English,1200,1400,21565,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Indonesia,BBC,English,2200,2400,11645,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Japan,KBS World Radio,Japanese,0100,0200,11810,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Japan,KBS World Radio,Japanese,0200,0300,11810,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Madagascar,BBC,French,1800,1830,11965,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,KBS World Radio,Korean,1600,1700,9740,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,NHK Radio Japan,Arabic,1610,1630,9605,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,NHK Radio Japan,Japanese,1700,1900,11955,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,NHK Radio Japan,Japanese,2200,2350,11825,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Arabic,0730,0800,15200,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Arabic,0730,0800,17560,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Arabic,1300,1330,13600,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Arabic,1300,1330,15170,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Arabic,1630,1700,9760,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Arabic,1630,1700,9780,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Romanian,1700,1800,6010,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Radio Romania Int.,Romanian,1700,1800,9810,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Voice of Turkey,Arabic,1000,1100,11955,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Voice of Turkey,Arabic,1500,1600,7255,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Middle East,Voice of Turkey,English,0400,0500,7285,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,BBC,French,0600,0629,7285,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,BBC,French,1200,1230,21500,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,BBC,French,1800,1830,7425,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,KBS World Radio,Arabic,2000,2100,6090,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,Arabic,0730,0800,15120,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,Arabic,0730,0800,15320,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,Arabic,1300,1330,15120,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,Arabic,1300,1330,15460,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,Arabic,1630,1700,15200,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,Arabic,1630,1700,15430,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,French,1100,1200,15200,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Radio Romania Int.,French,1100,1200,17640,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North Africa,Voice of Turkey,Arabic,1500,1600,17650,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+North America,Voice of Turkey,English,0400,0500,6125,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Northern India,Voice of Turkey,English,1730,1830,9660,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,NHK Radio Japan,Japanese,2000,2100,12040,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,0559,0658,15720,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,0659,1058,11725,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,1259,1650,7390,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,1651,1758,9700,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,1759,1858,11725,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,1859,1958,13690,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,1959,2058,15720,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Oceania,RNZ Pacific,English,2059,0558,17675,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Russia,Voice of Turkey,Russian,1400,1500,9410,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Siberia,KBS World Radio,Russian,1300,1400,9645,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Siberia,NHK Radio Japan,Japanese,0000,0100,11640,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,KBS World Radio,Korean,0300,0400,11810,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,NHK Radio Japan,Japanese,0200,0400,17860,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,Radio Romania Int.,Spanish,0000,0100,11660,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,Radio Romania Int.,Spanish,0000,0100,11930,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,Radio Romania Int.,Spanish,0300,0400,9460,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,Radio Romania Int.,Spanish,2200,2300,11640,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,Voice of Turkey,Spanish,0100,0300,7280,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South America,Voice of Turkey,Spanish,0200,0300,7265,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South Asia,NHK Radio Japan,Japanese,1600,1800,9870,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South Asia,Voice of Turkey,English,2130,2230,9610,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South-east Asia,KBS World Radio,Korean,0800,0900,9570,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South-east Asia,KBS World Radio,Korean,0900,1000,9570,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South-east Asia,KBS World Radio,Mandarin,1130,1230,9770,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South-east Asia,NHK Radio Japan,Japanese,0200,0500,17810,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South-east Asia,NHK Radio Japan,Japanese,0700,0950,15280,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South-east Asia,NHK Radio Japan,Japanese,1000,1600,11815,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+South-east Asia,NHK Radio Japan,Japanese,2100,2300,11630,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Africa,NHK Radio Japan,Japanese,1900,2050,11920,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,French,0600,0630,7220,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,French,0600,0630,9520,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,French,1100,1200,15300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,French,1100,1200,17800,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,French,1700,1800,7220,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,French,2100,2130,6030,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,French,2100,2130,7375,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Italian,1500,1530,5955,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Italian,1700,1730,5955,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Romanian,0500,0600,6090,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Romanian,0500,0600,6145,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Romanian,1400,1600,11950,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Romanian,1400,1600,15370,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Romanian,1800,1900,7205,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Romanian,1800,2100,6160,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Romanian,1900,2100,7205,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Spanish,2000,2100,7220,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Radio Romania Int.,Spanish,2000,2100,9500,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Southern Europe,Voice of Turkey,Spanish,1730,1830,9495,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Venezuela,Radio Romania Int.,Spanish,0000,0100,9510,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Venezuela,Radio Romania Int.,Spanish,0000,0100,9730,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,BBC,French,0600,0629,7305,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,BBC,French,0700,0729,12095,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,BBC,French,1200,1230,17640,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,KBS World Radio,French,2000,2100,9655,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,NHK Radio Japan,French,0500,0520,13745,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,NHK Radio Japan,Japanese,0700,0900,17820,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0600,0700,7390,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0600,0700,9790,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0700,0800,9790,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0700,0800,11700,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0800,0900,15300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0800,0900,17850,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0800,0900,21580,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0900,1000,17850,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,0900,1000,21580,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,1200,1300,17660,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,1700,1800,15300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,1800,1900,11995,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,1800,1900,13740,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,1900,2000,9790,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,1900,2000,11700,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,1900,2000,15300,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,2000,2100,9790,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,2000,2100,11700,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,2100,2200,7360,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio France Int.,French,2100,2200,9790,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio Romania Int.,French,0600,0630,13750,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Radio Romania Int.,French,0600,0630,15200,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+West Africa,Voice of Turkey,French,2030,2130,9625,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,English,0630,0700,9620,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,English,1200,1300,15460,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,English,2130,2200,7375,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,English,2300,2400,7220,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,German,0700,0730,9440,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,German,0700,0730,11620,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,German,1500,1600,7320,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,German,1500,1600,9460,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Radio Romania Int.,German,1900,2000,6180,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Voice of Turkey,English,1330,1430,13635,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Voice of Turkey,English,1930,2030,6050,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western Europe,Voice of Turkey,French,1100,1200,17715,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv
+Western North America,Radio Romania Int.,English,0400,0500,7220,2026-10-25,2027-03-27,http://www.eibispace.de/dx/sked-b26.csv

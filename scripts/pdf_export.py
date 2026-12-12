@@ -113,6 +113,8 @@ def build_export_model(docs, entries, manuscript, volume='manual'):
                 'body': [p.text_content() for p in el.findall('p')[1:]],
                 'steps': []}  # Previous offline workers expect this list.
     model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles}
+    model['back']['credit'] = back.find('.//span[@class="cover-credit"]').text_content()
+    model['back']['corrections'] = back.find('.//a[@class="cover-corrections"]').get('href')
     model['front']['stationImage'] = front.find('img').get('src')
     # Installed copies of the previous PDF worker still read the vector field.
     model['front']['station'] = (docs/'assets/station-mark.svg').read_text(encoding='utf-8')
