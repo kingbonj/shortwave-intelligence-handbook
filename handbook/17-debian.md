@@ -1,6 +1,6 @@
 # Debian at the fault bench
 
-**Chapter route.** Begin at the first reproducible fault in the [receiver fault guide](07-troubleshooting.md). Follow the operating-system evidence only as far as it helps isolate that fault.
+**Start here.** If the RSP1B disappears when you reconnect USB, [watch the kernel messages during one reconnect](#section-2). If it disappears only after the laptop sleeps, [check which device and application recovered on wake](#section-4).
 
 A working USB radio depends on several agreements: the kernel must see a device, an ordinary desktop user must be able to open it, one application must own the sample stream, and audio must reach the chosen output. The station can fail at any boundary. Collect evidence from the boundary that failed before changing packages or permissions.
 

@@ -1,6 +1,6 @@
 # Take the station to a quieter room
 
-**Chapter route.** Use one identifiable public station and a repeatable home position. Compare the room, power arrangement and loop orientation in separate trials.
+**Start here.** Before packing up, [record a home reference](#section-2) so you know how the station sounded in its usual position. At the new site, [repeat the comparison on the same frequency](#section-3) and note whether the speech is easier to follow.
 
 A loop by the kitchen window can hear a different shortwave band from the same loop beside a desktop monitor. The receiver has travelled only a few metres. The transmitters have barely changed direction. What changed most was the collection of electric fields, cables and conductors close to the antenna. A useful portable test starts there, before driving to a remote location.
 

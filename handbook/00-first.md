@@ -1,6 +1,6 @@
 # Hear your first shortwave broadcast on Debian
 
-**Chapter route.** Lay out the cables first. Work forward from a USB device, to moving samples, to a carrier, and finally to the voice that identifies a broadcast.
+**Start here.** With both USB leads unplugged, [identify the antenna and receiver cables](#section-1). If SDRconnect already shows a moving waterfall, [choose a broadcast for your region and UTC time](#section-4).
 
 For a two-page route through the setup, open the [illustrated desk card](desk-card.md). Use this chapter when a fitting, signal or software check needs a fuller explanation.
 

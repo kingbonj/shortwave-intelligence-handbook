@@ -1,6 +1,6 @@
 # Antennas, interference and propagation
 
-**Chapter route.** Start with one station whose speech you recognise. Use it to test loop position and local noise before interpreting fades over a long path.
+**Start here.** If a buzz masks speech, [map the noise around the room](#section-5) while keeping the receiver tuned. If speech fades with the loop untouched, [compare the carrier with the nearby noise floor](#section-8) as the words disappear.
 
 ## 4.1 The HF environment
 

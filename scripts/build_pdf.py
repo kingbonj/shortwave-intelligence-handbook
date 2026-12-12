@@ -176,7 +176,7 @@ def assemble(volume):
         # A numbered step can cite a chapter on paper as precisely as on screen.
         for link in article.xpath('.//a[starts-with(@href,"#")]'):
             dest = link.get('href')[1:]
-            if dest.split('--')[0] != slug:
+            if dest.split('--')[0] != slug or link.xpath('ancestor::p[@class="chapter-route"]'):
                 link.set('data-page-ref', dest)
         rendered = markup(article)
         if slug == '26-frequency':

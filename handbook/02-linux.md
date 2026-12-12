@@ -1,6 +1,6 @@
 # Debian Linux setup
 
-**Chapter route.** Begin with a desktop that can play a known audio file. Identify its architecture, install the receiver application, then use separate checks for the USB device and sample stream.
+**Start here.** On a fresh Debian installation, [check the processor architecture and desktop audio](#section-1) before downloading SDRconnect. If Debian already lists the RSP1B in `lsusb`, [check whether SDRconnect can open it and start the waterfall](#section-3).
 
 Use the [software directory](22-software.md) to distinguish the first-install packages from optional receivers, drivers and decoders.
 

@@ -1,6 +1,6 @@
 # Decisions at the listening desk
 
-**Chapter route.** Read the symptom of each case and choose a second test before reading its interpretation. Compare your choice with what the observation can actually establish.
+**Start here.** If turning up RF gain makes a voice harder to understand, [work through the overload case](#section-1). If the programme is clear but the station name seems wrong, [check the identification case](#section-2) before changing receiver settings.
 
 These cases are constructed from ordinary receiver behaviour. Each gives you the evidence available at a decision point. Cover the interpretation, choose one test of your own and then compare the reasoning. None is a report of a measurement made on this handbook’s physical station.
 

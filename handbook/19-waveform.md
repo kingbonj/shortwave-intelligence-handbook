@@ -1,6 +1,6 @@
 # Inspect an audio recording on Debian
 
-**Chapter route.** Use a generated recording with a known gap before examining receiver audio. Predict its sample count, then compare the measured gap, peak and RMS with that prediction.
+**Start here.** To learn what a dropout looks like, [generate a WAV with a gap of known length](#section-1), then [measure its longest run of zero samples](#section-3). With a clip of your own, [keep the original and take measurements on a copy](#section-6).
 
 The headphones say a click occurred. The waveform can tell you whether it occupies one sample, a string of clipped peaks or a short run of exact digital silence. This chapter works on an authorised **audio** file after demodulation. A recorder running in IQ mode may also produce a WAV file, but its two channels have a different meaning. Use a copy and retain the original.
 

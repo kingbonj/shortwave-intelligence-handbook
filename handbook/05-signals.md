@@ -1,6 +1,6 @@
 # Numbers stations and clandestine radio
 
-**Chapter route.** Learn how a station ID, a scheduled slot and a contributor report are created. Then follow those distinctions into the historical recordings and broadcast archives.
+**Start here.** If you have a scheduled time and a station code, [follow one calendar entry from dial setting to log entry](#section-2). If the signal carries news, music or political speech, [check the cross-border broadcast listings](#section-6).
 
 [Open the UTC timetables and current frequency-list directory](21-timetable.md).
 

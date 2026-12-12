@@ -1,6 +1,6 @@
 # Write a reception report someone can check
 
-**Chapter route.** Bring one line from the [operator log](06-logging.md). Expand it into a report whose station identity, reception quality and observation time can each be checked.
+**Start here.** If you missed the station name, [record what supports the identification](#section-1). Once you have an announcement, UTC time and dial reading, [turn those notes into a short reception report](#section-4).
 
 A good report lets a broadcaster, another listener or your future self answer three questions. What was expected? What was actually heard? How strong is the evidence that the two were the same service? A polished paragraph with a guessed transmitter site can be less useful than a three-line note with a UTC timestamp and a clear identification.
 

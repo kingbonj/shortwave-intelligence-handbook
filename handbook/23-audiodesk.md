@@ -1,8 +1,8 @@
 # Set up the RSP1B audio path on Debian
 
-**Chapter route.** Make a working tune in SDRconnect, then record and replay a short file before routing audio between applications. A known decoder sample makes the final live test easier to interpret.
+**Start here.** If SDRconnect already plays a programme, [save and replay a short recording](#section-2). If you hear it in the speakers but a decoder’s input meter stays still, [route the receiver audio through PipeWire](#section-3).
 
-Start here when you want to record, play or decode audio. A new station begins at the [first broadcast desk card](desk-card.md). If SDRconnect already plays a programme, jump to [recording a file](23-audiodesk.md#section-2) or [routing live audio](23-audiodesk.md#section-3). Debian 13 (trixie) supplies the stable package examples. Sid users can check an optional package in the [sid guide](25-sid.md#section-1).
+If you have yet to hear a programme, begin with the [first broadcast desk card](desk-card.md). Debian 13 (trixie) supplies the stable package examples. Sid users can check an optional package in the [sid guide](25-sid.md#section-1).
 
 | Goal | Install or use | Handoff | Success looks like |
 | --- | --- | --- | --- |

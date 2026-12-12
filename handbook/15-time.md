@@ -1,6 +1,6 @@
 # Read the radio clock
 
-**Chapter route.** Begin by identifying the service through a minute boundary. Once that is repeatable, separate a carrier-frequency observation from timing the audio output.
+**Start here.** If you hear ticks on a shared time-station frequency, [use a minute of announcements to distinguish WWV from WWVH](#section-2). If you want to compare the ticks with your computer clock, [account for the radio path and audio delay](#section-4).
 
 A time station makes an unusually generous teacher. Its carrier has a published nominal frequency, some of its audio events recur on a timetable, and its operator describes what those events mean. You can compare a prediction with the sound that actually arrived. It also teaches restraint: the time kept at the transmitter, the time the wave reaches your loop and the time a tick emerges from a Bluetooth speaker are three different instants.
 

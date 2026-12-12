@@ -1,6 +1,6 @@
 # Official documents and glossary
 
-**Chapter route.** Start with the question on your desk. Use the product record for physical details, the versioned manual for a limit, and a changelog for behaviour after an update.
+**Start here.** To identify a lead for the loop, [check the GA800 product documents](#section-1). After a receiver update, [find the maintainer’s release notes](#section-6). For an unfamiliar term at the dial, [open the glossary](#section-5).
 
 For a package-by-package lookup, open the [software directory and official project links](22-software.md).
 

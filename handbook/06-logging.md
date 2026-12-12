@@ -1,6 +1,6 @@
 # Logging, recording and automation
 
-**Chapter route.** Start by writing a useful observation on paper. Choose audio or IQ according to the question, then rehearse capture and replay before scheduling a longer session.
+**Start here.** To keep a reception you just heard, [fill in a listening record](#section-5) while the dial and filter settings are still on screen. To save a file, [choose between audio you can play and IQ you can retune](#section-2).
 
 [Open your operator log](operator-log.html) to save and edit receptions or export them as a CSV file.
 

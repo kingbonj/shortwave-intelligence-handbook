@@ -1,6 +1,6 @@
 # Plan a path across the ionosphere
 
-**Chapter route.** Read one seasonal schedule row before drawing the propagation path. Make a two-band prediction, then challenge it with a listening interval on each frequency.
+**Start here.** Before tuning, [read the time, target area and frequency together](#section-1), then [pick two bands for the same path](#section-2). If yesterday’s slot was silent, [use the log to choose what to try tonight](#section-6).
 
 Start with a city and a time, then find a frequency. Starting with a dial full of carriers and trying to infer where each one came from reverses the easy and difficult parts of the problem. A broadcaster can tell you what it planned; a receiver can tell you what arrived at one place. A good path log brings those two records together.
 

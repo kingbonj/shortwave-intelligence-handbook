@@ -1,6 +1,6 @@
 # Tracing receiver faults
 
-**Chapter route.** Use the first symptom to decide what to test. The baseline, fault table and worked cases all trace the same path from hardware to headphones.
+**Start here.** If the receiver is silent, [play a local audio file and work back towards the antenna](#section-4). If it plays for a few minutes and then cuts out, [check the waterfall and USB events at the moment sound stops](#section-5).
 
 ## 7.1 Establish a baseline
 

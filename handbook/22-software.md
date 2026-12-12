@@ -1,6 +1,6 @@
 # Software directory for the listening desk
 
-**Chapter route.** Choose a tool by the input you have and the result you need. Use the directory to lead into either the [audio setup lab](23-audiodesk.md) or the [IQ setup lab](24-iqdesk.md).
+**Start here.** For a first broadcast on Debian, [find the SDRconnect download](#section-2). When adding a decoder or recorder, [check whether it takes speaker audio or complex I/Q samples](#section-1) before choosing a driver or an audio connection.
 
 **For your first analogue broadcast**, use the GA800, RSP1B, a working Debian desktop audio output and **SDRconnect**. The GA800 operates from its controller and has no computer application in this setup. SDRconnect handles tuning, the waterfall, AM detection and recording. Start with the [Debian installation walkthrough](02-linux.md). Add a second programme when you know which input it needs and what you want it to do.
 

@@ -1,6 +1,6 @@
 # First broadcast desk card
 
-**Chapter route.** Follow the two sides of this card in order. The first establishes a working sample stream. The second takes you from a station listing to an audible programme.
+**Start here.** With the kit unplugged, [match the leads and start the receiver](#section-1). Once fresh rows are appearing on the waterfall, [choose a broadcast and tune for speech](#section-2).
 
 ## Connect the station
 

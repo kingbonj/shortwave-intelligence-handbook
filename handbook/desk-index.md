@@ -1,6 +1,6 @@
 # Symptom and subject index
 
-**Chapter route.** Pick the closest observation. Each entry points to a specific procedure, so you can keep the station in its present state while you check it.
+**Start here.** If something has gone wrong, [look up what you see or hear](#section-1), such as a frozen waterfall. If you know the term you need, [use the alphabetical subject index](#section-2) for entries such as bias-T, PipeWire and squelch.
 
 ## Find a fault by what you see or hear
 

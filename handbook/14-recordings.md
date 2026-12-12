@@ -1,6 +1,6 @@
 # Keep recordings that remain intelligible to another operator
 
-**Chapter route.** Decide what another listener should be able to recover. Work from that question through sample format and storage to a replay on a clean setup.
+**Start here.** Before a long IQ capture, [calculate the disk space and check it against a short trial](#section-2). If a saved station plays at the wrong pitch or appears on the other side of centre, [check the sample rate and I/Q order](#section-5).
 
 A file named recording.wav gives remarkably little away. It might contain a finished mono programme, two audio channels, or two numbers per instant representing a slice of radio spectrum. Even when the file still plays next year, its UTC, tuning and provenance can disappear the moment the notebook is separated from it. This chapter follows an authorised capture from the first byte to a defensible replay.
 

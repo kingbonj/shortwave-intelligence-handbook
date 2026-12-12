@@ -1,6 +1,6 @@
 # Signal timetables and frequency lists
 
-**Chapter route.** Choose a row that applies to your UTC date and region. Use broadcaster plans, time stations and monitoring calendars to answer different listening questions.
+**Start here.** For a programme you can try now, [look up AM broadcasts for your region and UTC time](#section-1). To identify a time station by ear, [look up its announcement window](#section-2). For a scheduled numbers station, [look up its UTC slot and mode](#section-3).
 
 Use the **UTC date** as well as the time. The tables below were checked on **12 December 2026**. They show published transmission plans and monitoring references. To record what actually reached your antenna, open the [operator log](operator-log.html).
 

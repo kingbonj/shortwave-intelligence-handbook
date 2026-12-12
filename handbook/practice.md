@@ -1,6 +1,6 @@
 # Tune a practice broadcast
 
-**Chapter route.** A fictional station called Alder Beacon Radio gives its name and a reference word. This original recording was made with speech synthesis and amplitude modulation. Every sound comes from a file. You can complete the session with your laptop speakers before connecting the receiver.
+**Start here.** Leave the receiver unplugged and [tune the practice file by ear](#section-1). Listen for the station name and reference word, then [compare your notes with the worked log](#section-2). Alder Beacon Radio is a fictional broadcast made with synthesised speech.
 
 ## Tune the file by ear
 

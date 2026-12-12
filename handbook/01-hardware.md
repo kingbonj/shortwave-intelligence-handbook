@@ -1,8 +1,7 @@
 # How the GA800 and RSP1B work
 
-**Chapter route.** Trace the station you assembled in [the first-broadcast walkthrough](00-first.md). Follow one modulated carrier from magnetic field to audio before comparing filter and converter specifications.
+**Start here.** For a first assembly, [match each plug to its socket](00-first.md#section-1). With the station connected, [follow one AM broadcast from the loop to the loudspeaker](#section-7) to see where amplification, tuning and detection happen.
 
-For first assembly, use the [connector identification and bench walkthrough](00-first.md#section-1). To see what each box does to the signal, [follow one AM broadcast through the hardware](01-hardware.md#section-7).
 
 ## 1.1 Reference station
 

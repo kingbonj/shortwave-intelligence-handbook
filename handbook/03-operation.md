@@ -1,6 +1,6 @@
 # First reception and receiver controls
 
-**Chapter route.** Begin with an audible station from the [first tune](00-first.md). Move one control at a time and listen for the difference between tuning, filtering, gain and volume.
+**Start here.** If SDRconnect is open and you need to find the dial, AM filter or speaker, [use the numbered control map](#sdrconnect-map). If you already hear a station but a second voice talks over it, [listen to each side of the carrier](#section-9).
 
 ## 3.1 What the display means
 

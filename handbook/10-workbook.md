@@ -1,12 +1,12 @@
 # Twenty operating skills at the listening desk
 
-**Chapter route.** Start with a working sound output and the hardware disconnected. The exercises progress from tracing real cables to an independent handover of the whole station.
+**Start here.** With the kit unplugged, [trace the cables in exercise 01](#exercise-01). With ten minutes and an audible broadcast, [try the receiver controls by ear](#exercise-04). On a quiet band, [identify an archive clip](#exercise-10) or [resolve two carriers in a recording](#exercise-16).
 
 Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a notebook. The first five exercises build a station you can put away and set up again. Later exercises work best with a short IQ recording you have permission to make and replay. If a broadcast is inaudible, log the attempted path and time. Use a labelled public recording for the listening exercises and mark its origin.
 
 **At the computer.** These instructions use the SDRconnect desktop application on Debian. The handbook on your phone is a reference while you operate the receiver. In the standard layout, **Primary SP** is the main spectrum and waterfall, **Aux SP** shows the selected channel, and the sidebar holds mode, filter and audio controls. If the sidebar is hidden, use the sidebar toggle in Primary SP. The receiver’s Play/Stop starts or stops live samples; the Recording module has its own start/stop control for writing a file. Tool positions can vary with the installed build and layout. [SDRplay control walkthrough](https://www.youtube.com/watch?v=kHOVAJi1JBs) · [Illustrated SDRconnect control map from ICAS](https://icas.to/sdrplay/sdrconnect/SDRconnectBasics-jpn-2.htm)
 
-**Choose a session to suit the conditions.** With a working broadcast and ten minutes, try exercise 04 to learn which control changes the sound. With a quiet band, try 10 using labelled archive audio or 16 using a generated IQ file. If the station cuts out, do 15 while the setup is still in the failing state. Use the section menu to go straight to an exercise. Choose a skill when you need it. Stop at its checkpoint. A short observation, a sketch or a saved setting is usually enough.
+If the station cuts out, [try exercise 15](#exercise-15) while the setup is still in the failing state. Stop at the exercise checkpoint. A short observation, a sketch or a saved setting is usually enough.
 
 ## First evening · make the station repeatable
 

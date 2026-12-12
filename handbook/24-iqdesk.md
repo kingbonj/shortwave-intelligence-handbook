@@ -1,6 +1,6 @@
 # Set up the RSP1B IQ path on Debian
 
-**Chapter route.** Establish a usable receiver or file source before building a decoding graph. Carry the sample representation, rate and frequency offset forward at each handoff.
+**Start here.** To open the RSP1B in Gqrx, [check the SDRplay runtime and Soapy bridge](#section-1), then [tune a familiar AM station](#section-2). To practise without the receiver, [open an IQ recording in SDR++](#section-5).
 
 On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). Use this chapter when an application needs complex samples from the RSP1B. Begin with a short **file-only** test wherever possible. A known file lets you separate a decoder or display problem from receiver permissions and propagation. The [audio lab](23-audiodesk.md) covers the mandatory SDRconnect setup and programmes that need demodulated audio.
 

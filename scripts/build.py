@@ -91,7 +91,7 @@ def render_markdown(text):
                   lambda match: field_note(match[1], match[2].strip()), html, flags=re.S)
     html = html.replace('<p><strong>Section summary.</strong> ',
                         '<p class="section-summary"><strong>Section summary</strong> ')
-    html = html.replace('<p><strong>Chapter route.</strong> ', '<p class="chapter-route"><strong>Chapter route</strong> ')
+    html = html.replace('<p><strong>Start here.</strong> ', '<p class="chapter-route"><strong>Start here</strong> ')
     html = re.sub(r'<p><strong>Chapter key points</strong></p>\s*(<ul>.*?</ul>)',
                   r'<div class="chapter-points"><strong>Chapter key points</strong>\1</div>', html, flags=re.S)
     html = re.sub(r'<p><strong>(Key points[^<]*)</strong></p>\s*(<ul>.*?</ul>)',

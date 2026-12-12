@@ -1,6 +1,6 @@
 # The receiver measurement bench
 
-**Chapter route.** First get comfortable with the [receiver controls](03-operation.md) and [filter edges](13-passband.md). Use a synthetic pair of carriers before estimating the separation of real signals.
+**Start here.** With a clear AM voice on the dial, [adjust gain and listen for the point where speech deteriorates](#section-1). With a quiet band, [use the supplied IQ file to resolve two carriers 40 Hz apart](#section-12).
 
 Use a public AM programme you can identify, or your own authorised reference recording. Save a baseline before changing settings. The values below are worked examples. This station has no published measurements yet.
 

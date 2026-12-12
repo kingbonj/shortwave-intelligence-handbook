@@ -1,6 +1,6 @@
 # Inside the passband
 
-**Chapter route.** Start with a carrier you can centre accurately. Draw the AM filter edges and sidebands before moving on to one-sided listening and digital broadcasts.
+**Start here.** To see what a 6 kHz AM filter admits, [work out its two edges on the dial](#section-1). If a whistle covers one side of a voice, [listen to the clearer sideband](#section-2).
 
 For digital broadcasts see the [decoder and input-format directory](22-software.md#section-4).
 

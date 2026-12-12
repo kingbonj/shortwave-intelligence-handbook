@@ -1,6 +1,6 @@
 # Read a station archive like a listening log
 
-**Chapter route.** Listen once with the label hidden, then examine who preserved the recording and what the catalogue entry covers. After the listening exercises, trace a musical misidentification and a broadcaster’s reply through the [Signalshed case histories](20-archives.md#section-7), or go straight to the [guide to all 14 directory entries](20-archives.md#section-12).
+**Start here.** With an unfamiliar recording, [listen once before opening the catalogue](#section-1). For a mystery with audio you can compare, [follow the tune and voice of the “Swedish Rhapsody” station](#section-9). The [annotated Signalshed directory](#section-12) gives starting points for further listening.
 
 An archive can supply what the radio cannot: an identified recording made before you owned a receiver, the programme notes behind a broadcast or a schedule that explains a long-silent frequency. It can also preserve errors. A file’s upload date may be decades later than its transmission date. An editor’s title may describe a service while listeners remember a tune. The skill is to give each source a question it can actually answer.
 
