@@ -67,7 +67,47 @@ GA800 controller ← separate USB-C charging connection (as required)
 <p>For initial commissioning leave the receiver end of the coax disconnected until you have selected the RSP1B in SDRconnect and confirmed bias-T off. Stop acquisition and disconnect USB power before fitting the SMA plug. With equipment unpowered, attach the loop to its controller according to its supplied instructions. Connect the controller's RF output, not its loop input, to the receiver. Seat the connectors without overtightening them. Connect the USB data cable to the computer after installing the relevant software as directed by SDRplay.</p>
 <p>Keep the RSP1B's bias-T disabled for this configuration. The GA800 has its own battery and charging system; do not feed DC into its output unless the specific manufacturer documentation explicitly permits it. Neither device is designed for transmitting. Avoid connection to a transmitting antenna system.</p>
 <h3 id="field-diagram">Two power paths at the desk</h3>
-<figure class="field-diagram"><img src="assets/01-hardware.svg" alt="The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled."><figcaption><button class="enlarge" type="button" popovertarget="view-01-hardware">Enlarge diagram</button><a href="assets/01-hardware.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-01-hardware" popover role="dialog" aria-label="Two power paths at the desk"><header><strong>Two power paths at the desk</strong><button type="button" popovertarget="view-01-hardware" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><img src="assets/01-hardware.svg" alt="The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled."></div><a href="assets/01-hardware.svg">Open original drawing</a></div>
+<figure class="field-diagram"><div class="themed-drawing" role="img" aria-label="The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 198" width="420" height="198" role="img" aria-label="Two power paths at the desk">
+<title>Two power paths at the desk</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="198" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<rect stroke="var(--line,none)"  x="20" y="20" width="170" height="50" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<rect stroke="var(--line,none)"  x="230" y="20" width="170" height="50" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="105" y="51" class="head" text-anchor="middle">GA800 battery</text>
+<text x="315" y="51" class="head" text-anchor="middle">Debian host</text>
+<path d="M105 72 L105 112" class="ink" marker-end="url(#a)"/>
+<path d="M315 72 L315 112" class="ink" marker-end="url(#a)"/>
+<text x="118" y="100" class="small" text-anchor="start">internal</text>
+<text x="328" y="100" class="small" text-anchor="start">USB</text>
+<rect stroke="var(--line,none)"  x="20" y="115" width="170" height="44" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<rect stroke="var(--line,none)"  x="230" y="115" width="170" height="44" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="105" y="143" class="head" text-anchor="middle">Loop controller</text>
+<text x="315" y="143" class="head" text-anchor="middle">RSP1B</text>
+<path d="M191 137 L228 137" class="ink" marker-end="url(#a)"/>
+<text x="210" y="183" class="label" text-anchor="middle">RF via coax → SMA input · receiver bias-T off</text>
+</svg>
+</template><img src="assets/01-hardware.svg" alt="The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled."></div><figcaption><button class="enlarge" type="button" popovertarget="view-01-hardware">Enlarge diagram</button><a href="assets/01-hardware.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-01-hardware" popover role="dialog" aria-label="Two power paths at the desk"><header><strong>Two power paths at the desk</strong><button type="button" popovertarget="view-01-hardware" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><div class="themed-drawing" role="img" aria-label="The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 198" width="420" height="198" role="img" aria-label="Two power paths at the desk">
+<title>Two power paths at the desk</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="198" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<rect stroke="var(--line,none)"  x="20" y="20" width="170" height="50" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<rect stroke="var(--line,none)"  x="230" y="20" width="170" height="50" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="105" y="51" class="head" text-anchor="middle">GA800 battery</text>
+<text x="315" y="51" class="head" text-anchor="middle">Debian host</text>
+<path d="M105 72 L105 112" class="ink" marker-end="url(#a)"/>
+<path d="M315 72 L315 112" class="ink" marker-end="url(#a)"/>
+<text x="118" y="100" class="small" text-anchor="start">internal</text>
+<text x="328" y="100" class="small" text-anchor="start">USB</text>
+<rect stroke="var(--line,none)"  x="20" y="115" width="170" height="44" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<rect stroke="var(--line,none)"  x="230" y="115" width="170" height="44" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="105" y="143" class="head" text-anchor="middle">Loop controller</text>
+<text x="315" y="143" class="head" text-anchor="middle">RSP1B</text>
+<path d="M191 137 L228 137" class="ink" marker-end="url(#a)"/>
+<text x="210" y="183" class="label" text-anchor="middle">RF via coax → SMA input · receiver bias-T off</text>
+</svg>
+</template><img src="assets/01-hardware.svg" alt="The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled."></div></div><a href="assets/01-hardware.svg">Open original drawing</a></div>
 <p>A bias-T can put DC on the same conductor that carries the incoming radio signal. That is why the power check belongs <strong>before</strong> mating the SMA plug. With the kit unpowered, trace your actual coax from the marked controller output to the receiver end. Compare the controller with the <a href="08-reference.html#section-1">hardware photographs and manual links</a> if its sockets look alike. Keep the charging lead out of the first listening trial. Reintroducing it later gives you a controlled way to investigate <a href="11-portable.html#field-diagram">noise that follows a power supply</a>.</p>
 <h2 id="section-3">1.3 Indoor placement</h2>
 <p>Start with the loop near a window, clear of large metal objects, computers, switching supplies and other electronics. Rotate it slowly while observing the desired signal and neighbouring noise floor. A position giving a lower noise floor may be preferable to one producing greater absolute signal strength. Keep the antenna dry; supplier documentation does not rate the GA800 as waterproof.</p>
@@ -134,7 +174,81 @@ GA800 controller ← separate USB-C charging connection (as required)
 <h2 id="section-7">1.6 Follow one station from magnetic field to sound</h2>
 <p>Imagine a broadcaster on <strong>7375 kHz</strong> transmitting a steady <strong>1 kHz</strong> audio tone in conventional AM. In an ideal spectrum you would see energy at 7374, 7375 and 7376 kHz. Only the transmitter is generating that pattern. At your desk it takes four different operations to recover the tone. This example follows them in order.</p>
 <h3 id="hardware-signal-path">Signal path inside the receiving station</h3>
-<figure class="field-diagram"><img src="assets/hardware-signal-path.svg" alt="The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio."><figcaption><button class="enlarge" type="button" popovertarget="view-hardware-signal-path">Enlarge diagram</button><a href="assets/hardware-signal-path.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-hardware-signal-path" popover role="dialog" aria-label="Signal path inside the receiving station"><header><strong>Signal path inside the receiving station</strong><button type="button" popovertarget="view-hardware-signal-path" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><img src="assets/hardware-signal-path.svg" alt="The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio."></div><a href="assets/hardware-signal-path.svg">Open original drawing</a></div>
+<figure class="field-diagram"><div class="themed-drawing" role="img" aria-label="The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" width="460" height="494" viewBox="0 0 460 494" role="img" aria-labelledby="title desc">
+<title id="title">From a 7375 kHz carrier to a 1 kHz audio tone</title>
+<desc id="desc">The active loop delivers radio frequency signals to the filtered tuner. The receiver digitises a band. SDRconnect selects and demodulates one channel.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.stage{font-size:14px;font-weight:700;letter-spacing:1px}.title{font-size:20px;font-weight:700}.body{font-size:16px}.flow{font-size:15px}</style>
+<rect width="460" height="494" rx="8" fill="var(--terminal-base,#f6f7ef)"/>
+<g transform="translate(16 14)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--terminal-surface,#e0ece1)"/>
+<text x="14" y="23" class="stage">GA800 · ANTENNA</text>
+<text x="14" y="50" class="title">Magnetic pickup and RF gain</text>
+<text x="14" y="74" class="body">The ring and amplifier feed the coax.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="var(--terminal-trace,#23684f)" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">Coax carries wanted and unwanted RF</text>
+</g>
+<g transform="translate(16 140)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--terminal-surface,#dbe9e4)"/>
+<text x="14" y="23" class="stage">RSP1B · ANALOGUE</text>
+<text x="14" y="50" class="title">Select and translate a band</text>
+<text x="14" y="74" class="body">Preselection, gain, tuning and IF filtering.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="var(--terminal-trace,#23684f)" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">Translated band can contain many stations</text>
+</g>
+<g transform="translate(16 266)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--terminal-surface,#dbe9e4)"/>
+<text x="14" y="23" class="stage">RSP1B · CONVERSION</text>
+<text x="14" y="50" class="title">Digitise the changing voltage</text>
+<text x="14" y="74" class="body">ADC sample rate sets native bit depth.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="var(--terminal-trace,#23684f)" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">USB samples reach the host processing chain</text>
+</g>
+<g transform="translate(16 392)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--diagram-band,#efe5d3)"/>
+<text x="14" y="23" class="stage">DEBIAN · SDRCONNECT</text>
+<text x="14" y="50" class="title">Select a channel and recover audio</text>
+<text x="14" y="74" class="body">AM detection reveals the 1 kHz tone.</text>
+
+</g>
+</svg>
+</template><img src="assets/hardware-signal-path.svg" alt="The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio."></div><figcaption><button class="enlarge" type="button" popovertarget="view-hardware-signal-path">Enlarge diagram</button><a href="assets/hardware-signal-path.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-hardware-signal-path" popover role="dialog" aria-label="Signal path inside the receiving station"><header><strong>Signal path inside the receiving station</strong><button type="button" popovertarget="view-hardware-signal-path" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><div class="themed-drawing" role="img" aria-label="The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" width="460" height="494" viewBox="0 0 460 494" role="img" aria-labelledby="title desc">
+<title id="title">From a 7375 kHz carrier to a 1 kHz audio tone</title>
+<desc id="desc">The active loop delivers radio frequency signals to the filtered tuner. The receiver digitises a band. SDRconnect selects and demodulates one channel.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.stage{font-size:14px;font-weight:700;letter-spacing:1px}.title{font-size:20px;font-weight:700}.body{font-size:16px}.flow{font-size:15px}</style>
+<rect width="460" height="494" rx="8" fill="var(--terminal-base,#f6f7ef)"/>
+<g transform="translate(16 14)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--terminal-surface,#e0ece1)"/>
+<text x="14" y="23" class="stage">GA800 · ANTENNA</text>
+<text x="14" y="50" class="title">Magnetic pickup and RF gain</text>
+<text x="14" y="74" class="body">The ring and amplifier feed the coax.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="var(--terminal-trace,#23684f)" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">Coax carries wanted and unwanted RF</text>
+</g>
+<g transform="translate(16 140)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--terminal-surface,#dbe9e4)"/>
+<text x="14" y="23" class="stage">RSP1B · ANALOGUE</text>
+<text x="14" y="50" class="title">Select and translate a band</text>
+<text x="14" y="74" class="body">Preselection, gain, tuning and IF filtering.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="var(--terminal-trace,#23684f)" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">Translated band can contain many stations</text>
+</g>
+<g transform="translate(16 266)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--terminal-surface,#dbe9e4)"/>
+<text x="14" y="23" class="stage">RSP1B · CONVERSION</text>
+<text x="14" y="50" class="title">Digitise the changing voltage</text>
+<text x="14" y="74" class="body">ADC sample rate sets native bit depth.</text>
+<path d="M22 91v24m-5-5 5 6 5-6" stroke="var(--terminal-trace,#23684f)" stroke-width="2" fill="none"/>
+<text x="40" y="111" class="flow">USB samples reach the host processing chain</text>
+</g>
+<g transform="translate(16 392)">
+<rect stroke="var(--line,none)"  width="428" height="87" rx="7" fill="var(--diagram-band,#efe5d3)"/>
+<text x="14" y="23" class="stage">DEBIAN · SDRCONNECT</text>
+<text x="14" y="50" class="title">Select a channel and recover audio</text>
+<text x="14" y="74" class="body">AM detection reveals the 1 kHz tone.</text>
+
+</g>
+</svg>
+</template><img src="assets/hardware-signal-path.svg" alt="The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio."></div></div><a href="assets/hardware-signal-path.svg">Open original drawing</a></div>
 <table>
 <thead>
 <tr>

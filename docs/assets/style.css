@@ -209,17 +209,17 @@ dialog header { margin-bottom:1.1rem; }
 #theme-swatches:not(:empty) { margin:.7rem 0 .35rem; border:1px solid var(--line); }
 #theme-swatches i { height:1rem; flex:1; }
 @media screen {
-  :root[data-palette]:not([data-palette=handbook]) {
+  :root[data-palette] {
     --paper:var(--terminal-base); --ink:var(--terminal-fg); --rule:var(--terminal-divider);
     --bg:var(--terminal-base); --panel:var(--terminal-base); --text:var(--terminal-fg);
     --line:var(--terminal-divider); --muted:var(--terminal-muted); --accent:var(--terminal-link);
     --code:var(--terminal-surface); --accent-soft:var(--terminal-surface); --highlight:var(--terminal-link);
     accent-color:var(--accent); caret-color:var(--terminal-cursor);
   }
-  :root[data-palette]:not([data-palette=handbook]) {
+  :root[data-palette] {
     .cover { background:var(--terminal-surface); color:var(--text); border:1px solid var(--line); }
     .cover h1 { color:var(--terminal-title); }
-    .cover-kicker { color:var(--terminal-action); }
+    .cover-kicker { color:var(--terminal-label); }
     .cover figcaption a { color:var(--accent); }
     .cover-copy > p:not(.cover-kicker), .cover figcaption span { color:var(--text); }
     .cover figcaption { border-color:var(--line); }
@@ -227,7 +227,6 @@ dialog header { margin-bottom:1.1rem; }
     :is(input,select,textarea,button:not(.section-pin)) { border-color:var(--terminal-control); }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     input::placeholder, textarea::placeholder { color:var(--muted); opacity:1; }
-    .logbook button[type=submit] { background:var(--accent); color:var(--bg); }
     dialog::backdrop, .figure-viewer::backdrop { background:color-mix(in srgb,var(--bg) 76%,transparent); }
     #quick-results { box-shadow:0 .7rem 2rem color-mix(in srgb,var(--text) 18%,transparent); }
     .lookup mark, ::selection { background:var(--terminal-selection); color:var(--terminal-selected); }
@@ -241,3 +240,31 @@ dialog header { margin-bottom:1.1rem; }
 .cover-spectrum { display:block; width:100%; height:auto; background:var(--bg); color:var(--text); }
 .plot-grid { stroke:var(--line); }
 .plot-trace { stroke:var(--terminal-trace,var(--accent)); }
+
+@media screen {
+  :root[data-palette] {
+    --diagram-band:color-mix(in srgb,var(--terminal-label) 10%,var(--bg));
+    article > .eyebrow, .library .num,
+    .sidebar nav h2, .log-fields label { color:var(--terminal-label); }
+    main :is(article,.lookup,.logbook) h1, .library > h2 { color:var(--terminal-title); }
+    article th { color:var(--terminal-label); }
+    .sidebar nav a[aria-current] { text-decoration-color:var(--terminal-action); }
+    .sidebar nav a[aria-current] { box-shadow:inset 3px 0 var(--terminal-action); }
+    .logbook button[type=submit] { background:var(--terminal-action); color:var(--bg); }
+  }
+  :root[data-palette]:not([data-palette^="gruvbox/"]) {
+    --line:color-mix(in srgb,var(--text) 24%,var(--bg)); --rule:var(--line);
+    .cover { background:var(--bg); }
+  }
+  :root[data-palette] {
+    .cover, .instrument { border-block-start:3px solid var(--terminal-tab-mark); }
+    article > .eyebrow::before, .lookup h1::before {
+      content:""; display:inline-block; width:1.2rem; height:.22rem; margin-inline-end:.5rem;
+      vertical-align:middle; background:var(--terminal-tab-mark);
+    }
+    .desk-nav [aria-current=page] { text-decoration-color:var(--terminal-tab-mark); }
+  }
+}
+.themed-drawing { display:block; width:100%; overflow:hidden; border-radius:.5rem; }
+.figure-viewer .themed-drawing { max-width:min(100%,62rem); margin-inline:auto; }
+.figure-viewer:has(.zoom-option :checked) .themed-drawing { width:200%; min-width:40rem; max-width:none; }

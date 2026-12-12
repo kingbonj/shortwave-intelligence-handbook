@@ -43,6 +43,29 @@ CHAPTERS = [
 ]
 md = mistune.create_markdown(escape=True, plugins=['table'])
 
+def themed_drawing(asset, description):
+    # Shadow DOM isolates each SVG's styles and marker IDs while inheriting
+    # the reader's colour variables. Keep the original image as a fallback.
+    roles = {
+        'terminal-base': ['f6f7ef'], 'terminal-fg': ['17392e', '254b40'],
+        'terminal-control': ['62796f'], 'terminal-trace': ['08734e', '23684f', '82b590'],
+        'terminal-label': ['b14c22', 'ffca70'],
+        'terminal-surface': ['d9eae6', 'dbe9e4', 'dbece3', 'e0ece1', 'e5f1e8', 'eef0e7'],
+        'diagram-band': ['efe5d3', 'f5dfcc'],
+    }
+    tokens = {colour: token for token, colours in roles.items() for colour in colours}
+    svg = (OUT / asset).read_text(encoding='utf-8')
+    svg = re.sub(r'#([0-9a-fA-F]{6})\b', lambda m: f'var(--{tokens[m[1].lower()]},{m[0]})', svg)
+    # The waterfall uses the ink colour as a plot background in the original.
+    svg = svg.replace('fill="var(--terminal-fg,#17392e)"', 'fill="var(--terminal-surface,#17392e)"')
+    # Some exact terminal palettes give panel and paper the same colour.
+    # Outline the diagram's labelled boxes so the stages remain visible.
+    svg = re.sub(r'<rect\b(?=[^>]*fill="var\(--(?:terminal-surface|diagram-band),)(?![^>]*\bstroke=)',
+                 '<rect stroke="var(--line,none)" ', svg)
+    return (f'<div class="themed-drawing" role="img" aria-label="{description}"><template shadowrootmode="open">'
+            f'<style>svg{{display:block;width:100%;height:auto}}</style>{svg}</template>'
+            f'<img src="{asset}" alt="{description}"></div>')
+
 def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
     text = re.sub(r'\]\((\d{2}-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
@@ -52,8 +75,9 @@ def render_markdown(text):
         stem = Path(asset).stem
         anchor = 'field-diagram' if primary else stem
         viewer = 'view-' + stem
+        drawing = themed_drawing(asset, description)
         return (f'<h3 id="{anchor}">{title}</h3>\n<figure class="field-diagram">'
-                f'<img src="{asset}" alt="{description}"><figcaption>'
+                f'{drawing}<figcaption>'
                 f'<button class="enlarge" type="button" popovertarget="{viewer}">Enlarge diagram</button>'
                 f'<a href="{asset}">Open full-size diagram</a></figcaption></figure>'
                 f'<div class="figure-viewer" id="{viewer}" popover role="dialog" aria-label="{title}">'
@@ -61,7 +85,7 @@ def render_markdown(text):
                 f'popovertargetaction="hide">Close</button></header>'
                 f'<label class="zoom-option"><input type="checkbox"> Magnify drawing</label>'
                 f'<div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing">'
-                f'<img src="{asset}" alt="{description}"></div>'
+                f'{drawing}</div>'
                 f'<a href="{asset}">Open original drawing</a></div>')
     image = r'<p><img src="(assets/[^"]+\.svg)" alt="([^"]+)"\s*/?></p>'
     html = re.sub(r'<h3>([^<]+)</h3>\s*' + image, lambda m: figure(m, primary=True), html)
@@ -81,6 +105,7 @@ def search_entries(slug, chapter, content):
     parts = re.split(r'<h[23] id="([^"]+)">([^<]+)</h[23]>', content)
     entries = []
     for anchor, title, fragment in [('', chapter, parts[0]), *zip(parts[1::3], parts[2::3], parts[3::3])]:
+        fragment = re.sub(r'<template\b.*?</template>', '', fragment, flags=re.S)
         plain = unescape(re.sub(r'<[^>]+>', ' ', fragment))
         body = ' '.join(plain.split())
         if body:

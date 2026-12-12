@@ -51,7 +51,45 @@
 <p>After frequency translation, representing a channel as I and Q preserves the direction of rotation of its complex signal. At a centre of 10.000 MHz, carriers at 9.990 and 10.010 MHz lie at −10 and +10 kHz in complex baseband. Keeping the sign lets software distinguish the two. A single real cosine at either offset alone cannot make that distinction.</p>
 <p>For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband extends from −1 MHz to just below +1 MHz. Practical filter transitions reduce the usable edges. Before decimating by four, low-pass filter to fit the new rate of 500,000 pairs/s. Otherwise energy outside the new interval folds into it. This explains why merely retaining every fourth sample can invent a convincing station in the wrong place. <a href="https://pysdr.org/content/sampling">PySDR sampling tutorial</a></p>
 <h3 id="iq-plane">One complex sample in the I/Q plane</h3>
-<figure class="field-diagram"><img src="assets/iq-plane.svg" alt="The horizontal I and vertical Q coordinates locate the tip of a sample vector."><figcaption><button class="enlarge" type="button" popovertarget="view-iq-plane">Enlarge diagram</button><a href="assets/iq-plane.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-iq-plane" popover role="dialog" aria-label="One complex sample in the I/Q plane"><header><strong>One complex sample in the I/Q plane</strong><button type="button" popovertarget="view-iq-plane" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><img src="assets/iq-plane.svg" alt="The horizontal I and vertical Q coordinates locate the tip of a sample vector."></div><a href="assets/iq-plane.svg">Open original drawing</a></div>
+<figure class="field-diagram"><div class="themed-drawing" role="img" aria-label="The horizontal I and vertical Q coordinates locate the tip of a sample vector."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 228" width="420" height="228" role="img" aria-label="One complex sample in the I/Q plane">
+<title>One complex sample in the I/Q plane</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="228" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<path d="M115 174 L115 26" class="ink" marker-end="url(#a)"/>
+<path d="M46 154 L363 154" class="ink" marker-end="url(#a)"/>
+<text x="99" y="32" class="head" text-anchor="start">Q</text>
+<text x="371" y="160" class="head" text-anchor="start">I</text>
+<path d="M115 154 L255 65" class="ink" marker-end="url(#a)"/>
+<path class="thin" d="M255 67 L255 154" stroke-dasharray="5 5"/>
+<path class="thin" d="M115 65 L255 65" stroke-dasharray="5 5"/>
+<circle cx="255" cy="65" r="4" fill="var(--terminal-label,#b14c22)"/>
+<text x="269" y="66" class="head" text-anchor="start">I + jQ</text>
+<text x="114" y="178" class="small" text-anchor="middle">0</text>
+<text x="256" y="178" class="small" text-anchor="middle">I value</text>
+<text x="99" y="70" class="small" text-anchor="end">Q value</text>
+<text x="210" y="206" class="label" text-anchor="middle">Angle = phase · length = magnitude</text>
+</svg>
+</template><img src="assets/iq-plane.svg" alt="The horizontal I and vertical Q coordinates locate the tip of a sample vector."></div><figcaption><button class="enlarge" type="button" popovertarget="view-iq-plane">Enlarge diagram</button><a href="assets/iq-plane.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-iq-plane" popover role="dialog" aria-label="One complex sample in the I/Q plane"><header><strong>One complex sample in the I/Q plane</strong><button type="button" popovertarget="view-iq-plane" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><div class="themed-drawing" role="img" aria-label="The horizontal I and vertical Q coordinates locate the tip of a sample vector."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 228" width="420" height="228" role="img" aria-label="One complex sample in the I/Q plane">
+<title>One complex sample in the I/Q plane</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="228" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<path d="M115 174 L115 26" class="ink" marker-end="url(#a)"/>
+<path d="M46 154 L363 154" class="ink" marker-end="url(#a)"/>
+<text x="99" y="32" class="head" text-anchor="start">Q</text>
+<text x="371" y="160" class="head" text-anchor="start">I</text>
+<path d="M115 154 L255 65" class="ink" marker-end="url(#a)"/>
+<path class="thin" d="M255 67 L255 154" stroke-dasharray="5 5"/>
+<path class="thin" d="M115 65 L255 65" stroke-dasharray="5 5"/>
+<circle cx="255" cy="65" r="4" fill="var(--terminal-label,#b14c22)"/>
+<text x="269" y="66" class="head" text-anchor="start">I + jQ</text>
+<text x="114" y="178" class="small" text-anchor="middle">0</text>
+<text x="256" y="178" class="small" text-anchor="middle">I value</text>
+<text x="99" y="70" class="small" text-anchor="end">Q value</text>
+<text x="210" y="206" class="label" text-anchor="middle">Angle = phase · length = magnitude</text>
+</svg>
+</template><img src="assets/iq-plane.svg" alt="The horizontal I and vertical Q coordinates locate the tip of a sample vector."></div></div><a href="assets/iq-plane.svg">Open original drawing</a></div>
 <p>Take I = 3 and Q = 4 in arbitrary units. Together they describe a point whose distance from zero is 5. Another sample with I = −3 and Q = 4 has the same magnitude but a different phase. Keeping only magnitude would lose which side of the vertical axis the sample occupied. A sequence of these points can rotate, and its direction distinguishes the two sides of the tuning centre under a stated sign convention. This is the reason the <a href="14-recordings.html#field-diagram">recording byte budget</a> includes both components.</p>
 <h2 id="section-9">9.9 Compare noise in a defined bandwidth</h2>
 <p>A spectrum display can look quieter when you increase FFT length because each bin admits less noise. Doubling FFT length at fixed sample rate halves bin spacing. For white noise, unchanged window type and a display reporting power per bin, expect about 3 dB less noise power per bin. A display normalised to power per hertz behaves differently. Write down the units before interpreting the change.</p>
@@ -125,7 +163,99 @@ PY
 <p>Repeat with a different window length or a smaller gap between the generated tones. Change one quantity per trial. The shorter observation can merge two real tones into a single apparent peak, even though both tones are present in every sample block.</p>
 <p><strong>Reference run of the printed code.</strong> At 1024 samples the peak finder reported one maximum at 984.38 Hz. At 8192 samples it reported maxima at 1001.95 and 1037.11 Hz. Compare those values with the generator’s exact 1000 and 1040 Hz: a peak read at the nearest bin is an estimate. These results come from the generated WAV and describe the analysis code.</p>
 <h3 id="field-diagram">How FFT bin spacing changes</h3>
-<figure class="field-diagram"><img src="assets/09-lab.svg" alt="At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval."><figcaption><button class="enlarge" type="button" popovertarget="view-09-lab">Enlarge diagram</button><a href="assets/09-lab.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-09-lab" popover role="dialog" aria-label="How FFT bin spacing changes"><header><strong>How FFT bin spacing changes</strong><button type="button" popovertarget="view-09-lab" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><img src="assets/09-lab.svg" alt="At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval."></div><a href="assets/09-lab.svg">Open original drawing</a></div>
+<figure class="field-diagram"><div class="themed-drawing" role="img" aria-label="At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 199" width="420" height="199" role="img" aria-label="How FFT bin spacing changes">
+<title>How FFT bin spacing changes</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="199" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<text x="22" y="40" class="head" text-anchor="start">1 024 samples</text>
+<path class="thin" d="M25 64 L399 64" />
+<path class="ink" d="M30 55 L30 70" />
+<path class="ink" d="M126 55 L126 70" />
+<path class="ink" d="M222 55 L222 70" />
+<path class="ink" d="M318 55 L318 70" />
+<text x="22" y="111" class="head" text-anchor="start">8 192 samples</text>
+<path class="thin" d="M25 135 L399 135" />
+<path class="ink" d="M30 126 L30 141" />
+<path class="ink" d="M42 126 L42 141" />
+<path class="ink" d="M54 126 L54 141" />
+<path class="ink" d="M66 126 L66 141" />
+<path class="ink" d="M78 126 L78 141" />
+<path class="ink" d="M90 126 L90 141" />
+<path class="ink" d="M102 126 L102 141" />
+<path class="ink" d="M114 126 L114 141" />
+<path class="ink" d="M126 126 L126 141" />
+<path class="ink" d="M138 126 L138 141" />
+<path class="ink" d="M150 126 L150 141" />
+<path class="ink" d="M162 126 L162 141" />
+<path class="ink" d="M174 126 L174 141" />
+<path class="ink" d="M186 126 L186 141" />
+<path class="ink" d="M198 126 L198 141" />
+<path class="ink" d="M210 126 L210 141" />
+<path class="ink" d="M222 126 L222 141" />
+<path class="ink" d="M234 126 L234 141" />
+<path class="ink" d="M246 126 L246 141" />
+<path class="ink" d="M258 126 L258 141" />
+<path class="ink" d="M270 126 L270 141" />
+<path class="ink" d="M282 126 L282 141" />
+<path class="ink" d="M294 126 L294 141" />
+<path class="ink" d="M306 126 L306 141" />
+<path class="ink" d="M318 126 L318 141" />
+<path class="ink" d="M330 126 L330 141" />
+<path class="ink" d="M342 126 L342 141" />
+<path class="ink" d="M354 126 L354 141" />
+<path class="ink" d="M366 126 L366 141" />
+<path class="ink" d="M378 126 L378 141" />
+<path class="ink" d="M390 126 L390 141" />
+<text x="22" y="180" class="label" text-anchor="start">Same 48 ksample/s input and frequency span.</text>
+</svg>
+</template><img src="assets/09-lab.svg" alt="At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval."></div><figcaption><button class="enlarge" type="button" popovertarget="view-09-lab">Enlarge diagram</button><a href="assets/09-lab.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-09-lab" popover role="dialog" aria-label="How FFT bin spacing changes"><header><strong>How FFT bin spacing changes</strong><button type="button" popovertarget="view-09-lab" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><div class="themed-drawing" role="img" aria-label="At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 199" width="420" height="199" role="img" aria-label="How FFT bin spacing changes">
+<title>How FFT bin spacing changes</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="199" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<text x="22" y="40" class="head" text-anchor="start">1 024 samples</text>
+<path class="thin" d="M25 64 L399 64" />
+<path class="ink" d="M30 55 L30 70" />
+<path class="ink" d="M126 55 L126 70" />
+<path class="ink" d="M222 55 L222 70" />
+<path class="ink" d="M318 55 L318 70" />
+<text x="22" y="111" class="head" text-anchor="start">8 192 samples</text>
+<path class="thin" d="M25 135 L399 135" />
+<path class="ink" d="M30 126 L30 141" />
+<path class="ink" d="M42 126 L42 141" />
+<path class="ink" d="M54 126 L54 141" />
+<path class="ink" d="M66 126 L66 141" />
+<path class="ink" d="M78 126 L78 141" />
+<path class="ink" d="M90 126 L90 141" />
+<path class="ink" d="M102 126 L102 141" />
+<path class="ink" d="M114 126 L114 141" />
+<path class="ink" d="M126 126 L126 141" />
+<path class="ink" d="M138 126 L138 141" />
+<path class="ink" d="M150 126 L150 141" />
+<path class="ink" d="M162 126 L162 141" />
+<path class="ink" d="M174 126 L174 141" />
+<path class="ink" d="M186 126 L186 141" />
+<path class="ink" d="M198 126 L198 141" />
+<path class="ink" d="M210 126 L210 141" />
+<path class="ink" d="M222 126 L222 141" />
+<path class="ink" d="M234 126 L234 141" />
+<path class="ink" d="M246 126 L246 141" />
+<path class="ink" d="M258 126 L258 141" />
+<path class="ink" d="M270 126 L270 141" />
+<path class="ink" d="M282 126 L282 141" />
+<path class="ink" d="M294 126 L294 141" />
+<path class="ink" d="M306 126 L306 141" />
+<path class="ink" d="M318 126 L318 141" />
+<path class="ink" d="M330 126 L330 141" />
+<path class="ink" d="M342 126 L342 141" />
+<path class="ink" d="M354 126 L354 141" />
+<path class="ink" d="M366 126 L366 141" />
+<path class="ink" d="M378 126 L378 141" />
+<path class="ink" d="M390 126 L390 141" />
+<text x="22" y="180" class="label" text-anchor="start">Same 48 ksample/s input and frequency span.</text>
+</svg>
+</template><img src="assets/09-lab.svg" alt="At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval."></div></div><a href="assets/09-lab.svg">Open original drawing</a></div>
 <p>The marks are possible bin centres. A tone can lie between marks. At 48,000 samples/s, 1,024 samples span about 21 ms and give 46.875 Hz spacing. Using 8,192 samples extends the observation to about 171 ms and gives 5.86 Hz spacing. Two tones 40 Hz apart therefore challenge the short observation. Before running the example, predict how many peaks you will see, then compare with the printed maxima below. A window spreads energy around each tone, so counting bins alone cannot guarantee separation. <a href="https://pysdr.org/content/frequency_domain">PySDR’s windowing examples</a> show why the observation length and window both belong in a measurement note.</p>
 <h2 id="section-13">9.13 What the two-peak experiment actually measures</h2>
 <p>Begin with the true tones written in the generator: 1000 and 1040 Hz. Their separation is exactly 40 Hz by construction. The long-window peak readouts above give 1037.11 − 1001.95 = <strong>35.16 Hz</strong>. A reader reporting “the tones are 35.16 Hz apart” would be recording the bin centres to a hundredth of a hertz, even though the bins are about 5.86 Hz apart.</p>

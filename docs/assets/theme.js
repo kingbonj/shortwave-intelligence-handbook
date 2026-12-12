@@ -58,9 +58,17 @@
     const muted = [p.ansi[8], p.ansi[7], ink].find(readableOnBoth);
     const control = neutrals.find(color => contrast(color, p.background) >= 3 && contrast(color, surface) >= 3) || ink;
     const rule = gruvbox ? ramp[1] : neutrals.find(color => contrast(color, p.background) >= 1.45) || control;
-    const title = gruvbox && readableOnBoth(p.ansi[10]) ? p.ansi[10] : ink;
-    const action = [p.ansi[11], p.ansi[3], accent].find(readableOnBoth);
-    const trace = [p.ansi[10], p.ansi[2], accent].find(readableOnBoth);
+    // The preview SVG assigns colours to its prompt, field labels and active tab.
+    // Preserve a role's hue via its other ANSI intensity when text needs more contrast.
+    function previewInk(color, alternatives) {
+      const slot = p.ansi.indexOf(color);
+      const counterpart = slot < 0 ? color : p.ansi[slot ^ 8];
+      return [color, counterpart, ...alternatives, ink].find(readableOnBoth);
+    }
+    const title = previewInk(p.preview.heading, [p.ansi[10], p.ansi[2]]);
+    const label = previewInk(p.preview.label, [p.ansi[11], p.ansi[3]]);
+    const action = previewInk(p.preview.active, [label, accent]);
+    const trace = previewInk(p.preview.heading, [p.ansi[10], accent]);
     let selection = p['selection-background'];
     let selected = [p['selection-foreground'], ink, p.background, ...inkCandidates].find(color => readable(color, selection));
     if (!selected || contrast(selection, p.background) < 1.2) {
@@ -70,7 +78,7 @@
     const cursor = contrast(p['cursor-color'], surface) >= 3 && contrast(p['cursor-color'], p.background) >= 3
       ? p['cursor-color'] : ink;
     const colors = {base: p.background, fg: ink, surface, muted, link: accent, divider: rule, control,
-      title, action, trace, selection, selected, cursor};
+      title, label, action, trace, 'tab-mark': p.preview.active, selection, selected, cursor};
     for (const [name, value] of Object.entries(colors)) root.style.setProperty('--terminal-' + name, value);
     document.querySelector('meta[name="theme-color"]').content = p.background;
     if (document.getElementById('theme-settings')) renderControls(theme, original, adapted);

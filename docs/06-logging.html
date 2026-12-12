@@ -26,7 +26,41 @@
 <p>Demodulated audio contains the output of the chosen receive mode and filter. In-phase and quadrature (IQ) samples retain information about a captured spectrum segment, permitting later signal analysis within that segment. IQ recordings consume substantially more storage; their size depends on sample rate, sample format, channel count and duration.</p>
 <p>Only record material you are authorised to receive and retain. Check disk space, time synchronisation and recording metadata before an extended session.</p>
 <h3 id="field-diagram">Where audio and IQ recordings branch</h3>
-<figure class="field-diagram"><img src="assets/06-logging.svg" alt="An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation."><figcaption><button class="enlarge" type="button" popovertarget="view-06-logging">Enlarge diagram</button><a href="assets/06-logging.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-06-logging" popover role="dialog" aria-label="Where audio and IQ recordings branch"><header><strong>Where audio and IQ recordings branch</strong><button type="button" popovertarget="view-06-logging" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><img src="assets/06-logging.svg" alt="An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation."></div><a href="assets/06-logging.svg">Open original drawing</a></div>
+<figure class="field-diagram"><div class="themed-drawing" role="img" aria-label="An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 206" width="420" height="206" role="img" aria-label="Where audio and IQ recordings branch">
+<title>Where audio and IQ recordings branch</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="206" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<rect stroke="var(--line,none)"  x="120" y="13" width="180" height="42" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="210" y="40" class="head" text-anchor="middle">Tuned sample stream</text>
+<path d="M151 59 L93 97" class="ink" marker-end="url(#a)"/>
+<path d="M269 59 L327 97" class="ink" marker-end="url(#a)"/>
+<rect stroke="var(--line,none)"  x="14" y="101" width="178" height="43" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<rect stroke="var(--line,none)"  x="226" y="101" width="180" height="43" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="103" y="129" class="head" text-anchor="middle">Save IQ pairs</text>
+<text x="316" y="129" class="head" text-anchor="middle">Demodulate</text>
+<text x="103" y="180" class="label" text-anchor="middle">Retune on replay</text>
+<path d="M315 149 L315 164" class="ink" marker-end="url(#a)"/>
+<text x="315" y="189" class="label" text-anchor="middle">Save programme audio</text>
+</svg>
+</template><img src="assets/06-logging.svg" alt="An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation."></div><figcaption><button class="enlarge" type="button" popovertarget="view-06-logging">Enlarge diagram</button><a href="assets/06-logging.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-06-logging" popover role="dialog" aria-label="Where audio and IQ recordings branch"><header><strong>Where audio and IQ recordings branch</strong><button type="button" popovertarget="view-06-logging" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><div class="themed-drawing" role="img" aria-label="An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 206" width="420" height="206" role="img" aria-label="Where audio and IQ recordings branch">
+<title>Where audio and IQ recordings branch</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
+<rect x="0" y="0" width="420" height="206" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
+<rect stroke="var(--line,none)"  x="120" y="13" width="180" height="42" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="210" y="40" class="head" text-anchor="middle">Tuned sample stream</text>
+<path d="M151 59 L93 97" class="ink" marker-end="url(#a)"/>
+<path d="M269 59 L327 97" class="ink" marker-end="url(#a)"/>
+<rect stroke="var(--line,none)"  x="14" y="101" width="178" height="43" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<rect stroke="var(--line,none)"  x="226" y="101" width="180" height="43" rx="5" fill="var(--terminal-surface,#e5f1e8)"/>
+<text x="103" y="129" class="head" text-anchor="middle">Save IQ pairs</text>
+<text x="316" y="129" class="head" text-anchor="middle">Demodulate</text>
+<text x="103" y="180" class="label" text-anchor="middle">Retune on replay</text>
+<path d="M315 149 L315 164" class="ink" marker-end="url(#a)"/>
+<text x="315" y="189" class="label" text-anchor="middle">Save programme audio</text>
+</svg>
+</template><img src="assets/06-logging.svg" alt="An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation."></div></div><a href="assets/06-logging.svg">Open original drawing</a></div>
 <p>Suppose the last word of a station name is buried under a whistle. A programme-audio file preserves what your chosen detector and filter produced. You can replay that word slowly, but the frequencies rejected by the filter are gone. If a suitably wide IQ recording retained both sidebands, you can instead retune or select the cleaner one on replay. Before leaving the desk, open the <strong>saved file</strong>, change a tuning control and check what actually changes. Use <a href="14-recordings.html#field-diagram">the recording budget</a> to choose a sustainable rate. The <a href="https://sigmf.org/">SigMF specification</a> explains how a dataset and its description can travel together.</p>
 <h2 id="section-3">6.3 Rehearse a timed capture</h2>
 <p>SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. Before giving software control, rehearse a two-minute capture of material you may record. Write the intended UTC start and stop, select the local RSP1B, confirm mode and VFO, and start acquisition. Start the recorder separately. At the end stop the recorder first and reopen the file. Record the actual duration and destination. <a href="https://sdrplay.com/websocket-api/">SDRconnect WebSocket interface</a></p>
