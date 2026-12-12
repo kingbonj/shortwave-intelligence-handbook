@@ -42,12 +42,26 @@
     root.dataset.mode = mode;
     root.dataset.palette = p.id;
     root.style.colorScheme = mode;
-    const legible = color => contrast(color, p.background) >= 4.5;
-    const accent = [p.ansi[4], p.ansi[6], p.ansi[12], p.ansi[3], p.foreground, ...p.ansi].find(legible) || p.foreground;
-    const rule = p.ansi.filter(c => contrast(c, p.background) >= 1.8)
-      .sort((a, b) => contrast(a, p.background) - contrast(b, p.background))[0] || p.foreground;
-    const colors = {base: p.background, fg: p.foreground, link: accent, divider: rule,
-      selection: p['selection-background'], selected: p['selection-foreground'], cursor: p['cursor-color']};
+    const inkCandidates = [p.foreground, p.ansi[0], p.ansi[15], ...p.ansi];
+    const readable = (color, background) => contrast(color, background) >= 4.5;
+    const ink = inkCandidates.find(color => readable(color, p.background));
+    const byDistance = (a, b) => contrast(a, p.background) - contrast(b, p.background);
+    const nearest = [...new Set([p['selection-background'], ...p.ansi])].sort(byDistance);
+    const surface = nearest.find(color => contrast(color, p.background) >= 1.12 &&
+      contrast(color, p.background) <= 1.65 && readable(ink, color)) || p.background;
+    const readableOnBoth = color => readable(color, p.background) && readable(color, surface);
+    const accent = [p.ansi[4], p.ansi[12], p.ansi[6], p.ansi[14], ...p.ansi, ink].find(readableOnBoth);
+    const muted = [p.ansi[8], p.ansi[7], ink].find(readableOnBoth);
+    const rule = nearest.find(color => contrast(color, p.background) >= 3 && contrast(color, surface) >= 3) || ink;
+    let selection = p['selection-background'];
+    let selected = [p['selection-foreground'], ink, p.background, ...inkCandidates].find(color => readable(color, selection));
+    if (!selected || contrast(selection, p.background) < 1.2) {
+      selection = accent;
+      selected = p.background;
+    }
+    const cursor = contrast(p['cursor-color'], surface) >= 3 && contrast(p['cursor-color'], p.background) >= 3
+      ? p['cursor-color'] : ink;
+    const colors = {base: p.background, fg: ink, surface, muted, link: accent, divider: rule, selection, selected, cursor};
     for (const [name, value] of Object.entries(colors)) root.style.setProperty('--terminal-' + name, value);
     document.querySelector('meta[name="theme-color"]').content = p.background;
     if (document.getElementById('theme-settings')) renderControls(theme, original, adapted);

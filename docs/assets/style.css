@@ -212,8 +212,8 @@ dialog header { margin-bottom:1.1rem; }
   :root[data-palette]:not([data-palette=handbook]) {
     --paper:var(--terminal-base); --ink:var(--terminal-fg); --rule:var(--terminal-divider);
     --bg:var(--terminal-base); --panel:var(--terminal-base); --text:var(--terminal-fg);
-    --line:var(--terminal-divider); --muted:var(--terminal-fg); --accent:var(--terminal-link);
-    --code:var(--terminal-base); --accent-soft:var(--terminal-base); --highlight:var(--terminal-link);
+    --line:var(--terminal-divider); --muted:var(--terminal-muted); --accent:var(--terminal-link);
+    --code:var(--terminal-surface); --accent-soft:var(--terminal-surface); --highlight:var(--terminal-link);
     accent-color:var(--accent); caret-color:var(--terminal-cursor);
   }
   :root[data-palette]:not([data-palette=handbook]) {
@@ -222,6 +222,11 @@ dialog header { margin-bottom:1.1rem; }
     .cover-copy > p:not(.cover-kicker), .cover figcaption span { color:var(--text); }
     .cover figcaption { border-color:var(--line); }
     .cover-actions a:first-child { color:var(--bg); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    input::placeholder, textarea::placeholder { color:var(--muted); opacity:1; }
+    .logbook button[type=submit] { background:var(--accent); color:var(--bg); }
+    dialog::backdrop, .figure-viewer::backdrop { background:color-mix(in srgb,var(--bg) 76%,transparent); }
+    #quick-results { box-shadow:0 .7rem 2rem color-mix(in srgb,var(--text) 18%,transparent); }
     .lookup mark, ::selection { background:var(--terminal-selection); color:var(--terminal-selected); }
     ::search-text { background:var(--terminal-selection); color:var(--terminal-selected); }
     ::search-text:current { background:var(--accent); color:var(--bg); }
