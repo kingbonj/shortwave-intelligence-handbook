@@ -100,7 +100,7 @@ def build_export_model(docs, entries, manuscript, volume='manual'):
     articles = []
     for el in tree.xpath('//article'):
         nodes = [block(part) for child in el for part in
-                 (list(child) if child.get('class') == 'illustrated-passage' else [child])]
+                 (list(child) if child.get('class') in ('illustrated-passage', 'chapter-close') else [child])]
         # Chapter IDs must resolve to a text node for printed page references.
         heading = next(n for n in nodes if n.get('style') == 'h1')
         heading['id'] = el.get('id')

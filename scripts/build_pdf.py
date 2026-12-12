@@ -143,6 +143,18 @@ def assemble(volume):
             group.append(figure)
             if paragraph is not None and paragraph.tag == 'p' and not paragraph.attrib:
                 group.append(paragraph)
+        ending = article.find('div[@class="chapter-points"]')
+        if ending is not None and ending.getnext() is None:
+            group = html.Element('div', {'class': 'chapter-close'})
+            tail = [ending]
+            previous = ending.getprevious()
+            if previous is not None and previous.get('class') == 'section-points':
+                tail.insert(0, previous)
+                previous = previous.getprevious()
+            if previous is not None and previous.get('class') == 'field-note':
+                tail.insert(0, previous)
+            tail[0].addprevious(group)
+            group.extend(tail)
         for link in article.xpath('.//a[@href]'):
             href = link.get('href')
             url = urlsplit(href)
