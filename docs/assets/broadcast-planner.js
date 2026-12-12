@@ -7,7 +7,7 @@
     if (table) tables.push(table);
   }
   if (tables.length < 2) return;
-  const region = form.elements.region, when = form.elements.utc;
+  const region = form.elements.region, dayInput = form.elements.day, clock = form.elements.clock;
   const output = form.querySelector('output');
   const rows = Array.from(tables[0].tBodies[0].rows, row => {
     const [slot, target, primary, reserve, mode] = Array.from(row.cells, c => c.textContent.trim());
@@ -22,11 +22,17 @@
   const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   for (const target of new Set(rows.map(row => row.target))) region.add(new Option(target,target));
   region.add(new Option('Another region','other'));
-  function now() { when.value = new Date().toISOString().slice(0,16); }
+  function now() {
+    const stamp = new Date().toISOString();
+    dayInput.value = stamp.slice(0,10);
+    clock.value = stamp.slice(11,16);
+  }
   function show() {
     output.replaceChildren();
-    if (!when.value || !when.validity.valid) { output.textContent='Enter a valid UTC date and time.'; return; }
-    const day = when.value.slice(0,10), time = Date.parse(when.value+'Z');
+    if (!dayInput.value || !clock.value || !dayInput.validity.valid || !clock.validity.valid) {
+      output.textContent='Enter a valid UTC date and time.'; return;
+    }
+    const day = dayInput.value, time = Date.parse(day+'T'+clock.value+'Z');
     if (day < form.dataset.start || day > form.dataset.end) {
       output.textContent='This date is outside the printed season. Use the broadcaster’s seasonal updates below to choose a current AM slot.';
       return;

@@ -399,7 +399,11 @@ article .chapter-points ul { margin:.25em 0; padding-inline-start:1.35em; }
 
 .listening-clips { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.8rem; list-style:none; padding:0; }
 .listening-clips li { border:1px solid var(--line); padding:.7rem; }
-.listening-clips label,.listening-clips audio { display:block; width:100%; margin-bottom:.3rem; }
+.chapter-layout article .listening-clips { padding-inline-start:0; }
+.chapter-layout article .listening-clips li { margin:0; padding:.6em; }
+.listening-clips audio { display:block; width:100%; margin:.25em 0; }
+#broadcast-planner label { min-width:0; grid-template-columns:minmax(0,1fr); }
+#broadcast-planner select { font:inherit; min-height:44px; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:.3em; }
 #broadcast-planner output { flex-basis:100%; }
 #broadcast-planner output ul { margin:.25rem; }
 #broadcast-planner[hidden] { display:none; }

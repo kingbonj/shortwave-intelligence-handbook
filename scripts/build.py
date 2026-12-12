@@ -198,13 +198,13 @@ for i,(slug,title,_) in enumerate(CHAPTERS + desk_pages):
         content = content.replace('<h2 id="section-2">', PASSBAND + '<h2 id="section-2">', 1)
     if slug == '03-operation':
         clips = ('reference', 'fade', 'neighbour', 'comb', 'tuning')
-        players = ''.join(f'<li><label>Clip {letter}<audio controls preload="none" aria-label="Clip {letter}" src="assets/listen-{kind}.wav"></audio></label> '
+        players = ''.join(f'<li>Clip {letter}<audio controls preload="metadata" aria-label="Clip {letter}" src="assets/listen-{kind}.wav"></audio> '
                           f'<a href="assets/listen-{kind}.wav" download>Save clip {letter}</a></li>'
                           for letter, kind in zip('ABCDE', clips))
-        content = content.replace('<p>LISTENING-PLAYERS</p>', f'<ol class="listening-clips" data-screen-only>{players}</ol>')
+        content = content.replace('<p>LISTENING-PLAYERS</p>', f'<ul class="listening-clips" data-screen-only>{players}</ul>')
     if slug == '21-timetable':
         content = content.replace('<p>BROADCAST-PLANNER</p>', '<form id="broadcast-planner" class="register-filter" data-screen-only hidden data-start="2026-10-25" data-end="2027-03-27">'
-            '<label>Broadcast target<select name="region"></select></label><label>UTC date and time<input type="datetime-local" name="utc"></label>'
+            '<label>Broadcast target<select name="region"></select></label><label>UTC date<input type="date" name="day"></label><label>UTC time<input type="time" name="clock" step="60"></label>'
             '<button type="button">Use current UTC</button><output aria-live="polite"></output></form>')
     search_index.extend(search_entries(slug, title, re.sub(r'<p>MONITORING-[A-Z]+</p>', '', content)))
     if slug == '26-frequency':
