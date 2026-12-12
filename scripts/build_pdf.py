@@ -7,6 +7,7 @@ from base64 import b64encode
 from html import escape
 from io import BytesIO
 import os
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin, urlsplit
@@ -23,6 +24,41 @@ TITLE = 'The Shortwave Intelligence Monitoring Handbook'
 def markup(node):
     return html.tostring(node, encoding='unicode', method='html')
 
+WORKSHEET_FIELDS = (
+    'Sketch the RF and power connections', 'USB entry and sample-stream check',
+    'UTC, frequency and identification cue', 'Control, starting setting and audible change',
+    'Saved frequency and result after restart', 'UTC and the sequence of sounds',
+    'Loop position A / B / A and words understood', 'Old bookmark, current schedule and UTC',
+    'Minute boundary and station cue', 'Audible clues and the archive attribution',
+    'Noise spacing and the change that reproduced it', 'Upper and lower sideband observations',
+    'UTC, frequency and daylight along the path', 'Expected size, actual bytes and playback',
+    'Last working stage and first failing stage', 'Expected tones, bin spacing and measured separation',
+    'Two centre frequencies and two absolute readings', 'Reference, repeated offsets and uncertainty',
+    'A / B / A readings, spread and decision', 'Second operator’s result and the step to revise',
+)
+
+
+def prepare_workbook(article):
+    # Keep the group introduction with its first exercise and the group recap
+    # with its last. Existing anchors remain on the original headings.
+    headings = article.xpath('./h3[starts-with(@id,"10-workbook--exercise-")]')
+    index = '<nav class="worksheet-index"><strong>Find a worksheet</strong><ol>' + ''.join(
+        f'<li><a href="#{h.get("id").split("--",1)[1]}" data-page-ref="{h.get("id")}">{escape(h.text_content())}</a></li>'
+        for h in headings) + '</ol></nav>'
+    article.find('h2').addprevious(html.fragment_fromstring(index))
+    for heading,field in zip(headings, WORKSHEET_FIELDS, strict=True):
+        number = int(heading.get('id')[-2:])
+        if number in (6,11,16):
+            group = heading.xpath('preceding-sibling::h2[1]')[0]
+            group.set('class','worksheet-start')
+        else:
+            heading.set('class','worksheet-start')
+        end = heading.xpath('following-sibling::div[@class="section-points"][1]')[0]
+        if number in (5,10,15,20):
+            end = end.xpath('following-sibling::div[@class="section-points"][1]')[0]
+        end.addnext(html.fragment_fromstring(
+            f'<div class="worksheet-notes"><strong>{escape(field)}</strong><div></div><div></div><div></div></div>'))
+
 
 def assemble():
     chapters, entries, diagrams = [], [], []
@@ -30,7 +66,9 @@ def assemble():
     slugs = {file.stem for file in files}
     for file in files:
         slug = file.stem
-        article = html.parse(str(file)).xpath('//main//article')[0]
+        # Normalise line endings before serialisation. CRLF doubled by a second
+        # Windows text write otherwise inserts empty lines in printed commands.
+        article = html.fromstring(file.read_text(encoding='utf-8')).xpath('//main//article')[0]
         title = article.findtext('h1')
         entries.append((slug, title))
         for el in article.xpath('.//details[contains(@class,"section-jump")] | .//*[@popover] | .//label[@class="table-mode"] | .//figcaption/button | .//figcaption/a'):
@@ -40,11 +78,13 @@ def assemble():
             asset = DOCS / img.get('src')
             img.set('src', 'data:image/svg+xml;base64,' + b64encode(asset.read_bytes()).decode())
             drawing.getparent().replace(drawing, img)
-        for el in article.xpath('.//h3[@id][following-sibling::*[1][self::figure]]'):
+        for el in article.xpath('.//h3[@id][following-sibling::*[not(@class="section-summary")][1][self::figure]]'):
             diagrams.append((slug + '--' + el.get('id'), el.text_content()))
         for el in article.xpath('.//*[@id]'):
             el.set('id', slug + '--' + el.get('id'))
         article.set('id', slug)
+        if slug == '10-workbook':
+            prepare_workbook(article)
         for link in article.xpath('.//a[@href]'):
             href = link.get('href')
             url = urlsplit(href)
@@ -55,32 +95,64 @@ def assemble():
                 link.set('href', urljoin(SITE, href))
         for tool in article.xpath('.//section[contains(@class,"instrument")]'):
             tool.getparent().replace(tool, html.fragment_fromstring(
-                '<aside><strong>Passband calculator</strong><p>For a 7375 kHz carrier and a 6 kHz passband, subtract and add half the width. The lower edge is 7372 kHz and the upper edge is 7378 kHz.</p>'
+                f'<aside id="{tool.get("id")}"><strong>Passband calculator</strong><p>For a 7375 kHz carrier and a 6 kHz passband, subtract and add half the width. The lower edge is 7372 kHz and the upper edge is 7378 kHz.</p>'
                 f'<a href="{SITE}13-passband.html#passband-tool">Open the interactive calculator</a></aside>'))
+        # A numbered step can cite a chapter on paper as precisely as on screen.
+        for link in article.xpath('.//a[starts-with(@href,"#")]'):
+            dest = link.get('href')[1:]
+            if dest.split('--')[0] != slug:
+                link.set('data-page-ref', dest)
         chapters.append(markup(article))
-    for anchor, name in [('drawings','Diagram index'),('log-sheet','Operator log sheet')]:
+    for anchor, name in [('drawings','Diagram index'),('sources','Field reading list'),('log-sheet','Operator log sheet'),('station-card','Station baseline card')]:
         entries.append((anchor,name))
     chapters.append('<article id="drawings"><p class="eyebrow">REFERENCE</p><h1>Diagram index</h1><ol>'
-                    + ''.join(f'<li><a href="#{anchor}">{escape(name)}</a></li>' for anchor,name in diagrams) + '</ol></article>')
+                    + ''.join(f'<li><a href="#{anchor}" data-page-ref="{anchor}">{escape(name)}</a></li>' for anchor,name in diagrams) + '</ol></article>')
+    readings = [
+        ('GA800 assembly', 'Match the antenna, controller and supplied leads to the photographs.', 'https://chelegance.com/products/deshibo-ga800-active-loop-antenna/'),
+        ('Receiver limits', 'Open the RSP1B datasheet from the product page. Use the model-specific RF input and bias supply limits.', 'https://sdrplay.com/product/rsp1b/'),
+        ('Control changes', 'Choose the Linux build and read the release notes if a menu or stored setting differs.', 'https://sdrplay.com/sdrconnect/'),
+        ('Debian sid', 'Enter the source package name to follow uploads, changelogs and bug reports.', 'https://tracker.debian.org/'),
+        ('Seasonal broadcasts', 'Read the season and the frequency and language keys before copying a UTC slot.', 'https://eibispace.de/'),
+        ('Monitoring records', 'Check the UTC calendar against dated logs. For a historical signal, check whether the profile is marked inactive.', 'https://priyom.org/number-stations/station-schedule'),
+        ('Broadcast history', 'Read the Radio Venceremos collection scope and dates before attributing an individual recording.', 'https://archives.lib.utexas.edu/repositories/5/resources/263'),
+        ('Propagation', 'Compare the daylight portion of the route with the time of a reported flare.', 'https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts')
+    ]
+    chapters.append('<article id="sources"><p class="eyebrow">REFERENCE</p><h1>Field reading list</h1><p>Use these addresses from a printed copy. Chapter 08 gives the document register and further reading by question.</p><dl>'
+                    + ''.join(f'<dt>{escape(name)}</dt><dd>{escape(why)}<br><a href="{url}">{url}</a></dd>' for name,why,url in readings) + '</dl></article>')
     fields = ['UTC date and time','Frequency and mode','Station or signal','Antenna position and power','Filter width and gain','What you heard','Identification evidence']
     chapters.append('<article id="log-sheet"><p class="eyebrow">FIELD RECORD</p><h1>Operator log sheet</h1>'
                     '<p>Use one sheet per observation. Keep the expected station and the identification you heard as separate entries.</p>'
                     + ''.join(f'<div class="log-field">{field}</div>' for field in fields)
                     + f'<p><a href="{SITE}operator-log.html">Open the digital operator log</a></p></article>')
+    fields = ['GA800 markings, controller power and lead arrangement',
+              'RSP1B input, adaptor, bias-T check and USB port',
+              'Debian architecture, release and kernel',
+              'Receiver application, build and API or bridge version if used',
+              'Known broadcast, UTC interval, frequency, mode and width',
+              'Last successful sample, audio and replay checks',
+              'One change to test next and how to restore the baseline']
+    chapters.append('<article id="station-card"><p class="eyebrow">FIELD RECORD</p><h1>Station baseline card</h1>'
+                    '<p>Complete this after a successful reception. Keep it with the kit and use the same settings for the first test after moving the station or upgrading Debian.</p>'
+                    + ''.join(f'<div class="log-field">{field}</div>' for field in fields) + '</article>')
     return entries, ''.join(chapters)
 
 
 def document(entries, content, numbers):
+    page_rules = []
+    for idx,(anchor,name) in enumerate(entries):
+        running = (anchor[:2] + '  /  ' if anchor[0].isdigit() else '') + name
+        page_rules.append(f'article[id="{anchor}"] {{ page: part{idx}; }} @page part{idx} {{ @top-right {{ content:"{running}"; }} }}')
+    content = re.sub(r'data-page-ref="([^"]+)"', lambda match: f'data-page-ref="{match[1]}" data-folio=" · p. {numbers[match[1]]}"' if match[1] in numbers else match[0], content)
     toc = ''.join(f'<li><a href="#{anchor}"><span>{anchor[:2] if anchor[0].isdigit() else "·"}</span>'
                   f'<b>{escape(name)}</b><em>{numbers.get(anchor,"—")}</em></a></li>' for anchor,name in entries)
     return f'''<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>{TITLE}</title>
-<style>{Path(__file__).with_name("manual.css").read_text(encoding="utf-8")}</style>
-<section class="cover front"><div class="edition">FIELD HANDBOOK &nbsp; / &nbsp; RECEIVING STATION</div>
+<style>{Path(__file__).with_name("manual.css").read_text(encoding="utf-8")}{"".join(page_rules)}</style>
+<section class="cover front"><div class="edition">FIELD HANDBOOK &nbsp; / &nbsp; EDITION 0.9 &nbsp; / &nbsp; 12 DECEMBER 2026</div>
 <h1>The Shortwave<br>Intelligence<br>Monitoring Handbook</h1><p class="deck">An operator’s guide to the SDRplay RSP1B, GA800 and Debian Linux</p>
-<div class="ring" aria-hidden="true"></div><div class="cover-foot">SHORTWAVE RECEPTION &nbsp; · &nbsp; PRINT EDITION</div></section>
+<div class="ring" aria-hidden="true"></div><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
 <section class="contents"><h1>Contents</h1><ol>{toc}</ol></section>{content}
 <section class="cover back"><div class="edition">SHORTWAVE &nbsp; / &nbsp; FIELD HANDBOOK</div><h1>At the listening desk</h1>
-<p class="deck">Connect the loop, find a carrier and record what you hear. Return to the same frequency at a different hour and compare.</p>
+<p class="deck">Opening the station</p><ol class="jacket-check"><li>Follow the loop lead into the battery-powered controller. Confirm that receiver bias-T is off before connecting the RF feed.</li><li>Start the RSP1B stream. Check for fresh waterfall rows, select AM and open the squelch.</li><li>Use a current UTC schedule. Tune the carrier, then listen through an announcement.</li><li>Record the frequency, UTC, mode, filter width and what established the station’s identity.</li></ol>
 <p><a href="{SITE}">kingbonj.github.io/shortwave-intelligence-handbook</a></p>
 <div class="cover-foot">SDRPLAY RSP1B &nbsp; / &nbsp; DESHIBO GA800 &nbsp; / &nbsp; DEBIAN</div></section></html>'''
 
@@ -93,13 +165,15 @@ def build():
         page = browser.new_page()
         source = Path(tmp) / 'manual.html'
         numbers = {}
-        for _ in range(3):
+        for _ in range(8):
             source.write_text(document(entries, content, numbers), encoding='utf-8')
             page.goto(source.as_uri())
             pdf = page.pdf(prefer_css_page_size=True, print_background=True, outline=True, tagged=True)
             reader = PdfReader(BytesIO(pdf))
             locations = {name.lstrip('/'):dest for name,dest in reader.named_destinations.items()}
-            actual = {anchor:reader.get_destination_page_number(locations[anchor])+1 for anchor,_ in entries}
+            actual = {anchor:reader.get_destination_page_number(dest)+1 for anchor,dest in locations.items()}
+            if any(anchor not in actual for anchor,_ in entries):
+                raise RuntimeError('A contents entry is missing its destination')
             if numbers == actual:
                 target.write_bytes(pdf)
                 print(f'{len(reader.pages)} pages written to {target}')

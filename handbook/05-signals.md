@@ -1,10 +1,14 @@
 # Numbers stations and clandestine radio
 
+**Chapter route.** Learn how a station ID, a scheduled slot and a contributor report are created. Then follow those distinctions into the historical recordings and broadcast archives.
+
 [Open the UTC timetables and current frequency-list directory](21-timetable.md).
 
 A voice reading groups, a political programme broadcast from exile, and a transmitter sending a repeating tone raise three different identification questions. For a numbers station, compare the transmission format with a documented recording. For a public programme, look for an announcement and a broadcaster’s schedule. For a repeating tone, begin with its bandwidth and timing and leave its purpose open.
 
 ## 5.1 Where to look, and what each source can tell you
+
+**Section summary.** Choose the source according to the question: expected transmission, reported reception or recorded example.
 
 | Question | Source to open | What to do there |
 | --- | --- | --- |
@@ -13,10 +17,17 @@ A voice reading groups, a political programme broadcast from exile, and a transm
 | What changed recently? | [Numbers & Oddities update index](https://www.numbersoddities.nl/whatsnew.html) | Look for a dated log release, newsletter or new recording. On 5 December 2026 the editor listed issue 350, refreshed the 2026 log and added November F06a material. |
 | Where are longer monitoring accounts? | [ENIGMA 2000 newsletter archive](https://numbersoddities.nl/enigma-newsletters.html) | Choose an issue covering the month in question. Look for the individual report and its qualifications. |
 | What does a digital or Morse example sound like? | [Priyom digital index](https://priyom.org/number-stations/digital) · [Morse index](https://priyom.org/number-stations/morse) | Compare a published sample with a second sample in the same family. Use the active and inactive sections separately. |
-| Which public broadcast could share this frequency? | [Shortwave DB](https://shortwavedb.org/) | Compare EiBi, Aoki and HFCC entries against the broadcaster’s own seasonal schedule. Note if two websites reproduce the same underlying list. |
+| Which public broadcast could share this frequency? | [EiBi seasonal lists and station codes](https://eibispace.de/) | Check the season at the top of the list. Compare the entry with the broadcaster’s own timetable. Note if two websites reproduce the same underlying list. |
 | Was this station genuinely clandestine? | [University of Texas Radio Venceremos collection](https://archives.lib.utexas.edu/repositories/5/resources/263) · [Hoover broadcast archives](https://www.hoover.org/library-archives/collections/radio-free-europeradio-liberty-records) | Look for production records, institutional provenance and surviving programmes. An unfamiliar language or a foreign transmitter site establishes little by itself. |
 
+**Key points · 5.1 Where to look, and what each source can tell you**
+
+- A calendar predicts a window; a dated log reports one listener’s observation.
+- Use a labelled recording to learn a format before searching for it live.
+
 ## 5.2 Follow one entry from calendar to evidence
+
+**Section summary.** Carry the timetable’s month, weekday, time zone and mode through to your log.
 
 1. Open the Priyom calendar and note the time zone it displays. Use UTC in your notebook. On Debian, `date -u` gives the current UTC date as well as the hour. Around midnight the weekday can differ from the one on your wall calendar.
 2. Open the station profile and its full schedule. Check the **month column**, weekday, frequency unit and the page’s legend. On the E11 schedule, italic entries are old slots awaiting an update. Convert kHz to MHz by dividing by 1000. [E11 schedule and legend](https://priyom.org/number-stations/english/e11/schedule)
@@ -28,6 +39,8 @@ A voice reading groups, a political programme broadcast from exile, and a transm
 
 ### Practice reading a seasonal schedule
 
+**Section summary.** Treat the frequency as just one field in a dated schedule row.
+
 These examples are taken from non-italic rows in Priyom’s E11 timetable, edited 14 November 2026. All times are UTC. Read across the row again when the month changes. [Full schedule and update date](https://priyom.org/number-stations/english/e11/schedule)
 
 | Days | UTC | November–December example | March–April comparison |
@@ -37,13 +50,32 @@ These examples are taken from non-italic rows in Priyom’s E11 timetable, edite
 
 Notice how 5371 kHz appears in both examples but belongs to different time slots in different months. Keeping season, UTC and weekday together prevents a plausible but mistaken match.
 
+**Key points · Practice reading a seasonal schedule**
+
+- Check the season, weekday and UTC interval together.
+- A reserve channel need not transmit simultaneously.
+
 ### Hear the sequence in the E03 archive
+
+**Section summary.** Listen for a sequence of identifiable events in the released E03 recording.
 
 ![The archived E03 transmission progresses from a repeated tune and identifier through chimes and paired groups to its close.](../docs/assets/05-signals.svg)
 
 Try this with the recording on the [Priyom E03 archive page](https://priyom.org/number-stations/english/e03). Listen once for transitions and write rough elapsed times before looking at the format table. On a second pass ask which features survive poor audio. Repetition and the transition from music to voice may still be recognisable after individual digits become indistinct. A short excerpt might begin in the middle, so missing the tune proves little. E03 is listed as inactive. Its archived format is a listening exercise. For a contemporary claim, keep the [dated monitoring report and its provenance](20-archives.md#section-3) alongside your own notes.
 
+**Key points · Hear the sequence in the E03 archive**
+
+- Write down the interval signal and voice sequence separately.
+- An archived recording establishes past activity.
+
+**Key points · 5.2 Follow one entry from calendar to evidence**
+
+- The same station family can change frequency with the month.
+- Write down a non-reception with its listening interval.
+
 ## 5.3 Active voice families
+
+**Section summary.** Voice-family labels describe observed transmission formats. Learn the call-up before attempting an identification.
 
 The following profiles carried active status when checked on **11 December 2026**. Identifiers are monitoring-community labels. Operator groupings below follow Priyom’s catalogue. A code can designate a mode within a family, so counting codes will overstate the number of independent operators.
 
@@ -54,7 +86,14 @@ The following profiles carried active status when checked on **11 December 2026*
 | E06 | English voice in Priyom’s Russian 6 family. Its catalogue nickname overlaps with E07, so preserve the code when searching logs. | [E06 profile](https://priyom.org/number-stations/english/e06) |
 | E07 | A different English voice format. The profile describes repeated transmissions spaced 20 minutes apart and documents an unusual 2021 voice test. | [E07 profile and recordings](https://priyom.org/number-stations/english/e07) |
 
+**Key points · 5.3 Active voice families**
+
+- Compare the voice, cadence and grouping with released examples.
+- Similarity of language alone is weak evidence of a family.
+
 ## 5.4 Morse and digital families
+
+**Section summary.** Begin with carrier behaviour before assigning a Morse or digital identifier.
 
 | Code | Form to compare | What the reference contributes |
 | --- | --- | --- |
@@ -67,6 +106,8 @@ The following profiles carried active status when checked on **11 December 2026*
 
 ### Quick signal-identification table
 
+**Section summary.** Classify modulation before assigning a station label.
+
 | Visible or audible clue | Candidate | What to compare next |
 | --- | --- | --- |
 | Central line with varying energy on both sides | Conventional AM broadcast | Centre an AM passband and listen for intelligible programme audio and an announcement. |
@@ -75,7 +116,19 @@ The following profiles carried active status when checked on **11 December 2026*
 | Two or more alternating narrow tones | Frequency-shift keying | Compare tone spacing and timing with a known sample at the same waterfall scale. |
 | Noise-like occupied channel | Digital broadcast, other data or interference | Check the broadcast schedule for DRM and compare bandwidth and duration before assigning a station name. |
 
+**Key points · Quick signal-identification table**
+
+- Multiple families can share a transmission mode.
+- Use timing and a documented recording as additional evidence.
+
+**Key points · 5.4 Morse and digital families**
+
+- Choose a suitable listening bandwidth for a keyed carrier.
+- A matching spectrum shape by itself cannot establish a digital protocol.
+
 ## 5.5 Reported activity with date, frequency and mode
+
+**Section summary.** A monitoring database is a dated collection of reports with varying evidence.
 
 These are selected **contributor reports** from the 2026 Numbers & Oddities CSV, reviewed 11 December. Use them to practise looking up a record or comparing modes. For a future listening window, use the current calendar. [Annual CSV](https://www.numbersoddities.nl/Numbers-database-2026.csv) · [Database index for later years](https://www.numbersoddities.nl/files.html)
 
@@ -93,7 +146,16 @@ These are selected **contributor reports** from the 2026 Numbers & Oddities CSV,
 
 Two pairs are worth comparing. On 30 November the same 12177 kHz channel carried reports of two different FSK codes three hours and fifteen minutes apart. On 21906 kHz the reports describe voice early in the day and phase-shift keying later. Saving just the frequency in a bookmark would lose the evidence that distinguishes both pairs.
 
+**Count witnesses, not rows.** Keep the contributor code when copying an observation. A monthly newsletter and an annual database can describe the same reception. Match date, UTC, frequency, mode and reporter before counting them as independent. If the calendar also matches, you have one observation consistent with one prediction. A second receiver in another location with a separately documented recording adds different evidence. [Numbers & Oddities collections](https://www.numbersoddities.nl/files.html)
+
+**Key points · 5.5 Reported activity with date, frequency and mode**
+
+- Read frequency units and the reporter’s mode field together.
+- Preserve the original date when reusing a report as a future listening lead.
+
 ## 5.6 Finding political, exile and cross-border broadcasts
+
+**Section summary.** Compare a service’s stated audience with independent listings of transmitter and frequency.
 
 A clandestine broadcaster can conceal its location or sponsor while speaking openly to a large audience. An exile news service can openly identify its editors and lease transmitter time in a third country. Record the programme name, claimed origin, documented producer, relay site and target audience as separate fields. An empty field is preferable to guessing a location from the language.
 
@@ -105,7 +167,14 @@ A clandestine broadcaster can conceal its location or sponsor while speaking ope
 
 These are public programmes with named organisations. Their inclusion helps distinguish cross-border broadcasting from historic covert sponsorship. A scheduled listing describes the target audience; reception in Britain may be quite different. For an ambiguous signal, first look up other programmes on the same frequency at the same UTC time. A local buzzing sound or a second voice can also spoil reception. Classify the interference as unexplained until evidence supports a more specific cause.
 
+**Key points · 5.6 Finding political, exile and cross-border broadcasts**
+
+- Programme producer, relay operator and physical site may differ.
+- Convert local programme dates to UTC before comparing listings.
+
 ## 5.7 An archive tour through shortwave history
+
+**Section summary.** Use contemporary recordings to distinguish what listeners heard from later explanations of a service.
 
 | Period | Case and why it matters | Evidence to explore |
 | --- | --- | --- |
@@ -120,12 +189,36 @@ These are public programmes with named organisations. Their inclusion helps dist
 
 ### What survives when a station goes silent?
 
+**Section summary.** Separate surviving recordings from surviving claims about their origin.
+
 Consider three objects on a researcher’s desk: an E03 audio clip, E03’s old timetable and the catalogue entry for a Radio Venceremos programme. The tune in the clip can help identify a second recording. The timetable can place a frequency in a period of activity. The programme catalogue can supply a date and production context that nobody could read off the dial. Each preserves a different part of radio history. [E03 profile and archive](https://priyom.org/number-stations/english/e03) · [Radio Venceremos collection](https://archives.lib.utexas.edu/repositories/5/resources/263)
 
 When documenting a discovery, keep three short lines: **I heard** (audible features and timestamp), **the source reports** (archive label, schedule or catalogue attribution), and **still unknown** (for example the transmitter site). If an upload describes a “new broadcast” but the same clip appears in an older archive, compare the opening, duration and distinctive fades. A matching fade in the same syllable is a reason to investigate reuse of the recording. Leave the transmission date unconfirmed until its provenance is established.
 
+**Key points · What survives when a station goes silent?**
+
+- Look for dates, provenance and independent witnesses.
+- Keep the broadcaster and transmitter-site attributions distinct.
+
+**Key points · 5.7 An archive tour through shortwave history**
+
+- An archive label can be revised when provenance improves.
+- Preserve the original catalogue identifier beside your notes.
+
 ## 5.8 Reception rules in the United Kingdom
+
+**Section summary.** In the UK, technical ability to receive a signal and authority to act on it are separate questions.
 
 Ofcom distinguishes general reception from obtaining information about messages intended for others. Section 48 of the Wireless Telegraphy Act 2006 addresses unauthorised interception and disclosure. A public schedule or a clear signal does not by itself grant permission to intercept, record or share a message. Use publicly released examples for study and consult the applicable regulator elsewhere. [Ofcom guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) · [Section 48](https://www.legislation.gov.uk/ukpga/2006/36/section/48)
 
 To compare recordings from different collections, use the evidence card in [Read a station archive](20-archives.md).
+
+**Key points · 5.8 Reception rules in the United Kingdom**
+
+- Check current Ofcom guidance and the wording of section 48.
+- For format exercises, use recordings intentionally released for public study.
+
+**Chapter key points**
+
+- Preserve the date and provenance of a monitoring report.
+- When a clue falls short of identification, keep the observation and uncertainty together.

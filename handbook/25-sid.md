@@ -1,8 +1,12 @@
 # Run the listening station on Debian sid
 
+**Chapter route.** Begin with the current archive for your architecture. Use a maintainer build when the required component is missing, then prove it by opening the device or a known file.
+
 Start with the receiver you want to use. To hear a first broadcast in SDRconnect, you need the vendor desktop application. To open the same receiver in a Soapy application, you also need the vendor API and a bridge built for your installed Soapy ABI. To decode audio from an already working receiver, you can go straight to the [audio routing lab](23-audiodesk.md#section-3).
 
 ## Check what your sid machine can install today
+
+**Section summary.** Read the local APT policy before treating a rolling archive snapshot as an installation instruction.
 
 1. Run the following in a terminal. Read the output of the update before relying on any package lookup. A failed mirror refresh can leave yesterday’s package lists in place.
 
@@ -18,9 +22,16 @@ apt-get -s install sdrpp
 2. In the policy output, find the Debian archive entry with `a=unstable,n=sid` and your architecture. Under each package, read **Candidate** and the suite beside the version. The simulation on the last line shows what installing one receiver would change. Replace `sdrpp` with the package you intend to install. If APT proposes removing working receiver packages, keep the current station configuration while you investigate the transition.
 3. For a missing candidate, check architecture, enabled components and pin priorities. A completely unknown package may produce no policy entry. Compare your result with the [Debian package search](https://packages.debian.org/) and the [unstable archive](https://deb.debian.org/debian/dists/sid/). A package that exists but has temporarily unsatisfiable dependencies often appears on its [Debian Package Tracker](https://tracker.debian.org/) page with migration or build information. Use repositories for your own suite. Mixing a stable receiver binary with sid’s Qt, GNU Radio or audio libraries makes failures harder to reproduce.
 
+**Key points · Check what your sid machine can install today**
+
+- Update the indexes and confirm the sid candidate for your architecture.
+- Simulate the proposed install and inspect removals during transitions.
+
 ## Choose the installation route by signal path
 
-Archive snapshot checked **11 December 2026**, on **amd64 and arm64**. Run the live checks above after a distribution upgrade. An archive entry establishes availability. Installed source modules and an actual device-open test establish hardware support.
+**Section summary.** Choose the shortest package or vendor route that can accept your signal.
+
+Archive snapshot checked **12 December 2026**, on **amd64 and arm64**. Run the live checks above after a distribution upgrade. An archive entry establishes availability. Installed source modules and an actual device-open test establish hardware support.
 
 | Station job | Sid installation route | First useful observation |
 |---|---|---|
@@ -33,7 +44,16 @@ Archive snapshot checked **11 December 2026**, on **amd64 and arm64**. Run the l
 | Decode Digital Radio Mondiale | Standalone Dream was absent. Build [Drm-tools/dream](24-iqdesk.md#section-6) with Qt 5. On sid the FDK AAC development package is in **non-free**. | Dream opens a recorded DRM IQ channel. On a usable broadcast it locks FAC, then displays a service label. |
 | Preserve IQ with SigMF metadata | The Python package was absent under `python3-sigmf`. Install in a venv from the maintainer tag as below. | Reopen the recording and recover the expected sample count, rate and RF centre. |
 
+**Dated package cross-check.** On 12 December 2026 the sid amd64 and arm64 indexes both listed fldigi 4.2.13-1, WSJT-X 3.3.0~beta8+dfsg-2 and SDRangel 8.2.0+dfsg-1. Gqrx had the same 2.17.7 upstream version but different binary rebuild suffixes on the two architectures. This is why a build note should include the whole Debian version and architecture. Check the candidate again on the host before installing. [Debian unstable archive](https://deb.debian.org/debian/dists/sid/)
+
+**Key points · Choose the installation route by signal path**
+
+- Archive availability does not prove a particular optional plugin was built.
+- Test file playback, backend enumeration and live tuning as separate stages.
+
 ## Build a missing receiver module or decoder
+
+**Section summary.** Build only the missing component against the libraries actually installed on the station.
 
 **SoapySDRPlay3.** Work through the [six bridge steps](24-iqdesk.md#section-1) in order, starting with the vendor runtime and finishing in the terminal where you exported the plugin path. On sid, record the output of `SoapySDRUtil --info` before building. After installation, run it again and find the **sdrplay** factory. Next run `SoapySDRUtil --probe="driver=sdrplay"` with SDRconnect closed. A missing factory points to the module or its shared libraries. A listed factory with no usable device moves the investigation to USB visibility, the API service and receiver ownership. SDRconnect and the hardware API have vendor binary installers. A successful bridge compile still requires a working vendor runtime.
 
@@ -56,7 +76,14 @@ git -C "$work/src" rev-parse HEAD &&
 
 Expect **1.14.0**. The build and dependency installation need network access. Finish with the [SigMF round trip](24-iqdesk.md#section-7) using your own raw IQ recording. Importing the library verifies installation. Reading the data back verifies the file pairing, format and capture metadata.
 
+**Key points · Build a missing receiver module or decoder**
+
+- Keep source revisions and private installation paths with the test log.
+- Confirm the device factory or decoder function after compilation.
+
 ## Build Gqrx from the maintainer and keep the packaged receiver available
+
+**Section summary.** A private Gqrx build lets you compare maintainer code with the packaged executable under the same conditions.
 
 Use this example when comparing a maintainer release with a packaged build. APT can supply build dependencies even when the receiver binary is temporarily missing for your architecture, provided sid still contains its source package. In a deb822 Debian source definition enable `Types: deb deb-src` on the existing sid stanza. For traditional sources, add the corresponding `deb-src` line using the same mirror, sid suite and components. [Debian source packages and APT](https://www.debian.org/doc/manuals/debian-reference/ch02.en.html)
 
@@ -87,7 +114,14 @@ cmake --install "$work/build" &&
 3. Launch from the shell containing your Soapy module path. Use the [Gqrx source selection and AM test](24-iqdesk.md#section-2). Use the same RF frequency, filter and antenna as for SDRconnect, closing each receiver before opening the other. Save the private executable’s full path and the printed Git revision with your reception log. Use `/usr/bin/gqrx` to repeat the comparison with the Debian package when installed.
 4. For the exact Debian-patched source instead, run `apt-get source gqrx-sdr` as your ordinary user in an empty directory. Inspect `debian/patches/series` if present and `debian/changelog` in the extracted tree. Run `dpkg-buildpackage -b -uc -us` inside that tree to produce local packages in its parent. The [Gqrx package tracker](https://tracker.debian.org/pkg/gqrx-sdr) links Debian revisions, build logs and reported bugs.
 
+**Key points · Build Gqrx from the maintainer and keep the packaged receiver available**
+
+- Install build dependencies from the matching suite.
+- Record which binary launched and retune the same signal for the comparison.
+
 ## Recover after a sid library transition
+
+**Section summary.** After a transition, identify the broken library boundary before reinstalling the whole stack.
 
 | Observation | Check | Recovery and proof |
 |---|---|---|
@@ -97,3 +131,13 @@ cmake --install "$work/build" &&
 | Sample file works but live RSP input is missing | Check the app’s source list, then run the independent device probe. A packaged app may omit an optional source plugin. | Use the working IQ file path for playback. For live input, choose an installed frontend with the required backend and prove reception on the same AM carrier. |
 
 Keep the OS architecture, package candidates, vendor API version, source commits, Soapy ABI and test recording name with a successful setup. Those details give you a comparison point when an upgrade changes one layer. [Debian unstable release notes and resources](https://www.debian.org/releases/sid/index.en.html) · [SDR++ package](https://packages.debian.org/sid/sdrpp) · [SDRangel package](https://packages.debian.org/sid/sdrangel)
+
+**Key points · Recover after a sid library transition**
+
+- Compare the installed ABI and module path with the last working log.
+- Retest the original file and hardware workload after rebuilding.
+
+**Chapter key points**
+
+- Record the complete package revision or source commit, local prefix and runtime version.
+- After a sid upgrade, retry the same known-good input before rebuilding components.

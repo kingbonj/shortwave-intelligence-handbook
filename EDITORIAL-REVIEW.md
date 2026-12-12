@@ -1,4 +1,47 @@
-# Editorial review · Edition 0.5
+# Editorial review · Edition 0.9
+
+## Review of 12 December 2026
+
+All 26 chapters were reviewed against three questions. Can a new operator reach a recognisable checkpoint? Can an experienced operator trace a numerical claim to its assumptions? Can a reader follow an uncertain or surprising observation into an independent source? Each chapter now has a reading route and closing checkpoints. Each section and exercise opens with its purpose and ends with two observations or decisions to retain.
+
+| Chapter | Gap addressed in this edition | What the reader can now test |
+| --- | --- | --- |
+| 00 · First broadcast | Correct dial units did not by themselves put the filter on the carrier. | Set 7.375 MHz and distinguish a tune error from a fade. |
+| 01 · Hardware | Converter depth could be mistaken for a guarantee of audible sensitivity. | Compare quantisation intervals at 4 and 10 MS/s under explicit assumptions. |
+| 02 · Debian setup | Changing mode can also change a saved filter or tuning step. | Read back both settings on a return to AM in SDRconnect. |
+| 03 · Operation | A sideband tuning error was described mainly by ear. | Predict a 100 Hz change in a recovered tone. |
+| 04 · Reception | A flare reported on the same day was weak evidence for a particular fade. | Match the UTC and sunlit path to the map and compare a second band. |
+| 05 · Signals | Syndicated reports could be counted as separate listeners. | Trace contributor and source before counting corroboration. |
+| 06 · Logging | A sample rate alone did not establish a storage budget. | Predict payload from pair size and duration and verify a trial file. |
+| 07 · Fault tracing | More gain was an ambiguous next test on a quiet channel. | Use an independent station or known source to divide competing diagnoses. |
+| 08 · Reference | The document register lacked a question-led route into further reading. | Select a specification, archive, service description or changelog and extract a checkable observation. |
+| 09 · Measurement | A narrower measurement bandwidth was easy to confuse with more signal. | Predict the change in integrated white noise before altering the receiver. |
+| 10 · Workbook | Split instructions made it awkward to record results on paper. | Complete twenty topic-specific worksheets and an independent station handover. |
+| 11 · Portable reception | A simultaneous drop in wanted signal and noise gave an ambiguous winner. | Use a return to the original site and log an inconclusive result where appropriate. |
+| 12 · Propagation | “Higher by day” hid the lower and upper limits of a usable path. | Choose two candidate bands and explain why either extreme can fail. |
+| 13 · Passband | Nominal edges could be read as sharp walls. | Test a carrier outside the nominal width and listen for the effects of a real filter skirt. |
+| 14 · Recordings | A filename implied a sample representation without evidence. | Calculate two possible durations from one raw byte count. |
+| 15 · Time | Speaker delay and local oscillator drift could be conflated. | Make separate timing and carrier-frequency observations. |
+| 16 · Reporting | A quality grade lacked a reproducible description. | State what happened to specific words during the reported interval. |
+| 17 · Debian diagnostics | Free disk space alone did not explain a short write stall. | Calculate how much data arrives during the stall. |
+| 18 · Cases | “The line moved” omitted the frequency reference. | Write both absolute readings and offsets for two centres. |
+| 19 · Waveforms | Peak and RMS were given without predicting their different responses to a gap. | Predict the RMS change from the fraction of silence and compare with generated audio. |
+| 20 · Archives | A collection date could be transferred to an individual reel. | Record both identifiers and establish what each date describes. |
+| 21 · Timetables | The listening example needed a clearer AM/DRM comparison and the Colorado time service list was incomplete. | Compare two RRI rows and locate the 25 MHz WWV channel in NIST’s station record. |
+| 22 · Software | A list of compatible tools alone did not tell the reader which signal path to preserve. | Select audio or IQ according to what must survive the handoff. |
+| 23 · Audio | A moving meter could include unrelated desktop audio. | Mute the receiver, then test with another application on the normal output. |
+| 24 · IQ | Translation changed the centre that belongs in the output metadata. | Account for the 25 kHz difference between hardware centre and recorded channel. |
+| 25 · Sid | Upstream versions could obscure architecture-specific Debian rebuilds. | Preserve the complete package revision and the results of a separate device or file test. |
+
+The hardware review used [Chelegance’s GA800 record](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/), the [RSP1B specification](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) and the [SDRconnect release notes](https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf). The software snapshot covered the [sid archive](https://deb.debian.org/debian/dists/sid/) for amd64 and arm64. A package listing establishes availability for the architecture. It does not establish a usable driver on the reader’s kernel.
+
+Time-sensitive checks included the [RRI winter 2026–27 timetable](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html), [WWV’s station notice](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv), and the [Priyom calendar](https://priyom.org/number-stations/station-schedule) against dated contributor reports. Predictions and observed activity remain separately labelled. The two-carrier and waveform examples were rerun from their printed Python source. The generated audio gap gave 2001 zero frames, including the first zero-valued tone sample after the programmed gap.
+
+**Open evidence gaps.** A manufacturer-issued standalone GA800 manual and revision-specific charge behaviour remain unverified. The distributor guide and product photographs are labelled by source. The assembled GA800/RSP1B station, USB reliability, RF reception, decoder performance and sid upgrade recovery still need a dated physical test. A web page returning an HTTP response verifies reachability only. The reader should consult the cited version and repeat the worked checkpoint on their own equipment.
+
+## Earlier edition reviews
+
+### Edition 0.5
 
 Reviewed 11 December 2026. The field test for the writing was whether a reader could choose a next action from an observation. The reference test was whether a reader could recover a value with its units, scope and source. The reading test was whether the text gave the reader a question worth investigating and evidence with which to answer it.
 

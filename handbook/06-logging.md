@@ -1,8 +1,12 @@
 # Logging, recording and automation
 
+**Chapter route.** Start by writing a useful observation on paper. Choose audio or IQ according to the question, then rehearse capture and replay before scheduling a longer session.
+
 [Open your operator log](operator-log.html) to save and edit receptions or export them as a CSV file.
 
 ## 6.1 Keep a reproducible station log
+
+**Section summary.** Make the first log entry useful even when the station is unidentified.
 
 For lawful public broadcasts and authorised reference signals, keep a UTC-based record of frequency, demodulation mode, receiver software version, antenna orientation, gain settings and reception quality. Note the source of the expected frequency and the date on which it was consulted. Use a neutral identifier rather than asserting a station identity you have not established.
 
@@ -13,7 +17,14 @@ utc,frequency_khz,mode,source,antenna_power,quality,notes
 
 The example is a template, not an actual reception log. Private logs and recordings should remain outside the public project repository.
 
+**Key points · 6.1 Keep a reproducible station log**
+
+- Pair the UTC interval with the dial frequency and mode.
+- Separate what was audible from what the schedule predicted.
+
 ## 6.2 Audio and IQ
+
+**Section summary.** Choose the point in the receiver chain that preserves what you may need later.
 
 Demodulated audio contains the output of the chosen receive mode and filter. In-phase and quadrature (IQ) samples retain information about a captured spectrum segment, permitting later signal analysis within that segment. IQ recordings consume substantially more storage; their size depends on sample rate, sample format, channel count and duration.
 
@@ -21,11 +32,27 @@ Only record material you are authorised to receive and retain. Check disk space,
 
 ### Where audio and IQ recordings branch
 
+**Section summary.** Locate the demodulator to identify what is lost in an audio-only capture.
+
 ![An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation.](../docs/assets/06-logging.svg)
 
 Suppose the last word of a station name is buried under a whistle. A programme-audio file preserves what your chosen detector and filter produced. You can replay that word slowly, but the frequencies rejected by the filter are gone. If a suitably wide IQ recording retained both sidebands, you can instead retune or select the cleaner one on replay. Before leaving the desk, open the **saved file**, change a tuning control and check what actually changes. Use [the recording budget](14-recordings.md#field-diagram) to choose a sustainable rate. The [SigMF specification](https://sigmf.org/) explains how a dataset and its description can travel together.
 
+**Key points · Where audio and IQ recordings branch**
+
+- Audio can preserve programme content in a much smaller file.
+- IQ can preserve an adjacent channel within the captured bandwidth.
+
+**Budget a trial from the file format.** At 48,000 complex pairs/s with signed 16-bit I and Q, one minute needs 48,000 × 2 components × 2 bytes × 60 = 11,520,000 payload bytes. A real mono 16-bit audio stream at the same numerical rate needs half as much. Both files could have a WAV suffix. Check channel count and meaning before deciding which one can be retuned. [SigMF sample datatype and metadata specification](https://sigmf.org/)
+
+**Key points · 6.2 Audio and IQ**
+
+- Audio preserves the selected demodulation; IQ can support later retuning within its captured band.
+- IQ storage grows with sample rate, channel count and duration.
+
 ## 6.3 Rehearse a timed capture
+
+**Section summary.** Rehearse a short capture while you can watch the recorder start and stop.
 
 SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. Before giving software control, rehearse a two-minute capture of material you may record. Write the intended UTC start and stop, select the local RSP1B, confirm mode and VFO, and start acquisition. Start the recorder separately. At the end stop the recorder first and reopen the file. Record the actual duration and destination. [SDRconnect WebSocket interface](https://sdrplay.com/websocket-api/)
 
@@ -33,12 +60,26 @@ For an automated session, require observable evidence at each transition: device
 
 The GA800's tune-free design removes one manual operation, but an unattended station still needs verified power stability, thermal behaviour, USB reliability and adequate storage. Do not leave an unverified charging arrangement unattended.
 
+**Key points · 6.3 Rehearse a timed capture**
+
+- Check free space and the destination directory before the slot.
+- Reopen the result before entrusting a longer session to the same settings.
+
 ## Sources
+
+**Section summary.** Use format specifications to interpret files and software manuals to operate recorders.
 
 - [SDRplay hardware API and WebSocket API overview](https://sdrplay.com/hardware-api/)
 - [SDRplay software](https://sdrplay.com/sdrconnect/)
 
+**Key points · Sources**
+
+- Retain the capture application and version with the file.
+- A filename extension alone cannot establish the encoding.
+
 ## 6.4 A reusable listening record
+
+**Section summary.** Design a record with stable units and separate fields for observations and inferences.
 
 Copy this into your private notebook. Fill in the settings when you start, then add the identification evidence while listening. For a failed reception, keep the schedule entry and the symptom.
 
@@ -58,7 +99,14 @@ One change made / result / baseline restored:
 
 Use a consistent orientation description such as “plane of loop parallel to window”. A note saying “pointed north” is ambiguous unless you specify the plane or its perpendicular. For storage calculations, playback checks and reception reporting, use the [advanced exercises](09-lab.md).
 
+**Key points · 6.4 A reusable listening record**
+
+- Use UTC dates across midnight.
+- Store mode and filter width next to the frequency.
+
 ## 6.5 Follow one recording from the receiver to the archive
+
+**Section summary.** Preserve a chain from the original capture to the excerpt you share.
 
 Suppose you want to compare the upper and lower sidebands of a public announcement after the programme ends. Record IQ for that question. If you only need to identify a language or hear an interval tune, demodulated audio takes much less space. Write down your question before choosing the recorder mode.
 
@@ -75,3 +123,13 @@ These are decimal payload sizes before headers. Check the actual file format and
 After saving a permitted recording, open it, listen near both ends and check that the duration covers the intended interval. For IQ, move the VFO within the captured span and back again to verify replay. Store a text note beside the file with UTC, centre frequency, **listening** frequency, sample format, rate and station identification evidence. To check that a later copy contains the same bytes on Debian, run `sha256sum` on the original and copy and compare the two digests. A matching digest verifies the copy; replay tests whether the original was useful.
 
 For storage budgets and sample-format checks, see [Preserve and replay a recording](14-recordings.md). For a report to a broadcaster, see [Write a reception report](16-reports.md).
+
+**Key points · 6.5 Follow one recording from the receiver to the archive**
+
+- Keep the original file and log the edits made to a copy.
+- A checksum detects byte changes but does not identify a station.
+
+**Chapter key points**
+
+- Recording speech and preserving a retunable RF band require different files.
+- Confirm that a fresh recording contains the intended source and duration.

@@ -81,14 +81,25 @@ def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
     text = re.sub(r'\]\((\d{2}-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
     html = md(text.replace('](../docs/assets/', '](assets/'))
+    html = html.replace('<p><strong>Section summary.</strong> ',
+                        '<p class="section-summary"><strong>Section summary</strong> ')
+    html = html.replace('<p><strong>Chapter route.</strong> ', '<p class="chapter-route"><strong>Chapter route</strong> ')
+    html = re.sub(r'<p><strong>Chapter key points</strong></p>\s*(<ul>.*?</ul>)',
+                  r'<div class="chapter-points"><strong>Chapter key points</strong>\1</div>', html, flags=re.S)
+    html = re.sub(r'<p><strong>(Key points[^<]*)</strong></p>\s*(<ul>.*?</ul>)',
+                  r'<div class="section-points"><strong>\1</strong>\2</div>', html, flags=re.S)
     html = re.sub(r'<table>.*?</table>', responsive_table, html, flags=re.S)
     def figure(match, primary=False):
-        title, asset, description = match.groups()
+        if primary:
+            title, summary, asset, description = match.groups()
+        else:
+            title, asset, description = match.groups()
+            summary = ''
         stem = Path(asset).stem
-        anchor = 'field-diagram' if primary else stem
+        anchor = 'field-diagram' if re.match(r'^\d\d-', stem) else stem
         viewer = 'view-' + stem
         drawing = themed_drawing(asset, description)
-        return (f'<h3 id="{anchor}">{title}</h3>\n<figure class="field-diagram">'
+        return (f'<h3 id="{anchor}">{title}</h3>\n{summary or ""}<figure class="field-diagram">'
                 f'{drawing}<figcaption><p class="figure-description">{description}</p>'
                 f'<button class="enlarge" type="button" popovertarget="{viewer}">Enlarge diagram</button>'
                 f'<a href="{asset}">Open full-size diagram</a></figcaption></figure>'
@@ -100,7 +111,8 @@ def render_markdown(text):
                 f'{drawing}</div>'
                 f'<a href="{asset}">Open original drawing</a></div>')
     image = r'<p><img src="(assets/[^"]+\.svg)" alt="([^"]+)"\s*/?></p>'
-    html = re.sub(r'<h3>([^<]+)</h3>\s*' + image, lambda m: figure(m, primary=True), html)
+    html = re.sub(r'<h3>([^<]+)</h3>\s*(<p class="section-summary">[^\n]*?</p>\s*)?' + image,
+                  lambda m: figure(m, primary=True), html)
     return re.sub(r'<p><strong>([^<]+)\.</strong></p>\s*' + image, figure, html)
 
 def nav(active):
@@ -134,7 +146,7 @@ def page(active, heading, body, footer=''):
     desk_nav += '<a href="shortwave-handbook.pdf" download>Download PDF</a>'
     return f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/fonts/faces.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/palettes.js"></script><script src="assets/theme.js"></script><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.8 · 11 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
 search_index = []
 diagram_links = []
@@ -147,7 +159,7 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
     foot += f'<a href="{following[0]}.html">{escape(following[1])} →</a>' if following else '<a href="index.html">Return to overview →</a>'
     foot+='</nav>'
     content = render_markdown(source)
-    chapter_figures = re.findall(r'<h3 id="([^"]+)">([^<]+)</h3>\s*<figure', content)
+    chapter_figures = re.findall(r'<h3 id="([^"]+)">([^<]+)</h3>\s*(?:<p class="section-summary">[^\n]*?</p>\s*)?<figure', content)
     for anchor, caption in chapter_figures:
         diagram_links.append(f'<li><a href="{slug}.html#{anchor}">{caption}</a></li>')
     links = []

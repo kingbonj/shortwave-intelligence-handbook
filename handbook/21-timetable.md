@@ -1,8 +1,12 @@
 # Signal timetables and frequency lists
 
-Use the UTC date as well as the time. The tables below were checked on **11 December 2026**. They show published transmission plans and monitoring references. To record what actually reached your antenna, open the [operator log](operator-log.html).
+**Chapter route.** Choose a row that applies to your UTC date and region. Use broadcaster plans, time stations and monitoring calendars to answer different listening questions.
+
+Use the UTC date as well as the time. The tables below were checked on **12 December 2026**. They show published transmission plans and monitoring references. To record what actually reached your antenna, open the [operator log](operator-log.html).
 
 ## Daily international broadcasts
+
+**Section summary.** Choose a current UTC slot before entering its frequency into the receiver.
 
 Radio Romania International publishes these French-service slots for **25 October 2026 to 27 March 2027**. Select a primary frequency to start a log entry with the station, mode and frequency filled in. Tune the primary first. The reserve is for transmitter faults and may be quiet during normal service. [Original schedule and reserve frequencies](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) · [Seasonal updates and transmitter notices](https://www.rri.ro/en/useful-information-en/how-to-listen)
 
@@ -18,11 +22,20 @@ Radio Romania International publishes these French-service slots for **25 Octobe
 
 For the evening European service, enter **7.375 MHz**, select AM and listen across the start of the programme. If the primary is quiet, check the reserve, then look up a second broadcaster on a different band. For the 17:00 slot use a DRM-capable decoder to recover audio. An AM detector can make a digital transmission sound like noise.
 
+**Check the row you intend to use.** For western Europe, the winter French schedule lists 9720 kHz at 17:00 UTC in DRM and 7375 kHz at 21:00 UTC in analogue AM. A working AM receiver may produce noise-like audio on the first and intelligible speech on the second. That contrast tests your choice of detector only when both slots actually reach your station. The reserved frequencies are alternatives for transmitter failures. [RRI winter 2026–27 operating table](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html)
+
+**Key points · Daily international broadcasts**
+
+- Check the region, season and modulation column as well as the time.
+- Use the reserve when appropriate and log whether anything was actually heard.
+
 ## Time stations and identification windows
+
+**Section summary.** Use shared frequency standards as an identification exercise across an entire minute.
 
 | Service and source | Scheduled UTC availability | Frequencies to try in kHz | What to listen for |
 | --- | --- | --- | --- |
-| [WWV, Colorado](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv) | Daily, around the clock | 2500, 5000, 10000, 15000, 20000 | AM. Male UTC voice just before the minute, ticks and minute marker. |
+| [WWV, Colorado](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv) | Daily, around the clock | 2500, 5000, 10000, 15000, 20000, 25000 | AM. Male UTC voice just before the minute, ticks and minute marker. |
 | [WWVH, Hawaii](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently) | Daily, around the clock | 2500, 5000, 10000, 15000 | AM. Female UTC voice precedes the WWV voice when both paths are open. |
 
 | Within each UTC hour | Service | Recognition opportunity |
@@ -31,9 +44,16 @@ For the evening European service, enter **7.375 MHz**, select AM and listen acro
 | Minute 48 | WWVH | Listen for the corresponding test on the Hawaii path. |
 | Approaching a minute boundary | Both | Listen through the voice announcement into the long marker. Note which voice you heard on shared channels. |
 
-Check the [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) and [station test-signal notes](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv). Compare two frequencies within a few minutes with the same antenna setting. Log “ticks only” if you cannot distinguish the two services.
+NIST’s station record, updated 3 December 2026, includes WWV on 25 MHz at 2.5 kW. This is a Colorado channel. A check of the shared 10 MHz channel exercises a different path and may reveal both stations. Check the [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) and [station test-signal notes](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv). Compare two frequencies within a few minutes with the same antenna setting. Log “ticks only” if you cannot distinguish the two services.
+
+**Key points · Time stations and identification windows**
+
+- A voice and its timing give more evidence than a steady carrier.
+- Use station notices when a listed service is unexpectedly absent.
 
 ## Numbers-station monitoring timetable
+
+**Section summary.** Read the month column and the status legend before using a community prediction.
 
 These are selected December E11 predictions from the community timetable. Use its current month column and check the legend for retired or uncertain slots before planning a session. Compare any identification with the [profile and recordings](https://priyom.org/number-stations/english/e11) and the [dated observations](05-signals.md#section-5).
 
@@ -42,11 +62,18 @@ These are selected December E11 predictions from the community timetable. Use it
 | Saturday and Sunday | 07:00 | 5371 kHz USB | [E11 timetable](https://priyom.org/number-stations/english/e11/schedule) |
 | Monday and Thursday | 13:00 | 4909 kHz USB | [E11 timetable](https://priyom.org/number-stations/english/e11/schedule) |
 
+**Key points · Numbers-station monitoring timetable**
+
+- Record the expected mode and the actual observation separately.
+- A missed predicted slot is weak evidence about whether the whole family is active.
+
 ## Where to find updated lists
+
+**Section summary.** Select the listing according to who produced it and what it records.
 
 | When you need… | Open this list | Read these fields first |
 | --- | --- | --- |
-| Broadcasts listed for the next hour | [Shortwave DB](https://shortwavedb.org/) | Compare UTC, language, target region and underlying EiBi, Aoki or HFCC dataset. |
+| Broadcasts listed for the next hour | [Shortwave DB](https://www.shortwavedb.org/) | Compare UTC, language, target region and underlying EiBi, Aoki or HFCC dataset. |
 | Pacific broadcasts and transmitter maintenance | [RNZ Pacific shortwave service](https://www.rnz.co.nz/international/listen) | Check the UTC interval, target islands, analogue or DRM mode and maintenance notices. |
 | Seasonal frequency registrations | [HFCC public data](https://new.hfcc.org/data/guidepost.phtml) | Select the applicable season. Cross-check a registration with a broadcaster notice. |
 | Numbers-station predictions across families | [Priyom station calendar](https://priyom.org/number-stations/station-schedule/) | Check the displayed time zone, weekday, station code and month. |
@@ -54,3 +81,13 @@ These are selected December E11 predictions from the community timetable. Use it
 | Political and cross-border programme leads | [Handbook guide to services and direct sources](05-signals.md#section-6) | Follow the service notice, language and intended audience. Preserve uncertainty about relay sites. |
 
 When a frequency disappears, save the date, band and duration you checked. A log entry marked “not heard” can later help distinguish a schedule change from a poor path, especially if another station was audible on the same band.
+
+**Key points · Where to find updated lists**
+
+- A broadcaster publishes a plan; observers publish reception reports.
+- Keep the retrieval date so you can revisit a changed entry.
+
+**Chapter key points**
+
+- Save the validity dates and source alongside any frequency you bookmark.
+- A frequency match becomes more persuasive when you can document a programme or station cue.

@@ -1,5 +1,7 @@
 # Software directory for the listening desk
 
+**Chapter route.** Choose a tool by the input you have and the result you need. Use the directory to lead into either the [audio setup lab](23-audiodesk.md) or the [IQ setup lab](24-iqdesk.md).
+
 **For your first analogue broadcast**, use the GA800, RSP1B, a working Debian desktop audio output and **SDRconnect**. The GA800 operates from its controller and has no computer application in this setup. SDRconnect handles tuning, the waterfall, AM detection and recording. Start with the [Debian installation walkthrough](02-linux.md). Add a second programme when you know which input it needs and what you want it to do.
 
 On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). For installation commands and a station check, open the [Debian audio setup lab](23-audiodesk.md) or the [Debian IQ setup lab](24-iqdesk.md).
@@ -13,6 +15,8 @@ On **Debian sid**, start with the [unstable package and maintainer build guide](
 
 ## Choose software by what goes into it
 
+**Section summary.** Classify each tool by the signal it accepts before installing its dependencies.
+
 | What you want to do | Input you have | Software to open | First sign it works |
 | --- | --- | --- | --- |
 | Hear an AM broadcast | RSP1B on USB | [SDRconnect](https://sdrplay.com/sdrconnect/) | A fresh waterfall and intelligible programme audio on an active channel. |
@@ -24,7 +28,16 @@ On **Debian sid**, start with the [unstable package and maintainer build guide](
 
 The RSP1B produces radio samples. Some programmes need those samples; others need sound **after** a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. [See the recording branch diagram](06-logging.md#field-diagram).
 
+**Choose by the next piece of evidence.** For “was that a station ID?”, take a short demodulated audio clip. For “would another sideband have been clearer?”, save IQ covering both sides. For “does the decoder work?”, start with its known sample and then change only the input source. This order limits how many new components can explain a failure. The [audio lab](23-audiodesk.md) and [IQ lab](24-iqdesk.md) use that division throughout.
+
+**Key points · Choose software by what goes into it**
+
+- Demodulated audio and complex IQ require different routing.
+- Start with a file fixture to test a decoder independently of antenna conditions.
+
 ## The reference receiver and vendor software
+
+**Section summary.** Prove reception with the reference application before adding alternative interfaces.
 
 | Software and maintainer | Role | When you need it |
 | --- | --- | --- |
@@ -37,7 +50,14 @@ The RSP1B produces radio samples. Some programmes need those samples; others nee
 
 Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a record/replay cycle. [Software updates and support routes](08-reference.md#section-6).
 
+**Key points · The reference receiver and vendor software**
+
+- Use the vendor installer matching the host architecture.
+- Record the first successfully tuned analogue programme and settings.
+
 ## Alternative receivers and the driver chain
+
+**Section summary.** A third-party frontend introduces another boundary between the hardware API and application.
 
 | Project | What it does | RSP1B or Linux dependency to check |
 | --- | --- | --- |
@@ -50,7 +70,14 @@ Download release updates from the product’s own page. Save the old and new ver
 
 **Trace one optional stack.** Stop the application currently streaming from the RSP1B. For a Soapy route, run `SoapySDRUtil --info` to see the installation and module search paths, then `SoapySDRUtil --find` to check discovery. If the module is missing, work on the module/runtime pairing. If the device is discovered, open it in the frontend, start a waterfall and tune the same known broadcast used in SDRconnect. Discovery alone does not test throughput or audio. Keep the working SDRconnect setup recorded while evaluating alternatives.
 
+**Key points · Alternative receivers and the driver chain**
+
+- Probe the backend before opening the frontend.
+- Close the previous client before testing exclusive access.
+
 ## Decoders, sound routing and recording analysis
+
+**Section summary.** Follow one signal from receiver output to decoder input and back to the normal sound device.
 
 | Programme or component | What to feed it and what it gives back | Operator check |
 | --- | --- | --- |
@@ -63,7 +90,14 @@ Download release updates from the product’s own page. Save the old and new ver
 | [Python 3 standard library](https://docs.python.org/3/library/) | The two-tone and gap labs use `math`, `cmath`, `struct` and [wave](https://docs.python.org/3/library/wave.html) to generate and inspect known samples. | Only Python 3 is needed for the printed code. Begin with the [two-carrier experiment](09-lab.md#section-12) or the [known-gap exercise](19-waveform.md#section-1). |
 | [SigMF specification and tools](https://sigmf.org/) | A documented way to pair RF sample data with metadata such as datatype, sample rate and capture frequency. The [Python implementation](https://github.com/sigmf/sigmf-python) reads and writes SigMF metadata and datasets. | Use when exchanging compatible IQ captures. Renaming a receiver recording cannot supply missing metadata or convert the encoding. |
 
+**Key points · Decoders, sound routing and recording analysis**
+
+- A playback meter shows what an application emits.
+- The selected monitor source establishes what the decoder is receiving.
+
 ## Debian command and package index
+
+**Section summary.** Use Debian’s package names to locate software and the installed manual to confirm its options.
 
 These tools appear in the installation, diagnostic and recording procedures. Most are standard system tools or small utilities. Follow the package link for your Debian release when a command is missing. [Debian package search](https://packages.debian.org/) · [Debian security updates](https://www.debian.org/security/) · [Package tracker](https://tracker.debian.org/).
 
@@ -77,12 +111,29 @@ These tools appear in the installation, diagnostic and recording procedures. Mos
 | `lsusb` (usbutils) | Compare USB enumeration before and after connection. The tree view helps identify hubs. | [Debian usbutils](https://packages.debian.org/stable/usbutils) |
 | `journalctl`, `timedatectl`, udev | systemd’s journal and clock tools expose kernel disconnects and clock status. Device rules help determine access to the receiver. | [journalctl](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) · [timedatectl](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html) · [udev](https://www.freedesktop.org/software/systemd/man/latest/udev.html) |
 | `cat`, `uname`, `date`, `mkdir`, `mktemp`, `ls`, `df`, `stat`, `sha256sum` | Read OS details, note kernel and UTC, create working directories, inspect files and free space, measure byte counts and compare checksums. | [GNU Coreutils manual](https://www.gnu.org/software/coreutils/manual/coreutils.html) · [Debian manuals](https://manpages.debian.org/coreutils) |
-| `diff` (diffutils) | Compare saved before/after USB listings or station configuration snapshots. | [GNU Diffutils manual](https://www.gnu.org/software/diffutils/manual/) · [Debian manuals](https://manpages.debian.org/diffutils) |
+| `diff` (diffutils) | Compare saved before/after USB listings or station configuration snapshots. | [GNU Diffutils manual](https://www.gnu.org/software/diffutils/manual/) · [Debian manuals](https://manpages.debian.org/unstable/diffutils/diff.1.en.html) |
+
+**Key points · Debian command and package index**
+
+- Check suite and architecture before interpreting a missing candidate.
+- A package can omit an optional receiver module.
 
 ## Logging, reading and maintaining the handbook
+
+**Section summary.** Treat local notes, bookmarks and exported data as different forms of storage.
 
 | Task | Software and source | What to keep |
 | --- | --- | --- |
 | Keep a reception diary | The [operator log](operator-log.html) runs in the browser. [Firefox](https://www.mozilla.org/firefox/) and [Chromium](https://www.chromium.org/) are browser options on Debian. | Saved entries and bookmarks belong to that browser profile. Export CSV for an independent copy. Installable-web-app controls vary by browser and platform. |
 | Compare reports and schedules | [LibreOffice Calc](https://www.libreoffice.org/discover/calc/) opens the exported log and monitoring datasets. | Choose the delimiter shown in the file preview. Preserve identifiers and UTC strings when importing. |
 | Edit or rebuild the site | [Git](https://git-scm.com/), [Python venv](https://docs.python.org/3/library/venv.html), [pip](https://pip.pypa.io/), [Mistune](https://mistune.lepture.com/), Python’s [http.server](https://docs.python.org/3/library/http.server.html) and [GitHub Pages](https://docs.github.com/en/pages) support the publishing workflow. | Maintainers use the repository’s requirements file and [build instructions](https://github.com/kingbonj/shortwave-intelligence-handbook#publication). Reading the published handbook needs only the browser. |
+
+**Key points · Logging, reading and maintaining the handbook**
+
+- Export the operator log before clearing browser storage.
+- Keep original recordings and metadata together outside the browser.
+
+**Chapter key points**
+
+- Confirm that the chosen input accepts demodulated audio or complex samples as appropriate.
+- Test an offline file first when the application offers a file input.

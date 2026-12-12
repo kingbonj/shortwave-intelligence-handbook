@@ -1,8 +1,12 @@
 # Official documents and glossary
 
+**Chapter route.** Start with the question on your desk. Use the product record for physical details, the versioned manual for a limit, and a changelog for behaviour after an update.
+
 For a package-by-package lookup, open the [software directory and official project links](22-software.md).
 
 ## 8.1 GA800 antenna and controller
+
+**Section summary.** Use the GA800 photographs and leaflet to match ports and controls to your revision.
 
 | When you need to… | Open this source | What to check |
 | --- | --- | --- |
@@ -14,19 +18,33 @@ For a package-by-package lookup, open the [software directory and official proje
 
 The official GA800 materials located for this edition are the product record and manufacturer illustrations. A separately downloadable manufacturer-issued GA800 instruction manual could not be verified. Use the leaflet supplied with your revision for switch markings and charging indications. The GA450 is a different model. For kit variations, [K-PO’s listing](https://www.k-po.com/product/deshibo-ga-800/) and [WiMo’s listing](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna) are distributor references.
 
+**Key points · 8.1 GA800 antenna and controller**
+
+- Verify the radio output by marking, not connector appearance.
+- Charge according to the supplied leaflet and compare the distributor assembly drawing.
+
 ## 8.2 RSP1B and SDRconnect
+
+**Section summary.** Start with the RSP1B datasheet for limits and the SDRconnect release notes for controls.
 
 | Document | Operator’s use |
 | --- | --- |
 | [SDRplay RSP1B product and getting-started instructions](https://sdrplay.com/product/rsp1b/) | Identify the SMA antenna input, USB connection and first-launch sequence. |
 | [RSP1B datasheet, PDF, January 2024 v1.0](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) | Read page 1 for operating features and page 2 for receiver specifications. Refer here for input limits, power and filter details before attaching other equipment. |
 | [SDRconnect downloads and platform requirements](https://sdrplay.com/sdrconnect/) | Select Linux, check supported distributions and follow the current installation method. |
-| [SDRconnect release notes, PDF](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf) | Search for your build, RSP1B, Linux and the feature or symptom in question. The download page links the current revision. |
+| [SDRconnect release notes, PDF](https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf) | Search for your build, RSP1B, Linux and the feature or symptom in question. The download page links the current revision. |
 | [SDRconnect Linux installer source](https://www.sdrplay.com/software/install.sh) | Inspect supported architectures, dependency handling, installation paths and device-access rules. |
 | [Noise blanking and noise reduction application note, PDF](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf) | Compare the tools for short impulses and background noise. Listen for speech distortion as processing increases. |
 | [Hardware API](https://sdrplay.com/hardware-api/) and [SDRconnect WebSocket API](https://sdrplay.com/websocket-api/) | Choose between direct receiver integration and control of an SDRconnect session. Check the documentation for the installed version. |
 
+**Key points · 8.2 RSP1B and SDRconnect**
+
+- A datasheet describes the receiver; application menus depend on the installed build.
+- Check bias-T again when switching frontends.
+
 ## 8.3 Debian Linux
+
+**Section summary.** Match Debian references to your suite, architecture and installed package version.
 
 | Official resource | When to use it |
 | --- | --- |
@@ -35,13 +53,27 @@ The official GA800 materials located for this edition are the product record and
 | [Debian package search](https://packages.debian.org/) | Look up a dependency for your release and architecture after an installer error. |
 | [Debian usbutils package](https://packages.debian.org/trixie/usbutils) | Identifies the package that supplies the USB enumeration tool used in this handbook. The linked entry is for Debian 13 (trixie). |
 
+**Key points · 8.3 Debian Linux**
+
+- Use the package tracker for source history and the local man page for installed options.
+- Record whether the software came from APT, a vendor binary or source.
+
 ## 8.4 Broadcast schedules and UK references
+
+**Section summary.** A broadcaster’s service page and a regulator’s guidance answer different desk questions.
 
 A schedule identifies a planned transmission. Use the edition covering the listening date and check your UTC clock. The [Radio Romania International winter 2026–27 schedule](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) supplies the French-service example in the walkthrough. For the historical material, [Priyom](https://priyom.org/number-stations/station-schedule) is an independent research source.
 
 For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) and [section 48 of the Wireless Telegraphy Act 2006](https://www.legislation.gov.uk/ukpga/2006/36/section/48). For other countries use the local regulator.
 
+**Key points · 8.4 Broadcast schedules and UK references**
+
+- Use the broadcaster to check the scheduled slot and mode.
+- Check reception and disclosure rules separately for your jurisdiction.
+
 ## 8.5 Glossary
+
+**Section summary.** Translate each new term into something you can identify in the receive chain.
 
 | Term | Meaning at the receiver |
 | --- | --- |
@@ -66,15 +98,22 @@ For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.
 | VFO | Variable frequency oscillator. In the application its tuned frequency identifies the channel you are listening to. |
 | Waterfall | Successive spectra arranged in time. Each new line shows that another display interval has elapsed. |
 
-Sources reviewed 11 December 2026. Hardware specifications and package lists describe the linked versions. The worked exercises are operating procedures awaiting a local station log.
+**Evidence at the bench, 12 December 2026.** Check the model and revision against the item on your desk. The available GA800 illustrations and distributor leaflet leave the charge indication and supplied adaptors dependent on the kit. SDRplay documents its Linux targets. A Debian archive entry confirms that a binary exists for that architecture. To establish that a sid station works, keep the kernel, API and application versions with a receiver-open, tune, record and replay log. An off-air observation establishes reception for one place and time. The publisher’s schedule alone establishes a plan. Hardware specifications and package lists describe the linked versions. The worked exercises are operating procedures awaiting a local station log.
+
+**Key points · 8.5 Glossary**
+
+- Distinguish RF frequency, sampled bandwidth and demodulated audio.
+- Keep DC supply, gain and listening volume as separate concepts.
 
 ## 8.6 Manuals, repairs and software updates
+
+**Section summary.** Use release notes to decide what a patch can change and a baseline to check the result.
 
 | Component | Official maintainer material | How to use it |
 | --- | --- | --- |
 | DESHIBO GA800 controller and loop | [Chelegance GA800 resources](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) · [support](https://chelegance.com/support/) · [contact](https://chelegance.com/contact/) | Chelegance’s resources listing describes the user manual as under development. For a revision-specific leaflet or service query, supply the model, seller and controller markings to Chelegance. The manufacturer’s product photographs above help identify the leads. |
 | RSP1B hardware | [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [manufacturer FAQ](https://sdrplay.com/support/) · [repair centres](https://sdrplay.com/device-repairs/) | Use the datasheet for electrical limits and the FAQ for device detection. For suspected hardware damage follow the manufacturer’s repair route. A component-level service manual could not be verified. |
-| SDRconnect desktop | [Current Linux release and installer](https://sdrplay.com/sdrconnect/) · [release notes](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf) | Compare your installed build with the release page and search the notes for the symptom. Record both the version and the build where supplied. Use the release page to find newer notes if the PDF moves. |
+| SDRconnect desktop | [Current Linux release and installer](https://sdrplay.com/sdrconnect/) · [release notes](https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf) | Compare your installed build with the release page and search the notes for the symptom. Record both the version and the build where supplied. Use the release page to find newer notes if the PDF moves. |
 | Third-party applications using the hardware API | [Current hardware API downloads](https://sdrplay.com/hardware-api/) · [API specification v3.15, PDF](https://sdrplay.com/wp-content/uploads/2026/04/SDRplay_API_Specification_v3.15.pdf) | Match the application’s required API version and processor architecture. The specification is versioned, while the downloads page tracks later releases. |
 | Debian system packages | [Security advisories](https://www.debian.org/security/) · [stable errata and point releases](https://www.debian.org/releases/stable/errata) · [package tracker](https://tracker.debian.org/) | Match the advisory to the installed Debian release and package version. Follow a package’s changelog to see which fix entered which release. |
 | Warranty or repeatable receiver fault | [SDRplay support](https://sdrplay.com/support/) · [ticket portal](https://sdrplay.com/tickets) | Include model, OS, architecture, software build, exact symptom and results of a USB cable/port comparison. Keep serial numbers out of public logs. |
@@ -83,7 +122,16 @@ Sources reviewed 11 December 2026. Hardware specifications and package lists des
 
 For dated monitoring reports, archives and current signal schedules, use the [numbers-station and clandestine-radio directory](05-signals.md).
 
+**Which document wins at the bench?** For connector limits use the model-specific datasheet. For software behaviour use release notes matching the installed build. For a broadcast use the current broadcaster notice; use a monitoring log for evidence of what someone actually heard. Keep the page title, revision or season and retrieval date. A retailer’s packing list can settle whether an adaptor was advertised in a particular bundle but cannot establish a receiver’s safe input level.
+
+**Key points · 8.6 Manuals, repairs and software updates**
+
+- Record the working configuration before an update.
+- Test one previously successful reception or replay afterwards.
+
 ## 8.7 Dial-side conversions
+
+**Section summary.** Changing units should leave the physical signal unchanged.
 
 | At the desk | Calculation | Worked result |
 | --- | --- | --- |
@@ -99,6 +147,40 @@ For dated monitoring reports, archives and current signal schedules, use the [nu
 
 ### One dial reading in three units
 
+**Section summary.** Check that the written unit and the receiver display describe the same channel.
+
 ![The same frequency reads 7.375 MHz, 7 375 kHz or 7 375 000 Hz.](../docs/assets/08-reference.svg)
 
 Read the unit printed **beside** the digits before moving the dial. In a schedule expressed in kHz, the entry 7375 calls for 7.375 MHz on a MHz display. A 5 kHz step from there goes to 7.380 MHz. If you moved to 7.425 MHz instead, you changed by 50 kHz and may have crossed several channels. This is a convenient scale check on an unfamiliar tuning control. Keep the source’s original unit in your log and enter the [detector width separately](13-passband.md#field-diagram). Both fields can be written in kHz but describe different quantities.
+
+**Key points · One dial reading in three units**
+
+- 1000 Hz equals 1 kHz.
+- 7.375 MHz and 7375 kHz identify the same RF frequency.
+
+**Key points · 8.7 Dial-side conversions**
+
+- Divide kHz by 1000 to get MHz.
+- A filter specified as total width extends half that distance either side when centred.
+
+## 8.8 Follow a question into the literature
+
+**Section summary.** Pick a question you can test at the desk. Each reading below gives you a particular page, observation or catalogue entry to bring back to the receiver.
+
+| At the desk | Read next | Bring back to the log |
+| --- | --- | --- |
+| Why did a wider waterfall make a weak station harder to resolve? | [SDRplay’s RSP1B datasheet, page 2](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2). Compare the converter specification with the [two-carrier experiment](09-lab.md). | Record sample rate and FFT length. Predict the change in bin spacing before changing either. |
+| Why did yesterday’s frequency fall silent at noon? | [NOAA’s radio blackout explanation](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts). Locate the sunlit portion of the path and compare the event timing with your [path log](12-paths.md). | Keep the UTC interval and the result on a second band. An event on the same day is weak evidence by itself. |
+| How can two stations announce UTC on the same channel? | [NIST broadcast FAQ](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently). Look up the order of the voice announcements. | Sketch the last seconds of a minute and mark which voice, if any, you recognised. |
+| What can a recording tell me about a clandestine broadcaster? | [Radio Venceremos collection guide, University of Texas](https://archives.lib.utexas.edu/repositories/5/resources/263). Read the scope and provenance, then compare the [archive exercise](20-archives.md). | Record the collection identifier and the source of the date. Keep an audible cue alongside the catalogue attribution. |
+| Which change in sid could explain a new failure? | [Debian Package Tracker](https://tracker.debian.org/). Search for the source package and open its changelog. Compare the version with your [host record](25-sid.md). | Write down the installed version, the last working one, and a test that exercises the affected component. |
+
+**Key points · Follow a question into the literature**
+
+- Use a model specification for electrical limits, a dated schedule for plans and an observation log for reception.
+- Keep the document version or archive identifier with the observation so another reader can retrace it.
+
+**Chapter key points**
+
+- Write down the model or build that a quoted value applies to.
+- Use the conversion card and reading guide to carry a calculation or citation back to the log.

@@ -1,8 +1,12 @@
 # Inspect an audio recording on Debian
 
+**Chapter route.** Use a generated recording with a known gap before examining receiver audio. Predict its sample count, then compare the measured gap, peak and RMS with that prediction.
+
 The headphones say a click occurred. The waveform can tell you whether it occupies one sample, a string of clipped peaks or a short run of exact digital silence. This chapter works on an authorised **audio** file after demodulation. A recorder running in IQ mode may also produce a WAV file, but its two channels have a different meaning. Use a copy and retain the original.
 
 ## 19.1 Make a file with a known defect
+
+**Section summary.** A known digital gap gives the waveform exercise an answer you can calculate in advance.
 
 Before diagnosing a recording from the RSP1B, generate a two-second mono test file with a deliberately silent interval. The tone is a numerical test source; it does not transmit or use a radio. Open a terminal with Python 3, create a temporary directory and run the whole block below. Keep using the same terminal for the following commands.
 
@@ -30,13 +34,27 @@ pwd
 
 Open the printed directory in Debian’s file manager. Play the file through the same output used for SDRconnect, beginning at low listening volume. Predict when the interruption will occur on a second playback. A gap that moves around while this same file is replayed suggests a second problem in playback, timing or observation.
 
+**Key points · 19.1 Make a file with a known defect**
+
+- At 8000 frames/s, a quarter second occupies 2000 frames.
+- Preserve the generated file as a reference before trying an unknown recording.
+
 ## 19.2 Read the format before interpreting samples
+
+**Section summary.** Decode the container description before interpreting individual sample values.
 
 For this example the sample rate is 8000 samples/s, the duration two seconds and the channel count one. Signed 16-bit samples occupy two bytes each, so the expected audio payload is 32,000 bytes. The WAV file also contains a header. Run `ls -l gap-test.wav` and compare the byte count with the payload. A 44-byte header is common for simple PCM files; do not assume every WAV header is 44 bytes. Other chunks can precede or follow the samples.
 
 Real recordings may be stereo, compressed, floating point, a different bit depth or very large. The following reader is deliberately for **mono 16-bit PCM**. It uses the WAV parser to locate the samples. If it declines the format, keep the original and export a documented compatible audio copy before using this reader. Choosing “mono” arbitrarily on an IQ file would destroy its complex representation.
 
+**Key points · 19.2 Read the format before interpreting samples**
+
+- Confirm channel count, sample width, rate and frame count.
+- Payload size excludes WAV headers and extra chunks.
+
 ## 19.3 Measure the longest interval of digital zero
+
+**Section summary.** Measure consecutive digital zeros and turn the frame count into elapsed time.
 
 Run this block in the directory from section 19.1. It reports peak amplitude, whole-file RMS and the longest continuous run of exact zero-valued samples. The standard library is sufficient for this short file.
 
@@ -72,11 +90,25 @@ Expect a peak of 9000 counts and a longest zero run of about 2000 samples. A nei
 
 ### Locate the silent interval in the test file
 
+**Section summary.** Relate the width of a silent interval to a frame count.
+
 ![A 2-second tone envelope drops to zero from 0.80 to 1.05 seconds. The upper and lower lines bound many individual cycles.](../docs/assets/19-waveform.svg)
 
 At full-file scale the 500 Hz cycles are too close together to count. The drawing traces their peak envelope so the gap remains visible. Multiply the intended gap of 0.25 s by 8,000 frames/s to predict 2,000 forced-zero frames. The first tone sample after the gap happens to land on a sine-wave zero, extending the contiguous zero run by one frame in this example. That one-frame difference is a useful check on the code and on what “gap” means. The [Python wave interface](https://docs.python.org/3/library/wave.html) returns frames; for multichannel PCM a frame includes a sample from each channel.
 
+**Key points · Locate the silent interval in the test file**
+
+- Measure consecutive samples using a stated rule.
+- A zero crossing beside a forced gap can extend the count.
+
+**Key points · 19.3 Measure the longest interval of digital zero**
+
+- A tone can cross exactly through zero at the boundary of a forced gap.
+- Record both the measured run length and the threshold rule.
+
 ## 19.4 Interpret three kinds of quiet
+
+**Section summary.** Several mechanisms produce quiet audio with different sample patterns.
 
 | Sample behaviour | Plausible explanation | Best comparison |
 | --- | --- | --- |
@@ -86,14 +118,40 @@ At full-file scale the 500 Hz cycles are too close together to count. The drawin
 
 Exact zeros alone do not prove USB sample loss. A receiver can mute deliberately; software may represent a dropout in several ways. Lossy compression can turn digital silence into small non-zero values or smooth its boundaries. A strong automatic gain control can hide changes in RF strength. Keep the original capture format in your notes.
 
+**Key points · 19.4 Interpret three kinds of quiet**
+
+- Exact repeated zeros and low-level noise require different explanations.
+- Use the capture and routing history to narrow the possibilities.
+
 ## 19.5 Peak, RMS and why neither measures readability
 
-Peak amplitude tells you how close the largest sample came to the representable limits of the chosen format. RMS describes average energy over the chosen interval. In the example, lengthening the silent gap lowers the whole-file RMS while leaving the tone peak unchanged. To compare two speech passages, use the same time boundaries and make sure the recording gain was comparable.
+**Section summary.** Peak level shows the largest magnitude. Root mean square (RMS) gives an effective amplitude over the chosen interval, so a pause can change one reading while leaving the other unchanged.
+
+Peak amplitude tells you how close the largest sample came to the representable limits of the format. To obtain RMS, square each sample, average those squares, then take the square root. The result has the same units as the samples. The two-second fixture gives a peak of **9000 counts** and a whole-file RMS of **5953.0 counts**. Lengthening the silent gap lowers the latter while leaving the tone peak unchanged. To compare two speech passages, use the same time boundaries and comparable recording gain.
 
 Digital clipping is worth inspecting where loud phrases sound harsh. A succession of identical extreme samples during peaks is evidence consistent with clipping in a PCM stage. Recording at a lower software volume can reduce the output peak, yet distortion already generated by overload at RF remains. Compare live gain reduction with playback of the same file. Playback can demonstrate that distortion was captured; it cannot remove distortion created before sampling.
 
+**Why the gap changes RMS but leaves the peak.** If the silent interval removes one eighth of an otherwise steady tone, its full-file mean-square level becomes about 7/8 of the original. The corresponding level change is 10 log10(7/8), about −0.58 dB. The largest surviving sample can still be 9000 counts. A peak meter alone can therefore miss a conspicuous gap. The exact-zero counter answers a different, time-local question. [Python WAV frame reader](https://docs.python.org/3/library/wave.html)
+
+**Key points · 19.5 Peak, RMS and why neither measures readability**
+
+- Use the same window and reference for a dB comparison.
+- A louder interfering signal can raise RMS while reducing intelligibility.
+
 ## 19.6 Use a real clip without compromising the evidence
+
+**Section summary.** Treat a recording from the station as evidence with an original and a working copy.
 
 Choose a short public or otherwise authorised audio recording. Identify an interesting few seconds by listening and note the UTC offset from the file start. If you export that interval into a compatible mono PCM file, record the conversion and any level changes. Run the reader on the copy by changing the filename inside the second block. Use short clips because the example loads the entire file into memory.
 
 Write a result that includes the interval, metric and limitation. “The audio export contains 0.24 seconds of exact zero at the audible gap; USB and squelch state were not recorded” is defensible. “The antenna disconnected for a quarter of a second” needs more evidence. Use [Debian fault isolation](17-debian.md) for the next controlled test and [recording provenance](14-recordings.md) for the archive note.
+
+**Key points · 19.6 Use a real clip without compromising the evidence**
+
+- Document sample format and how the clip was obtained.
+- Apply measurements to the copy and retain the original unchanged.
+
+**Chapter key points**
+
+- Measure contiguous silence in frames and convert with the file’s sample rate.
+- A digital zero, RF fade and missing programme audio have different possible causes.

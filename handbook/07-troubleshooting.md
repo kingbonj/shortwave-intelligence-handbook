@@ -1,6 +1,10 @@
 # Tracing receiver faults
 
+**Chapter route.** Use the first symptom to decide what to test. The baseline, fault table and worked cases all trace the same path from hardware to headphones.
+
 ## 7.1 Establish a baseline
+
+**Section summary.** Find one reproducible success before dismantling a quiet station.
 
 Test with the simplest possible station configuration: receiver connected directly to the computer, GA800 on its own battery, bias-T off, a short coaxial path and one receiver application open. Use a scheduled public broadcast as a reference where reception is plausible.
 
@@ -14,15 +18,38 @@ Test with the simplest possible station configuration: receiver connected direct
 | Many repeated or implausible signals | Overload or intermodulation; reduce gain and compare appropriate filters |
 | Reception deteriorates over time | Power state, loose connectors, noise source changes, propagation |
 
+**Key points · 7.1 Establish a baseline**
+
+- Check USB, waterfall and desktop audio separately.
+- A broadcast known to be on air is a better RF test than an empty channel.
+
 ## 7.2 Collect a useful diagnostic report
+
+**Section summary.** Collect the information that lets another operator repeat the failure.
 
 Include distribution and version, architecture, kernel, SDRconnect version, RSP1B hardware model, GA800 seller/revision, USB cable and topology, antenna position and power state. Include the exact error message and what changed before the problem occurred. Redact identifiers and any private information. Do not upload intercepted communications as diagnostic examples.
 
+**Key points · 7.2 Collect a useful diagnostic report**
+
+- Keep software versions and the exact error text.
+- Describe the smallest sequence that reproduces the symptom.
+
 ## 7.3 When a test is inconclusive
+
+**Section summary.** An inconclusive test often changed two variables or used an uncertain signal.
 
 Change a single variable, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.
 
+**Choose a test that can change your diagnosis.** If both a dead antenna and a wrong UTC slot explain an empty frequency, opening the same schedule again tests neither at the receiver. Try a strong, independently identified channel with the same setup. Hearing it establishes a working RF path on that channel. Then try the target again in its published window. If both fail but a saved IQ recording plays, you have narrowed the fault to the live path without yet proving the antenna defective.
+
+**Key points · 7.3 When a test is inconclusive**
+
+- Return to the previous configuration.
+- Try a known recording when the live path cannot be controlled.
+
 ## 7.4 Follow silence through the receive chain
+
+**Section summary.** Follow silence from the output back towards the antenna.
 
 Start at the first checkpoint whose result you do not know. Use the same public AM target while moving between checkpoints.
 
@@ -38,11 +65,25 @@ Start at the first checkpoint whose result you do not know. Use the same public 
 
 ### Locate silence with two observations
 
+**Section summary.** Two observations can split a long silence investigation into short branches.
+
 ![No fresh waterfall points towards acquisition. Fresh rows plus silence point towards the audio path. Fresh rows plus hiss move the investigation towards tuning and RF.](../docs/assets/07-troubleshooting.svg)
 
 Begin with a known local audio file. If it is silent too, check the desktop output and headphones. If it plays, start the receiver and observe the newest waterfall edge for several seconds. Hiss that appears when you open squelch is evidence that audio is getting through. It does not show whether the loop is powered or the intended broadcast is on air. Reuse the [first-broadcast checklist](00-first.md#section-5) for that test. If the waterfall freezes just as a USB event appears, save the event time and use the [Debian reconnect procedure](17-debian.md#section-2).
 
+**Key points · Locate silence with two observations**
+
+- Fresh waterfall rows indicate an active stream.
+- Known desktop audio tests the downstream sound path.
+
+**Key points · 7.4 Follow silence through the receive chain**
+
+- A successful file replay tests the application and audio path independently of USB.
+- A moving waterfall leaves antenna power, tuning and demodulation still to check.
+
 ## 7.5 Dropouts after several minutes
+
+**Section summary.** A delayed failure needs a timed workload and a record of what happened at the transition.
 
 First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. Note the UTC second when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.
 
@@ -65,7 +106,14 @@ Run the disk check from the recording destination. On systems using PipeWire wit
 
 A system load spike near one audible click is a lead. To test causality, repeat under the lighter setting and restore the original setting once. If the symptom persists during offline playback at exactly the same file position on another output, inspect the recording itself. Variable glitch positions suggest a playback or resource problem.
 
+**Key points · 7.5 Dropouts after several minutes**
+
+- Check whether the USB device remains present at the first dropout.
+- Compare recording to disk with monitoring the same stream without writing it.
+
 ## 7.6 Identify an unwanted line without chasing it around the band
+
+**Section summary.** Test a suspicious line in both RF and receiver-relative coordinates.
 
 Keep a known public carrier visible. Record its absolute frequency, the hardware centre frequency and the suspect line. Shift the **hardware centre** slightly and retune the VFO to the original public carrier. Ensure both frequencies remain within the usable span.
 
@@ -76,13 +124,27 @@ Keep a known public carrier visible. Record its absolute frequency, the hardware
 
 For raw IQ playback, first verify the complex sample rate, signedness, width, byte order, I/Q ordering and recorded centre frequency. A wrong sample rate stretches the frequency and time scales. Reversed spectral orientation suggests checking I/Q convention. Compare with a known recording before inferring a hardware defect. [IQ interpretation](https://pysdr.org/content/sampling)
 
+**Key points · 7.6 Identify an unwanted line without chasing it around the band**
+
+- Change the hardware centre while holding the suspect RF frequency in view.
+- A line tied to centre is evidence of a receiver-relative artefact.
+
 ## 7.7 Make a fault reproducible for another operator
+
+**Section summary.** Make a report small enough to reproduce and detailed enough to distinguish similar faults.
 
 Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.
 
 If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. [SDRplay support and FAQ](https://sdrplay.com/support/) · [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
 
+**Key points · 7.7 Make a fault reproducible for another operator**
+
+- Include a working comparison and one failing change.
+- Avoid posting serial numbers or personal paths unnecessarily.
+
 ## 7.8 Three faults that all sound like silence
+
+**Section summary.** Use three quiet-station examples to connect each symptom to its first useful test.
 
 | Worked case | Fastest discriminating test | Next action and stopping point |
 | --- | --- | --- |
@@ -93,3 +155,13 @@ If the antenna and software were both changed, return one to the known baseline 
 A useful repair report ends with the test that would expose the fault again. For the headphones case, disconnect and reconnect them once, restore the intended output and confirm the programme returns. For intermittent IQ loss, repeat the original duration and sample rate. A five-second success cannot close a fault first observed after twenty minutes.
 
 Practise choosing a discriminating test in [six worked fault cases](18-cases.md).
+
+**Key points · 7.8 Three faults that all sound like silence**
+
+- Desktop mute and an empty RF channel can both sound silent.
+- A single positive observation can eliminate several unrelated causes at once.
+
+**Chapter key points**
+
+- State the last stage that demonstrably worked before changing the next one.
+- Repeat the original failing action when assessing a repair.

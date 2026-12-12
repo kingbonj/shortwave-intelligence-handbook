@@ -1,10 +1,14 @@
 # Inside the passband
 
+**Chapter route.** Start with a carrier you can centre accurately. Draw the AM filter edges and sidebands before moving on to one-sided listening and digital broadcasts.
+
 For digital broadcasts see the [decoder and input-format directory](22-software.md#section-4).
 
 A shortwave receiver makes three different selections before you hear a word. Its front end admits a region of radio spectrum. Its digital tuning selects a channel inside the captured span. Its demodulator converts the changing radio waveform into something the loudspeaker can reproduce. A control at the wrong stage can make a problem quieter while leaving its cause untouched.
 
 ## 13.1 Draw the edges before choosing a preset
+
+**Section summary.** Passband arithmetic gives a concrete meaning to width and centre frequency.
 
 Take a wanted carrier at 7375 kHz. A symmetric 6 kHz receive filter spans roughly 7372–7378 kHz. A neighbour at 7380 kHz lies outside that interval, yet its speech components extend down towards your upper edge. If the neighbour has useful sideband energy 3 kHz below its carrier, some of it reaches 7377 kHz. Both programmes occupy that part of the spectrum. The filter cannot assign the overlapping energy to its original speaker.
 
@@ -14,11 +18,27 @@ Use the passband calculator below to put numbers on that choice. Its edges are i
 
 ### Read a 6 kHz AM passband
 
+**Section summary.** Draw the lower and upper edge relative to the tuned carrier.
+
 ![An AM receiver centred at 6000 kHz with a 6 kHz total filter has nominal edges at 5997 and 6003 kHz.](../docs/assets/13-passband.svg)
 
 Put a 1 kHz test tone on an imaginary AM transmitter at 6000 kHz. It produces sideband components at 5999 and 6001 kHz, both within the shaded region. A 4 kHz tone would put components at 5996 and 6004 kHz, beyond the nominal edges. This is why narrowing a filter can make consonants less distinct even as neighbouring interference falls. Real filter skirts roll off gradually. The sketch marks nominal limits. Use the calculator below to predict the edges at another centre, then compare with the [filter responses illustrated by PySDR](https://pysdr.org/content/filters).
 
+**Key points · Read a 6 kHz AM passband**
+
+- Half of 6 kHz is 3 kHz.
+- An interfering carrier outside the nominal edge may still leak through a real filter skirt.
+
+**Nominal edges have slopes.** A carrier at 7378.2 kHz lies 200 Hz outside the calculated upper edge of a 7375 kHz, 6 kHz-wide symmetrical passband. A real filter does not become infinitely deep at that boundary. A strong neighbour can still be audible. Narrow the upper edge if the frontend allows it and compare the same phrase. If the unwanted product remains as you move the edge past it, revisit where in the receiver it was generated. [PySDR filter responses](https://pysdr.org/content/filters)
+
+**Key points · 13.1 Draw the edges before choosing a preset**
+
+- A 6 kHz symmetrical passband extends 3 kHz on each side.
+- Compare the calculated edges with the neighbouring signal before widening.
+
 ## 13.2 Keep the useful half of an AM broadcast
+
+**Section summary.** Use redundant AM sidebands to avoid interference on one side of the carrier.
 
 For ordinary double-sideband AM, each sideband contains a version of the programme audio. When a higher-frequency neighbour dominates, the wanted lower sideband may remain readable. First tune the carrier correctly in AM and identify which side is occupied by the neighbour. In Aux SP enable asymmetric filter adjustment and pull the upper edge inward. Leave enough of the lower side to preserve the frequencies needed for speech.
 
@@ -26,13 +46,27 @@ Listen to an entire sentence at a fixed volume before deciding. Some sounds that
 
 For synchronous AM, the detector uses a local carrier reference locked to the received signal. This can reduce some distortion from selective fading. A carrier too weak or unstable for reliable lock can produce poor results. Compare AM and SAM on the same replayed interval. Repeating the comparison live may simply select different moments in a fade. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 
-**How an AM carrier carries one tone.**
+### How an AM carrier carries one tone
+
+**Section summary.** Follow the envelope over several RF cycles, then connect its repetition rate to the spacing of the sidebands.
 
 ![The carrier oscillates rapidly while its amplitude follows the slower audio tone.](../docs/assets/am-envelope.svg)
 
 The frequency sketch earlier in this chapter spread the signal out along the dial. Here the horizontal axis is time. Follow the tops of the fast oscillations with your eye. Their outline repeats at the audio tone frequency. An envelope detector recovers that slower change. In a real broadcast many audio frequencies contribute to the outline, and selective fading can distort it. Compare the shape with the [waterfall view of a programme](03-operation.md#field-diagram).
 
+**Key points · How an AM carrier carries one tone**
+
+- Envelope peaks recur at the modulation rate.
+- A pure modulating tone produces one ideal sideband on each side of the carrier.
+
+**Key points · 13.2 Keep the useful half of an AM broadcast**
+
+- Keep the carrier reference stable when comparing sides.
+- Retain the clearer side only if speech actually improves.
+
 ## 13.3 Hear a tuning error
+
+**Section summary.** Tuning error sounds different with different detectors.
 
 Imagine a single upper-sideband tone transmitted 1000 Hz above its suppressed carrier reference. With the receiver tuned 100 Hz too high, that component lies 900 Hz above the receiver reference. The recovered tone shifts down. A voice contains many components; shifting them all by the same amount changes the relationships that make speech sound natural. This is why moving the dial slightly can transform an unintelligible SSB voice.
 
@@ -40,7 +74,14 @@ On an authorised voice recording with a known dial frequency, start at that freq
 
 CW reception takes advantage of the same difference-frequency idea. A keyed RF carrier has no audio pitch of its own. The receiver produces an audible beat. A narrower CW filter rejects nearby noise and signals, but a very narrow filter can make short elements sound less distinct. Use an authorised practice sample to compare comfortable tone pitch and readable timing independently.
 
+**Key points · 13.3 Hear a tuning error**
+
+- In SSB a small frequency offset shifts the recovered audio pitch.
+- Return to the same reference carrier after each adjustment.
+
 ## 13.4 Decide where an unwanted signal entered
+
+**Section summary.** Follow the unwanted energy through the receiver before choosing a remedy.
 
 | What changes the symptom? | Region to investigate | Next observation |
 | --- | --- | --- |
@@ -52,14 +93,38 @@ CW reception takes advantage of the same difference-frequency idea. A keyed RF c
 
 For a strong interferer well outside your tuned channel, the RSP1B’s relevant front-end notch may help because it acts before later stages. A software notch applied to an already distorted stream can erase a visible line without undoing the intermodulation it caused upstream. Test notches one at a time, log the wanted signal and restore the baseline. [RSP1B hardware specifications](https://sdrplay.com/product/rsp1b/)
 
+**Key points · 13.4 Decide where an unwanted signal entered**
+
+- An RF overload product generated upstream survives a narrower audio filter.
+- Check whether a line follows the hardware centre or a fixed RF channel.
+
 ## 13.5 Recognise the limit of an analogue listening mode
+
+**Section summary.** A wide digital broadcast can look active while producing no intelligible AM audio.
 
 Digital Radio Mondiale transports coded programme and service information across a structured radio signal. Heard through an AM envelope detector, it can sound like steady noise. Select a schedule explicitly marked DRM and compare its documented time and frequency with a conventional AM transmission. A bright, fairly flat block on a waterfall alone cannot identify the multiplex.
 
 Separate three tasks: seeing energy at the right RF frequency, acquiring a digital signal with a compatible decoder, and successfully recovering the selected audio service. Losing audio in a digital receiver can occur abruptly as the channel deteriorates. A visible digital-looking signal can remain on screen below the threshold needed for sustained audio decoding. Use the DRM Consortium’s handbook for transmission modes and service structure, and verify receiver-software compatibility independently. [DRM Consortium handbook](https://www.drm.org/about-drm/drm-handbook/)
 
+**Key points · 13.5 Recognise the limit of an analogue listening mode**
+
+- Verify the scheduled transmission mode and the complete channel capture.
+- A decoder must first acquire the digital signal before audio quality has meaning.
+
 ## 13.6 Preserve a useful comparison
+
+**Section summary.** Record enough settings to repeat a sideband comparison on the same signal.
 
 Start a short permitted IQ recording before making the difficult filter choice. Note the centre frequency and sample rate so the wanted channel and its neighbour are both inside the recorded span. On replay, select a short sentence, write the approximate timestamp and compare three settings on those same words: ordinary AM at the starting width, narrower AM, and asymmetric or synchronous reception as appropriate.
 
 Report the setting, the actual filter edges if available and one audible consequence. “Upper edge reduced until the second voice receded, but the final consonant disappeared” gives a later listener a testable trade-off. “Best filter 4 kHz” leaves out the programme, the neighbour and the reason for choosing it. [Recording and replay](06-logging.md)
+
+**Key points · 13.6 Preserve a useful comparison**
+
+- Save RF centre, dial frequency, detector and passband edges.
+- Use the same excerpt when comparing filters offline.
+
+**Chapter key points**
+
+- Record whether a bandwidth figure describes the complete filter or one side of the carrier.
+- Return the VFO to its reference after a tuning-error experiment.

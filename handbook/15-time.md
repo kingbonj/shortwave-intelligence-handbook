@@ -1,8 +1,12 @@
 # Read the radio clock
 
+**Chapter route.** Begin by identifying the service through a minute boundary. Once that is repeatable, separate a carrier-frequency observation from timing the audio output.
+
 A time station makes an unusually generous teacher. Its carrier has a published nominal frequency, some of its audio events recur on a timetable, and its operator describes what those events mean. You can compare a prediction with the sound that actually arrived. It also teaches restraint: the time kept at the transmitter, the time the wave reaches your loop and the time a tick emerges from a Bluetooth speaker are three different instants.
 
 ## 15.1 Three standards hiding in one signal
+
+**Section summary.** Separate the carrier-frequency standard, the time announcements and the local playback clock.
 
 | Feature | Quantity you can investigate | What complicates the observation |
 | --- | --- | --- |
@@ -12,7 +16,14 @@ A time station makes an unusually generous teacher. Its carrier has a published 
 
 Choose the feature before choosing the instrument. The dial and FFT are useful for a carrier comparison. A short audio waveform is useful for inspecting tick spacing. Listening to a stream on a phone and comparing it with a local receiver mixes internet buffering with every other delay. Use it for programme identification, and label it as a stream.
 
+**Key points · 15.1 Three standards hiding in one signal**
+
+- Measuring carrier position and timing an audio tick use different parts of the receiver.
+- Shared frequencies require additional identification evidence.
+
 ## 15.2 Prepare a minute map before tuning
+
+**Section summary.** A minute map turns a sequence of ticks into a station identification exercise.
 
 NIST publishes the schedule and signal format for WWV and WWVH. Check their published services and current notices first. WWV uses a male voice and WWVH a female voice in their standard announcements; the announcements occupy different parts of the minute. On shared frequencies that deliberate design can help identify which path is open. Positive reception depends on location. From much of Europe these are ambitious targets. [NIST broadcast FAQ](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
 
@@ -20,7 +31,14 @@ Draw a rectangle divided into sixty seconds. Leave room below it for observation
 
 With the GA800 on battery, select AM in SDRconnect and open squelch. Start with enough demodulator width to hear speech and ticks clearly. On a candidate channel, listen through several minute boundaries before making an identification. A handful of evenly spaced clicks is only a candidate. Copy the feature that established the station, its frequency and UTC interval. [NIST time-code and broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
+**Key points · 15.2 Prepare a minute map before tuning**
+
+- Record the voice and its position relative to the minute boundary.
+- A click every second alone is insufficient to distinguish services.
+
 ## 15.3 Compare two frequencies like a propagation experiment
+
+**Section summary.** Two frequencies from one service provide a controlled question about the path.
 
 Select two service frequencies appropriate to the broadcaster and time slot. For WWV/WWVH, 5 and 10 MHz are familiar shared channels. Keep the same mode, filter and antenna orientation. Listen across a minute boundary on A, then B, then A again. Write a short description at each interval. “Ticks audible, voice lost in buzz” contains more information than “weak”.
 
@@ -33,7 +51,14 @@ If the higher-frequency voice is clearer, inspect whether the carrier-to-floor s
 | Distinct tone or announcement on only one band | Return to the other band at the next comparable minute. Programme format can vary through the hour. |
 | No trace on either frequency | Test a scheduled regional broadcast. Keep the missed paths as a useful record if the station works. |
 
+**Key points · 15.3 Compare two frequencies like a propagation experiment**
+
+- Keep mode, gain and antenna orientation fixed.
+- Alternate the channels during the same short interval.
+
 ## 15.4 Measure the limits of your clock experiment
+
+**Section summary.** Received time includes a radio path and a digital processing delay.
 
 Suppose a tick appears 180 ms later from a wireless speaker than from wired headphones. The transmitter has not moved between these tests. The difference is evidence about playback routing, though operating-system buffering can change too. If you want an absolute arrival time, every significant delay between RF input and your timestamp must be characterised. The simple listening test supplies no such calibration.
 
@@ -43,12 +68,38 @@ For a frequency comparison, measure the carrier itself and the effective FFT bin
 
 ### Where a received time tick can be delayed
 
+**Section summary.** Identify the delay before RF arrival and the delay after digitisation.
+
 ![A time marker passes through propagation, receiver buffering and audio playback before reaching the listener.](../docs/assets/15-time.svg)
 
 Suppose a recorded tick appears 0.2 seconds later than a computer clock display. That single result combines at least the path and processing stages drawn here, plus the uncertainty of the clock and your comparison method. Closing other audio applications or changing a buffer can alter the observed delay while leaving the radio path untouched. For a listening exercise, identify the announced minute and note whether successive ticks are regularly spaced. Keep absolute timing as a separate measurement. Compare the [NIST time-code description](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) with the part of the waveform you actually measured.
 
+**Key points · Where a received time tick can be delayed**
+
+- Path length changes actual arrival time.
+- Audio buffering delays the audible tick again.
+
+**Separate offset from drift.** A delayed time tick can be consistently late while the receiver oscillator is stable. An apparent carrier shift that grows over ten minutes is a different measurement. Record a series of carrier estimates after switch-on, with elapsed time, bin spacing and reference frequency. Then listen to the voice ID through a minute boundary. The first record describes apparent frequency stability; the second supports identification. Neither alone calibrates the end-to-end audio delay. [NIST service FAQ](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
+
+**Key points · 15.4 Measure the limits of your clock experiment**
+
+- Even 3000 km at light speed contributes about 10 ms.
+- Buffered computer audio adds latency that a time announcement cannot independently reveal.
+
 ## 15.5 Follow a century-old calibration problem
+
+**Section summary.** Carrier standards began as tools for calibrating radio equipment. Use their history to interpret the modern service.
 
 In 1923 WWV began its standard-frequency service. The practical question was whether stations could keep transmitters on their assigned frequencies. Quartz oscillators were introduced at WWV in 1927. In a modern SDR, the display may offer eight or nine digits even when the last digits describe only the setting requested from software. The older question survives in a new form: what observation supports the digits you wrote down? [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
 
 Try the question on an archive sample if no standard is audible. Identify the format from the publisher’s documentation, time two recurring features within the file and write down the sample’s provenance. You can learn the structure and test your analysis software. An archived file bypasses your loop, RF front end and live path, so keep hardware calibration as a separate future trial.
+
+**Key points · 15.5 Follow a century-old calibration problem**
+
+- Check which historical frequencies were in service at the date of the account.
+- Distinguish today’s published service from a historical recording.
+
+**Chapter key points**
+
+- Keep the channel, recognised cue and minute in UTC together.
+- A delay measured at the speaker includes propagation, receiver processing and the computer.

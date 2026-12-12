@@ -36,3 +36,41 @@ aside { padding:3mm; border-left:3px solid #49725c; }
 .contents a { display:grid; grid-template-columns:8mm 1fr 9mm; gap:2mm; align-items:baseline; padding:.9mm 0; border-bottom:1px solid #dbe2dc; font:9.8pt/1.24 Arial,sans-serif; color:#213d32; text-decoration:none; }
 .contents b { font-weight:normal; } .contents em { text-align:right; font-style:normal; }
 .log-field { height:23mm; border-bottom:1px solid #9eafa4; padding-top:4mm; font:10pt Arial,sans-serif; }
+@page {
+  @top-right { font:8pt Arial,sans-serif; color:#44584f; text-align:right; }
+  @bottom-left { content:"EDITION 0.9   ·   DECEMBER 2026"; font:8pt Arial,sans-serif; color:#44584f; }
+}
+@page jacket { @bottom-left { content:none; } }
+.section-summary,.section-points { margin:2.5mm 0; padding:1.2mm 0 1.2mm 3mm; border-left:1pt solid #8ba496; }
+.section-summary strong,.section-points strong { font:bold 9pt/1.24 Arial,sans-serif; color:#234c3c; }
+.section-summary strong { margin-right:1.5mm; }
+.section-points { break-inside:avoid; font:9.4pt/1.32 Georgia,serif; }
+.section-points ul { margin:1mm 0 0; padding-left:4.5mm; }
+.section-points li { margin:.65mm 0; }
+thead { display:table-header-group; }
+ol > li,dt { break-inside:avoid; }
+ol > li::marker { font:bold .95em Arial,sans-serif; }
+dt { font:bold 11pt/1.3 Arial,sans-serif; break-after:avoid; margin-top:3.5mm; }
+dd { margin:1mm 0 0; break-inside:avoid; }
+.ring { position:relative; }
+.ring::after { content:""; position:absolute; width:13mm; height:6mm; background:#a6c99f; bottom:-3mm; left:calc(50% - 6.5mm); }
+.jacket-check { max-width:144mm; padding-left:9mm; font:13pt/1.45 Georgia,serif; }
+.jacket-check li { padding-left:2mm; margin:5mm 0; }
+.back a { font:11pt Arial,sans-serif; }
+a[data-folio]::after { content:attr(data-folio); font:8.4pt Arial,sans-serif; white-space:nowrap; }
+.section-summary { break-inside:avoid; break-after:avoid; }
+.chapter-route,.chapter-points { border-block:1px solid #acb9b0; padding:2.3mm 0; margin:3mm 0; }
+.chapter-route > strong,.chapter-points > strong { font:bold 9.5pt Arial,sans-serif; color:#234c3c; }
+.chapter-route > strong { margin-right:1.5mm; }
+.chapter-points { break-inside:avoid; } .chapter-points ul { margin:1.2mm 0; }
+.worksheet-start { break-before:page; }
+.worksheet-notes { margin:5mm 0 2mm; break-inside:avoid; font:10pt Arial,sans-serif; }
+.worksheet-notes div { min-height:6.5mm; border-bottom:.6pt solid #bac7be; }
+.worksheet-index { margin-top:4mm; font:9pt/1.27 Arial,sans-serif; }
+.worksheet-index ol { columns:2; column-gap:7mm; padding:0; list-style:none; }
+.worksheet-index li { margin:0 0 1.4mm; }
+#drawings li { margin:1mm 0; }
+/* Keep the closing checkpoints with their material in these dense chapters. */
+:is([id="09-lab"],[id="14-recordings"],[id="20-archives"]) h2 { margin-top:5mm; padding-top:1.5mm; }
+:is([id="09-lab"],[id="14-recordings"],[id="20-archives"]) :is(.section-summary,.section-points) { margin-block:1.6mm; }
+:is([id="09-lab"],[id="14-recordings"],[id="20-archives"]) p { margin-block:2mm; }

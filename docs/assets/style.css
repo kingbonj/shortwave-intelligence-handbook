@@ -340,3 +340,16 @@ dialog header { margin-bottom:1.1rem; }
   .table-block:not(:has(:checked)) td[data-label] { text-align:start !important; }
 }
 @supports selector(:popover-open) { .field-diagram .themed-drawing { cursor:zoom-in; } }
+
+article .section-summary, article .section-points {
+  margin:1em 0; padding:.7em 1em; border-inline-start:.2em solid var(--line);
+  background:var(--panel); color:var(--text); font-size:1em;
+}
+article .section-summary > strong, article .section-points > strong {
+  display:block; color:var(--text); font-size:.88em; font-weight:700; margin-block-end:.25em;
+}
+article .section-points ul { margin:.2em 0 0; padding-inline-start:1.35em; }
+article .section-points li { line-height:1.5; }
+article .chapter-route,article .chapter-points { margin:1em 0; padding:.8em 0; border-block:1px solid var(--line); }
+article .chapter-route > strong,article .chapter-points > strong { display:block; font-size:.88em; margin-block-end:.25em; }
+article .chapter-points ul { margin:.25em 0; padding-inline-start:1.35em; }

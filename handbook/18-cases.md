@@ -1,8 +1,12 @@
 # Six cases from a paper listening desk
 
+**Chapter route.** Read the symptom of each case and choose a second test before reading its interpretation. Compare your choice with what the observation can actually establish.
+
 These cases are constructed from ordinary receiver behaviour. Each gives you the evidence available at a decision point. Cover the interpretation, choose one test of your own and then compare the reasoning. None is a report of a measurement made on this handbook’s physical station.
 
 ## 18.1 The strongest setting loses the programme
+
+**Section summary.** Treat rising meter level and falling intelligibility as a possible overload experiment.
 
 **At the desk.** The loop is on battery. A public broadcast sounds reasonably clear at moderate gain. Moving RF gain higher raises the carrier on the display. Several weaker copies of speech also appear elsewhere, and the wanted programme is harder to follow. Turning down the headphone volume makes the sound comfortable but leaves the copies.
 
@@ -12,7 +16,14 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 **What to retain.** The gain setting in the units shown, notch state, a known carrier, the positions of two unwanted lines and the two listening outcomes. This record is more useful than “gain too high”.
 
+**Key points · 18.1 The strongest setting loses the programme**
+
+- Reduce gain while keeping audio volume comparable.
+- Unrelated lines disappearing together support a front-end explanation.
+
 ## 18.2 A clear voice with the wrong name
+
+**Section summary.** Use a conflicting announcement to reopen the identification, even with a strong signal.
 
 **At the desk.** A schedule lists a French service at the right time. You hear French speech, then an announcement naming a different organisation. A saved bookmark carries the name of the scheduled station from last winter.
 
@@ -22,7 +33,14 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 **What to retain.** Frequency, time interval, source dates and competing explanations. If the organisations cannot be reconciled, “programme identified, transmitter unresolved” is an honest and informative outcome.
 
+**Key points · 18.2 A clear voice with the wrong name**
+
+- Check schedule season and competing services.
+- Report a confirmed programme separately from an unresolved transmitter.
+
 ## 18.3 An apparent improvement of six decibels
+
+**Section summary.** Six decibels can describe a change in voltage, power or the measurement itself.
 
 **At the desk.** A listener doubles the FFT length twice. A narrow carrier now stands further above the displayed noise. Audio intelligibility is unchanged. A note says “new FFT improved the antenna by 6 dB”.
 
@@ -32,7 +50,14 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 **What to retain.** FFT length, rate, window and units. To support a reception improvement, compare the same **in-channel** measurement or intelligibility metric at both settings. [Measurement bench](09-lab.md)
 
+**Key points · 18.3 An apparent improvement of six decibels**
+
+- Record the reference and bandwidth of both readings.
+- Compare the same receiver setting and bin before attributing the change to the antenna.
+
 ## 18.4 A signal that moves twice as far as the dial
+
+**Section summary.** Read the same feature in absolute RF and offset from receiver centre.
 
 **At the desk.** A strong public carrier is seen at R. A second, weaker line appears at the reflected position on the opposite side of hardware centre C. The second line seems to move on the RF scale as C is moved.
 
@@ -44,17 +69,40 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 ### Compare a fixed carrier and a centre spur
 
+**Section summary.** Use two centre settings to test whether a line is tied to the hardware or the radio channel.
+
 ![On a shared RF scale a station stays put across two centre settings, while a centre-related spur follows the new centre.](../docs/assets/18-cases.svg)
 
 Copy down two **absolute RF** readings before and after a centre change. If the centre moves up 10 kHz and a line moves up exactly 10 kHz with it, repeat with a different step. A line that follows the centre is consistent with a zero-offset artefact. By contrast, a real station at a fixed RF frequency appears at a different offset from each new centre. Keep it within the usable span both times. This sketch tests a centre spur. The mirror case in the chapter has a different movement ratio. Use [the unwanted-line procedure](07-troubleshooting.md#section-6) to record enough readings to distinguish them.
 
-**A mirror about a moving centre frequency.**
+### A mirror about a moving centre frequency
+
+**Section summary.** Mark the original and reflected lines on the same absolute dial before moving the tuning centre.
 
 ![A real carrier stays fixed while its reflection moves twice the change in the tuning centre.](../docs/assets/mirror-offset.svg)
 
 In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mirror would be 5 kHz above centre, at 6010 kHz. Move the centre to 6007 kHz. The real carrier is now 7 kHz below centre and its mirror is 7 kHz above, at 6014 kHz. The centre moved 2 kHz while the suspected mirror moved 4 kHz. Keep both in view and write down the absolute readings. Contrast these observations with the [centre spur in the same case](18-cases.md#field-diagram), which moves only as far as the centre.
 
+**Key points · A mirror about a moving centre frequency**
+
+- The predicted mirror is twice the centre frequency minus the real frequency.
+- Compare the second absolute reading with that prediction.
+
+**Key points · Compare a fixed carrier and a centre spur**
+
+- Write down both centre frequencies.
+- Compare absolute frequency as well as offset.
+
+**Use signed offsets.** With hardware centre 10.000 MHz a genuine 10.012 MHz carrier appears at +12 kHz. Move the centre to 10.005 MHz and it should appear at +7 kHz, provided the signal remains in the sampled passband. A fixed +12 kHz receiver artefact instead appears at 10.017 MHz on the absolute scale. Write both coordinates for both trials. That four-number record is more informative than “the spike moved.”
+
+**Key points · 18.4 A signal that moves twice as far as the dial**
+
+- Log the tuning change and the measured displacement separately.
+- Repeat in the opposite direction to rule out an accidental match.
+
 ## 18.5 A recorder that succeeds with the wrong programme
+
+**Section summary.** A valid file can contain a different programme from the one intended.
 
 **At the desk.** The scheduled file exists and is exactly ten minutes long. Playback contains a continuous public broadcast but in the wrong language. The desktop clock was correct.
 
@@ -64,7 +112,14 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 
 **What to retain.** Keep the file labelled with what it actually contains. Preserve the intended target as a separate field. A well-named wrong file can otherwise become false evidence of a future reception.
 
+**Key points · 18.5 A recorder that succeeds with the wrong programme**
+
+- Reopen it and check tuning, start time and actual content.
+- Add a short preflight recording before the next unattended session.
+
 ## 18.6 The band shuts down when the sun sets
+
+**Section summary.** Sunset changes several parts of a radio path at different times.
 
 **At the desk.** At roughly the same local time each evening the useful floor rises on several channels. A path explanation seems natural. The station is beside a window overlooking a row of houses.
 
@@ -73,3 +128,13 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 **Interpretation.** Changes synchronised with daylight can be local electrical activity as well as propagation. A broad increase in local noise with steady carriers points to a different cause from several distant carriers fading on an otherwise steady floor. A smoothly moving ionospheric path and a timer-controlled light can even affect the same interval.
 
 **What to retain.** Log UTC, local time, noise pattern, loop orientation, device state and one return-to-baseline observation. If the source is beyond your control, a quieter receiving position may be achievable even while its precise identity remains unknown. [Portable station comparison](11-portable.md)
+
+**Key points · 18.6 The band shuts down when the sun sets**
+
+- Check path illumination and a second scheduled band.
+- Avoid assigning a whole-band outage from one missed programme.
+
+**Chapter key points**
+
+- An apparent improvement needs a return to the original setting.
+- A useful fault note includes an observation that could overturn the proposed explanation.

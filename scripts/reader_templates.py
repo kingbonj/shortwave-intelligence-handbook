@@ -33,7 +33,7 @@ def home(title, subtitle, chapters):
     jumps = ''.join(f'<a href="#chapters-{numbers[0]:02}">{numbers[0]:02}–{numbers[-1]:02} · {escape(name)}</a>'
                     for name, numbers in ROUTES.items())
     return f'''<section class="cover">
-<div class="cover-copy"><p class="cover-kicker">Operator’s handbook · Edition 0.8</p>
+<div class="cover-copy"><p class="cover-kicker">Operator’s handbook · Edition 0.9</p>
 <h1>{escape(title)}</h1><p>{escape(subtitle)}</p>
 <div class="cover-actions"><a href="00-first.html">Hear your first broadcast <span aria-hidden="true">→</span></a>
 <a href="#library">Explore the chapters</a></div></div>
@@ -55,12 +55,12 @@ def home(title, subtitle, chapters):
 
 
 PASSBAND = '''<section class="instrument" id="passband-tool"><h3>Passband calculator</h3>
-<p>Choose a carrier and total AM filter width to read the two nominal edges.</p>
+<p class="section-summary"><strong>Section summary</strong> Enter a carrier and total AM width. The two edge frequencies update as you change the controls.</p>
 <div class="dial-inputs"><label>Carrier (kHz)<input id="carrier" type="number" min="1" max="2000000" step="any" value="7375"></label>
 <label>Total width (kHz)<input id="width" type="range" min="2" max="12" step="0.2" value="6"></label></div>
 <div class="dial-track" aria-hidden="true"><i></i></div>
 <output id="edges" for="carrier width" aria-live="polite">6 kHz wide · 7372 to 7378 kHz</output>
-<noscript><p>Subtract half the width from the carrier for the lower edge and add it for the upper edge.</p></noscript></section>'''
+<noscript><p>Subtract half the width from the carrier for the lower edge and add it for the upper edge.</p></noscript><div class="section-points"><strong>Key points · Passband calculator</strong><ul><li>The carrier stays at the midpoint.</li><li>Each nominal edge moves by half the change in total width.</li></ul></div></section>'''
 
 TOOLS = '''<button class="reader-button" id="open-tools" type="button" hidden>Bookmarks &amp; theme</button>
 <dialog id="reader-dialog" aria-labelledby="reader-title"><header><h2 id="reader-title">Bookmarks and reading settings</h2>

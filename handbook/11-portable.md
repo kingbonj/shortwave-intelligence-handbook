@@ -1,8 +1,12 @@
 # Take the station to a quieter room
 
+**Chapter route.** Use one identifiable public station and a repeatable home position. Compare the room, power arrangement and loop orientation in separate trials.
+
 A loop by the kitchen window can hear a different shortwave band from the same loop beside a desktop monitor. The receiver has travelled only a few metres. The transmitters have barely changed direction. What changed most was the collection of electric fields, cables and conductors close to the antenna. A useful portable test starts there, before driving to a remote location.
 
 ## 11.1 Pack for a question
+
+**Section summary.** Choose a receiving question before packing the station.
 
 Choose one question for the outing. “Can I read the evening broadcast more easily away from the desk?” is specific enough to test. “Is this a better antenna site?” leaves the time, path, band and reference signal undefined. Choose a public programme with an interval long enough to set up twice. Copy the schedule, including time zone and season, before disconnecting the computer from the network.
 
@@ -16,7 +20,14 @@ Choose one question for the outing. “Can I read the evening broadcast more eas
 
 Keep the equipment dry. A feeder long enough to place the loop elsewhere does not confer a weatherproof rating. Begin at another indoor window or a sheltered dry location under your control. Keep the receiver disconnected from transmitting equipment. [Hardware and assembly](01-hardware.md)
 
+**Key points · 11.1 Pack for a question**
+
+- Bring the adaptor and a known working data lead.
+- Keep the test channel and UTC window in the field notes.
+
 ## 11.2 Establish the home reference
+
+**Section summary.** The home reference fixes what will count as an improvement away from the desk.
 
 Run the laptop and GA800 on their batteries for the first comparison if charge allows. Record whether any charger remains connected to the computer, including a powered dock. Select AM, open squelch and tune a known broadcast. Listen hands-off. Note one occupied frequency and one nearby clear patch. Fix the spectrum scale and averaging so a later screenshot means the same thing.
 
@@ -24,7 +35,14 @@ Observe for a minute. Every twenty seconds record whether a whole sentence was i
 
 Stop acquisition before disconnecting the receiver. Support the adaptor and pack the lead loosely. Photograph the routing if it is the very thing you are testing.
 
+**Key points · 11.2 Establish the home reference**
+
+- Record loop orientation, charging state and filter settings.
+- Describe the programme against its background rather than comparing volume.
+
 ## 11.3 Run the comparison at the second site
+
+**Section summary.** At the second site, separate moving the station from changing its power source.
 
 1. Listen to the laptop’s local audio before starting SDRconnect. Reconnect the USB receiver and use the same USB port where practical. Select the local RSP1B, check bias-T off and assemble the RF path as in the first-listen procedure.
 2. Restore the recorded mode, filter and gain. Confirm the VFO by reading the digits. A bookmark may also recall settings you did not intend to vary.
@@ -36,11 +54,27 @@ A lower floor on an automatically rescaled display can appear just as bright as 
 
 ### Separate site and power changes
 
+**Section summary.** Separate the change of room from the change of power arrangement.
+
 ![Four trials separate computer charger state from listening position. Compare horizontally for power and vertically for site.](../docs/assets/11-portable.svg)
 
 Here the power column refers to the laptop; the GA800 stays on its own battery throughout. Start at A and compare B at the same desk. Restore A before moving to C. A change from A directly to D alters two things, so a quieter signal there cannot distinguish distance from charger noise. Keep cable layout as similar as the move allows, and check that unplugging the charger leaves the computer awake. Record a nearby clear frequency as well as the wanted programme. The [loop response diagram](04-reception.md#field-diagram) explains why a small accidental rotation can complicate a site comparison.
 
+**Key points · Separate site and power changes**
+
+- Repeat the home setup before disconnecting chargers.
+- Mark the loop orientation at each site.
+
+**Allow a third outcome.** On battery at the window a buzz falls, but the broadcast also fades. Give each position two short trials within the same transmission. Copy a few words at each, then compare both the background and the count of intelligible words. If the two repeats disagree, mark the placement decision unresolved. That is enough to plan a longer test without permanently moving the receiver or buying a longer feeder.
+
+**Key points · 11.3 Run the comparison at the second site**
+
+- Repeat the original signal and settings first.
+- Try battery operation as a separate comparison.
+
 ## 11.4 Decide which part to move permanently
+
+**Section summary.** Choose a permanent move by finding which component introduced the change.
 
 | Observation across repeated visits | Likely next experiment | Practical decision if it repeats |
 | --- | --- | --- |
@@ -52,8 +86,25 @@ Here the power column refers to the laptop; the GA800 stays on its own battery t
 
 A useful result can be modest. A spot that removes one lighting comb from the 49 m band during evening listening may be valuable even if it changes little elsewhere. Retain the frequency range, room state and observation date with the conclusion.
 
+**Key points · 11.4 Decide which part to move permanently**
+
+- Move the loop while holding the receiver and computer fixed if possible.
+- Allow slack at the SMA connector in the final arrangement.
+
 ## 11.5 Return with a usable record
+
+**Section summary.** Write down enough physical detail to return to the same experiment next week.
 
 Give each site a neutral name, such as Desk A or Window B. Keep exact household locations out of public reports. Save the original settings and compress your conclusion into three sentences: what improved, the evidence for it, and what changed unintentionally. If the programme ended during the move, keep the trial in the log. It tells you how long your next scheduled window must be.
 
 Before the next visit, replay a short authorised reference clip through the same headphones. It gives you a reminder of the sound you were trying to improve. Playback through the laptop cannot test the antenna, but it can expose a changed audio route that would otherwise invalidate the next listening comparison.
+
+**Key points · 11.5 Return with a usable record**
+
+- Sketch the cable route and the direction of the loop.
+- Record local noise changes that could affect a future comparison.
+
+**Chapter key points**
+
+- Record both your return to the original position and the result at the new site.
+- Base a permanent move on repeated intelligibility at relevant listening times.

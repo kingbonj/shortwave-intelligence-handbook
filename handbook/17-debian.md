@@ -1,8 +1,12 @@
 # Debian at the fault bench
 
+**Chapter route.** Begin at the first reproducible fault in the [receiver fault guide](07-troubleshooting.md). Follow the operating-system evidence only as far as it helps isolate that fault.
+
 A working USB radio depends on several agreements: the kernel must see a device, an ordinary desktop user must be able to open it, one application must own the sample stream, and audio must reach the chosen output. The station can fail at any boundary. Collect evidence from the boundary that failed before changing packages or permissions.
 
 ## 17.1 Capture a baseline without root
+
+**Section summary.** Capture the state visible to your ordinary account before changing services or permissions.
 
 Run the following in a terminal on the Debian desktop while the station is working. The commands inspect the host and create one private text file in a directory under your home. Each run uses a UTC timestamp so a later check can be compared with the original. Keep the log locally and redact hardware identifiers before sharing excerpts.
 
@@ -21,7 +25,14 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 
 Append a short human note to your notebook: which port on the computer, cable, RSP1B, GA800 power state, selected SDRconnect source and selected sound output were in use? A USB bus/device address can change after reconnection. Avoid making that temporary address the station’s only identifier. The physical port and observed topology help explain why moving the receiver to a dock changed behaviour. [Debian usbutils](https://packages.debian.org/trixie/usbutils)
 
+**Key points · 17.1 Capture a baseline without root**
+
+- Save OS, kernel, USB and application versions.
+- Record permission errors rather than treating missing log output as evidence of normal operation.
+
 ## 17.2 Follow one reconnect through the kernel
+
+**Section summary.** Follow one reconnect from USB detection to application access.
 
 Stop acquisition and note the time. On a systemd host, use a second terminal with access to the kernel journal to run `journalctl -kf --utc`. Unplug the receiver’s USB cable, wait for the removal event, then reconnect and watch for enumeration. Press Ctrl+C when finished. A user with restricted journal access may see limited output; report that limitation instead of treating an empty log as evidence of no event.
 
@@ -34,7 +45,14 @@ Stop acquisition and note the time. On a systemd host, use a second terminal wit
 
 A line printed at the same second as an audible click is a correlation. Repeat the trial with one changed variable. Do not copy somebody else’s USB permissions rule into a system that already streams normally.
 
+**Key points · 17.2 Follow one reconnect through the kernel**
+
+- Timestamp the physical reconnect and compare the kernel event.
+- If enumeration succeeds, look next at ownership or application access.
+
 ## 17.3 Separate disk throughput from free space
+
+**Section summary.** A disk can have sufficient space but still fall behind a sustained write stream.
 
 Free space determines how long a recording can grow. Sustained write rate helps determine whether the recorder can keep up. A nearly empty removable drive can still be a poor destination for wide IQ. First run `df -h .` in the chosen directory. Make an authorised 30-second trial and verify playback; increase duration only after that succeeds.
 
@@ -44,24 +62,64 @@ Compare a saved file twice. If a gap reappears at exactly the same elapsed time,
 
 ### What a recording buffer does during a stall
 
+**Section summary.** Think of the recording buffer as a short reserve of time.
+
 ![Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up.](../docs/assets/17-debian.svg)
 
 Read time from left to right. The climb means new samples are arriving faster than the recorder can finish writing them. The later decline means the backlog is draining. If it hits capacity first, the recording chain may lose samples or stop. A later directory listing can still show plenty of free space. Rehearse the same capture length and destination and note the UTC of any fault. Compare the saved audio at that instant with the live observation. Use the [known-gap audio exercise](19-waveform.md#field-diagram) to practise locating a repeatable discontinuity before attributing one to disk performance.
 
+**Key points · What a recording buffer does during a stall**
+
+- A brief stall can be absorbed while there is spare buffer capacity.
+- A sustained input rate above the output rate eventually causes loss.
+
+**Translate a stall into a buffer requirement.** At one million pairs/s and four bytes per pair, the recorder receives 4 MB/s. A 0.5 s write stall would need roughly 2 MB of spare queue capacity at its start, before overhead. A drive can exceed 4 MB/s on average and still cause a dropout if individual stalls exhaust the free buffer. Compare short and sustained writes and note the timing of the first failure.
+
+**Key points · 17.3 Separate disk throughput from free space**
+
+- Calculate the expected byte rate from the actual sample format.
+- Compare a short recording with a longer run on the intended destination.
+
 ## 17.4 Catch a stale device after suspend
+
+**Section summary.** After suspend, identify the first resource that did not return.
 
 Reproduce the sequence deliberately while you can observe it. First stop and restart SDRconnect normally without suspending. Record whether the device can be reopened. Then stop acquisition, suspend the laptop, resume and repeat the USB inventory. Reopen the desktop application and confirm the local device, audio sink and streaming state.
 
 If the device exists but the reopened application retains a stale selection, explicitly reselect the local receiver. If USB has disappeared, change one hardware variable. If both are healthy but sound is lost, check whether the desktop restored HDMI or a wireless sink instead of the original headphones. This sequence creates a report that separates a resume issue from a generic “sometimes it fails”.
 
+**Key points · 17.4 Catch a stale device after suspend**
+
+- Compare USB enumeration before and after resume.
+- Close stale clients and retest the same receiver before rebuilding drivers.
+
 ## 17.5 Keep a useful change record
+
+**Section summary.** Build a record that separates one changed package or setting from background churn.
 
 When an upgrade precedes a fault, list the last successful session and first failed one, then record the relevant package, kernel and SDRconnect build dates. Debian packages and the vendor’s desktop installer have different release histories. An updated browser or unrelated package arriving the same day provides little evidence about a USB failure. Check the package’s actual change notes and the vendor’s release notes before drawing conclusions. [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/) · [SDRconnect releases](https://sdrplay.com/sdrconnect/)
 
 Use `diff -u` on the two saved baseline files, quoting their actual paths. Expect the time and possibly the USB bus address to differ. Look for a changed kernel release, missing device, new hub or change of architecture information. Add manual observations about output route and application build. A short excerpt around the meaningful difference is easier for a maintainer to use than two unannotated inventories.
 
+**Key points · 17.5 Keep a useful change record**
+
+- Keep old versions and the first new symptom together.
+- Record the rollback or alternative configuration that restored service.
+
 ## 17.6 Close the fault with the original workload
+
+**Section summary.** Close a fault using the workload that originally triggered it.
 
 A repair is demonstrated by reproducing the condition that used to fail and observing it succeed. If a fault appeared after fifteen minutes of IQ capture, a thirty-second audio test is encouraging but incomplete. Repeat the intended duration with room to spare on the destination, listen during capture and replay the critical interval.
 
 Record the result as “zero failures in three 20-minute trials after changing the USB cable” if those are your actual observations. Preserve an unresolved alternative, such as an incidental port change, when you could not isolate it. A careful conclusion makes the next failure easier to interpret. [Receiver fault cases](07-troubleshooting.md)
+
+**Key points · 17.6 Close the fault with the original workload**
+
+- Repeat the same duration, rate, storage path and receiving setup.
+- A short successful launch cannot clear a failure that took minutes to appear.
+
+**Chapter key points**
+
+- Collect USB and kernel events in the same time interval as the dropout.
+- Test disk writing, live sound and replay separately before changing system settings.
