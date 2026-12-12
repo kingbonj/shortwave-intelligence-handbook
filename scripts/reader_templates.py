@@ -51,16 +51,17 @@ def home(title, subtitle, chapters, station_mark, cover_plot, atlas):
 <section id="library" class="library"><h2>Chapter library</h2>
 <details class="library-jump"><summary>Jump to a chapter group</summary><nav aria-label="Chapter groups">{jumps}</nav></details>
 {chapter_groups(chapters,cards=True)}</section>
-<figure class="bench-preview"><h2>Can you see both carriers?</h2>{cover_plot}
+<figure class="bench-preview"><h2>Resolving two carriers 40 Hz apart</h2>{cover_plot}
 <figcaption><p>The test file contains two tones at +1,000 and +1,040 Hz, marked by the dashed lines. Each dot is one measured frequency bin. With 21 ms of samples you see one peak. With 171 ms you can pick out the weaker tone on the right, 6.76 dB below the stronger one.</p>
 <a href="09-lab.html#two-carrier-spectrum">Read the plot and repeat the experiment →</a></figcaption></figure>
 {atlas}'''
 
 
-def field_note(title, body):
+def field_note(title, body, anchor=None):
     """Wrap already-rendered inline Markdown and paragraphs in a named print-safe aside."""
     label = unescape(re.sub(r'<[^>]+>', '', title))
-    anchor = 'note-' + re.sub(r'[^a-z0-9]+', '-', label.casefold()).strip('-')
+    if anchor is None:
+        anchor = 'note-' + re.sub(r'[^a-z0-9]+', '-', label.casefold()).strip('-')
     return (f'<aside class="field-note" id="{anchor}" aria-label="Field note. {escape(label, quote=True)}">'
             f'<p class="field-note-title">{title}</p>'
             f'<div class="field-note-body">{body}</div></aside>')

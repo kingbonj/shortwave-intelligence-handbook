@@ -1,8 +1,8 @@
-# Debian at the fault bench
+# USB, audio and recording faults on Debian
 
 **Start here.** If the RSP1B disappears when you reconnect USB, [watch the kernel messages during one reconnect](#section-2). If it disappears only after the laptop sleeps, [check which device and application recovered on wake](#section-4).
 
-A working USB radio depends on several agreements: the kernel must see a device, an ordinary desktop user must be able to open it, one application must own the sample stream, and audio must reach the chosen output. The station can fail at any boundary. Collect evidence from the boundary that failed before changing packages or permissions.
+Check the receive chain in order. First confirm that the kernel lists the USB device. Then check that your desktop account can open it, that only one receiver application is acquiring samples, and that audio reaches the selected output. Record the first failed check before changing packages or permissions.
 
 ## 17.1 Capture a baseline without root
 
@@ -51,7 +51,7 @@ Stop acquisition and note the time. On a systemd host, use a second terminal wit
 A line printed at the same second as an audible click is a correlation. Repeat the trial with one changed variable. Do not copy somebody else’s USB permissions rule into a system that already streams normally.
 
 > [!NOTE]
-> **A reconnect is a short sequence of events**
+> **USB reconnection and stream restart** <!-- note-a-reconnect-is-a-short-sequence-of-events -->
 >
 > The cable first changes electrical state, then USB enumeration takes place, then user software may reopen the stream. A log message at one stage cannot stand in for all three. Note the UTC when you unplugged, the new kernel event and the moment fresh waterfall rows appeared. A delay between the last two can reveal a user-space problem.
 
@@ -104,7 +104,7 @@ Reproduce the sequence deliberately while you can observe it. First stop and res
 If the device exists but the reopened application retains a stale selection, explicitly reselect the local receiver. If USB has disappeared, change one hardware variable. If both are healthy but sound is lost, check whether the desktop restored HDMI or a wireless sink instead of the original headphones. This sequence creates a report that separates a resume issue from a generic “sometimes it fails”.
 
 > [!NOTE]
-> **The same plug can acquire a new identity**
+> **Device handles after suspend and resume** <!-- note-the-same-plug-can-acquire-a-new-identity -->
 >
 > Suspend and resume can leave an application holding an old device handle even though the receiver is back in the USB listing. Stop acquisition, reselect the device in the application and watch for new rows. Document whether a fresh application session differs from the resumed one before changing drivers.
 
@@ -122,7 +122,7 @@ When an upgrade precedes a fault, list the last successful session and first fai
 Use `diff -u` on the two saved baseline files, quoting their actual paths. Expect the time and possibly the USB bus address to differ. Look for a changed kernel release, missing device, new hub or change of architecture information. Add manual observations about output route and application build. A short excerpt around the meaningful difference is easier for a maintainer to use than two unannotated inventories.
 
 > [!NOTE]
-> **A change record needs a return route**
+> **Recording how to restore a setting** <!-- note-a-change-record-needs-a-return-route -->
 >
 > Write the old value next to the new one and include the command or control that restores it. Changing two settings can appear to fix an intermittent fault even when the fault simply failed to recur. A reversible change makes it possible to test whether the symptom returns under its original conditions.
 
@@ -137,10 +137,10 @@ Use `diff -u` on the two saved baseline files, quoting their actual paths. Expec
 
 A repair is demonstrated by reproducing the condition that used to fail and observing it succeed. If a fault appeared after fifteen minutes of IQ capture, a thirty-second audio test is encouraging but incomplete. **Repeat the intended duration** with room to spare on the destination, listen during capture and replay the critical interval.
 
-Record the result as “zero failures in three 20-minute trials after changing the USB cable” if those are your actual observations. Preserve an unresolved alternative, such as an incidental port change, when you could not isolate it. A careful conclusion makes the next failure easier to interpret. [Receiver fault cases](07-troubleshooting.md)
+Record the result as “zero failures in three 20-minute trials after changing the USB cable” if those are your actual observations. Preserve an unresolved alternative, such as an incidental port change, when you could not isolate it. [Receiver fault cases](07-troubleshooting.md)
 
 > [!NOTE]
-> **A short pass and a long failure can coexist**
+> **Reproducing the duration of a failed capture** <!-- note-a-short-pass-and-a-long-failure-can-coexist -->
 >
 > A playback check samples seconds of audio. A scheduled capture may run for an hour and exercise storage, power management and buffering throughout. After a repair, repeat the duration and destination associated with the fault. Record how long the capture ran after the repair and whether it passed the point where it used to stop.
 

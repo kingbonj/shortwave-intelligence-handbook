@@ -26,7 +26,7 @@ If you have yet to hear a programme, begin with the [first broadcast desk card](
 If the receiver hears only hiss, you can still test the decoder input with the supplied [RTTY audio exercise](23-audiodesk.md#section-5). Return to a scheduled broadcast when the live path is available.
 
 > [!NOTE]
-> **A live waterfall and a silent application**
+> **Tracing SDRconnect playback to a desktop output** <!-- note-a-live-waterfall-and-a-silent-application -->
 >
 > The SDR can continue to deliver IQ even when the desktop routes its audio to an unplugged output. Use the application’s mute control and watch the playback stream in the mixer as you toggle it. Seeing that stream respond connects a specific receiver instance to a named audio destination, an important check on a machine with several outputs.
 
@@ -77,7 +77,7 @@ pactl list short sources
 **Prove separation as well as signal.** While the decoder input meter follows SDRconnect, briefly mute the receiver’s playback stream. The decoder meter should fall with it. Play an unrelated desktop sound on the normal speakers. If that sound appears at the decoder too, inspect the selected monitor and application routing before interpreting a decode. Restore the receiver stream, then repeat with a known test signal. [PipeWire Pulse-compatible null sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
 
 > [!NOTE]
-> **A private sink with an audible consequence**
+> **Speaker output after routing audio to a null sink** <!-- note-a-private-sink-with-an-audible-consequence -->
 >
 > A null sink accepts a playback stream without driving a physical loudspeaker. Its monitor makes that stream available to a recording application. The sudden loss of speaker sound can therefore be the expected consequence of moving SDRconnect to RadioFeed. Observe the monitor meter and test a short capture to establish where the sound went. [PipeWire null sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
 
@@ -131,7 +131,7 @@ PY
 
 ## fldigi: decode a known RTTY message, then switch to RF
 
-**Section summary.** Decode an artificial known message before trusting live RTTY settings.
+**Section summary.** Decode an artificial known message to check the RTTY settings before using live audio.
 
 1. Install `sudo apt install fldigi pulseaudio-utils pavucontrol`. Start `fldigi` as your user, complete its first-run wizard for receive-only use, and choose a PulseAudio-compatible capture path in the sound-card settings. Leave rig control and PTT unused.
 2. Select RTTY **45.45 baud**, **170 Hz shift**, five-bit Baudot. Save the handbook’s [generated RTTY test audio](../docs/assets/test-rtty-audio.wav) to Downloads. This is a mono audio file with a 2125 Hz mark and 1955 Hz space. It contains six repetitions of **TEST**.
@@ -139,7 +139,7 @@ PY
 4. For live reception, stop the test player. Choose a public amateur RTTY transmission, select upper sideband (USB) in SDRconnect, route its playback to RadioFeed, and line up fldigi’s two markers on the received tones. The test file proves the decoder path even on an empty band. A live two-tone signal alone cannot establish that the transmission uses this RTTY format. [fldigi project and operating guides](https://w1hkj.org/)
 
 > [!NOTE]
-> **Two tones are only the start of a teleprinter message**
+> **RTTY tone spacing and symbol timing** <!-- note-two-tones-are-only-the-start-of-a-teleprinter-message -->
 >
 > In the supplied RTTY exercise, mark and space are 170 Hz apart. At 45.45 baud a symbol takes about 22 ms. Seeing two tones with the correct spacing checks one part of the setup. Recovering the expected text also exercises symbol timing and character interpretation, which is why the known message makes a better check than a busy waterfall. [fldigi documentation](https://www.w1hkj.org/)
 
@@ -176,9 +176,9 @@ PY
 3. Most shell tools are present already. If the documented diagnostics are missing, install packages for the specific command: `usbutils` for `lsusb`, `coreutils` for `date`, `df`, `stat` and `sha256sum`, and `diffutils` for `diff`. APT and dpkg are Debian system components. On a systemd installation `journalctl -k -b --utc` reads kernel events and `timedatectl status` shows clock state. These utilities consume system records or files. Check their output against one timed USB reconnect or the size of a completed recording. [Complete command index](22-software.md#section-5)
 
 > [!NOTE]
-> **A spreadsheet can quietly rewrite your evidence**
+> **Preserving leading zeros when importing a log** <!-- note-a-spreadsheet-can-quietly-rewrite-your-evidence -->
 >
-> A UTC time or an identifier beginning with zero may be reinterpreted during import. For a trial export, include an entry such as 00:05 and a group recorded as 00123. Reopen the file using explicit text columns where needed and verify both strings. Losing a leading zero can change a radio observation rather than merely its appearance.
+> A spreadsheet may interpret a UTC time or a numeric identifier during import. Export a test entry with the time 00:05 and the group 00123. Import the group as text and verify that all five digits remain. Check the time against the original entry.
 
 **Key points · Save a log entry and check the CSV**
 

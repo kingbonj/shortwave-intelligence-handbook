@@ -22,7 +22,7 @@ For a first entry, try the [Alder Beacon practice recording](practice.html). Use
 For an on-air entry, substitute the dial reading and sounds you actually heard. If the programme never identified itself, enter “Unidentified” and keep the name from the schedule in your notes.
 
 > [!NOTE]
-> **Why a notebook needs two clocks**
+> **UTC and elapsed recording time** <!-- note-why-a-notebook-needs-two-clocks -->
 >
 > An absolute UTC time lets another operator compare your listening with a schedule. Elapsed time lets someone find a syllable inside your file. If recording began at 19:58:30 UTC, an announcement at file time 02:10 began around 20:00:40 UTC, subject to your clock and recording continuity. Keep both readings when an identification rests on that announcement.
 
@@ -40,9 +40,9 @@ For an on-air entry, substitute the dial reading and sounds you actually heard. 
 Only record material you are authorised to receive and retain. Check disk space, time synchronisation and recording metadata before an extended session.
 
 > [!NOTE]
-> **A recording fixes a decision in time**
+> **Filter and detector choices in audio and IQ recordings** <!-- note-a-recording-fixes-a-decision-in-time -->
 >
-> An audio recording commits to the filter and detector selected during listening. IQ can preserve a wider piece of the band for another decision later. Think of a whistle on only one side of an AM channel. Saving both sides in IQ may let a later listener build a cleaner audio version, provided the original capture included the useful side.
+> Recorded audio includes the effects of the filter and detector used during reception. An IQ recording preserves the sampled band for later demodulation. If a whistle affects only one side of an AM channel and the recording includes both sidebands, replay the cleaner side and compare the speech.
 
 ### Where audio and IQ recordings branch
 
@@ -77,7 +77,7 @@ For an automated session, require observable evidence at each transition: device
 The GA800's tune-free design removes one manual operation, but an unattended station still needs verified power stability, thermal behaviour, USB reliability and adequate storage. Do not leave an unverified charging arrangement unattended.
 
 > [!NOTE]
-> **Which second starts the recording?**
+> **Scheduled start time and first recorded sample** <!-- note-which-second-starts-the-recording -->
 >
 > A scheduled start can refer to launching a process, opening an output file or receiving its first samples. Those events need not coincide. Rehearse on a known public programme with a margin before a predictable announcement. Play back the beginning and record how much lead-in you actually obtained before relying on a tighter schedule.
 
@@ -94,7 +94,7 @@ The GA800's tune-free design removes one manual operation, but an unattended sta
 - [SDRplay software](https://sdrplay.com/sdrconnect/)
 
 > [!NOTE]
-> **A format specification can outlive the recorder**
+> **Interpreting raw samples using SigMF metadata** <!-- note-a-format-specification-can-outlive-the-recorder -->
 >
 > A raw file may still be readable after its original application disappears, provided someone knows its numeric encoding and sample rate. SigMF records those facts in a companion description and can associate a capture with a tuning frequency. Saving the description beside the samples makes the recording usable by software the original listener never installed. [SigMF specification](https://sigmf.org/)
 
@@ -160,7 +160,7 @@ After saving a permitted recording, open it, **listen near both ends** and check
 For storage budgets and sample-format checks, see [Preserve and replay a recording](14-recordings.md). For a report to a broadcaster, see [Write a reception report](16-reports.md).
 
 > [!NOTE]
-> **A digest follows bytes through an archive**
+> **Checking a copy by its file hash** <!-- note-a-digest-follows-bytes-through-an-archive -->
 >
 > Copy a recording and its checksum to a second drive. If the digest of the copy matches, you have tested byte-for-byte preservation with a strong hash. Convert the recording to another format and the digest normally changes even if the programme sounds identical. Keep the conversion as a related file with its own note and digest.
 

@@ -22,9 +22,9 @@ uname -r
 Use the release name and **package architecture** in your log. The vendor installer distinguishes x86-64 and AArch64. A 64-bit processor running a 32-bit userland needs a matching 64-bit operating system for this application. Play a local sound file and check the desktop output device.
 
 > [!NOTE]
-> **Which architecture is the installer asking about?**
+> **Debian package architecture** <!-- note-which-architecture-is-the-installer-asking-about -->
 >
-> The processor name on the case and the package architecture can answer different questions. Debian’s dpkg reports the architecture used for native packages. A build can therefore be unsuitable for an installation even if its product description says “Linux”. Record the output of dpkg --print-architecture beside the exact download name before diagnosing an installer failure. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
+> On Debian, run `dpkg --print-architecture` to identify the architecture used for native packages. A download labelled “Linux” may target a different architecture. Record the command output and the full installer filename when investigating an installation failure. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
 **Key points · 2.1 Check the host**
 
@@ -59,9 +59,9 @@ bash install.sh
 **If a dependency check stops the installation**, record the exact library or package and your Debian release. Check availability with `apt-cache policy PACKAGE`, replacing `PACKAGE` with the name in the diagnostic. Review the release-specific package in the Debian archive. SDRplay documents the environment setting `NOTSUPPORTED=1` for other Linux configurations. This skips the dependency check, so resolve the runtime libraries first. If you have verified them and choose this route, run `NOTSUPPORTED=1 bash install.sh` from the same directory. Mixing Ubuntu packages into Debian can break dependency resolution. [Vendor installer and release notes](https://sdrplay.com/sdrconnect/) · [Debian Reference, package management](https://www.debian.org/doc/manuals/debian-reference/)
 
 > [!NOTE]
-> **A package has two version histories**
+> **Application and library versions** <!-- note-a-package-has-two-version-histories -->
 >
-> A vendor may update a radio application while Debian separately updates a system library it uses. Recording only the application’s version loses half that history. Keep the application build and distribution release together. If a previously working binary stops launching, its terminal output can help distinguish a missing library from a receiver that has disappeared.
+> The radio application and the Debian libraries it uses have separate release schedules. Record the application build and the distribution release. If a working application stops launching after an update, start it from a terminal and check for a missing-library error before investigating USB detection.
 
 **Key points · 2.2 Install the desktop software**
 
@@ -83,12 +83,12 @@ bash install.sh
 
 ![USB enumeration, a moving waterfall and known-file audio playback test three different layers.](../docs/assets/02-linux.svg)
 
-**Figure reading.** Work down the three rows. A new lsusb entry checks enumeration, fresh waterfall rows after Play check acquisition, and a familiar WAV through the headphones checks desktop playback. A frozen waterfall can still have a convincing picture.
+**Figure reading.** A new lsusb entry confirms USB enumeration. Fresh waterfall rows after pressing Play confirm acquisition. A familiar WAV file heard through the headphones confirms desktop playback. An old spectrum trace can remain visible after acquisition stops.
 
 Run the USB comparison with the same terminal open so both lists remain visible. An added entry means the kernel could read a device descriptor. It still leaves open whether your desktop user can start a sample stream. Press Play and watch for **new** waterfall rows. A stationary trace can be the last frame from an earlier run. Finally, play a familiar local audio file through the intended output. If that succeeds while the receiver display moves silently, move on to SDRconnect’s mute, squelch and demodulation settings. The [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/) covers the host, and the [fault-bench procedure](17-debian.md#section-2) follows a reconnect.
 
 > [!NOTE]
-> **What a USB device number remembers**
+> **USB device numbers after reconnection** <!-- note-what-a-usb-device-number-remembers -->
 >
 > The bus and device numbers printed by lsusb describe the current enumeration. Unplugging and reconnecting can give the same physical receiver a new device number. A comparison that relies on that last number alone can appear to find a different radio. Compare the device description and vendor/product identifiers as well as the before-and-after lists.
 
@@ -117,7 +117,7 @@ Run the USB comparison with the same terminal open so both lists remain visible.
 SDRconnect includes the receiver support required for its own workflow. Third-party front ends can require a particular SDRplay hardware API and backend. Check that application’s RSP1B and API compatibility before installing extra components. [SDRplay hardware API](https://sdrplay.com/hardware-api/) · [Debian usbutils](https://packages.debian.org/trixie/usbutils)
 
 > [!NOTE]
-> **Why stopping an application is a hardware test**
+> **Checking for another application using the RSP1B** <!-- note-why-stopping-an-application-is-a-hardware-test -->
 >
 > A receiver stream uses a device that another application may already have opened. Closing the first frontend can release that handle while every cable and package stays exactly as it was. If the next frontend can now acquire samples, record the launch order. It is valuable evidence when an intermittent discovery problem returns.
 
@@ -137,7 +137,7 @@ Before changing kernel or receiver software, note the current date and versions 
 If the computer will later be used without a monitor, first verify the desktop workflow in full. Headless acquisition changes the audio path and can leave another process holding the receiver. Record which process is meant to own the device and how you will confirm a completed file. [Streaming and recording diagnostics](07-troubleshooting.md) · [SDRplay support FAQ](https://sdrplay.com/support/)
 
 > [!NOTE]
-> **Silence has a desktop address**
+> **Per-application audio output on Debian** <!-- note-silence-has-a-desktop-address -->
 >
 > A desktop can remember an output choice for an individual application. After headphones are unplugged, a familiar player may use the speakers while the receiver stream remains assigned elsewhere. Start playback before inspecting the routing panel. A stream that is actively producing samples is much easier to identify and move than an idle application.
 
@@ -163,12 +163,12 @@ timedatectl status
 
 Add three observations by hand: the SDRconnect version shown by the installed application, the name of the selected sound output, and whether pressing **Play** produced new waterfall lines. Run the same checklist after a change. For example, the same kernel, USB tree and moving waterfall with a newly selected HDMI audio sink makes the output route a better first suspect than the antenna. A changed kernel alongside a disappearing USB entry calls for the kernel journal around the disconnect. [Clock status fields](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html) · [Fault diagnosis](07-troubleshooting.md)
 
-For a dated USB baseline and a repeatable suspend or recording fault, use [Debian at the fault bench](17-debian.md).
+For a dated USB baseline and a repeatable suspend or recording fault, use [USB, audio and recording faults on Debian](17-debian.md).
 
 > [!NOTE]
-> **The application version behind a control label**
+> **SDRconnect settings saved by mode** <!-- note-the-application-version-behind-a-control-label -->
 >
-> The SDRconnect 1.0.9 release notes describe saving filter width and tuning step by mode. When comparing AM and USB, write down the values *after* selecting each mode. On returning to AM, check its restored width. Otherwise a saved change of passband can masquerade as a reception improvement. The build number in a release note identifies that document’s example; record what your own application reports. [SDRconnect release history](https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf)
+> The SDRconnect 1.0.9 release notes describe saving filter width and tuning step by mode. When comparing AM and USB, write down the values *after* selecting each mode. On returning to AM, check its restored width. A recalled narrower passband may reduce noise when the propagation conditions have stayed the same. The build number in a release note identifies that document’s example; record what your own application reports. [SDRconnect release history](https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf)
 
 **Key points · 2.6 Build a baseline you can read after an update**
 

@@ -2,13 +2,13 @@
 
 **Start here.** Before packing up, [record a home reference](#section-2) so you know how the station sounded in its usual position. At the new site, [repeat the comparison on the same frequency](#section-3) and note whether the speech is easier to follow.
 
-A loop by the kitchen window can hear a different shortwave band from the same loop beside a desktop monitor. The receiver has travelled only a few metres. The transmitters have barely changed direction. What changed most was the collection of electric fields, cables and conductors close to the antenna. A useful portable test starts there, before driving to a remote location.
+A GA800 beside a desktop monitor may pick up more local interference than the same loop beside a window. Over a few metres, the distance and orientation of nearby power supplies, wiring and cables can change substantially. Compare two positions in the same room before testing a more distant site.
 
-## 11.1 Pack for a question
+## 11.1 Equipment for a site comparison
 
 **Section summary.** Choose what to compare at the second site, such as whether the same broadcast has less background buzz on battery power.
 
-Choose one question for the outing. “Can I read the evening broadcast more easily away from the desk?” is specific enough to test. “Is this a better antenna site?” leaves the time, path, band and reference signal undefined. Choose a public programme with an interval long enough to set up twice. Copy the schedule, including time zone and season, before disconnecting the computer from the network.
+Choose one broadcast and compare speech intelligibility at the original and second locations. Use a programme long enough to set up in both places. Note the frequency, UTC interval and schedule season before disconnecting the computer from the network.
 
 | Pack together | Purpose | Check before leaving |
 | --- | --- | --- |
@@ -21,11 +21,11 @@ Choose one question for the outing. “Can I read the evening broadcast more eas
 Keep the equipment dry. A feeder long enough to place the loop elsewhere does not confer a weatherproof rating. Begin at another indoor window or a sheltered dry location under your control. Keep the receiver disconnected from transmitting equipment. [Hardware and assembly](01-hardware.md)
 
 > [!NOTE]
-> **A cable can be a control specimen**
+> **Comparing cables at a second site** <!-- note-a-cable-can-be-a-control-specimen -->
 >
-> Pack the lead used in the last successful home session and label it. If a borrowed lead at the new site behaves differently, the familiar lead gives you a reversible comparison. A bag of several unlabelled leads offers more possible combinations while giving you less evidence about any one failure.
+> Label the cable used in the last successful home session and take it to the second site. If the receiver fails with another lead, repeat the same USB check with the known-working cable and the same port.
 
-**Key points · 11.1 Pack for a question**
+**Key points · 11.1 Equipment for a site comparison**
 
 - Bring the adaptor and a known working data lead.
 - Keep the test channel and UTC window in the field notes.
@@ -36,14 +36,14 @@ Keep the equipment dry. A feeder long enough to place the loop elsewhere does no
 
 Run the laptop and GA800 on their batteries for the first comparison if charge allows. Record whether any charger remains connected to the computer, including a powered dock. Select AM, open squelch and tune a known broadcast. Listen hands-off. Note one occupied frequency and one nearby clear patch. Fix the spectrum scale and averaging so a later screenshot means the same thing.
 
-Observe for a minute. Every twenty seconds record whether a whole sentence was intelligible, whether the floor changed and whether the carrier faded. Draw the loop plane relative to the window. An entry reading “parallel to glass, controller on sill, coax drops straight down” is reproducible. “Facing the station” is surprisingly difficult to reconstruct.
+Observe for a minute. Every twenty seconds record whether a whole sentence was intelligible, whether the floor changed and whether the carrier faded. Draw the loop plane relative to the window. An entry reading “parallel to glass, controller on sill, coax drops straight down” is reproducible. “Facing the station” leaves the loop plane and cable position unspecified.
 
 Stop acquisition before disconnecting the receiver. Support the adaptor and pack the lead loosely. Photograph the routing if it is the very thing you are testing.
 
 > [!NOTE]
-> **Take the room’s signature with you**
+> **Recording the original site conditions** <!-- note-take-the-room-s-signature-with-you -->
 >
-> A brief recording of an empty frequency can be as useful as a favourite station. Save it with the gain, passband and charger state. At the second room, a similar recording gives you two noise backgrounds to compare even if the programme schedule has changed during the move.
+> Record a short sample between stations. Note the frequency, gain, passband and whether the charger is connected. Repeat with the same settings in the second room. The two samples let you compare background noise even if the original broadcast has ended.
 
 **Key points · 11.2 Establish the home reference**
 
@@ -63,7 +63,7 @@ Stop acquisition before disconnecting the receiver. Support the adaptor and pack
 A lower floor on an automatically rescaled display can appear just as bright as a high one. Compare the **numeric vertical scale** before comparing waterfall colours. If either site required a different gain to prevent overload, record two trials: one at the common usable setting and another at each site’s preferred setting.
 
 > [!NOTE]
-> **Why a move takes longer than a fade**
+> **Separating site changes from fading** <!-- note-why-a-move-takes-longer-than-a-fade -->
 >
 > By the time the loop is packed, carried and reconnected, a shortwave path may have changed. Include a nearby interference feature or a stable local reference as well as the distant station. If the local buzz changes reproducibly on returning home, the site comparison has evidence beyond one distant broadcaster’s fading signal.
 
@@ -104,7 +104,7 @@ Here the power column refers to the *laptop*; the GA800 stays on its own battery
 A useful result can be modest. A spot that removes one lighting comb from the 49 m band during evening listening may be valuable even if it changes little elsewhere. Retain the frequency range, room state and observation date with the conclusion.
 
 > [!NOTE]
-> **Move the smallest part that reproduced the benefit**
+> **Testing a permanent feeder route** <!-- note-move-the-smallest-part-that-reproduced-the-benefit -->
 >
 > Suppose the loop by the window is quieter while the computer remains on the desk. Before moving the entire station, repeat with the feeder following its proposed permanent route. A cable placed parallel to a noisy power lead can reintroduce interference even though the loop itself occupies the successful test position.
 

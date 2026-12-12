@@ -17,7 +17,7 @@
 3. **Complete the RF path.** Stop the stream and unplug receiver USB. Support the RSP1B, align the SMA plug straight and tighten with your fingers. Switch on the battery-powered GA800, reconnect USB, resume reception and confirm Bias-T is still off. [Detailed connection sequence](00-first.md#section-3)
 
 > [!NOTE]
-> **Why the last connector waits**
+> **Checking bias-T before connecting the antenna** <!-- note-why-the-last-connector-waits -->
 >
 > The receiver can send DC out of its antenna socket. Keep the SMA plug out of the antenna socket during the USB test. The receiver then has no electrical connection to the GA800 while you check the Bias-T setting.
 
@@ -42,9 +42,9 @@
 4. **Keep one line.** Record UTC, kHz, mode and the words or music you heard. If the station name is uncertain, leave it open. [How to identify a station](16-reports.md#section-1)
 
 > [!NOTE]
-> **A clock and a carrier answer different questions**
+> **Scheduled time and on-air identification** <!-- note-a-clock-and-a-carrier-answer-different-questions -->
 >
-> UTC puts you at the right appointment. An announcement identifies who actually arrived. Two stations can use the same dial at different hours.
+> Two stations can use the same frequency at different hours. Match the UTC time to the schedule and listen for an on-air identification. Record the name you heard alongside the scheduled name.
 
 **Key points · First tune**
 

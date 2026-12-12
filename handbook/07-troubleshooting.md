@@ -19,7 +19,7 @@ Test with the simplest possible station configuration: receiver connected direct
 | Reception deteriorates over time | Power state, loose connectors, noise source changes, propagation |
 
 > [!NOTE]
-> **A fault report needs one success**
+> **Include the last successful check in a fault report** <!-- note-a-fault-report-needs-one-success -->
 >
 > “No sound” covers failures at several stages. Add the most recent thing that definitely worked, such as hearing a known WAV through the same headphones a minute earlier. That single success places a boundary around the investigation and is especially useful to a second operator who cannot see your screen.
 
@@ -35,9 +35,9 @@ Test with the simplest possible station configuration: receiver connected direct
 Include distribution and version, architecture, kernel, SDRconnect version, RSP1B hardware model, GA800 seller/revision, USB cable and topology, antenna position and power state. Include the exact error message and what changed before the problem occurred. Redact identifiers and any private information. Do not upload intercepted communications as diagnostic examples.
 
 > [!NOTE]
-> **A timestamp gives two witnesses a meeting point**
+> **Matching a dropout to a kernel log entry** <!-- note-a-timestamp-gives-two-witnesses-a-meeting-point -->
 >
-> A kernel message at 20:11:03 and an audio hole near the fourth minute of a file might describe the same event. To compare them, someone needs the file’s start time and the clock convention used by the log. Record those once at the start of the trial, before trying to align a fault by ear.
+> A kernel message at 20:11:03 and a dropout near the fourth minute of a recording may refer to the same event. Record the file’s start time and whether the log uses UTC or local time. Add the elapsed recording time to the start time before comparing the two.
 
 **Key points · 7.2 Collect a useful diagnostic report**
 
@@ -51,7 +51,7 @@ Include distribution and version, architecture, kernel, SDRconnect version, RSP1
 **Change a single variable**, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.
 
 > [!NOTE]
-> **A test with two possible answers**
+> **Testing an empty channel against a known broadcast** <!-- note-a-test-with-two-possible-answers -->
 >
 > If both a dead antenna and a wrong UTC slot explain an empty frequency, opening the same schedule again tests neither at the receiver. Try a strong, independently identified channel with the same setup. Hearing it establishes a working RF path on that channel. Then try the target again in its published window. If both fail but a saved IQ recording plays, you have narrowed the fault to the live path without yet proving the antenna defective.
 
@@ -77,9 +77,9 @@ Start at the **first checkpoint whose result you do not know**. Use the same pub
 | Application audio | With the stream running, receiver audio reaches the known working desktop output. | Inspect per-application routing and mute. Reconnect Bluetooth or HDMI outputs only after noting the previously selected device. |
 
 > [!NOTE]
-> **Silence at the wrong side of the detector**
+> **Checking squelch and audio mute** <!-- note-silence-at-the-wrong-side-of-the-detector -->
 >
-> A squelch can suppress audio while frequency samples continue to reach the display. Watching a moving waterfall alone cannot establish that a detector is delivering sound to the desktop. Open squelch on a quiet channel and use the mute control once. A change tied to those controls is a clue about where the surviving signal path ends.
+> Squelch can suppress audio while fresh samples continue to reach the waterfall. Open squelch on a clear frequency between stations. If you hear background noise, toggle mute and check that the noise stops and returns. This tests the path from the detector to the selected audio output.
 
 ### Locate silence with two observations
 
@@ -127,9 +127,9 @@ Run the disk check from the recording destination. On systems using PipeWire wit
 A system load spike near one audible click is a lead. To test causality, repeat under the lighter setting and restore the original setting once. If the symptom persists during offline playback at exactly the same file position on another output, inspect the recording itself. Variable glitch positions suggest a playback or resource problem.
 
 > [!NOTE]
-> **Why a slow fault can look sudden**
+> **Estimating the time until a buffer fills** <!-- note-why-a-slow-fault-can-look-sudden -->
 >
-> Imagine incoming data exceeding sustained write speed by only 0.2 MB/s. An initially empty 60 MB buffer could hide the mismatch for roughly five minutes. The first audible fault then appears long after acquisition started. A ten-second test can pass every time, which makes duration an important part of a believable reproduction.
+> If incoming data exceeds sustained write speed by 0.2 MB/s, an initially empty 60 MB buffer fills in about 300 seconds. A ten-second recording can therefore play correctly even when a five-minute capture drops samples. Record the elapsed time to the first interruption.
 
 **Key points · 7.5 Dropouts after several minutes**
 
@@ -150,9 +150,9 @@ Keep a known public carrier visible. Record its absolute frequency, the hardware
 For raw IQ playback, first verify the complex sample rate, signedness, width, byte order, I/Q ordering and recorded centre frequency. A wrong sample rate stretches the frequency and time scales. Reversed spectral orientation suggests checking I/Q convention. Compare with a known recording before inferring a hardware defect. [IQ interpretation](https://pysdr.org/content/sampling)
 
 > [!NOTE]
-> **Three different rulers for a moving line**
+> **RF frequency, tuning centre and offset** <!-- note-three-different-rulers-for-a-moving-line -->
 >
-> Record absolute RF, the hardware centre and the candidate’s offset from that centre. Changing the centre by 5 kHz moves a zero-offset artefact by 5 kHz on the absolute dial. A fixed broadcast stays at the same absolute RF and changes its displayed offset. Writing both columns prevents a moving screen position from masquerading as a moving transmitter.
+> Record the hardware centre, the line’s absolute frequency and its offset from centre. Moving the centre by 5 kHz shifts a zero-offset artefact by 5 kHz on the dial. A fixed broadcast stays at the same absolute frequency while its offset changes.
 
 **Key points · 7.6 Identify an unwanted line without chasing it around the band**
 
@@ -168,7 +168,7 @@ Write a five-line report: last known working configuration, first failing config
 If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. [SDRplay support and FAQ](https://sdrplay.com/support/) · [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
 > [!NOTE]
-> **The missing step in a reproducible fault**
+> **The order in which applications opened the device** <!-- note-the-missing-step-in-a-reproducible-fault -->
 >
 > Starting a second receiver application while the first still owns the device is a different test from starting it after the first has exited. A report that says only “opened both programs” loses the distinction. Include the order and whether the first stream was still acquiring when the second application tried to open it.
 
@@ -192,7 +192,7 @@ A useful repair report ends with the test that would expose the fault again. For
 For an example where raising gain makes speech harder to understand, [follow the overload case](18-cases.md#section-1).
 
 > [!NOTE]
-> **Three controls that can silence a healthy station**
+> **Distinguishing mute, squelch and mistuning** <!-- note-three-controls-that-can-silence-a-healthy-station -->
 >
 > Audio mute acts after detection. Squelch opens or closes according to its threshold. Moving the channel away from the broadcaster changes the input to the detector. All three can remove a voice. Watch the carrier, the audio meter and the effect of opening squelch to tell which change actually restored it.
 

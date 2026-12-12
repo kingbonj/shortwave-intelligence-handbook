@@ -2,7 +2,7 @@
 
 **Start here.** Before tuning, [read the time, target area and frequency together](#section-1), then [pick two bands for the same path](#section-2). If yesterday’s slot was silent, [use the log to choose what to try tonight](#section-6).
 
-Start with a city and a time, then find a frequency. Starting with a dial full of carriers and trying to infer where each one came from reverses the easy and difficult parts of the problem. A broadcaster can tell you what it planned; a receiver can tell you what arrived at one place. A good path log brings those two records together.
+Record the receiving location and UTC interval, then use the broadcaster’s schedule to select a frequency and identify the target region. In the log, put the planned transmission alongside the signal level, interference and programme identification observed at your site.
 
 ## 12.1 Read past the frequency column
 
@@ -21,7 +21,7 @@ A shortwave programme may originate in one country, travel over a contribution l
 Use the broadcaster’s own current timetable and cross-check coordination data where available. HFCC’s published schedules describe planned frequency use. Their absence or presence alone does not establish what went on air. Record the date you consulted the source. [HFCC public schedule data](https://new.hfcc.org/data/guidepost.phtml)
 
 > [!NOTE]
-> **A target area belongs to the transmitter plan**
+> **The transmitter’s intended coverage area** <!-- note-a-target-area-belongs-to-the-transmitter-plan -->
 >
 > A schedule can list a service in your language whose antenna is directed towards a different region. The programme may still be audible via another propagation path. Keep the target area in your notes alongside your receiving location. A missed slot outside its intended area is weak evidence of a transmitter outage.
 
@@ -48,7 +48,7 @@ Take a sheet of paper and sketch transmitter, receiver and a rough midpoint. Not
 
 **Figure reading.** Trace the curve from the transmitter to its return to Earth. The third dot, at the midpoint on the ground, marks a listener beneath the ray. The sketch illustrates how one skywave path can skip over a nearer listener.
 
-Imagine a listener halfway along the ground between the two dots. The ray drawn here passes overhead. The midpoint can receive a weaker signal than the farther endpoint even though it is nearer the transmitter. Other launch angles, additional hops and ground-wave reception can change that outcome. The curve represents gradual refraction through a varying medium. Its height and distance are illustrative. Draw the two endpoints of your own intended path before consulting [NOAA’s D-region absorption map](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap). That product addresses losses along a path. Deciding whether the selected band returns to Earth is a separate question.
+At the midpoint between the two sites, the illustrated ray passes overhead. The midpoint can receive a weaker signal than the farther endpoint even though it is nearer the transmitter. Other launch angles, additional hops and ground-wave reception can change that outcome. The curve represents gradual refraction through a varying medium. Its height and distance are illustrative. Draw the two endpoints of your own intended path before consulting [NOAA’s D-region absorption map](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap). That product addresses losses along a path. Deciding whether the selected band returns to Earth is a separate question.
 
 **Key points · A one-hop HF path through the ionosphere**
 
@@ -80,7 +80,7 @@ Suppose a service lists two simultaneous analogue channels to your region. **Che
 Repeat at the same UTC on another day. Consider programme power, antenna beam, local noise and interference before attributing the entire difference to propagation. If one frequency was transmitted from a different site, you have compared two complete services. You can still select the better programme channel, but cannot isolate a frequency effect.
 
 > [!NOTE]
-> **Write tomorrow’s test before tonight’s result**
+> **Recording a band prediction before listening** <!-- note-write-tomorrow-s-test-before-tonight-s-result -->
 >
 > Make a dated prediction such as “the higher frequency will carry recognisable speech for longer after 18:00 UTC”. Define the same listening interval for both bands and allow the outcome “neither heard”. Writing down what would count against the prediction keeps a surprise from disappearing into a much vaguer retrospective explanation.
 
@@ -98,7 +98,7 @@ NOAA’s D-RAP product gives modelled HF absorption associated with enhanced sol
 If several normally readable public signals fade together, try a broadcast on a different path and check whether the local floor changed. Open the desktop clock and verify UTC. Save a reference to the map valid at the time of the observation. A map viewed two hours later might depict a different event. Write “consistent with absorption along the path” until other explanations have been examined.
 
 > [!NOTE]
-> **A flare reaches one side of Earth first in radio terms**
+> **Solar flares and absorption on sunlit paths** <!-- note-a-flare-reaches-one-side-of-earth-first-in-radio-terms -->
 >
 > Solar X-rays increase ionisation in the sunlit lower ionosphere and can sharply increase HF absorption there. Note how much of the relevant route was in daylight when reception changed. A second listener on a different route can experience a very different loss during the same event. [NOAA on radio blackouts](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
 

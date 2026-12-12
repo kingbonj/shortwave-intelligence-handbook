@@ -4,7 +4,7 @@
 
 For digital broadcasts see the [decoder and input-format directory](22-software.md#section-4).
 
-A shortwave receiver makes three different selections before you hear a word. Its *front end* admits a region of radio spectrum. Its *digital tuning* selects a channel inside the captured span. Its *demodulator* converts the changing radio waveform into something the loudspeaker can reproduce. A control at the wrong stage can make a problem quieter while leaving its cause untouched.
+The receiver front end passes a range of radio frequencies. Digital tuning selects a channel within the sampled band, and the demodulator recovers audio from that channel. The effect of a control depends on where it acts. Lowering speaker volume, for example, reduces the loudness of distortion that has already occurred in the receiver.
 
 ## 13.1 Draw the edges before choosing a preset
 
@@ -17,7 +17,7 @@ Narrow the filter to 4 kHz total and the upper edge falls at 7377 kHz. Listen fo
 For a symmetric AM filter, subtract half its total width from the carrier to find the lower edge and add half to find the upper edge. You can try other widths in the [web calculator](#passband-tool). Its edges are idealised arithmetic limits. Actual attenuation depends on the receiver’s filter shape.
 
 > [!NOTE]
-> **How much room does one audio tone need?**
+> **Sideband spacing for a single audio tone** <!-- note-how-much-room-does-one-audio-tone-need -->
 >
 > A 2 kHz tone in ideal conventional AM makes components 2 kHz below and above the carrier. The distance between them is 4 kHz. This is why a receiver setting expressed as total RF width can have a different number from the useful audio range. Check which quantity a preset displays before drawing its edges.
 
@@ -54,7 +54,7 @@ Listen to an entire sentence at a fixed volume before deciding. Some sounds that
 For synchronous AM, the detector uses a local carrier reference locked to the received signal. This can reduce some distortion from selective fading. A carrier too weak or unstable for reliable lock can produce poor results. Compare AM and SAM on **the same replayed interval**. Repeating the comparison live may simply select different moments in a fade. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 
 > [!NOTE]
-> **A whistle tells you which side to borrow**
+> **Filter choice for single-sided interference** <!-- note-a-whistle-tells-you-which-side-to-borrow -->
 >
 > With an AM carrier at 6,000 kHz, an unwanted narrow carrier at 6,001 kHz lies on the upper side. Recovering the lower sideband alone can retain the broadcaster’s speech while rejecting much of that whistle. Try it on a recording containing both sides and compare the very same word before judging the improvement.
 
@@ -82,14 +82,14 @@ The frequency sketch earlier in this chapter spread the signal out along the dia
 
 **Section summary.** Tuning error sounds different with different detectors.
 
-Imagine a single upper-sideband tone transmitted 1000 Hz above its suppressed carrier reference. With the receiver tuned 100 Hz too high, that component lies 900 Hz above the receiver reference. **The recovered tone shifts down**. A voice contains many components; shifting them all by the same amount changes the relationships that make speech sound natural. This is why moving the dial slightly can transform an unintelligible SSB voice.
+In the diagram the upper-sideband signal contains one tone 1000 Hz above its suppressed carrier reference. With the receiver tuned 100 Hz too high, that component lies 900 Hz above the receiver reference. **The recovered tone shifts down**. A voice contains many components; shifting them all by the same amount changes the relationships that make speech sound natural. This is why moving the dial slightly can transform an unintelligible SSB voice.
 
 On an authorised voice recording with a known dial frequency, set the dial to that frequency and select the sideband named in the recording notes (USB or LSB). Move the VFO one small step, listen, return to the reference, then step the other way. Keep the filter and volume fixed. Record the offset at which the voice sounded most natural **and** the nominal reference. Without independent identification, choosing the most natural pitch does not establish a transmitter frequency to laboratory accuracy.
 
 CW reception takes advantage of the same difference-frequency idea. A keyed RF carrier has no audio pitch of its own. The receiver produces an audible beat. A narrower CW filter rejects nearby noise and signals, but a very narrow filter can make short elements sound less distinct. Use an authorised practice sample to compare comfortable tone pitch and readable timing independently.
 
 > [!NOTE]
-> **The musical effect of a misplaced reference**
+> **Tuning error and pitch in SSB** <!-- note-the-musical-effect-of-a-misplaced-reference -->
 >
 > A receiver-generated reference displaced by 100 Hz shifts recovered SSB audio components by roughly 100 Hz in magnitude, with direction depending on sideband. A 500 Hz tone and a 1,000 Hz tone can become 600 and 1,100 Hz. Their original two-to-one ratio is lost, one reason mistuned speech has such an unnatural timbre.
 
@@ -131,7 +131,7 @@ Digital Radio Mondiale transports coded programme and service information across
 Separate three tasks: seeing energy at the right RF frequency, acquiring a digital signal with a compatible decoder, and successfully recovering the selected audio service. Losing audio in a digital receiver can occur abruptly as the channel deteriorates. A visible digital-looking signal can remain on screen below the threshold needed for sustained audio decoding. Use the DRM Consortium’s handbook for transmission modes and service structure, and verify receiver-software compatibility independently. [DRM Consortium handbook](https://www.drm.org/about-drm/drm-handbook/)
 
 > [!NOTE]
-> **A digital broadcast can announce itself in layers**
+> **DRM service identification and audio decoding** <!-- note-a-digital-broadcast-can-announce-itself-in-layers -->
 >
 > A receiver may find a digital signal’s structure or service label before it delivers continuous programme audio. These are separate outcomes, each needing enough useful data. Note which indicator appeared and for how long. A service label is a meaningful reception observation even during an interval when the speaker remains quiet.
 
@@ -149,7 +149,7 @@ Start a short permitted IQ recording before making the difficult filter choice. 
 Report the setting, the actual filter edges if available and one audible consequence. “Upper edge reduced until the second voice receded, but the final consonant disappeared” gives a later listener a testable trade-off. “Best filter 4 kHz” leaves out the programme, the neighbour and the reason for choosing it. [Recording and replay](06-logging.md)
 
 > [!NOTE]
-> **The best comparison starts at the same syllable**
+> **Replaying the same passage to compare filters** <!-- note-the-best-comparison-starts-at-the-same-syllable -->
 >
 > Bookmark an elapsed time in the source IQ and start both listening passes a few seconds earlier. That lead-in lets gain or detector behaviour settle before the target passage. Record the source offset with the filter settings so a second listener can audition the same consonant or interfering whistle.
 

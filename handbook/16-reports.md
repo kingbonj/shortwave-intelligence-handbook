@@ -2,7 +2,7 @@
 
 **Start here.** If you missed the station name, [record what supports the identification](#section-1). Once you have an announcement, UTC time and dial reading, [turn those notes into a short reception report](#section-4).
 
-A good report lets a broadcaster, another listener or your future self answer three questions. What was expected? What was actually heard? How strong is the evidence that the two were the same service? A polished paragraph with a guessed transmitter site can be less useful than a three-line note with a UTC timestamp and a clear identification.
+Give the UTC interval, dial frequency and expected service. Quote the words or describe the programme detail you actually heard. Record the basis for identifying the programme and, separately, any evidence for the transmitter site.
 
 ## 16.1 Establish the identity in layers
 
@@ -36,12 +36,12 @@ A single cold-start reception is often enough to confirm the *programme*. It rar
 
 SINPO has five positions. Signal strength, interference, noise, propagation disturbance and overall merit are graded from 1 to 5, with 5 favourable. A high interference digit means little interference. That direction is easy to reverse when the adjacent voice is particularly annoying. Read the published definitions before comparing reports from different listeners. [ITU-R Recommendation SM.1135](https://www.itu.int/rec/R-REC-SM.1135-0-199510-I/en)
 
-Imagine a steady broadcast with adequate signal, intrusive adjacent speech, little background noise, little fading and only fair overall intelligibility. An illustrative report might be **42543**: good strength, severe interference, negligible noise, slight propagation disturbance and fair overall merit. Another operator might reasonably grade a boundary differently. Add the audible explanation, which survives the difference in judgement.
+As a worked example, speech from the adjacent channel frequently masks the programme. The wanted signal is strong, background noise is negligible and fading is slight. An illustrative SINPO rating is **42543**. The 2 records severe interference and the final 3 records fair overall reception. Include a description of the masking so another listener can interpret the ratings.
 
 **Do not compute overall merit by averaging the first four digits**. A very strong co-channel programme can make the wanted voice unreadable even when the wanted carrier looks strong and the background is quiet. If the broadcaster asks for a simpler readability description, give the requested format and preserve detailed settings in the private notebook.
 
 > [!NOTE]
-> **Five judgements that travel well**
+> **The five SINPO ratings** <!-- note-five-judgements-that-travel-well -->
 >
 > ITU Recommendation SM.1135 records the SINPO code. A compact group of digits lets listeners using different languages exchange the same categories of observation. Its economy has a cost. Two listeners can assign the same overall grade for quite different reasons. A short description of what obscured the speech makes the five digits much easier to use. [ITU recommendation](https://www.itu.int/rec/R-REC-SM.1135-0-199510-I/en)
 
@@ -60,7 +60,7 @@ Read the third digit aloud as “noise, two”. In the [ITU SINPO system](https:
 - Keep interference separate from fading.
 - Explain the most limiting digit in words.
 
-**Write the observation behind a digit.** Two listeners may both report an overall rating of 3. One followed every sentence through steady noise; the other heard excellent audio interrupted by deep fades. Include one short sentence describing which words or phrases were lost and when. The broadcaster can then interpret the score, and your later self can compare a different band without assuming all “3” reports sounded alike.
+**Describe what the overall rating represents.** Two listeners may both report a 3. One could follow each sentence through steady noise. The other lost whole phrases during deep fades but heard clear speech in between. State which parts you missed and whether the loss was continuous or intermittent.
 
 **Key points · 16.2 Score readability without discarding the sound**
 
@@ -95,12 +95,12 @@ A useful opening sentence gives UTC date and interval, frequency in kHz, languag
 
 **Illustrative report, no reception claimed.** “On 11 December, 21:06–21:12 UTC, I monitored 7375 kHz AM in western Europe. French discussion gave way to music at about 21:10; I did not hear a station announcement. Speech was generally readable with two deep fades, and an adjacent voice became less intrusive when I narrowed the upper filter edge. The winter schedule makes the French service a candidate.”
 
-Notice what was left out: a transmitter power guessed from the strength, a country inferred solely from language and an invented announcement. If the station identifies itself on a later visit, record the later visit separately. It cannot retrospectively turn an earlier tentative ID into a direct announcement.
+Received strength alone cannot establish transmitter power, and language alone cannot establish the transmitter country. If you hear an identifying announcement on a later visit, quote it in a separate entry with its own UTC time. Keep the earlier identification marked tentative.
 
 > [!NOTE]
 > **What a QSL card confirmed**
 >
-> Shortwave listeners once posted reception reports and received printed confirmation cards or letters, known as QSLs. A frequency and an attractive guess at the station name gave an engineer little to check. The song before a bulletin, the handover between presenters and the precise time could be compared with the station’s own output. Those same details still make a report worth keeping long after the frequency has changed. [Contemporary account in Popular Electronics, July 1998](https://www.worldradiohistory.com/Archive-Poptronics/90s/98/PE-1998-07.pdf#page=49)
+> Shortwave listeners sent reception reports by post and received printed confirmation cards or letters known as QSLs. An engineer could check the time, the song before a bulletin or a handover between presenters against the station’s programme record. Include those details in a report, particularly when other stations used the same frequency. [Contemporary account in Popular Electronics, July 1998](https://www.worldradiohistory.com/Archive-Poptronics/90s/98/PE-1998-07.pdf#page=49)
 
 **Key points · 16.4 Make a report compact enough to read**
 
@@ -116,9 +116,9 @@ Line up UTC date, frequency, mode, observation location and the source’s time 
 Different receivers disagree for good reasons: local noise, target beam, distance, ionospheric conditions and operator technique. “Another listener heard it, so my receiver must be faulty” ignores these variables. First establish that your station can receive some public programme in the relevant region of spectrum. Then ask whether a nearby listener with a comparable antenna heard the same target at the same time.
 
 > [!NOTE]
-> **The hidden common source in two logs**
+> **Checking whether reception reports are independent** <!-- note-the-hidden-common-source-in-two-logs -->
 >
-> Two online reports can share a receiver, a livestream or the same reposted clip. Different usernames alone do not establish independent paths through the ionosphere. Compare the receiving site and the description of how audio was obtained. Two genuinely separate antennas provide a different kind of corroboration from two ears on one stream.
+> Two online reports can come from the same receiver, livestream or reposted clip. Check each contributor’s receiving site and audio source. When both listened to one stream, count one reception and two accounts of what was heard.
 
 **Key points · 16.5 Compare public logs fairly**
 
@@ -129,14 +129,14 @@ Different receivers disagree for good reasons: local noise, target beam, distanc
 
 **Section summary.** An annual notebook makes seasonal changes visible only if the observations are comparable.
 
-Use one row per listening interval, **including unsuccessful attempts**. At the end of a month group by band, UTC hour and target region. Record how often you tried each combination. Ten successes on a band you visited fifty times and three successes on a band you visited three times tell a different story from raw counts alone.
+Use one row per listening interval, **including unsuccessful attempts**. At the end of a month group the entries by band, UTC hour and target region. If you heard the target on ten of fifty visits to one band and three of three visits to another, record both fractions. Three visits provide a small sample for predicting reception.
 
 Keep conclusions conditional. A month of clear evening reception in one room supports a practical listening habit for that operator. It is weak evidence for a universal best band. Pick one unanswered question for the next month and change the schedule of your observations to address it. [Station log template](06-logging.md) · [Public monitoring directories](05-signals.md)
 
 > [!NOTE]
 > **A listening notebook has a sampling bias**
 >
-> If most visits to the receiver happen after work, an annual log may show a large evening peak even when broadcasts were available earlier. Count listening opportunities alongside successful receptions. Ten identifications in twenty evening sessions and three in four morning sessions tell a different story from the raw counts alone.
+> Count listening sessions as well as identifications. If you identified the station in ten of twenty evening sessions, the success rate was 50%. Identification in three of four morning sessions gives 75%. The morning sample is small, and the larger raw evening count reflects more opportunities to listen.
 
 **Key points · 16.6 Turn observations into an annual listening notebook**
 

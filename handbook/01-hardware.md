@@ -22,7 +22,7 @@ The RSP1B is a USB-powered, receive-only radio with a single SMA antenna input. 
 A suitable ferrite-equipped USB data cable can help reduce conducted interference. Confirm each seller's actual GA800 kit contents before purchasing extra accessories. One distributor lists the BNC–SMA adaptor, two RF output leads, an extension lead and a USB-C charging lead; other product listings give shorter accessory lists.
 
 > [!NOTE]
-> **A wavelength too large for the room**
+> **Loop size at 6 MHz** <!-- note-a-wavelength-too-large-for-the-room -->
 >
 > At 6 MHz a free-space wavelength is about 50 metres, found by dividing the speed of light by frequency. The GA800 fits on a desk. Its usefulness therefore depends on how the small loop picks up a changing field and how its electronics deliver that signal to the receiver. Its physical size alone tells you little about which station will be clearest.
 
@@ -79,12 +79,12 @@ A bias-T can put DC on the same conductor that carries the incoming radio signal
 
 Start with the loop near a window, clear of large metal objects, computers, switching supplies and other electronics. Rotate it slowly while observing the desired signal and neighbouring noise floor. A position giving a lower noise floor may be preferable to one producing greater absolute signal strength. Keep the antenna dry; supplier documentation does not rate the GA800 as waterproof.
 
-The GA800 is advertised as tune-free: it does not require the physical resonant-frequency adjustment associated with the GA450. Changing station changes the software tuning. Turning the loop changes how strongly it couples to wanted and unwanted signals. Those two adjustments answer different questions. Its actual sensitivity across the band, USB-powered noise performance and long-term continuous-power behaviour need local validation. Use battery power as an initial noise reference. Do not assume indefinite charging is supported by every hardware revision.
+The GA800 is advertised as tune-free: it does not require the physical resonant-frequency adjustment associated with the GA450. Changing station changes the software tuning. Turning the loop changes how strongly it couples to wanted and unwanted signals. Its actual sensitivity across the band, USB-powered noise performance and long-term continuous-power behaviour need local validation. Use battery power as an initial noise reference. Do not assume indefinite charging is supported by every hardware revision.
 
 > [!NOTE]
-> **A quiet corner can be very local**
+> **Noise near a laptop power supply** <!-- note-a-quiet-corner-can-be-very-local -->
 >
-> The antenna hears fields from the room as well as from the sky. A change of half a metre is a tiny fraction of a shortwave wavelength, yet a large change in distance from a laptop power brick. If a rasp falls sharply over that move while a broadcaster scarcely changes, the result is worth mapping before buying a longer feeder.
+> The loop picks up fields from nearby electrical equipment as well as the broadcast. Moving it half a metre can substantially change its distance from a laptop power supply. Keep the receiver settings fixed. If the buzz weakens while the broadcast stays at about the same level, mark the quieter position.
 
 ### Move the loop after the first successful broadcast
 
@@ -115,7 +115,7 @@ The GA800 is advertised as tune-free: it does not require the physical resonant-
 - [WiMo GA800 specifications and dry-use requirement](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna)
 
 > [!NOTE]
-> **Why a photograph can settle a manual question**
+> **Identifying sockets on different controller revisions** <!-- note-why-a-photograph-can-settle-a-manual-question -->
 >
 > A specification table may tell you that a controller has an RF output without showing which of two similar sockets it is. A photograph of the same revision can settle the physical question, while the leaflet supplies the operating instruction. Match the lettering, orientation and surrounding controls before drawing a conclusion from a seller’s photograph. [GA800 illustrated guide](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608)
 
@@ -138,7 +138,7 @@ Leave some slack between the desk and the loop. Turning the loop should not twis
 | Station put away and rebuilt | Stop acquisition, power down and reassemble from your notes. Recall the reference channel during its scheduled window. | A repeatable setup reveals an undocumented adaptor, saved control or power dependency. |
 
 > [!NOTE]
-> **A positive control for the desk**
+> **Using a known broadcast to check reception** <!-- note-a-positive-control-for-the-desk -->
 >
 > A familiar broadcast can serve as a positive control during commissioning. Once you have heard it, record its UTC slot, filter and loop position. Return to that arrangement after each change. An expected result that you can recover gives much stronger evidence about a new fault than several unsuccessful attempts on unfamiliar frequencies.
 
@@ -164,7 +164,7 @@ At the end of a session, stop any recording and **verify that the file opens**. 
 
 **Section summary.** A hand near the feeder can change both electrical coupling and mechanical contact. Separate those effects.
 
-Suppose a weak voice becomes clear when you reach for the controller. There are at least three plausible explanations: your body changed the local electrical environment, the lead moved relative to a noise source, or a connector is intermittent. Leaving your hand on the box gives no way to choose among them.
+If speech becomes clearer when you move your hand near the GA800 controller, check three possible causes. Your body can change capacitive coupling, the lead may move relative to a noise source, or a connector may make intermittent contact. Test proximity and cable movement separately.
 
 1. Put the loop on a marked spot, listen hands-off, then bring a hand near the controller without touching it. Return to the initial position. A repeatable change without contact points towards coupling.
 2. With the SMA junction supported and stationary, move a loose section of coax a small distance away from the laptop power lead. If the noise pattern changes repeatedly, preserve the quieter cable route and photograph it.
@@ -175,7 +175,7 @@ For a room survey, record the controller position and coax route alongside loop 
 For a controlled comparison between rooms, follow the [portable station field procedure](11-portable.md).
 
 > [!NOTE]
-> **Your hand becomes part of the setup**
+> **Capacitive coupling and intermittent connections** <!-- note-your-hand-becomes-part-of-the-setup -->
 >
 > A hand brought near a lead changes capacitive coupling to the room. Pressing on a poor connection can change contact at the same time. Approach without touching, withdraw, then repeat with the lead supported. A change before contact directs attention to coupling. A change only under mechanical pressure gives you a different fault to investigate.
 
@@ -188,7 +188,7 @@ For a controlled comparison between rooms, follow the [portable station field pr
 
 **Section summary.** Follow the carrier and its sidebands before considering the receiver’s internal blocks.
 
-Imagine a broadcaster on **7375 kHz** transmitting a steady **1 kHz** audio tone in conventional AM. In an ideal spectrum you would see energy at 7374, 7375 and 7376 kHz. Only the transmitter is generating that pattern. At your desk it takes four different operations to recover the tone. This example follows them in order.
+A **7375 kHz** carrier modulated in conventional AM by a steady **1 kHz** tone produces components at 7374, 7375 and 7376 kHz. The diagram shows where the receiver selects these frequencies, converts them to samples and recovers the audio tone.
 
 ### Signal path inside the receiving station
 
@@ -196,9 +196,9 @@ Imagine a broadcaster on **7375 kHz** transmitting a steady **1 kHz** audio tone
 
 ![The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio.](../docs/assets/hardware-signal-path.svg)
 
-**Figure reading.** Imagine the 7,375 kHz station sending a steady 1 kHz tone. At the antenna the tone appears as sidebands at 7,374 and 7,376 kHz. Follow them through selection and sampling to the AM detector, where they contribute to one audible pitch.
+**Figure reading.** The sidebands at 7,374 and 7,376 kHz are each 1 kHz from the carrier. Follow their spacing through the receiver stages. The AM detector recovers a single 1 kHz audio tone.
 
-| Where to follow the signal | What physically or numerically changes | Where the 1 kHz tone is hiding |
+| Where to follow the signal | What physically or numerically changes | How the 1 kHz modulation is represented |
 | --- | --- | --- |
 | GA800 ring | A changing magnetic flux through the ring induces a voltage. Every signal the loop picks up contributes to that voltage. | In the variation of the RF amplitude. The ring has yet to separate the broadcaster from its neighbours. |
 | Powered GA800 and coax | The active electronics deliver an RF output to the receiver. The cable carries the sum of the signals and noise within the system response. | In sidebands around the carrier. Plugging this feed into a headphone input would skip tuning and detection. |
@@ -208,9 +208,9 @@ Imagine a broadcaster on **7375 kHz** transmitting a steady **1 kHz** audio tone
 This is a **functional diagram**. The published specifications identify filters, IF modes and converter performance. They do not establish a component-by-component schematic of the two boxes. The [RSP1B datasheet, page 2](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2) describes the hardware facilities. The [AM envelope drawing](13-passband.md#am-envelope) shows the same signal against time.
 
 > [!NOTE]
-> **A mixer preserves a distance**
+> **Sideband spacing after frequency conversion** <!-- note-a-mixer-preserves-a-distance -->
 >
-> Suppose a mixer translates a 7,375 kHz carrier to 100 kHz without inverting the spectrum. Its 7,376 kHz upper sideband then lands at 101 kHz. The frequencies have changed dramatically, but their 1 kHz separation survives. That separation carries the audio information onwards through the receiver. The 100 kHz value here is an illustrative choice.
+> For example, a mixer that translates a 7,375 kHz carrier to 100 kHz without spectrum inversion translates its 7,376 kHz upper sideband to 101 kHz. The 1 kHz spacing is preserved. An AM detector can recover the original 1 kHz tone at the new carrier frequency. These frequencies illustrate the calculation.
 
 **Key points · Signal path inside the receiving station**
 
@@ -229,7 +229,7 @@ This is a **functional diagram**. The published specifications identify filters,
 At 7375 kHz the free-space wavelength is approximately 40.7 m. The 26 cm ring listed by K-PO has a circumference of about 0.82 m, roughly one fiftieth of that wavelength. That makes an *electrically small loop* a useful first model at this frequency. Its geometric area is about 0.053 m². Area matters because the induced voltage depends on how rapidly the magnetic flux through that area changes. The loop samples the component of magnetic field passing through its face. Tilting the loop changes that component even when its centre stays in the same place. [GA800 dimensions and kit details](https://www.k-po.com/product/deshibo-ga-800/) · [Small-loop antenna theory](https://www.antenna-theory.com/antennas/smallLoop.php)
 
 > [!NOTE]
-> **The direction behind a loop minimum**
+> **Loop orientation at the reception null** <!-- note-the-direction-behind-a-loop-minimum -->
 >
 > For an ideal small loop receiving a distant wave, a wave travelling along the axis through the hole has its magnetic field parallel to the loop face. Very little flux crosses the loop in that orientation. A distant source can therefore fall in a null when you point the hole towards it. The strongest response depends on polarisation. A nearby charger is a more complicated source, and skywave signals can arrive by several paths. To suppress a buzz, turn the actual loop to find its minimum by ear, mark that angle, then listen to what happened to the programme. [Loop response drawing](04-reception.md#field-diagram)
 
@@ -257,9 +257,9 @@ The RSP1B contains automatically selected *front-end filters* as well as switcha
 | Software channel filter | A **6 kHz total** AM filter is a listening example. | The nominal edges are 7372 and 7378 kHz. Narrowing the channel can reject a nearby whistle. Distortion already present inside those edges stays audible. |
 
 > [!NOTE]
-> **A station made inside the receiver**
+> **Intermodulation products inside the receiver** <!-- note-a-station-made-inside-the-receiver -->
 >
-> A nonlinear stage receiving two strong carriers can produce energy at combinations of their frequencies. With hypothetical inputs at 7000 and 7100 kHz, one third-order product falls at twice 7100 minus 7000, or **7200 kHz**. That line can survive a perfectly good software filter centred on 7200 kHz because the unwanted product now occupies the listening channel. Reduce receiver RF gain one step while keeping mode, filter and display settings fixed. A disproportionate fall in the suspect line is evidence worth repeating. If distortion arose in the GA800 before the receiver, lowering RSP1B gain cannot reconstruct the original signal. Try rotating the loop to reduce the strong incoming source and compare again. [Fault-isolation cases](18-cases.md)
+> A nonlinear stage receiving two strong carriers can produce energy at combinations of their frequencies. With hypothetical inputs at 7000 and 7100 kHz, one third-order product falls at twice 7100 minus 7000, or **7200 kHz**. That line can survive a perfectly good software filter centred on 7200 kHz because the unwanted product now occupies the listening channel. Reduce receiver RF gain one step while keeping mode, filter and display settings fixed. If the suspect line falls more than the wanted carrier, restore the gain and repeat the comparison. If distortion arose in the GA800 before the receiver, lowering RSP1B gain cannot reconstruct the original signal. Try rotating the loop to reduce the strong incoming source and compare again. [Fault-isolation cases](18-cases.md)
 
 **Key points · 1.8 Which filter acts before overload?**
 
@@ -284,7 +284,7 @@ The ADC assigns each sample an amplitude code. Faster sampling on this model tra
 Counting codes tells you how finely a full-scale range is divided. Analogue noise, unwanted signals and available headroom also determine whether weak speech is recoverable. A 16-bit recording can store data from an 8-bit conversion, just as a wide spreadsheet column can hold a short number. The file header cannot tell you how many useful converter bits were available. Record the receiver setup as well as the file format. [IQ storage and replay](14-recordings.md)
 
 > [!NOTE]
-> **What is actually on the USB lead?**
+> **Frequency offsets in the USB sample stream** <!-- note-what-is-actually-on-the-usb-lead -->
 >
 > Think of each delivered IQ pair as the coordinates of one rotating point. With the receiver centred on 7400 kHz, the 7375 kHz station is **25 kHz below centre**. Its two tone sidebands are at offsets of −26 and −24 kHz under the convention that increasing RF means increasing offset. The application can select that group and shift it to zero without retuning the hardware, provided all three components lie inside the usable capture. A second virtual receiver can select another station from that same capture. Retuning the physical tuner moves the common window for both. [I/Q plane](09-lab.md#iq-plane) · [SDRplay receiver overview](https://sdrplay.com/product/rsp1b/)
 
@@ -293,7 +293,7 @@ Counting codes tells you how finely a full-scale range is divided. Analogue nois
 **Key points · 1.9 What the ADC, IF and USB stream are doing**
 
 - One complex sample comprises an I value and a Q value.
-- A sample’s storage width and the converter’s effective resolution answer different questions.
+- A file format specifies bits per sample. Converter noise and distortion limit the effective resolution of the measurement.
 
 ## 1.10 Read specifications as operating limits
 
@@ -311,7 +311,7 @@ These values come from the [manufacturer’s RSP1B datasheet](https://sdrplay.co
 **Three controls, one listening test.** Tune a scheduled analogue broadcast and log its UTC, frequency, mode and bandwidth. First rotate the loop, listen to a complete phrase, and return to the mark. Next change RF gain by one step and restore it. Finally narrow only the AM channel filter and restore it. Record a separate observation for each step: change in local buzz, change in unwanted spectral lines, and change in speech brightness. Each adjustment acts at a different point in the drawing. That record gives you a much better starting point for tomorrow’s reception than a single “best gain” setting. [Open the operator log](operator-log.html)
 
 > [!NOTE]
-> **Where a specification stops being a prediction**
+> **Tuning range and reception conditions** <!-- note-where-a-specification-stops-being-a-prediction -->
 >
 > A quoted tuning range says where a receiver can be set. It cannot predict readability at the far end of a particular path. At the same frequency, a quiet rural loop and a loop beside a noisy charger may feed very different ratios of wanted signal to interference into identical receivers. Keep site conditions beside any comparison of receiver specifications. [SDRplay RSP1B documentation](https://sdrplay.com/product/rsp1b/)
 

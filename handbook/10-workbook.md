@@ -1,4 +1,4 @@
-# Twenty operating skills at the listening desk
+# Twenty shortwave operating exercises
 
 **Start here.** With the kit unplugged, [trace the cables in exercise 01](#exercise-01). With ten minutes and an audible broadcast, [try the receiver controls by ear](#exercise-04). On a quiet band, [identify an archive clip](#exercise-10) or [resolve two carriers in a recording](#exercise-16).
 
@@ -8,7 +8,7 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 If the station cuts out, [try exercise 15](#exercise-15) while the setup is still in the failing state. Stop at the exercise checkpoint. A short observation, a sketch or a saved setting is usually enough.
 
-## First evening · make the station repeatable
+## Station setup and first reception
 
 **Section summary.** The first five exercises commission the physical, USB and audio paths before asking you to recognise a difficult signal.
 
@@ -95,7 +95,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Desk diagram.** [One AM station on a waterfall](03-operation.md#field-diagram)
 
 > [!NOTE]
-> **A filter reaches the consonants first**
+> **Filter bandwidth and consonant intelligibility** <!-- note-a-filter-reaches-the-consonants-first -->
 >
 > A narrow AM passband can leave much of the vowel sound while removing higher audio frequencies that distinguish consonants. A familiar phrase can still seem clear because you know the missing words. An unfamiliar voice reading names makes a more revealing test of what the filter has removed.
 
@@ -122,12 +122,12 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 - Restart and recall the saved entry.
 - Confirm mode and filter width as well as tuning.
 
-**Key points · First evening · make the station repeatable**
+**Key points · Station setup and first reception**
 
 - A correct cable sketch should show two power sources.
 - A saved place earns its keep when it still works after restarting the application.
 
-## Explore a band · learn to ask better questions
+## Band monitoring and signal identification
 
 **Section summary.** Use short, recoverable experiments to connect what you hear with what you can independently check.
 
@@ -199,7 +199,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Desk diagram.** [Where a received time tick can be delayed](15-time.md#field-diagram)
 
 > [!NOTE]
-> **Two voices sharing a minute**
+> **WWV and WWVH announcement order** <!-- note-two-voices-sharing-a-minute -->
 >
 > NIST arranges WWVH’s spoken time announcement earlier in the minute than WWV’s. On a path where both arrive, the order of the voices can help distinguish the signals. Compare a complete minute against the official format and record which parts you actually heard through the fading. [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
@@ -208,7 +208,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 - Try more than one listed frequency.
 - A tick without an identifying feature remains tentative.
 
-### 10. Solve a mystery from the sound archive
+### 10. Identify an archived recording by ear
 
 **Section summary.** Make a listening note before reading the archive label.
 
@@ -221,17 +221,17 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [Hear the sequence in the E03 archive](05-signals.md#field-diagram)
 
-**Key points · 10. Solve a mystery from the sound archive**
+**Key points · 10. Identify an archived recording by ear**
 
 - Write the audible sequence in your own words.
 - Compare it with the dated catalogue record.
 
-**Key points · Explore a band · learn to ask better questions**
+**Key points · Band monitoring and signal identification**
 
 - Mark a repeatable loop position and a timed programme detail.
 - Treat a saved frequency as a lead when the season changes.
 
-## Controlled comparisons · keep one variable in view
+## Controlled comparisons of receiver settings and interference
 
 **Section summary.** Control one variable at a time before comparing antennas, modes or recordings.
 
@@ -249,7 +249,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Desk diagram.** [Separate site and power changes](11-portable.md#field-diagram)
 
 > [!NOTE]
-> **The spacing of a comb has a reciprocal**
+> **Comb spacing and repetition period** <!-- note-the-spacing-of-a-comb-has-a-reciprocal -->
 >
 > Equally spaced spectral teeth 20 kHz apart are consistent with a waveform repeating every 50 microseconds. That arithmetic gives a candidate repetition rate, not an identification of the appliance. Watch whether the teeth vanish together when you change one known source, and whether the spacing returns when it is restored.
 
@@ -331,12 +331,12 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 - Begin at a reproducible working boundary.
 - Repeat the failing test after a single change.
 
-**Key points · Controlled comparisons · keep one variable in view**
+**Key points · Controlled comparisons of receiver settings and interference**
 
 - Return to the original setting after every trial.
 - Choose audio or IQ according to what a later listener needs to recover.
 
-## Measurement bench · show how much you know
+## Frequency, bandwidth and timing measurements
 
 **Section summary.** Use two known tones to check frequency resolution. On air, compare a returned reading with the first before attributing a small change to the receiver.
 
@@ -436,7 +436,7 @@ A stable-looking peak can inherit an offset from the receiver clock. Its movemen
 - Record one recognisable result beside the settings.
 - A precise file path or frequency unit can save a second setup from scratch.
 
-**Key points · Measurement bench · show how much you know**
+**Key points · Frequency, bandwidth and timing measurements**
 
 - State bin spacing or timing resolution alongside measured differences.
 - Write the handover so another operator can reproduce the result.

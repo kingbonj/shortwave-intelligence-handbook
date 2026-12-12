@@ -23,18 +23,18 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 - [08 — References and glossary](handbook/08-reference.md)
 - [09 — The receiver measurement bench](handbook/09-lab.md)
 
-- [10 — Twenty operating skills at the listening desk](handbook/10-workbook.md)
+- [10 — Twenty shortwave operating exercises](handbook/10-workbook.md)
 - [11 — Take the station to a quieter room](handbook/11-portable.md)
 - [12 — Plan a path across the ionosphere](handbook/12-paths.md)
 - [13 — Inside the passband](handbook/13-passband.md)
 - [14 — Preserve and replay a recording](handbook/14-recordings.md)
-- [15 — Read the radio clock](handbook/15-time.md)
+- [15 — Time signals and frequency standards](handbook/15-time.md)
 - [16 — Write a reception report](handbook/16-reports.md)
-- [17 — Debian at the fault bench](handbook/17-debian.md)
-- [18 — Decisions at the listening desk](handbook/18-cases.md)
+- [17 — USB, audio and recording faults on Debian](handbook/17-debian.md)
+- [18 — Diagnosing reception and recording problems](handbook/18-cases.md)
 
 - [19 — Inspect an audio recording on Debian](handbook/19-waveform.md)
-- [20 — Read a station archive](handbook/20-archives.md)
+- [20 — Researching recordings in shortwave archives](handbook/20-archives.md)
 
 - [21 — Signal timetables and frequency lists](handbook/21-timetable.md)
 - [22 — Software directory](handbook/22-software.md)

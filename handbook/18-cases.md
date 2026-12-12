@@ -1,4 +1,4 @@
-# Decisions at the listening desk
+# Diagnosing reception and recording problems
 
 **Start here.** If turning up RF gain makes a voice harder to understand, [work through the overload case](#section-1). If the programme is clear but the station name seems wrong, [check the identification case](#section-2) before changing receiver settings.
 
@@ -36,10 +36,10 @@ The cases are worked examples. Read the symptoms, choose what you would check at
 
 **Interpretation.** A frequency is reused across time and geography. A language match is compatible with more than one station. An announcement may identify a programme producer while the relay is operated by someone else. Assign confidence independently to the heard programme, transmitting service and physical site. Preserve the old bookmark as a historical observation if it is useful.
 
-**What to retain.** Frequency, time interval, source dates and competing explanations. If the organisations cannot be reconciled, “programme identified, transmitter unresolved” is an honest and informative outcome.
+**What to retain.** Record the frequency, time interval, source dates and competing identifications. Use “programme identified, transmitter unresolved” if you recognise the programme but the sources disagree about the transmitter.
 
 > [!NOTE]
-> **The danger of a perfect timetable match**
+> **Identification when two services carry the same bulletin** <!-- note-the-danger-of-a-perfect-timetable-match -->
 >
 > Two services can share a language and carry the same news item, especially near an hourly bulletin. Even an exact frequency and time may leave the identity uncertain. Listen beyond the shared item for a local continuity announcement. Preserve the earlier observation if later evidence changes the name you assign to it.
 
@@ -61,9 +61,9 @@ The cases are worked examples. Read the symptoms, choose what you would check at
 **What to retain.** FFT length, rate, window and units. To support a reception improvement, compare the same **in-channel** measurement or intelligibility metric at both settings. [Measurement bench](09-lab.md)
 
 > [!NOTE]
-> **A six-decibel jump without a better signal**
+> **Comparing signal and noise on an autoscaled display** <!-- note-a-six-decibel-jump-without-a-better-signal -->
 >
-> A display with automatic scaling can make two traces look dramatically different after the strongest station leaves the band. Check the labelled vertical scale and a nearby reference line before comparing heights. If the wanted carrier and local noise moved together, the change in apparent level may have bought no extra intelligible words.
+> When a strong station leaves the displayed band, automatic scaling may change the vertical range. Check the labelled scale and a nearby reference line before comparing peak heights. If the carrier and local noise rose by the same number of decibels, their ratio stayed the same.
 
 **Key points · 18.3 An apparent improvement of six decibels**
 
@@ -113,7 +113,7 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 - Compare absolute frequency as well as offset.
 
 > [!NOTE]
-> **The sign that reveals a mirror**
+> **Tracking frequency offsets after retuning** <!-- note-the-sign-that-reveals-a-mirror -->
 >
 > With hardware centre 10.000 MHz a genuine 10.012 MHz carrier appears at +12 kHz. Move the centre to 10.005 MHz and it should appear at +7 kHz, provided the signal remains in the sampled passband. A fixed +12 kHz receiver artefact instead appears at 10.017 MHz on the absolute scale. Write both coordinates for both trials. That four-number record is more informative than “the spike moved.”
 
@@ -135,7 +135,7 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 **What to retain.** Keep the file labelled with what it actually contains. Preserve the intended target as a separate field. A well-named wrong file can otherwise become false evidence of a future reception.
 
 > [!NOTE]
-> **The wrong source can make a flawless file**
+> **Checking which audio stream was recorded** <!-- note-the-wrong-source-can-make-a-flawless-file -->
 >
 > A recorder connected to the desktop mix can capture a news stream from a browser while the SDR application is silent. The WAV header, duration and checksum can all be correct. Briefly mute only the receiver stream during a rehearsal. The presence or absence of the matching gap separates source selection from file integrity.
 
@@ -157,7 +157,7 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 **What to retain.** Log UTC, local time, noise pattern, loop orientation, device state and one return-to-baseline observation. If the source is beyond your control, a quieter receiving position may be achievable even while its precise identity remains unknown. [Portable station comparison](11-portable.md)
 
 > [!NOTE]
-> **A sunset coincidence worth challenging**
+> **Distinguishing evening interference from propagation changes** <!-- note-a-sunset-coincidence-worth-challenging -->
 >
 > A lamp or charger switched on every evening can make the loss of a broadcaster look solar. Watch a clear nearby frequency during the change as well as the wanted channel. An abrupt new noise pattern that recurs with an appliance provides a different lead from a gradual fall of distant carriers across a band.
 
@@ -183,7 +183,7 @@ Open clip C in the [listening atlas](03-operation.md#section-10). Play the first
 **Field decision.** Keep the side or width that restores the words. Record which edge you moved. With only detected audio, keep the interference description beside the file so the next listener knows what can still be checked.
 
 > [!NOTE]
-> **A tone can fall between two cursors**
+> **FFT bin spacing and peak frequency** <!-- note-a-tone-can-fall-between-two-cursors -->
 >
 > At 8 kHz and 512 samples the closest bin centres to 1,450 Hz are 1,437.5 and 1,453.125 Hz. The second is nearer. A peak marker there is compatible with the known whistle. A frequency readout with three decimals still inherits the window’s resolving power.
 

@@ -14,7 +14,7 @@ PRACTICE-RECEIVER
 4. Keep the IQ and audio downloads together. The installed handbook also caches both assets for offline use. On paper, enter **kingbonj.github.io/shortwave-intelligence-handbook/practice.html** in the browser. The [five listening-atlas clips](03-operation.md#section-10) let you practise recognising a fade or an interfering tone next.
 
 > [!NOTE]
-> **A WAV file can contain a radio dial**
+> **Tuning an AM carrier in a stereo IQ file** <!-- note-a-wav-file-can-contain-a-radio-dial -->
 >
 > An audio player treats the two IQ channels as left and right loudspeaker signals. An SDR treats them as coordinates of one rotating voltage. Here the rotation places the carrier at +8 kHz and the changing radius carries the voice. An AM detector follows that radius. The recovered mono file is convenient for checking the words, while the stereo file preserves the chance to tune past them.
 
@@ -37,7 +37,7 @@ PRACTICE-RECEIVER
 Record 7375 kHz and AM on your log sheet, or [open a browser log entry for Alder Beacon Radio](operator-log.html?frequency=7375&mode=AM&station=Alder%20Beacon%20Radio). Mark the source as synthetic replay so you can distinguish it from an on-air reception.
 
 > [!NOTE]
-> **Two clocks in one notebook**
+> **File position and UTC playback time** <!-- note-two-clocks-in-one-notebook -->
 >
 > A file offset tells another listener where the words occur. The UTC time on your computer tells you when you replayed them. Neither supplies an original transmission time for a synthetic station. This distinction also matters when an archive preserves an announcement but has lost the recording date.
 

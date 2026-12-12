@@ -17,9 +17,9 @@ MONITORING-SNAPSHOT
 5. In the [operator log](operator-log.html), enter the UTC date, time, dial, detector, filter width and recognition cues. “Scheduled, carrier only” and “heard spoken ID” are different results. If the channel is quiet, **check the UTC date, sideband and another known station** on a nearby band before changing antenna settings.
 
 > [!NOTE]
-> **The pitch in your headphones is a second frequency**
+> **USB dial frequency and audio pitch** <!-- note-the-pitch-in-your-headphones-is-a-second-frequency -->
 >
-> A shortwave dial reads millions of cycles per second. In USB, a component 1 kHz above the dial can emerge as a 1 kHz audio tone. Clicking the brightest line of a digital signal and entering the published USB dial can therefore give different audio pitches. Save the original dial and detector in the log before moving the cursor. The tone spacing on a waterfall and the tuning reference in the source answer different questions.
+> In USB, a component 1 kHz above the dial frequency can produce a 1 kHz audio tone. If you centre the receiver on the strongest line of a digital signal, the resulting audio frequencies may differ from those obtained at the published dial setting. Record the dial frequency and detector before moving the tuning cursor. Measure the spacing between tones separately.
 
 **Key points · First session**
 
@@ -33,7 +33,7 @@ MONITORING-SNAPSHOT
 MONITORING-STATIONS
 
 > [!NOTE]
-> **The same voice can have several names**
+> **Distinguishing ENIGMA station designations** <!-- note-the-same-voice-can-have-several-names -->
 >
 > ENIGMA designations describe sounds and transmission families that listeners can distinguish. Two entries can share a voice or a format. A nickname such as “English Man” alone cannot distinguish E06 from E07. Compare the language, the length and repetition of the opening call, the ending and the UTC slot. Preserve a suffix such as the “a” in M01a when the evidence supports it. [Priyom guide to the designations](https://priyom.org/number-stations)
 
@@ -49,9 +49,9 @@ MONITORING-STATIONS
 MONITORING-CALENDAR
 
 > [!NOTE]
-> **Why yesterday’s channel can lead you astray**
+> **Last-used frequencies in Priyom search entries** <!-- note-why-yesterday-s-channel-can-lead-you-astray -->
 >
-> Priyom marks some calendar entries “Search” and sometimes adds a last-used frequency. That means the time is worth checking but the new frequency is unknown. It is possible to hear a real signal on the old channel and still have the wrong station. The calendar keeps that number in the note. The frequency index marks it as a historical lead. Recheck the original calendar if the window printed in your edition has ended.
+> Priyom marks some calendar entries “Search” and sometimes adds a last-used frequency. The start time is predicted, but the dial frequency for this transmission is unknown. It is possible to hear a real signal on the old channel and still have the wrong station. The calendar keeps that number in the note. The frequency index marks it as a historical lead. Recheck the original calendar if the window printed in your edition has ended.
 
 **Key points · Calendar**
 
@@ -65,7 +65,7 @@ MONITORING-CALENDAR
 MONITORING-FREQUENCIES
 
 > [!NOTE]
-> **What a decimal point in a log can tell you**
+> **Reported precision of dial frequencies** <!-- note-what-a-decimal-point-in-a-log-can-tell-you -->
 >
 > A station heard at 2,974.6 kHz and one reported at 2,975 kHz will occupy separate rows. Averaging or rounding the two would destroy the original observations. The difference can reflect tuning convention, receiver calibration or a transmitter change. Compare detector, time, cadence and the original reports before you treat nearby rows as a match.
 
@@ -89,7 +89,7 @@ Begin with AM and tune to the listed carrier. For a crowded channel narrow the f
 MONITORING-PROGRAMMES
 
 > [!NOTE]
-> **An end date and a last-heard date can share one cell**
+> **End dates and reception dates in EiBi listings** <!-- note-an-end-date-and-a-last-heard-date-can-share-one-cell -->
 >
 > EiBi writes a seasonal start or end as day and month. Thus 0911 means 9 November. A bracketed value gives the month and year of a monitoring report instead. For example [1126] means November 2026. An end field containing both carries two facts. Carry-forward entries may retain reports several years old. A recent download date tells you when the list was retrieved. The bracketed date tells you how recent the evidence in that row may be. [EiBi field definitions and code tables](http://www.eibispace.de/dx/README.TXT)
 
@@ -113,7 +113,7 @@ MONITORING-CHANGES
 Compare the **station and UTC** with your bookmark, then read the old and new source wording. A last-used dial and a predicted dial carry different meanings. If a time moves, the old slot can appear as removed and the new slot as added. A removed listing describes the publisher’s records. It cannot establish that a transmitter closed. The comparison covers Priyom calendar slots, timetable and profile frequencies, and the selected EiBi broadcast rows. Recent reception counts remain in the frequency index.
 
 > [!NOTE]
-> **Why a complete extraction still has a boundary**
+> **Coverage of the frequency appendix** <!-- note-why-a-complete-extraction-still-has-a-boundary -->
 >
 > An irregular transmitter can change channels before anyone files a report. A seasonal table can retain a channel after a station goes quiet. A new designation can appear in a newsletter before it reaches a catalogue. Each download therefore states its source and time window. If you find an unfamiliar signal, keep the recording or notes under a provisional description until independent evidence supports a name.
 

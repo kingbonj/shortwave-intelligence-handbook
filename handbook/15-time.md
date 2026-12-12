@@ -1,10 +1,10 @@
-# Read the radio clock
+# Time signals and frequency standards
 
 **Start here.** If you hear ticks on a shared time-station frequency, [use a minute of announcements to distinguish WWV from WWVH](#section-2). If you want to compare the ticks with your computer clock, [account for the radio path and audio delay](#section-4).
 
-A time station makes an unusually generous teacher. Its carrier has a published nominal frequency, some of its audio events recur on a timetable, and its operator describes what those events mean. You can compare a prediction with the sound that actually arrived. It also teaches restraint: the time kept at the transmitter, the time the wave reaches your loop and the time a tick emerges from a Bluetooth speaker are three different instants.
+A time station publishes its nominal carrier frequency and the timing of its announcements. These provide separate checks on receiver tuning and on the timing of the audio you hear. The transmitted tick reaches the antenna after a propagation delay. Receiver buffering and playback, particularly over Bluetooth, add further delay before it reaches the speaker.
 
-## 15.1 Three standards hiding in one signal
+## 15.1 Carrier frequency, time announcements and playback timing
 
 **Section summary.** Separate the carrier-frequency standard, the time announcements and the local playback clock.
 
@@ -17,11 +17,11 @@ A time station makes an unusually generous teacher. Its carrier has a published 
 Choose the feature before choosing the instrument. The dial and FFT are useful for a carrier comparison. A short audio waveform is useful for inspecting tick spacing. Listening to a stream on a phone and comparing it with a local receiver mixes internet buffering with every other delay. Use it for programme identification, and label it as a stream.
 
 > [!NOTE]
-> **A pitch reference hiding in the time service**
+> **The 440 Hz tone in the WWV schedule** <!-- note-a-pitch-reference-hiding-in-the-time-service -->
 >
 > NIST’s published format includes a 440 Hz audio tone, the familiar musical A, during a designated minute. That is a separate reference from both the RF carrier frequency and the instant marked by a tick. A recording can establish that you heard the pitch while saying very little about the absolute accuracy of your computer clock. [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
-**Key points · 15.1 Three standards hiding in one signal**
+**Key points · 15.1 Carrier frequency, time announcements and playback timing**
 
 - Measuring carrier position and timing an audio tick use different parts of the receiver.
 - Shared frequencies require additional identification evidence.
@@ -37,7 +37,7 @@ Draw a rectangle divided into sixty seconds. Leave room below it for observation
 With the GA800 on battery, select AM in SDRconnect and open squelch. Start with enough demodulator width to hear speech and ticks clearly. On a candidate channel, **listen through several minute boundaries** before making an identification. A handful of evenly spaced clicks is only a candidate. Copy the feature that established the station, its frequency and UTC interval. [NIST time-code and broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
 > [!NOTE]
-> **The spoken minute is still in the future**
+> **Timing the WWV minute announcement** <!-- note-the-spoken-minute-is-still-in-the-future -->
 >
 > The voice announcement on WWV precedes the minute it names. If you write the time when you first hear the voice, your notebook and the next minute marker can seem to disagree. Listen through the boundary and mark both events. The delay between speech and marker is useful structure for identifying an incomplete recording. [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
@@ -62,7 +62,7 @@ If the higher-frequency voice is clearer, inspect whether the carrier-to-floor s
 | No trace on either frequency | Test a scheduled regional broadcast. Keep the missed paths as a useful record if the station works. |
 
 > [!NOTE]
-> **Identical seconds can travel by different routes**
+> **Propagation delay and multipath on time signals** <!-- note-identical-seconds-can-travel-by-different-routes -->
 >
 > Two frequencies broadcasting the same timing service need not arrive with equally sharp ticks. Different propagation modes can add delayed copies or deep fading to one band. Listen to the same part of the minute on both frequencies and describe the shape of the tick. “Strong but doubled” is a different result from “weak but distinct”.
 
@@ -82,7 +82,7 @@ A different calculation illustrates why propagation cannot be ignored. A path le
 For a frequency comparison, **measure the carrier itself** and the effective FFT bin spacing. At 10 MHz an apparent +10 Hz shift is +1 ppm. If the display bins are 50 Hz apart and you simply select the nearest bin, reporting +1.00 ppm promises more precision than that method provides. Repeat on a second reference and record both warm-up time and short-term scatter. [Receiver measurement bench](09-lab.md)
 
 > [!NOTE]
-> **The journey before the first sample**
+> **Radio propagation and receiver delay** <!-- note-the-journey-before-the-first-sample -->
 >
 > Light takes about one millisecond to travel 300 km in free space. A radio path of several thousand kilometres therefore contributes measurable delay even before the receiver buffers a single sample. The actual skywave route is longer than a map’s straight ground distance. Keep the geometric estimate separate from any observed speaker latency.
 
@@ -110,16 +110,16 @@ Suppose a recorded tick appears 0.2 seconds later than a computer clock display.
 
 ## 15.5 Follow a century-old calibration problem
 
-**Section summary.** Carrier standards began as tools for calibrating radio equipment. Use their history to interpret the modern service.
+**Section summary.** WWV’s standard-frequency service allowed stations to check their transmitters. The precision of a comparison on an SDR also depends on how the received carrier is measured.
 
-In 1923 WWV began its standard-frequency service. The practical question was whether stations could keep transmitters on their assigned frequencies. Quartz oscillators were introduced at WWV in 1927. In a modern SDR, the display may offer eight or nine digits even when the last digits describe only the setting requested from software. The older question survives in a new form: *what observation supports the digits you wrote down?* [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
+WWV began its standard-frequency service in 1923 so stations could check their transmitters against a broadcast reference. WWV introduced quartz oscillators in 1927. On an SDR, a dial with eight or nine digits shows the frequency requested from the software. To report frequency error, measure the received reference and state the precision of the measurement. [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
 
-Try the question on an archive sample if no standard is audible. Identify the format from the publisher’s documentation, time two recurring features within the file and write down the sample’s provenance. You can learn the structure and test your analysis software. An archived file bypasses your loop, RF front end and live path, so keep hardware calibration as a separate future trial.
+If no time service is audible, use an archive sample to check recognition and timing within the file. Identify the format from the publisher’s documentation, time two recurring features within the file and write down the sample’s provenance. You can learn the structure and test your analysis software. An archived file bypasses your loop, RF front end and live path, so keep hardware calibration as a separate future trial.
 
 > [!NOTE]
-> **Before WWV told the time, it played music**
+> **WWV’s 1920 concert broadcasts** <!-- note-before-wwv-told-the-time-it-played-music -->
 >
-> When the station began testing in Washington in 1920, listeners could hear Friday evening concerts around 600 kHz. The standard-frequency experiments came later. The callsign thus connects two very different listening experiences, an evening performance and an instrument for checking a dial. A callsign can remain constant while the purpose of a transmission changes. [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
+> WWV’s early tests in Washington included Friday evening concerts around 600 kHz in 1920. Its standard-frequency broadcasts began in 1923. When identifying early WWV material, record the date and whether the source describes a concert or a frequency test. The station used the same callsign for both. [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
 
 **Key points · 15.5 Follow a century-old calibration problem**
 

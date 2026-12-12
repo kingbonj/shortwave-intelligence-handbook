@@ -28,10 +28,10 @@ On **Debian sid**, start with the [unstable package and maintainer build guide](
 
 The RSP1B produces radio samples. Some programmes need those samples; others need sound *after* a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. [See the recording branch diagram](06-logging.md#field-diagram).
 
-**Choose by the next piece of evidence.** For “was that a station ID?”, take a short demodulated audio clip. For “would another sideband have been clearer?”, save IQ covering both sides. For “does the decoder work?”, start with its known sample and then change only the input source. This order limits how many new components can explain a failure. The [audio lab](23-audiodesk.md) and [IQ lab](24-iqdesk.md) use that division throughout.
+**Choose the recording for the task.** To check a spoken station identification, replay a short demodulated audio clip. To compare AM sidebands, record IQ covering both sides of the carrier. To test a decoder, decode its known sample first, then select the receiver as the input. The [audio lab](23-audiodesk.md) and [IQ lab](24-iqdesk.md) give the setup and playback steps.
 
 > [!NOTE]
-> **The file extension is only the outer wrapping**
+> **Stereo audio and IQ in WAV files** <!-- note-the-file-extension-is-only-the-outer-wrapping -->
 >
 > A stereo WAV might contain left and right programme audio, or it might contain I and Q describing one complex signal. A sound editor can open either. A detector that expects complex samples needs to know which interpretation the writer intended. Choose the next tool by the contents and their meaning before trusting the extension. [Python WAV documentation](https://docs.python.org/3/library/wave.html)
 
@@ -56,7 +56,7 @@ The RSP1B produces radio samples. Some programmes need those samples; others nee
 Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a **record/replay cycle**. [Software updates and support routes](08-reference.md#section-6).
 
 > [!NOTE]
-> **A frontend is also a reference instrument**
+> **Comparing two receiver applications** <!-- note-a-frontend-is-also-a-reference-instrument -->
 >
 > Keep one known-working receiver application available when trying a second one. If both can acquire the hardware but only one delivers audio, you have already established a shared working USB path. Return to the same frequency, mode, width and output device so the comparison tests the application instead of several settings at once.
 
@@ -79,7 +79,7 @@ Download release updates from the product’s own page. Save the old and new ver
 | [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus) | Modular desktop receiver with selectable sources, tuning and demodulation. | Inspect the source modules shipped in the Linux build and their driver requirements. An SDRplay source in another build does not verify the installed one. |
 
 > [!NOTE]
-> **The moment a driver bridge becomes relevant**
+> **Checking the SoapySDR module and runtime** <!-- note-the-moment-a-driver-bridge-becomes-relevant -->
 >
 > Stop the application currently streaming from the RSP1B. For a Soapy route, run `SoapySDRUtil --info` to see the installation and module search paths, then `SoapySDRUtil --find` to check discovery. If the module is missing, work on the module/runtime pairing. If the device is discovered, open it in the frontend, start a waterfall and tune the same known broadcast used in SDRconnect. Discovery alone does not test throughput or audio. Keep the working SDRconnect setup recorded while evaluating alternatives.
 
@@ -104,7 +104,7 @@ Download release updates from the product’s own page. Save the old and new ver
 | [SigMF specification and tools](https://sigmf.org/) | A documented way to pair RF sample data with metadata such as datatype, sample rate and capture frequency. The [Python implementation](https://github.com/sigmf/sigmf-python) reads and writes SigMF metadata and datasets. | Use when exchanging compatible IQ captures. Renaming a receiver recording cannot supply missing metadata or convert the encoding. |
 
 > [!NOTE]
-> **Two successful meters can still hide a routing mistake**
+> **Detecting an unintended decoder input** <!-- note-two-successful-meters-can-still-hide-a-routing-mistake -->
 >
 > The receiver output meter and a decoder input meter can both move when the decoder is accidentally listening to a room microphone. Temporarily mute only the receiver stream and leave a separate sound on the physical speakers. A decoder meter that follows the other sound reveals a path the two independent moving meters could not distinguish.
 
@@ -132,7 +132,7 @@ These tools appear in the installation, diagnostic and recording procedures. Mos
 | `diff` (diffutils) | Compare saved before/after USB listings or station configuration snapshots. | [GNU Diffutils manual](https://www.gnu.org/software/diffutils/manual/) · [Debian manuals](https://manpages.debian.org/unstable/diffutils/diff.1.en.html) |
 
 > [!NOTE]
-> **Installed, available and actually launched**
+> **Checking which executable is running** <!-- note-installed-available-and-actually-launched -->
 >
 > A package query can name an installed version even while your shell launches a locally built copy from an earlier directory on its search path. Compare the executable location with the package record before reporting a version mismatch. This matters particularly on sid stations that retain a maintainer build beside the packaged tool. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
@@ -151,7 +151,7 @@ These tools appear in the installation, diagnostic and recording procedures. Mos
 | Compare reports and schedules | [LibreOffice Calc](https://www.libreoffice.org/discover/calc/) opens the exported log and monitoring datasets. | Choose the delimiter shown in the file preview. Preserve identifiers and UTC strings when importing. |
 
 > [!NOTE]
-> **Check a backup with one awkward entry**
+> **Testing a CSV export with punctuation and accented text** <!-- note-check-a-backup-with-one-awkward-entry -->
 >
 > Export one sample observation and open it outside the handbook. Check a UTC time, an accented station name and a note containing punctuation. A file can exist and still import with the wrong character encoding or split columns. After restoring the export, check that the time, spelling and punctuation survive in the same fields.
 

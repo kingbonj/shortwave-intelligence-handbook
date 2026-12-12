@@ -43,9 +43,9 @@ Chelegance provides a GA800 product page and assembly illustrations. A separate 
 | [Hardware API](https://sdrplay.com/hardware-api/) and [SDRconnect WebSocket API](https://sdrplay.com/websocket-api/) | Choose between direct receiver integration and control of an SDRconnect session. Check the documentation for the installed version. |
 
 > [!NOTE]
-> **The model suffix earns its place in a citation**
+> **Matching SDRplay documentation to the receiver model** <!-- note-the-model-suffix-earns-its-place-in-a-citation -->
 >
-> RSP1B is a model identifier. A family guide may accurately describe software common to several receivers while a nearby drawing shows connectors on a different unit. Attach a hardware claim to the model-specific datasheet and a control claim to the software guide. This keeps a correct software instruction from quietly acquiring an incorrect hardware diagram. [SDRplay RSP1B documentation](https://sdrplay.com/product/rsp1b/)
+> An SDRplay software guide may cover several receiver models and illustrate connectors from only one. Use the RSP1B datasheet for connector locations and the guide for your software release for control settings. Check the model printed on a drawing before using it to identify a socket. [SDRplay RSP1B documentation](https://sdrplay.com/product/rsp1b/)
 
 **Key points · 8.2 RSP1B and SDRconnect**
 
@@ -64,7 +64,7 @@ Chelegance provides a GA800 product page and assembly illustrations. A separate 
 | [Debian usbutils package](https://packages.debian.org/trixie/usbutils) | Identifies the package that supplies the USB enumeration tool used in this handbook. The linked entry is for Debian 13 (trixie). |
 
 > [!NOTE]
-> **The manual on the machine has a date**
+> **Matching a command option to the installed version** <!-- note-the-manual-on-the-machine-has-a-date -->
 >
 > A web manual often follows the latest software. The local man page usually belongs to the package installed on the machine. Compare the package version first when an option in an online example is rejected. The local page describes what you can try today, while the release history can explain when the newer option appeared. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
@@ -82,7 +82,7 @@ A schedule identifies a *planned transmission*. Use the edition covering the lis
 For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) and [section 48 of the Wireless Telegraphy Act 2006](https://www.legislation.gov.uk/ukpga/2006/36/section/48). For other countries use the local regulator.
 
 > [!NOTE]
-> **Two kinds of authority on the same desk**
+> **Sources for schedules, reception reports and regulations** <!-- note-two-kinds-of-authority-on-the-same-desk -->
 >
 > A broadcaster is a good source for its intended programme and time. A regulator is the appropriate source for a legal question in its jurisdiction. A listener’s log contributes a third kind of evidence, the sound received at one place. Write which kind of question you were answering beside a saved link so a future reader can follow it.
 
@@ -148,7 +148,7 @@ For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.
 For dated monitoring reports, archives and current signal schedules, use the [numbers-station and clandestine-radio directory](05-signals.md).
 
 > [!NOTE]
-> **An old guide can explain a new problem**
+> **Sources for connector limits, software changes and schedules** <!-- note-an-old-guide-can-explain-a-new-problem -->
 >
 > For connector limits use the model-specific datasheet. For software behaviour use release notes matching the installed build. For a broadcast use the current broadcaster notice; use a monitoring log for evidence of what someone actually heard. Keep the page title, revision or season and retrieval date. A retailer’s packing list can settle whether an adaptor was advertised in a particular bundle but cannot establish a receiver’s safe input level.
 
@@ -174,7 +174,7 @@ For dated monitoring reports, archives and current signal schedules, use the [nu
 **Reading a level.** dBm expresses power relative to *one milliwatt*; 0 dBm is 1 mW. dBFS expresses level relative to a *digital full-scale reference*. A dB value on its own expresses a *ratio*. Record the unit shown on the actual display. A numerical conversion from dBFS to antenna-input dBm requires the applicable calibration and receiver settings. [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [Measurement procedures](09-lab.md)
 
 > [!NOTE]
-> **A factor of a thousand hiding in plain sight**
+> **Converting MHz to kHz** <!-- note-a-factor-of-a-thousand-hiding-in-plain-sight -->
 >
 > An entry of 7.375 in a field expecting kilohertz describes a frequency a thousand times lower than 7.375 MHz. The decimal point looks reasonable in both places. Keep the written source unit next to the original value and make the conversion once when transferring it to the control or log.
 
@@ -211,9 +211,9 @@ Read the unit printed *beside* the digits before moving the dial. In a schedule 
 | Which change in sid could explain a new failure? | [Debian Package Tracker](https://tracker.debian.org/). Search for the source package and open its changelog. Compare the version with your [host record](25-sid.md). | Write down the installed version, the last working one, and a test that exercises the affected component. |
 
 > [!NOTE]
-> **Why a time-service diagram belongs in a radio library**
+> **Timekeeping and distribution of the Greenwich pips** <!-- note-why-a-time-service-diagram-belongs-in-a-radio-library -->
 >
-> The Greenwich six-pip broadcast began in February 1924. The Observatory’s contemporary account distinguishes the equipment that established time from the circuits that distributed it to the BBC. Read that distinction into a present-day timing diagram. A station can keep excellent time while a particular route to a listener adds delay. A source describing the clock and a source describing the delivery chain answer different questions. [Greenwich Time Department account](https://www.royalobservatorygreenwich.org/articles.php?article=1286)
+> The Greenwich six-pip broadcast began in February 1924. The Observatory’s contemporary account distinguishes the equipment that established time from the circuits that distributed it to the BBC. Read that distinction into a present-day timing diagram. A station can keep excellent time while a particular route to a listener adds delay. Record the timing standard and the delays along the distribution path separately. [Greenwich Time Department account](https://www.royalobservatorygreenwich.org/articles.php?article=1286)
 
 **Key points · Follow a question into the literature**
 

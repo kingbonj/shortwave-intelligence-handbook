@@ -16,7 +16,7 @@ Use a public AM programme you can identify, or your own authorised reference rec
 A hypothetical carrier at −65 dBFS above a local display floor of −90 dBFS has **25 dB of displayed separation**. That value depends on FFT bin width and averaging. A calibrated in-channel SNR also needs a defined noise bandwidth. Comparing two screenshots with different spans or FFT settings can give a misleading improvement. [RSP1B datasheet, filter and gain specifications](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf)
 
 > [!NOTE]
-> **The strongest peak can be a poor listening setting**
+> **Signal level and speech intelligibility** <!-- note-the-strongest-peak-can-be-a-poor-listening-setting -->
 >
 > At fixed bandwidth, increasing front-end gain may raise the wanted signal and external noise together. Listen for changes in the words you can recover, especially around another strong station. If intelligibility improves as an unwanted line disappears after a gain reduction, record that before interpreting the peak height on its own.
 
@@ -34,7 +34,7 @@ On an AM talk programme, centre the carrier and start at 6 kHz total width. That
 Try synchronous AM (SAM) during fading. Give the demodulator time to lock to the carrier. Where one sideband overlaps an adjacent station, select the cleaner sideband if available in your build. Compare the same words at similar audio levels. A weak carrier can cause the synchronous detector to lose lock. Return to ordinary AM and include that result in the comparison. [SDRplay’s description of synchronous AM](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf)
 
 > [!NOTE]
-> **One transmitter gives you an A/B test**
+> **Comparing AM sidebands on the same recording** <!-- note-one-transmitter-gives-you-an-a-b-test -->
 >
 > In ordinary double-sideband AM both sidebands carry the programme. An interferer on just one side gives you two versions of the same syllables in a suitably wide IQ recording. Replay the same passage through each sideband with equal widths. This removes a major ambiguity of live comparisons, the fact that the presenter says different words on each attempt.
 
@@ -70,9 +70,9 @@ Mark two repeatable orientations on the table, A and B. Keep the cable, receiver
 If B consistently lowers the noise while speech remains readable and both A readings agree, B is a useful operating position. If the two A readings differ substantially, fading confounds that trial. Repeat later or use a stronger public station. Indoor reflections and nearby conductors can shift or fill the loop null. A single orientation is poor evidence of a transmitter bearing.
 
 > [!NOTE]
-> **Returning to the original angle tests the clock**
+> **Checking a loop null during fading** <!-- note-returning-to-the-original-angle-tests-the-clock -->
 >
-> A fade can finish just as the loop reaches a promising angle. Rotate back while keeping gain fixed and watch whether the original deficit returns. Repeat in the opposite order. A minimum that follows the marked angle on both passes is stronger evidence for directionality than the best reading obtained during a single slow turn.
+> Fading during rotation can make one loop position appear quieter. Keep gain fixed, mark both positions and repeat the comparison in reverse order. If the minimum recurs at the same angle, the observation supports a directional response.
 
 **Key points · 9.4 Separate loop directionality from fading**
 
@@ -91,7 +91,7 @@ If B consistently lowers the noise while speech remains readable and both A read
 > [!NOTE]
 > **The station at the edge of a recording**
 >
-> A wide-looking IQ file still has two edges. A carrier close to an edge may be present while one of its sidebands is partly missing or affected by filtering. Record some space either side of the channel you intend to revisit. A later choice of detector can only use the frequencies preserved in the file. [PySDR on complex samples](https://pysdr.org/content/sampling)
+> An IQ recording may contain the carrier near the edge of its sampled band but omit part of a sideband. Leave space on both sides of the channel when setting the capture centre and bandwidth. A replay filter cannot recover frequencies outside the recording. [PySDR on complex samples](https://pysdr.org/content/sampling)
 
 **Key points · 9.5 Plan and replay an IQ recording**
 
@@ -107,7 +107,7 @@ Distinguish interference from noise and fading. A second voice on the channel is
 For a broadcaster that accepts SINPO reports, assign each of **signal strength, interference, noise, propagation disturbance and overall merit** a score from 1 (worst) to 5 (best). Add a sentence in plain language. “Speech readable except during two deep fades” tells the reader more than a bare score. Include target region, UTC interval, frequency and a programme detail that supports the identification. Keep the original observation if a later schedule check changes your conclusion.
 
 > [!NOTE]
-> **Programme detail as a fingerprint**
+> **Programme details for a reception report** <!-- note-programme-detail-as-a-fingerprint -->
 >
 > An unusual transition, such as a news bulletin handing over to a named presenter, can help a broadcaster recognise its own output. Note enough surrounding programme to distinguish a live bulletin from a repeated item. Attach UTC and frequency. The same words alone may also have been carried by a relay or heard during a later repeat.
 
@@ -125,7 +125,7 @@ Before automating, complete one timed session manually. Write the intended UTC s
 For software integration, the hardware API gives applications access to the receiver, while SDRconnect’s WebSocket API exposes application state and controls. Choose one owner for the radio. Read the current streaming state and tuned frequency back after requesting a change. On a missed start, busy device, full disk or failed readback, record the failure and end the attempt. Test with a short authorised recording before extending the duration. [SDRplay hardware API](https://sdrplay.com/hardware-api/) · [SDRconnect WebSocket documentation and examples](https://sdrplay.com/websocket-api/)
 
 > [!NOTE]
-> **The dry run that checks the end**
+> **Checking the end of a scheduled recording** <!-- note-the-dry-run-that-checks-the-end -->
 >
 > Let a short rehearsal finish by itself. A recording that starts correctly may fail to close properly if the application exits before writing its final header. Inspect duration and play the last few seconds after the file closes. This tests a boundary that watching a moving level meter at the start will never exercise.
 
@@ -142,7 +142,7 @@ At the RSP1B input, the wanted broadcast shares the available input range with e
 
 After frequency translation, representing a channel as I and Q preserves the direction of rotation of its complex signal. At a centre of 10.000 MHz, carriers at 9.990 and 10.010 MHz lie at −10 and +10 kHz in complex baseband. Keeping the sign lets software distinguish the two. A single real cosine at either offset alone cannot make that distinction.
 
-For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband extends from −1 MHz to just below +1 MHz. Practical filter transitions reduce the usable edges. Before decimating by four, low-pass filter to fit the new rate of 500,000 pairs/s. Otherwise energy outside the new interval folds into it. This explains why merely retaining every fourth sample can invent a convincing station in the wrong place. [PySDR sampling tutorial](https://pysdr.org/content/sampling)
+For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband extends from −1 MHz to just below +1 MHz. Practical filter transitions reduce the usable edges. Before decimating by four, low-pass filter to fit the new rate of 500,000 pairs/s. Otherwise energy outside the new interval folds into it. Without an anti-alias filter, keeping every fourth sample can place an out-of-band signal at a false frequency. [PySDR sampling tutorial](https://pysdr.org/content/sampling)
 
 ### One complex sample in the I/Q plane
 
@@ -155,7 +155,7 @@ For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband
 Take I = 3 and Q = 4 in arbitrary units. Together they describe a point whose distance from zero is 5. Another sample with I = −3 and Q = 4 has the same magnitude but a different phase. Keeping only magnitude would lose which side of the vertical axis the sample occupied. A sequence of these points can rotate, and its direction distinguishes the two sides of the tuning centre under a stated sign convention. This is the reason the [recording byte budget](14-recordings.md#field-diagram) includes both components.
 
 > [!NOTE]
-> **A rotation can hide inside constant amplitude**
+> **Phase rotation at constant amplitude** <!-- note-a-rotation-can-hide-inside-constant-amplitude -->
 >
 > Four successive complex samples at (1,0), (0,1), (−1,0) and (0,−1) all have magnitude one. In sequence their direction makes a quarter turn at every sample. A meter that retains only magnitude reads a steady value throughout. The ordered I/Q pairs preserve the direction and rate of rotation that the meter throws away.
 
@@ -180,7 +180,7 @@ To estimate **in-channel SNR**, measure mean power across the chosen channel dur
 A narrow tone between FFT bins spreads into neighbouring bins. Windowing reduces distant leakage at the cost of a wider main lobe. When comparing two close carriers, keep the window fixed for a controlled resolution test. When looking for a weak carrier beside a strong one, compare windows on the same recorded interval and state the trade-off you observed.
 
 > [!NOTE]
-> **Counting noise in a wider filter**
+> **Noise power and filter bandwidth** <!-- note-counting-noise-in-a-wider-filter -->
 >
 > In an ideal receiver with flat noise density, reducing the measurement bandwidth from 6 kHz to 2.4 kHz changes integrated noise by 10 log10(2.4/6), about −4 dB. That is a power comparison. Speech frequencies removed by the narrower filter disappear too. Compare intelligibility and level on the same recording, and record whether the display measures power per bin or power per hertz. [PySDR frequency-domain examples](https://pysdr.org/content/frequency_domain)
 
@@ -221,7 +221,7 @@ Before changing settings, write down a hypothesis and **a result that would coun
 Repeat the A/B comparison in reverse order. Record exceptions and preserve one baseline sample. Report the spread between repetitions alongside the typical change. If differences between repeated baseline readings are larger than the claimed improvement, the experiment has not distinguished the configurations. Publish enough settings for another operator to reproduce the procedure with their own lawful test source. [Try the progression of 20 exercises](10-workbook.md)
 
 > [!NOTE]
-> **A blind replay can change your verdict**
+> **Comparing recordings with settings concealed** <!-- note-a-blind-replay-can-change-your-verdict -->
 >
 > Export two labelled recordings for safekeeping and audition temporary copies with neutral names in an unknown order. If you consistently recover a difficult phrase from one copy, reveal which setting produced it afterwards. This helps separate audible detail from the expectation created by seeing a favourite filter preset.
 
@@ -328,9 +328,9 @@ The marks are possible bin centres. A tone can lie between marks. At 48,000 samp
 **Section summary.** Translate bin spacing into a statement about the measurement’s limits.
 
 > [!NOTE]
-> **A century of asking how close the dial is**
+> **WWV as a frequency reference** <!-- note-a-century-of-asking-how-close-the-dial-is -->
 >
-> In 1923 WWV began a service through which other stations could compare their frequencies with a broadcast reference. Quartz oscillators became its frequency standard in 1927. The reference answers only half of a modern SDR experiment. Your result also depends on the steps of the frequency grid used to read it. An accurate source and a coarse ruler can coexist in the same measurement. [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
+> In 1923 WWV began broadcasting a reference that other stations could use to check their frequencies. Quartz oscillators became its frequency standard in 1927. When measuring a reference carrier on an SDR, record the FFT bin spacing. A peak read to the nearest bin has limited precision even when the transmitted frequency is accurately known. [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
 
 ### Read the two-carrier spectrum
 

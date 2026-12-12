@@ -44,7 +44,7 @@ fi
 6. Look for the **sdrplay** factory, your device model or serial and an RX channel with supported rates. If another Soapy installation appears in the search path, compare the ABI and module directory printed by `--info`. If discovery works but opening fails, check which application owns the device. Open an alternative receiver below **only after the probe has exited**. Save the module path to your station notes and repeat the export in a new terminal. [SoapySDRPlay3 source and requirements](https://github.com/pothosware/SoapySDRPlay3) · [SoapySDR project](https://github.com/pothosware/SoapySDR)
 
 > [!NOTE]
-> **Discovery is a chain of agreements**
+> **RSP1B detection at each software interface** <!-- note-discovery-is-a-chain-of-agreements -->
 >
 > The USB device, vendor runtime, Soapy module and application each provide a different interface. A successful Soapy probe verifies more of this chain than a USB listing, but still leaves the application’s stream settings to test. Save both outputs from the same session so a later failure can be located before or after the bridge.
 
@@ -62,7 +62,7 @@ fi
 3. Tune across the carrier and return. The waterfall should move continuously and the programme should regain clarity. Compare both receivers sequentially at the same UTC and filter width. If Gqrx reports no source but the probe works, inspect the backend selection and ensure Gqrx inherited the module path. [Gqrx project](https://gqrx.dk/) · [Debian package](https://packages.debian.org/trixie/gqrx-sdr)
 
 > [!NOTE]
-> **Two frontends can disagree while both are right**
+> **Tuning centre and demodulated channel frequency** <!-- note-two-frontends-can-disagree-while-both-are-right -->
 >
 > One application may display the hardware centre while another prominently displays the demodulated channel frequency. Compare the position of a recognisable carrier relative to both markers before concluding there is a tuning discrepancy. Two screenshots of the same programme can contain different large numbers for entirely valid reasons.
 
@@ -130,7 +130,7 @@ The converter writes `practice-iq.wav` for the tones or `channel-iq.wav` for the
 **Write the frequency ledger beside the graph.** A hardware centre of 7.350 MHz and a wanted channel at 7.375 MHz put the channel at +25 kHz in the input samples. Select that offset in the translating filter, then describe the output near zero as centred on 7.375 MHz. Recording 7.350 MHz as the output metadata would introduce a 25 kHz error even if every stored sample were perfect. [SigMF capture metadata](https://sigmf.org/)
 
 > [!NOTE]
-> **What decimation buys in disk space**
+> **Decimation and recording size** <!-- note-what-decimation-buys-in-disk-space -->
 >
 > In the worked graph, decimation by 50 turns 2.4 million complex pairs/s into 48,000 pairs/s. For the same complex float32 encoding, the output payload per second is one fiftieth of the input. The filter ahead of that reduction matters because frequencies outside the new useful band could otherwise fold into the recording. [PySDR on complex samples](https://pysdr.org/content/sampling)
 
@@ -171,9 +171,9 @@ flatpak run org.sdrangel.SDRangel
 4. For a native Linux build that exposes a compatible SDRplay source, stop other receiver software, select the v3 or Soapy input that identifies your device, set centre/rate, then reuse the AM channel check. The file recipe also works on the upstream Flatpak without exposing the host’s vendor service to it. [Upstream install and Flatpak hardware limitations](https://github.com/f4exb/sdrangel/wiki/Quick-start) · [Supported File Input formats](https://github.com/f4exb/sdrangel/blob/master/plugins/samplesource/fileinput/readme.md)
 
 > [!NOTE]
-> **The file supplies its own radio environment**
+> **Using a recorded IQ band as the signal source** <!-- note-the-file-supplies-its-own-radio-environment -->
 >
-> Replaying portable IQ substitutes a saved band for a live source. Moving the physical loop during replay should have no effect on the programme. Try retuning within the file while leaving the desk alone. This distinguishes real replay controls from a frontend that has quietly returned to a live receiver.
+> In IQ file playback, moving the antenna should have no effect on the programme. Tune to a feature at a known offset and replay the same interval. The feature should recur at the same file position. If the signal responds to the loop, check whether the application selected the live receiver.
 
 **Key points · SDRangel: install a desktop build and play the RSP1B recording**
 
@@ -189,9 +189,9 @@ flatpak run org.sdrangel.SDRangel
 3. For live use stop playback, close SDRconnect, and look for the **SDRplay** source or a **SoapySDR** source in the installed build. Select the RSP1B and an advertised rate, check bias-T off, then start. Tune the same AM broadcast. If no compatible source is listed, inspect the module list and the vendor library. Successful file playback establishes the display and demodulator independently of device access. [SDR++ project and source modules](https://github.com/AlexandreRouma/SDRPlusPlus)
 
 > [!NOTE]
-> **A sample-rate error stretches the frequency ruler**
+> **Frequency and duration errors at the wrong sample rate** <!-- note-a-sample-rate-error-stretches-the-frequency-ruler -->
 >
-> Give a replay source twice the true sample rate and it will label a known +1 kHz baseband tone near +2 kHz. It also runs through the file twice as quickly when paced at that declared rate. Checking both the offset and the duration is a useful way to catch a plausible-looking but wrongly scaled display.
+> Give a replay source twice the true sample rate and it will label a known +1 kHz baseband tone near +2 kHz. It also runs through the file twice as quickly when paced at that declared rate. Check the measured offset and playback duration against the file’s known values.
 
 **Key points · SDR++: install and compare file and live sources**
 
@@ -272,7 +272,7 @@ PY
 3. For the one-second exercise, expect **48,000 pairs**. Open `practice-sigmf/practice.sigmf-meta` and check the sample rate, generated-file description and absence of an RF centre. For the 60-second receiver capture, expect **2,880,000 pairs**. Check `channel-sigmf/channel.sigmf-meta` against the frequency you recorded and keep the observation time and antenna settings in your log. [SigMF Python library](https://github.com/sigmf/sigmf-python) · [SigMF capture fields](https://sigmf.org/#captures-array)
 
 > [!NOTE]
-> **A sample index is a durable bookmark**
+> **Locating an event by sample index** <!-- note-a-sample-index-is-a-durable-bookmark -->
 >
 > In a continuous recording at 48,000 complex pairs/s, index 96,000 lies two seconds from the beginning. A sample index lets someone locate an event without depending on a player’s rounded time display. SigMF uses sample positions to associate metadata with parts of a dataset. The rate and any gaps determine how those positions relate to UTC. [SigMF specification](https://sigmf.org/)
 
@@ -339,7 +339,7 @@ PY
 5. **SDRuno is a Windows application.** Use SDRconnect for the native Debian workflow. If you also have a Windows station, install the RSP1B-compatible [SDRuno release](https://sdrplay.com/sdruno/) there, attach the receiver to that machine, select it, start acquisition and compare the same broadcast. To bring the result back to Debian, transfer an audio WAV and repeat the VLC check. The GA800 itself needs no software install or USB data connection.
 
 > [!NOTE]
-> **Two network links can carry very different material**
+> **Bandwidth requirements for receiver control, audio and IQ** <!-- note-two-network-links-can-carry-very-different-material -->
 >
 > Remote tuning controls require little data compared with streaming a broad band of IQ. Stereo programme audio is another workload again. Before diagnosing a remote receiver by a smooth control response, identify which stream the client is actually requesting. A responsive dial can coexist with insufficient sustained delivery of the selected signal stream.
 

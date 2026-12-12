@@ -4,7 +4,7 @@
 
 ## Find a fault by what you see or hear
 
-**Section summary.** Work from the last sign of life. A quiet speaker, a stationary spectrum and a missing USB device each lead to a different first check.
+**Section summary.** Start with what still works. A silent speaker, a stopped waterfall and a missing USB device each call for a different first check.
 
 | At the desk | First decisive check | Procedure |
 | --- | --- | --- |
@@ -114,7 +114,7 @@
 | Window length, FFT | [Compare two observation lengths](09-lab.md#section-13) |
 
 > [!NOTE]
-> **One number needs two units**
+> **Units for dial frequency and filter width** <!-- note-one-number-needs-two-units -->
 >
 > A 6 kHz filter on a 7.375 MHz carrier admits 0.003 MHz on each side when centred. Writing down the width and the dial with their own units makes an old bookmark much easier to recover.
 

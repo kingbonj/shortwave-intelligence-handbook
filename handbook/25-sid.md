@@ -23,7 +23,7 @@ apt-get -s install sdrpp
 3. For a missing candidate, check architecture, enabled components and pin priorities. A completely unknown package may produce no policy entry. Compare your result with the [Debian package search](https://packages.debian.org/) and the [unstable archive](https://deb.debian.org/debian/dists/sid/). A package that exists but has temporarily unsatisfiable dependencies often appears on its [Debian Package Tracker](https://tracker.debian.org/) page with migration or build information. **Use repositories for your own suite**. Mixing a stable receiver binary with sid’s Qt, GNU Radio or audio libraries makes failures harder to reproduce.
 
 > [!NOTE]
-> **Why sid never graduates**
+> **Why Debian unstable keeps the name sid** <!-- note-why-sid-never-graduates -->
 >
 > Debian codenames come from Toy Story. Sid, the neighbour who breaks toys, lends his name permanently to unstable. Packages move onward towards testing under the project’s migration rules, while the name sid continues to identify the rolling development distribution. Your radio installation notes therefore need a date and actual package versions. “Built on sid” alone cannot reproduce yesterday’s library interfaces. [Debian’s unstable distribution](https://www.debian.org/releases/sid/) · [Debian release names](https://wiki.debian.org/DebianReleases)
 
@@ -52,7 +52,7 @@ Archive snapshot checked **12 December 2026**, on **amd64 and arm64**. Run the l
 **Dated package cross-check.** On 12 December 2026 the sid amd64 and arm64 indexes both listed fldigi 4.2.13-1, WSJT-X 3.3.0~beta8+dfsg-2 and SDRangel 8.2.0+dfsg-1. Gqrx had the same 2.17.7 upstream version but different binary rebuild suffixes on the two architectures. This is why a build note should include the whole Debian version and architecture. Check the candidate again on the host before installing. [Debian unstable archive](https://deb.debian.org/debian/dists/sid/)
 
 > [!NOTE]
-> **The smallest build follows the broken link**
+> **Identifying the component that needs rebuilding** <!-- note-the-smallest-build-follows-the-broken-link -->
 >
 > If the vendor frontend acquires samples and only the Soapy probe fails, rebuilding an audio editor exercises a different path. Draw the working chain and mark the first missing interface. The smallest useful maintainer build is often a module between two already working components. A known file can still exercise the decoder while that interface is repaired.
 
@@ -87,7 +87,7 @@ git -C "$work/src" rev-parse HEAD &&
 Expect **1.14.0**. The build and dependency installation need network access. Finish with the [SigMF round trip](24-iqdesk.md#section-7) using your own raw IQ recording. Importing the library verifies installation. **Reading the data back** verifies the file pairing, format and capture metadata.
 
 > [!NOTE]
-> **A branch name is a moving target**
+> **Identifying a source build by its commit** <!-- note-a-branch-name-is-a-moving-target -->
 >
 > Two builds described as “from main” can contain different source. A release tag gives a useful human name and a commit identifier pins the exact revision. Save both with the compiler and dependency versions. If the build later needs a patch, keep that change alongside the identifier so the actual source remains reconstructable.
 

@@ -2,7 +2,7 @@
 
 **Start here.** Before a long IQ capture, [calculate the disk space and check it against a short trial](#section-2). If a saved station plays at the wrong pitch or appears on the other side of centre, [check the sample rate and I/Q order](#section-5).
 
-A file named recording.wav gives remarkably little away. It might contain a finished mono programme, two audio channels, or two numbers per instant representing a slice of radio spectrum. Even when the file still plays next year, its UTC, tuning and provenance can disappear the moment the notebook is separated from it. This chapter follows an authorised capture from the first byte to a defensible replay.
+A WAV file may contain mono programme audio, stereo audio or two channels representing in-phase and quadrature samples. Record the channel interpretation, sample rate and source alongside the file. For a receiver capture, also record UTC and tuning frequency so another operator can locate the same signal on replay.
 
 ## 14.1 Choose the smallest capture that answers the question
 
@@ -39,7 +39,7 @@ Open the intended directory in Terminal and run `pwd` followed by `df -h .`. The
 If the estimate and trial differ, look first for a count of one component where two were written. Then check whether the recorder saves a decimated stream, whether compression was selected, and whether pre-roll extended the duration. A small header explains a few extra bytes. It rarely explains a factor of two.
 
 > [!NOTE]
-> **Why a drive and a file manager disagree**
+> **Decimal and binary units for storage capacity** <!-- note-why-a-drive-and-a-file-manager-disagree -->
 >
 > A decimal gigabyte is 1,000,000,000 bytes. A gibibyte is 1,073,741,824 bytes. A 10 GB capture therefore occupies about 9.31 GiB even before considering filesystem overhead. Compare exact byte counts when checking a recording budget. A difference caused solely by the display unit can look remarkably like missing samples.
 
@@ -65,7 +65,7 @@ Think of one sample instant as a row with two columns labelled I and Q. Counting
 
 ## 14.3 Write a companion note while the station is still tuned
 
-**Section summary.** File metadata and station notes answer different questions about a capture.
+**Section summary.** Record the sample format and rate needed for replay, along with the receiver settings and time of acquisition.
 
 Use a name that sorts in UTC and is safe on common filesystems, for example `20261211T210600Z_7375kHz_AM`. This is a naming example. Keep the recorder’s original file extension and make a plain-text note with the same stem. If the recording was copied from an archive, put the archive’s recording date and your download date in separate fields.
 
@@ -86,7 +86,7 @@ Replay software, date and result:
 For a raw interchange file, *byte order, sample type and component order* are essential. The Signal Metadata Format describes a structured way of pairing sample data with metadata, including datatype and sample rate. Its specification is useful even if you keep ordinary notes. Giving an existing file a new suffix does not convert its encoding or supply missing metadata. [SigMF specification](https://sigmf.org/)
 
 > [!NOTE]
-> **The missing coordinate in a narrow IQ file**
+> **Recording the tuned frequency of a narrow IQ capture** <!-- note-the-missing-coordinate-in-a-narrow-iq-file -->
 >
 > Baseband zero tells you the centre of the recorded slice. It does not tell a later listener where that slice lay on the radio dial. If the file was translated to centre a 7.375 MHz station, store that RF frequency with the resulting rate. The hardware’s earlier tuning centre belongs in the processing history.
 
@@ -106,7 +106,7 @@ For a raw interchange file, *byte order, sample type and component order* are es
 Listen once near a quiet interval as well as near the loudest passage. Clipping can become obvious during a peak while dropouts stand out in steady tones. Note where a fault occurs within the file. A glitch at the same playback timestamp through two different outputs is strong evidence that it is present in the captured material.
 
 > [!NOTE]
-> **What survives a misleading filename?**
+> **Checking a raw file against its stated format** <!-- note-what-survives-a-misleading-filename -->
 >
 > Suppose a raw capture is 3,840,000 bytes. With cf32 samples, each complex pair occupies eight bytes, giving 480,000 pairs. At 48 kS/s that is ten seconds. If replay runs for twenty seconds, inspect the assumed rate and datatype first. For a WAV file, use the frame count from the header instead of dividing its entire on-disk size. Preserve byte order for raw multibyte samples. [SigMF datatype conventions](https://sigmf.org/)
 
@@ -115,9 +115,9 @@ Listen once near a quiet interval as well as near the loudest passage. Clipping 
 - A matching checksum proves the bytes were preserved.
 - A replayed station ID checks that the intended programme was captured.
 
-## 14.5 Interpret a surprisingly plausible wrong replay
+## 14.5 Diagnose sample-rate and I/Q playback errors
 
-**Section summary.** Wrong sample rate or I/Q order can produce a convincing but misleading replay.
+**Section summary.** Check playback duration and frequency offsets against known values to identify an incorrect sample rate or reversed I/Q channels.
 
 Suppose an IQ recording shows the expected carrier but a second reference known to be above it appears below. Before assigning a surprising frequency, check whether the analyser expects I+jQ or the opposite sign convention. Exchanging the components or reversing the sign of one component can mirror frequency orientation. Use a known positive-offset synthetic tone to test the analysis path.
 
@@ -126,11 +126,11 @@ If every offset and duration is wrong by the same factor, inspect the **effectiv
 If the shape looks reasonable but levels are wildly wrong, inspect integer versus float representation and amplitude normalisation. Preserve the original bytes and experiment on a copy. Write down each assumed format rather than trying random combinations until the waterfall looks familiar. [Known two-tone reference](09-lab.md)
 
 > [!NOTE]
-> **An octave reveals a rate mistake**
+> **Playback pitch and sample-rate mismatch** <!-- note-an-octave-reveals-a-rate-mistake -->
 >
 > If a file captured at 48 kHz is interpreted at 96 kHz, a one-second passage lasts half a second and a 1 kHz tone sounds at 2 kHz. A shifted musical pitch together with the wrong duration is a particularly good lead. Check the declared rate before attributing the effect to receiver tuning.
 
-**Key points · 14.5 Interpret a surprisingly plausible wrong replay**
+**Key points · 14.5 Diagnose sample-rate and I/Q playback errors**
 
 - A changed sample rate scales both bandwidth and apparent time.
 - Check the side of centre using an asymmetric known signal.
@@ -141,10 +141,10 @@ If the shape looks reasonable but levels are wildly wrong, inspect integer versu
 
 Keep separate directories for original captures, derived audio and notes. A filtered replay exported to share with a colleague is a *derivative*. Record the input filename, time offsets, mode, filter edges and any processing so the result can be reproduced. Retain original timestamps and avoid publishing material for which you lack permission.
 
-An index can start as a small table: UTC, frequency, source, identity confidence, interesting timestamp and filename. Give an uncertain station a neutral label. If a later identification changes, append the evidence rather than silently renaming history. Six well-described examples of fading, overload and adjacent interference make a more useful training collection than hundreds of unexplained recordings.
+An index can start as a small table: UTC, frequency, source, identity confidence, interesting timestamp and filename. Give an uncertain station a neutral label. If a later identification changes, append the evidence and retain the original attribution. Six well-described examples of fading, overload and adjacent interference make a more useful training collection than hundreds of unexplained recordings.
 
 > [!NOTE]
-> **The archivist’s version of a WAV file**
+> **Metadata in Broadcast WAVE files** <!-- note-the-archivist-s-version-of-a-wav-file -->
 >
 > Broadcast WAVE adds a metadata block called bext. It can carry the originator, creation date and time along with the audio. A simple PCM WAV can sound identical in a player yet lack this history. When you make a cleaned excerpt, keep the source identifier and the extraction interval in a companion note too. They survive workflows that preserve the samples but discard optional metadata. [Library of Congress format description](https://www.loc.gov/preservation/digital/formats/fdd/fdd000357.shtml)
 

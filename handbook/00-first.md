@@ -13,9 +13,9 @@ Clear a dry patch of desk and lay out the GA800, RSP1B and loose leads with **bo
 **Section summary.** Before you plug anything in, follow the two separate paths for radio signals and power.
 
 > [!NOTE]
-> **What travels in each direction?**
+> **RF, IQ samples and audio** <!-- note-what-travels-in-each-direction -->
 >
-> A voice from the loudspeaker has already crossed the desk in three forms. A voltage varying millions of times a second came down the coax. Numbers representing part of that signal travelled up USB. Only after detection did Debian have an audio waveform it could send to the speakers. This explains why changing the speaker volume leaves the radio-frequency display alone.
+> The coax carries the radio-frequency signal from the GA800 to the RSP1B. The RSP1B sends digital IQ samples to the computer over USB. SDRconnect demodulates the selected channel and sends audio to the desktop output. Speaker volume acts after demodulation, so adjusting it leaves the RF spectrum unchanged.
 
 ### Identify the leads by their ends
 
@@ -81,9 +81,9 @@ Trace the drawing with a finger and stop at the first place you can verify a cha
 If you already see a live waterfall in SDRconnect, go straight to the bias-T and connection checks below. For a new installation, first play a familiar file through the intended headphones. Follow [chapter 02 from host identification through installation](02-linux.md#section-1), then return here with the receiver unplugged. Run `lsusb` once before plugging it in so the new entry will be easy to recognise.
 
 > [!NOTE]
-> **The installer and the radio have different lifetimes**
+> **Recording the SDRconnect installer version** <!-- note-the-installer-and-the-radio-have-different-lifetimes -->
 >
-> A downloaded installer is a snapshot of the software available on a particular day. A receiver can stay on the same desk for years. Keep the installer name and its release information beside the first successful setup notes. If a future update changes the device selector, those details tell you which edition of the instructions your notes describe.
+> Record the installer filename and SDRconnect release in your setup notes. A later release may change the device selector. The version identifies which controls were available when the receiver first worked.
 
 **Key points · 2. Prepare Debian and install SDRconnect**
 
@@ -102,9 +102,9 @@ If you already see a live waterfall in SDRconnect, go straight to the bias-T and
 6. Turn the listening volume down, unmute the receiver and disable squelch for this exercise. Bring the volume up gradually. With acquisition running, an empty AM channel normally produces hiss. A moving waterfall and silent headphones point first to audio routing, mute or squelch.
 
 > [!NOTE]
-> **Why a waterfall can show yesterday’s work**
+> **Identifying a stopped waterfall** <!-- note-why-a-waterfall-can-show-yesterday-s-work -->
 >
-> A waterfall is a history drawn one row at a time. Stopping acquisition can leave a convincing station on screen because the application still has the pixels. Watch the edge where new rows enter, then deliberately stop and restart once. You now know the visual difference between this receiver acquiring samples and a display retaining its last frame.
+> The waterfall can retain the last spectrum rows after acquisition stops. Watch the edge where new rows appear, then stop acquisition. On restarting, check that fresh rows scroll into view before using the display to assess reception.
 
 **Key points · 3. Start the receiver and prove samples are arriving**
 
@@ -124,7 +124,7 @@ Start with the [regional first-broadcast finder](21-timetable.md#section-1). Cho
 > [!NOTE]
 > **A broadcast timed for distant listeners**
 >
-> In 1932 George V’s first Christmas radio broadcast was scheduled at 3 pm in Britain. The time was chosen to reach listeners across the Empire over shortwave. That old scheduling problem is still recognisable at the dial. A programme timed for listeners far away can be on air while its chosen path gives a poor signal at your desk. [History of the Christmas broadcast](https://www.royal.uk/the-christmas-broadcast)
+> George V’s first Christmas radio broadcast in 1932 was scheduled for 3 pm in Britain to reach listeners across the Empire by shortwave. Broadcasters still choose times and frequencies for particular service areas. Reception outside the intended area can be poor even while the transmission is on schedule. [History of the Christmas broadcast](https://www.royal.uk/the-christmas-broadcast)
 
 **Key points · 4. Choose a transmission you can reasonably hear**
 
@@ -144,9 +144,9 @@ Start with the [regional first-broadcast finder](21-timetable.md#section-1). Cho
 **A first-tune rehearsal.** At the dial, say the following aloud: “seven megahertz, three hundred and seventy-five kilohertz.” On a display in hertz that puts the leading 7 in the millions position. The receiver may show a wide stretch of spectrum while the narrow shaded filter sits beside the carrier. Centre the *filter* on the line. If the line persists but the voice fades, leave the VFO still through a whole phrase before changing gain. This makes a tune error easier to distinguish from a fading path. [Read the control walkthrough](03-operation.md#section-1)
 
 > [!NOTE]
-> **The carrier can outlast a word**
+> **Carrier and sideband levels during pauses** <!-- note-the-carrier-can-outlast-a-word -->
 >
-> During a pause in ordinary full-carrier AM, the transmitter can continue sending the carrier with very little energy in its sidebands. You may see a strong central line while the speaker goes quiet. Watch the shoulders of the signal when speech returns. Their changes give you a second clue that the voice belongs to this carrier.
+> During a pause in full-carrier AM, the carrier can remain strong while the sidebands weaken and the audio falls quiet. When speech resumes, watch for energy on either side of the carrier and compare its timing with the audio.
 
 **Key points · 5. Turn a visible carrier into intelligible audio**
 
@@ -171,7 +171,7 @@ Start with the [regional first-broadcast finder](21-timetable.md#section-1). Cho
 For a first log, write one line with UTC date and time, frequency, AM filter width, antenna position, power state, what you heard and how you identified it. Save the frequency as a bookmark. On the next session, try the same broadcast and change just one setting. [Receiver controls](03-operation.md) · [Station log](06-logging.md) · [Troubleshooting](07-troubleshooting.md)
 
 > [!NOTE]
-> **Two different sorts of quiet**
+> **Muted audio and open-channel noise** <!-- note-two-different-sorts-of-quiet -->
 >
 > Lift the headphones off one ear and compare a muted receiver with an open AM channel between stations. The first can be completely quiet. The second often contains steady noise. Writing down which one you heard immediately narrows a fault report, especially if someone else must diagnose it without access to the original desk.
 

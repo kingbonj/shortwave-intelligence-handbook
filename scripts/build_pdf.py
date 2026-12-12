@@ -196,7 +196,7 @@ def assemble(volume):
     for anchor, name in [('drawings','Diagram index'),('sources','Source directory'),('log-sheet','Operator log sheet'),('station-card','Station baseline card')]:
         entries.append((anchor,name))
     chapters.append('<article id="drawings"><p class="eyebrow">REFERENCE</p><h1>Diagram index</h1>'
-                    + field_note('Follow the axes between drawings', '<p>The same station can appear as a line on a frequency plot, a stripe in a waterfall or a changing voltage over time. Before comparing two drawings, read the horizontal unit in each. A recurring pattern along a time axis describes a rhythm. Repeated peaks along a frequency axis describe spacing in the spectrum.</p>') + '<ol>'
+                    + field_note('Time and frequency axes', '<p>On a waveform, the horizontal distance between successive peaks is a time interval. On a spectrum, the horizontal distance between two peaks is a frequency spacing. Read the axis label and units before comparing the diagrams.</p>', 'note-follow-the-axes-between-drawings') + '<ol>'
                     + ''.join(f'<li><a href="#{anchor}" data-page-ref="{anchor}">{escape(name)}</a></li>' for anchor,name in diagrams) + '</ol></article>')
     directory = [
         ('Equipment, software and radio theory', [
@@ -238,7 +238,7 @@ def assemble(volume):
               'Evidence · transmitter site and confidence']
     chapters.append('<article id="log-sheet"><p class="eyebrow">FIELD RECORD</p><h1>Operator log sheet</h1>'
                     '<p>Use one sheet per observation. Keep the expected station and the identification you heard as separate entries.</p>'
-                    + field_note('Midnight in the notebook', '<p>If you tune in at 23:58 UTC and hear an identification at 00:03, the identification belongs to the following date. Give the event its full date, or write the start date plus elapsed time. A search by weekday can otherwise put a perfectly good reception in the wrong schedule.</p>')
+                    + field_note('Dating a reception across midnight UTC', '<p>If you tune in at 23:58 UTC and hear an identification at 00:03, enter the following UTC date for the identification. If the log uses elapsed time, record the full UTC start date and time. Use the date of each event when checking a weekday schedule.</p>', 'note-midnight-in-the-notebook')
                     + ''.join(f'<div class="log-field">{field}</div>' for field in fields)
                     + '<p>The web edition has a reusable operator log.</p></article>')
     fields = ['GA800 markings, controller power and lead arrangement',
@@ -250,7 +250,7 @@ def assemble(volume):
               'One change to test next and how to restore the baseline']
     chapters.append('<article id="station-card"><p class="eyebrow">FIELD RECORD</p><h1>Station baseline card</h1>'
                     '<p>Complete this after a successful reception. Keep it with the kit and use the same settings for the first test after moving the station or upgrading Debian.</p>'
-                    + field_note('A baseline needs an observable result', '<p>Alongside the settings, describe one result you could recognise again. A test file whose two peaks reappear at known offsets checks replay. Speech recovered from a scheduled broadcast exercises more of the station. Keep both results if you want the card to distinguish a failed file path from a change at the antenna.</p>')
+                    + field_note('Recording a baseline for file playback and live reception', '<p>For an IQ test file, record the offsets of the two peaks on replay. For a live broadcast, note the frequency, UTC time and a phrase you heard. If reception later fails, the file check tests playback independently of the antenna and propagation.</p>', 'note-a-baseline-needs-an-observable-result')
                     + ''.join(f'<div class="log-field">{field}</div>' for field in fields) + '</article>')
     tree = html.fragment_fromstring(''.join(chapters), create_parent='main')
     if volume == 'supplement':

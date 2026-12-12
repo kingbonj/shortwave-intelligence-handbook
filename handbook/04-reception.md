@@ -31,9 +31,9 @@ If possible, compare battery-only antenna operation against USB charging, using 
 Common interference sources include LED lighting, chargers, computers, displays and power-line networking. Switch only equipment you can safely control; do not open mains equipment or disconnect protective earth. Keep receiving cables away from mains leads and noisy electronics.
 
 > [!NOTE]
-> **The loudest position can lose the most words**
+> **Loop orientation and speech intelligibility** <!-- note-the-loudest-position-can-lose-the-most-words -->
 >
-> As a worked comparison, let a loop movement lower the carrier by 3 dB and the interfering noise by 9 dB at fixed gain and width. The wanted signal is now 6 dB better placed relative to the noise. That is why it is worth listening at the quiet angle even when the meter favours another position.
+> Suppose turning the loop reduces the carrier by 3 dB and the interfering noise by 9 dB, with gain and bandwidth fixed. The carrier-to-noise ratio improves by 6 dB. Compare speech at both angles. The lower carrier reading can coincide with clearer speech.
 
 ### Turn the loop through a noise null
 
@@ -43,7 +43,7 @@ Common interference sources include LED lighting, chargers, computers, displays 
 
 **Figure reading.** The centre of the figure-eight is the loop position. Read the distance to the curve as relative pickup from that direction. The two minima lie 180° apart. Aim one at a steady buzz and listen to what happens to the wanted voice.
 
-Imagine the source stays still while you turn the loop through half a revolution. In the sketch the distance from the centre represents the received amplitude. It falls to a minimum twice per full turn, so a minimum alone cannot distinguish opposite directions. A desk, the coax and nearby wiring can spoil this ideal shape. Mark the position where a particular buzz is weakest, then check whether speech is easier to follow there. Keep gain fixed and [return to the starting mark](10-workbook.md#field-diagram) before crediting the change to the antenna. Keep separate notes for different noise sources because they may have different minima.
+The sketch assumes a stationary source and a rotating loop. In the sketch the distance from the centre represents the received amplitude. It falls to a minimum twice per full turn, so a minimum alone cannot distinguish opposite directions. A desk, the coax and nearby wiring can spoil this ideal shape. Mark the position where a particular buzz is weakest, then check whether speech is easier to follow there. Keep gain fixed and [return to the starting mark](10-workbook.md#field-diagram) before crediting the change to the antenna. Keep separate notes for different noise sources because they may have different minima.
 
 On the broad top of an ideal loop response, a small turn changes pickup only slightly. Near a deep minimum, a small turn can make a buzz reappear distinctly. Approach the quiet angle from each side and **mark both points where the buzz returns**. Their midpoint is a more repeatable desk setting than a guess made in one sweep.
 
@@ -72,9 +72,9 @@ On the broad top of an ideal loop response, a small turn changes pickup only sli
 Record how much speech you could follow at each position. A clearer voice at the window today gives you a place to try when the programme returns.
 
 > [!NOTE]
-> **A fair comparison survives a missing reading**
+> **Logging an interrupted trial** <!-- note-a-fair-comparison-survives-a-missing-reading -->
 >
-> Write a line for a trial you abandoned when the station signed off. Otherwise the notebook may suggest you compared two loop positions on a continuous programme. The reason a value is absent can matter more than an extra decimal place in the readings that survived.
+> If the station signs off before you measure the second loop position, mark that trial as incomplete and record the sign-off time. The two positions can only be compared while the programme is still on air.
 
 **Key points · 4.3 Test record**
 
@@ -115,7 +115,7 @@ Choose a quiet patch beside a public broadcast and leave the receiver settings f
 Switch one nearby light or charger you control **off and back on**. A comb of evenly spaced lines that disappears and returns with that device provides a repeatable clue. Record the device and cable positions. With impulsive clicks, compare the receiver’s noise blanker at a low setting. With steady hiss, try modest noise reduction and listen for watery speech. Restore the baseline after each comparison. [SDRplay noise processing application note](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf)
 
 > [!NOTE]
-> **A map of a single buzz**
+> **Mapping individual sources of interference** <!-- note-a-map-of-a-single-buzz -->
 >
 > Give one recognisable interference sound its own map. A buzz that gets louder toward a monitor and a whistle that gets louder toward a window need separate marks. Combining them into one “noise level” map can hide the fact that moving the loop helped one interference source and worsened the other.
 
@@ -135,9 +135,9 @@ The path changes over the day. Increasing ionisation can support a higher usable
 Two paths from the same transmitter can arrive with slightly different delays. Their contributions reinforce or cancel differently across the signal bandwidth. During *selective fading*, a carrier and one sideband may fade differently from the other sideband. Distorted AM speech accompanied by a moving dip across the sidebands is a reason to try synchronous detection or the cleaner sideband. Record which worked and how long the improvement lasted.
 
 > [!NOTE]
-> **Distance along the ground can mislead**
+> **Skip distance and received signal strength** <!-- note-distance-along-the-ground-can-mislead -->
 >
-> A ray launched at one angle may return to Earth beyond a nearer listener. A farther listener near that return can hear a stronger programme. Imagine two listeners at different points under the same arch. Distance on a road map alone does not tell you which one lies near the ground end of a usable radio path.
+> A skywave can return to Earth beyond a nearby listener and give a stronger signal at a more distant site. The launch angle and ionospheric conditions affect where that return occurs. Ground distance alone is insufficient to predict which site will receive the stronger signal.
 
 **Key points · 4.6 Why an overseas broadcaster can beat a nearer one**
 
@@ -153,9 +153,9 @@ NOAA’s D-Region Absorption Predictions product estimates HF absorption associa
 Keep the map time in UTC alongside the log. Look for a change over several observations, including a comparison interval when the map was quiet. An isolated missed announcement cannot establish that a solar event caused the loss. [NOAA D-RAP product and interpretation](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)
 
 > [!NOTE]
-> **The timestamp behind a blackout map**
+> **Matching a reception time to a blackout map** <!-- note-the-timestamp-behind-a-blackout-map -->
 >
-> An X-ray flare can increase absorption on sunlit HF paths quickly. A noisy evening desk is a different observation. Mark the approximate transmitter, receiver and daylight portion of the route, then compare the time of the drop with the map timestamp. If a local noise comb also rises across the display, both effects remain possible. Repeat a short comparison on a second band and after the event. [NOAA explanation of flares and radio blackouts](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
+> An X-ray flare can increase absorption on sunlit HF paths quickly. Mark the approximate transmitter, receiver and daylight portion of the route, then compare the time of the drop with the map timestamp. If a local noise comb also rises across the display, both effects remain possible. Repeat a short comparison on a second band and after the event. [NOAA explanation of flares and radio blackouts](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
 
 **Key points · 4.7 Read a space-weather map alongside your log**
 
@@ -174,7 +174,7 @@ These illustrative readings come from a paper exercise using a single public car
 | B | −71 dBFS | −95 dBFS | 24 dB | Clearer pauses |
 | Back at A | −66 dBFS | −85 dBFS | 19 dB | Background buzz returns |
 
-At B the wanted signal fell by 6 dB, but the local floor fell by 10 dB. Choosing the largest carrier would have sent you back to A. The **4 dB improvement in displayed separation** is worth repeating. The return visit tells you how much the path changed while you moved the loop. Repeat B–A–B before making B the permanent location.
+At B the carrier fell by 6 dB and the local noise floor fell by 10 dB, giving a **4 dB increase in displayed separation**. Compare the two readings at A to check for fading during the move. Repeat B–A–B to see whether the advantage recurs at B.
 
 Consider a different observation: with the loop stationary, the carrier drops 12 dB, the floor hardly moves, and the programme recovers half a minute later. Try a parallel channel and note whether its fades coincide. If a dip moves across one sideband as speech becomes rough, compare synchronous AM. If the floor rises across many channels together, revisit the room noise test. Each pattern suggests a different next move, even though all three sound like a weak station.
 
@@ -183,7 +183,7 @@ Build a path diary from an actual schedule with [Plan a path across the ionosphe
 > [!NOTE]
 > **How a fade became evidence for the ionosphere**
 >
-> Edward Appleton’s Nobel lecture describes an experiment prompted by a familiar annoyance. A signal arriving along the ground could combine with a second signal arriving from above. Changing the transmitted wavelength changed how the two added and produced a measurable sequence of maxima and minima. At your desk, a voice that sounds hollow as its sidebands fade unequally offers a smaller reminder that several paths can reach one antenna. [Appleton’s Nobel lecture](https://www.nobelprize.org/uploads/2018/06/appleton-lecture.pdf)
+> In his Nobel lecture, Edward Appleton describes varying the transmitted wavelength to study interference between the ground wave and a signal returning from above. Their relative phase changed, producing measurable maxima and minima. On a shortwave AM broadcast, signals arriving over different paths can also cause selective fading. Unequal fading of the sidebands can give speech a hollow sound. [Appleton’s Nobel lecture](https://www.nobelprize.org/uploads/2018/06/appleton-lecture.pdf)
 
 **Key points · 4.8 Read a fade as a sequence of events**
 

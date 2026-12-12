@@ -28,17 +28,17 @@ CHAPTERS = [
     ('07-troubleshooting', 'Tracing receiver faults', 'Isolate silence, USB dropouts, overload, spurs and playback errors'),
     ('08-reference', 'Official documents and glossary', 'Manufacturer manuals, software releases, Debian patches and glossary'),
     ('09-lab', 'The receiver measurement bench', 'IQ sampling, FFT resolution, bandwidth, tuning error and uncertainty'),
-    ('10-workbook', 'Twenty operating skills at the listening desk', 'Choose a short skill for the job at hand, from tuning to replay'),
+    ('10-workbook', 'Twenty shortwave operating exercises', 'Choose a short skill for the job at hand, from tuning to replay'),
     ('11-portable', 'Take the station to a quieter room', 'Compare receiving sites, power sources and loop placement'),
     ('12-paths', 'Plan a path across the ionosphere', 'Read a seasonal schedule, predict two bands and test a propagation path'),
     ('13-passband', 'Inside the passband', 'Explore filter edges, sidebands, synchronous AM and digital broadcasts'),
     ('14-recordings', 'Preserve and replay a recording', 'Budget storage, identify sample formats and preserve replay evidence'),
-    ('15-time', 'Read the radio clock', 'Identify time signals and distinguish RF, audio and timing measurements'),
+    ('15-time', 'Time signals and frequency standards', 'Identify time signals and distinguish RF, audio and timing measurements'),
     ('16-reports', 'Write a reception report', 'Use SINPO, separate service from transmitter and preserve uncertainty'),
-    ('17-debian', 'Debian at the fault bench', 'Compare USB, kernel, disk, playback and resume evidence'),
-    ('18-cases', 'Decisions at the listening desk', 'Work through overload, images, disputed identities and failed captures'),
+    ('17-debian', 'USB, audio and recording faults on Debian', 'Compare USB, kernel, disk, playback and resume evidence'),
+    ('18-cases', 'Diagnosing reception and recording problems', 'Work through overload, images, disputed identities and failed captures'),
     ('19-waveform', 'Inspect an audio recording on Debian', 'Generate a known gap and measure an audio file in standard Python'),
-    ('20-archives', 'Read a station archive', 'Trace a recording, compare provenance and build an evidence card'),
+    ('20-archives', 'Researching recordings in shortwave archives', 'Trace a recording, compare provenance and build an evidence card'),
     ('21-timetable', 'Signal timetables and frequency lists', 'UTC listening slots, station frequencies and updated schedules'),
     ('22-software', 'Software directory', 'Receiver applications, decoders, audio tools, Debian commands and official downloads'),
     ('23-audiodesk', 'Debian audio setup lab', 'Install SDRconnect and route receiver audio into players, editors and decoders'),
@@ -87,8 +87,10 @@ def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
     text = re.sub(r'\]\(((?:\d{2}|desk)-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
     html = md(text.replace('](../docs/assets/', '](assets/'))
-    html = re.sub(r'<blockquote>\s*<p>\[!NOTE\]\s*<strong>(.*?)</strong></p>\s*(.*?)</blockquote>',
-                  lambda match: field_note(match[1], match[2].strip()), html, flags=re.S)
+    # A renamed field note can keep its published fragment in a Markdown comment.
+    html = re.sub(r'<blockquote>\s*<p>\[!NOTE\]\s*<strong>(.*?)</strong>'
+                  r'(?: &lt;!-- (note-[a-z0-9-]+) --&gt;)?</p>\s*(.*?)</blockquote>',
+                  lambda match: field_note(match[1], match[3].strip(), match[2]), html, flags=re.S)
     html = html.replace('<p><strong>Section summary.</strong> ',
                         '<p class="section-summary"><strong>Section summary</strong> ')
     html = html.replace('<p><strong>Start here.</strong> ', '<p class="chapter-route"><strong>Start here</strong> ')
