@@ -2,8 +2,8 @@
   const key = 'shortwave-handbook-appearance-v1';
   const root = document.documentElement;
   const system = matchMedia('(prefers-color-scheme: dark)');
-  const defaults = {mode: 'system', light: 'handbook', dark: 'handbook'};
-  const palettes = new Map(handbookPalettes.map(p => [p.id, p]));
+  const themes = new Map(handbookThemes.map(theme => [theme.id, theme]));
+  const resolveMode = mode => mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
 
   function luminance(hex) {
     const channels = hex.slice(1).match(/../g).map(value => {
@@ -18,76 +18,59 @@
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
 
-  function polarity(p) {
-    return luminance(p.background) < luminance(p.foreground) ? 'dark' : 'light';
-  }
-
   function read() {
-    const prefs = {...defaults};
-    try {
-      const saved = JSON.parse(localStorage.getItem(key));
-      if (['system', 'light', 'dark'].includes(saved?.mode)) prefs.mode = saved.mode;
-      for (const mode of ['light', 'dark']) {
-        const p = palettes.get(saved?.[mode]);
-        if (p && polarity(p) === mode) prefs[mode] = p.id;
-      }
-    } catch { /* Storage is optional. */ }
-    return prefs;
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* Storage is optional. */ }
+    const mode = ['system', 'light', 'dark'].includes(saved?.mode) ? saved.mode : 'system';
+    // Migrate a previously selected variant to its family, preferring the active mode.
+    const current = resolveMode(mode);
+    const candidates = [saved?.family, saved?.[current], saved?.[current === 'light' ? 'dark' : 'light']];
+    const family = candidates.map(value => typeof value === 'string' && value.split('/')[0])
+      .find(id => themes.has(id)) || 'github';
+    return {mode, family};
   }
 
   let prefs = read();
-  const activeMode = () => prefs.mode === 'system' ? (system.matches ? 'dark' : 'light') : prefs.mode;
   function apply() {
-    const mode = activeMode();
-    const p = palettes.get(prefs[mode]);
+    const mode = resolveMode(prefs.mode);
+    const theme = themes.get(prefs.family);
+    const adapted = !theme[mode];
+    const original = theme[mode] || theme.dark;
+    const p = adapted ? {...original, id: theme.id + '/handbook-light',
+      background: original.foreground, foreground: original.background,
+      'cursor-color': original.background} : original;
     root.dataset.mode = mode;
-    root.dataset.palette = p?.id || 'handbook';
+    root.dataset.palette = p.id;
     root.style.colorScheme = mode;
-    if (p) {
-      const legible = color => contrast(color, p.background) >= 4.5;
-      const accent = [p.ansi[4], p.ansi[6], p.ansi[12], p.ansi[3], p.foreground, ...p.ansi].find(legible) || p.foreground;
-      const rule = p.ansi.filter(c => contrast(c, p.background) >= 1.8)
-        .sort((a, b) => contrast(a, p.background) - contrast(b, p.background))[0] || p.foreground;
-      const colors = {base: p.background, fg: p.foreground, link: accent, divider: rule,
-        selection: p['selection-background'], selected: p['selection-foreground'], cursor: p['cursor-color']};
-      for (const [name, value] of Object.entries(colors)) root.style.setProperty('--terminal-' + name, value);
-    }
-    document.querySelector('meta[name="theme-color"]').content = p?.background || (mode === 'dark' ? '#111b19' : '#faf8f1');
-    if (document.getElementById('theme-settings')) renderControls();
+    const legible = color => contrast(color, p.background) >= 4.5;
+    const accent = [p.ansi[4], p.ansi[6], p.ansi[12], p.ansi[3], p.foreground, ...p.ansi].find(legible) || p.foreground;
+    const rule = p.ansi.filter(c => contrast(c, p.background) >= 1.8)
+      .sort((a, b) => contrast(a, p.background) - contrast(b, p.background))[0] || p.foreground;
+    const colors = {base: p.background, fg: p.foreground, link: accent, divider: rule,
+      selection: p['selection-background'], selected: p['selection-foreground'], cursor: p['cursor-color']};
+    for (const [name, value] of Object.entries(colors)) root.style.setProperty('--terminal-' + name, value);
+    document.querySelector('meta[name="theme-color"]').content = p.background;
+    if (document.getElementById('theme-settings')) renderControls(theme, original, adapted);
   }
 
-  function renderControls() {
-    const mode = activeMode();
-    const p = palettes.get(prefs[mode]);
+  function renderControls(theme, original, adapted) {
     const select = document.getElementById('theme-palette');
     document.getElementById('theme-mode').value = prefs.mode;
-    document.getElementById('theme-label').textContent = mode === 'dark' ? 'Dark palette' : 'Light palette';
-    if (select.dataset.mode !== mode) {
-      select.replaceChildren(new Option('Handbook original', 'handbook'));
-      const groups = new Map();
-      for (const item of handbookPalettes.filter(v => polarity(v) === mode)) {
-        if (!groups.has(item.family)) {
-          const group = document.createElement('optgroup');
-          group.label = item.family;
-          groups.set(item.family, group);
-          select.append(group);
-        }
-        const label = item.name === 'Default' ? item.family : item.family + ' · ' + item.name;
-        groups.get(item.family).append(new Option(label, item.id));
-      }
-      select.dataset.mode = mode;
+    if (!select.options.length) {
+      for (const item of handbookThemes) select.add(new Option(item.name, item.id));
     }
-    select.value = prefs[mode];
+    select.value = theme.id;
     const swatches = document.getElementById('theme-swatches');
-    swatches.replaceChildren(...(p?.ansi || []).map(color => {
+    swatches.replaceChildren(...original.ansi.map(color => {
       const chip = document.createElement('i');
       chip.style.backgroundColor = color;
       chip.title = color;
       return chip;
     }));
     const source = document.getElementById('theme-source');
-    source.href = p ? 'https://terminalcolors.com/themes/' + p.id + '/' : 'https://terminalcolors.com/';
-    source.textContent = p ? 'View original palette' : 'Browse Terminal Colors';
+    source.href = 'https://terminalcolors.com/themes/' + original.id + '/';
+    source.textContent = adapted ? 'Handbook light adaptation · source palette' : 'View original palette';
+
   }
 
   function save() {
@@ -97,14 +80,14 @@
 
   apply();
   document.addEventListener('DOMContentLoaded', () => {
-    renderControls();
+    apply();
     document.getElementById('theme-settings').hidden = false;
     document.getElementById('theme-mode').addEventListener('change', event => {
       prefs.mode = event.target.value;
       save();
     });
     document.getElementById('theme-palette').addEventListener('change', event => {
-      prefs[activeMode()] = event.target.value;
+      prefs.family = event.target.value;
       save();
     });
   });

@@ -51,7 +51,7 @@ TOOLS = '''<button class="reader-button" id="open-tools" type="button" hidden>Bo
 <form method="dialog"><button aria-label="Close reading tools">Close</button></form></header>
 <fieldset class="theme-settings" id="theme-settings" hidden><legend>Appearance</legend>
 <label>Colour mode <select id="theme-mode"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-<label><span id="theme-label">Palette</span> <select id="theme-palette"></select></label>
+<label>Theme family <select id="theme-palette"></select></label>
 <div id="theme-swatches" aria-hidden="true"></div><a id="theme-source" href="https://terminalcolors.com/">Terminal Colors</a>
 </fieldset>
 <label class="size-label">Text size <select id="reader-size"><option value="standard">Standard</option>
