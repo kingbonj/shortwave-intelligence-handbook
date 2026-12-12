@@ -45,7 +45,7 @@
 | Audio routing, PipeWire | [Connect a receiver to a decoder](23-audiodesk.md#section-3) |
 | Aux SP, channel display | [SDRconnect control map](03-operation.md#sdrconnect-map) |
 | Backup, operator log | [Save and restore a listening record](06-logging.md#section-5) |
-| Band choice, day and night | [Compare two plausible paths](12-paths.md#section-2) |
+| Band choice, day and night | [Compare two bands on the same path](12-paths.md#section-2) |
 | Bias-T, power on coax | [Check before connecting the loop](desk-card.md#section-1) |
 | BNC, bayonet connector | [Identify the receiver lead](desk-card.md#connector-key) |
 | Broadcast finder | [Choose a regional AM service](21-timetable.md#section-1) |

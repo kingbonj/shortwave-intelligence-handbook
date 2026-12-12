@@ -123,7 +123,7 @@
       };
       worker.onerror = () => finish('The export could not finish. Try a handbook font or download the standard print PDF.');
       worker.postMessage({...options,fonts,stationImage},fonts ? Object.values(fonts) : []);
-    } catch { if (current === revision) { create.disabled = false; status.textContent = 'Could not read that font. Choose another face or a font file.'; } }
+    } catch { if (current === revision) { create.disabled = false; status.textContent = 'The export could not start. Try a handbook font or download the standard PDF for this volume.'; } }
   });
   invalidate();
 })();

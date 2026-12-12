@@ -68,13 +68,16 @@
 </ul></div>
 <h2 id="section-2">1.2 Connection sequence</h2>
 <p class="section-summary"><strong>Section summary</strong> Trace the direction of RF and the sources of DC before mating the small threaded connector.</p>
-<pre><code class="language-text">GA800 loop → GA800 controller → BNC coax → BNC/SMA adaptor → RSP1B
-                                                               │
-Linux computer  ←──────────── USB data and power ───────────────┘
-
-GA800 controller ← separate USB-C charging connection (as required)
+<pre><code class="language-text">Radio signal: GA800 loop → controller RF output → coax → adaptor → RSP1B
+IQ samples:   RSP1B → USB data cable → Debian computer
+USB power:    Debian computer → same USB cable → RSP1B
+Loop power:   GA800 controller battery → active loop
 </code></pre>
-<p>For initial commissioning leave the receiver end of the coax disconnected until you have selected the RSP1B in SDRconnect and confirmed bias-T off. Stop acquisition and disconnect USB power before fitting the SMA plug. With equipment unpowered, attach the loop to its controller according to its supplied instructions. Connect the <strong>controller's RF output</strong>, not its loop input, to the receiver. Seat the connectors without overtightening them. Connect the USB data cable to the computer after installing the relevant software as directed by SDRplay.</p>
+<ol>
+<li>Fit the loop to the switched-off controller as its leaflet directs. Disconnect its USB-C charger. Connect the coax to the controller’s <strong>RF output</strong> and leave the SMA end off the RSP1B.</li>
+<li>After installing SDRconnect, connect the computer’s USB data cable to the RSP1B. Start the local receiver, confirm that the waterfall moves and check that <strong>bias-T is off</strong>.</li>
+<li>Stop acquisition and unplug the RSP1B’s USB cable. Fit the SMA plug finger-tight, switch on the GA800, then reconnect the RSP1B to USB. Resume acquisition and recheck bias-T. <a href="00-first.html#section-3">Illustrated first-connection procedure</a></li>
+</ol>
 <p>Keep the RSP1B's <strong>bias-T disabled</strong> for this configuration. The GA800 has its own battery and charging system; do not feed DC into its output unless the specific manufacturer documentation explicitly permits it. Neither device is designed for transmitting. Avoid connection to a transmitting antenna system.</p>
 <aside class="field-note" id="note-what-the-coax-shield-carries" aria-label="Field note. What the coax shield carries"><p class="field-note-title">What the coax shield carries</p><div class="field-note-body"><p>Coax has a centre conductor and a surrounding shield. The intended RF circuit uses both. Currents can also flow on the outside of the shield, where the lead can couple to wiring near the desk. This helps explain why two otherwise identical assemblies can sound different after someone tidies the cables.</p></div></aside>
 <h3 id="field-diagram">Two power paths at the desk</h3>

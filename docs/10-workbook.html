@@ -305,7 +305,7 @@
 <h3 id="exercise-16">16. Resolve two nearby carriers</h3>
 <p class="section-summary"><strong>Section summary</strong> Use the generated IQ pair to predict two offsets before plotting.</p>
 <ol>
-<li>Leave the receiver stopped. Open <a href="09-lab.html">the measurement bench</a>, jump to <strong>9.12</strong>, and open Terminal on Debian. Copy the <strong>entire first shell block</strong>, including its final delimiter, into Terminal. Press Enter. It creates a private temporary directory and writes a one-second IQ WAV containing two tones 40 Hz apart.</li>
+<li>Leave the receiver stopped. Open the <a href="09-lab.html#section-12">two-carrier file generator and analysis in §9.12</a>, then open Terminal on Debian. Copy the <strong>entire first shell block</strong>, including its final delimiter, into Terminal. Press Enter. It creates a private temporary directory and writes a one-second IQ WAV containing two tones 40 Hz apart.</li>
 <li>In that same Terminal run <code>pwd</code> and <code>ls -lh two-carriers.wav</code>. Keep this window open so the second command block will find the file.</li>
 <li>Copy and run the <strong>entire second shell block</strong> in 9.12. It analyses the same samples with a Hann window at FFT lengths 1024 and 8192. Read the lines following each length. For the unmodified file expect one reported peak near 984 Hz on the short analysis and two near 1002 and 1037 Hz on the long one.</li>
 <li>Divide 48000 by each length to get bin spacing. Compare the two values with the 40 Hz separation. To try a closer pair, rerun the first block after editing the generator’s second tone from 1040 to 1020, then rerun the second block in the new directory.</li>
@@ -340,7 +340,7 @@
 <li>In Debian Calculator, subtract nominal Hz from each measured value. Divide that difference by nominal Hz, then multiply by 1,000,000. For a 10,000,020 Hz reading of a 10,000,000 Hz standard the apparent offset is +2 ppm. If your bin spacing or time variation exceeds 20 Hz, say so alongside the result.</li>
 <li>Without an audible standard, run exercise 16’s two Python blocks. Use the stronger long-window peak, subtract the known +1000 Hz tone and record the offset in <strong>baseband Hz</strong> alongside the 5.86 Hz bin spacing. Label the result “synthetic file”; the RSP1B was outside this measurement.</li>
 </ol>
-<p><strong>Keep</strong> the nominal and observed frequencies, bin spacing and visible drift. Restore the normal display span. <a href="09-lab.html">Frequency measurement procedure</a></p>
+<p><strong>Keep</strong> the nominal and observed frequencies, bin spacing and visible drift. Restore the normal display span. <a href="09-lab.html#section-10">Measure apparent tuning error</a></p>
 <p><strong>Desk diagram.</strong> <a href="09-lab.html#field-diagram">How FFT bin spacing changes</a></p>
 <p>A stable-looking peak can inherit an offset from the receiver clock. Its movement during a short observation tells you about short-term stability. Comparison with a suitable reference addresses accuracy. Give the spread and the reference separately so the next reader can see which uncertainty you actually tested.</p>
 <div class="section-points"><strong>Key points · 18. Put an uncertainty on a frequency reading</strong><ul>

@@ -84,7 +84,7 @@ The frequency sketch earlier in this chapter spread the signal out along the dia
 
 Imagine a single upper-sideband tone transmitted 1000 Hz above its suppressed carrier reference. With the receiver tuned 100 Hz too high, that component lies 900 Hz above the receiver reference. **The recovered tone shifts down**. A voice contains many components; shifting them all by the same amount changes the relationships that make speech sound natural. This is why moving the dial slightly can transform an unintelligible SSB voice.
 
-On an authorised voice recording with a known dial frequency, start at that frequency in the correct sideband. Move the VFO one small step, listen, return to the reference, then step the other way. Keep the filter and volume fixed. Record the offset at which the voice sounded most natural **and** the nominal reference. Without independent identification, choosing the most natural pitch does not establish a transmitter frequency to laboratory accuracy.
+On an authorised voice recording with a known dial frequency, set the dial to that frequency and select the sideband named in the recording notes (USB or LSB). Move the VFO one small step, listen, return to the reference, then step the other way. Keep the filter and volume fixed. Record the offset at which the voice sounded most natural **and** the nominal reference. Without independent identification, choosing the most natural pitch does not establish a transmitter frequency to laboratory accuracy.
 
 CW reception takes advantage of the same difference-frequency idea. A keyed RF carrier has no audio pitch of its own. The receiver produces an audible beat. A narrower CW filter rejects nearby noise and signals, but a very narrow filter can make short elements sound less distinct. Use an authorised practice sample to compare comfortable tone pitch and readable timing independently.
 
@@ -105,7 +105,7 @@ CW reception takes advantage of the same difference-frequency idea. A keyed RF c
 | What changes the symptom? | Region to investigate | Next observation |
 | --- | --- | --- |
 | Moving an AM filter edge removes the second voice | Signals overlap near an edge of the selected channel | Note which side needed rejection and try the cleaner sideband. |
-| Reducing RF gain removes many unrelated copies across the capture | One or more analogue stages may be overloaded | Repeat on a steady carrier and test the appropriate broadcast notch. |
+| Reducing RF gain removes many unrelated copies across the capture | One or more analogue stages may be overloaded | Hold the dial and gain steady. If you suspect a strong local MW or FM broadcaster, switch its matching receiver notch on and off and compare the unwanted copies. |
 | Moving only audio volume changes annoyance but leaves distortion | The problem already exists before the volume control | Inspect the demodulator, tuning, RF gain and source. |
 | Pausing a browser stream removes a delayed second voice | Desktop audio routing | Replay the receiver alone before experimenting with RF settings. |
 | Display zoom makes peaks look farther apart but their frequencies agree | Display scale | Inspect sample rate, FFT length and window before claiming improved resolution. |
@@ -144,7 +144,7 @@ Separate three tasks: seeing energy at the right RF frequency, acquiring a digit
 
 **Section summary.** Record enough settings to repeat a sideband comparison on the same signal.
 
-Start a short permitted IQ recording before making the difficult filter choice. Note the centre frequency and sample rate so the wanted channel and its neighbour are both inside the recorded span. On replay, select a short sentence, write the approximate timestamp and compare three settings on those same words: ordinary AM at the starting width, narrower AM, and asymmetric or synchronous reception as appropriate.
+Start a short permitted IQ recording before making the difficult filter choice. Note the centre frequency and sample rate so the wanted channel and its neighbour are both inside the recorded span. On replay, select a short sentence, write the approximate timestamp and compare three settings on those same words: ordinary AM at the starting width, narrower AM, then AM with only the edge facing the interfering station moved inward if your receiver supports asymmetric filtering.
 
 Report the setting, the actual filter edges if available and one audible consequence. “Upper edge reduced until the second voice receded, but the final consonant disappeared” gives a later listener a testable trade-off. “Best filter 4 kHz” leaves out the programme, the neighbour and the reason for choosing it. [Recording and replay](06-logging.md)
 

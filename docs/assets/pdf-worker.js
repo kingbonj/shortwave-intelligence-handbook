@@ -4,9 +4,10 @@ importScripts('pdf/pdfmake.min.js','pdf/pdf-lib.min.js');
 // Equal 26 mm text margins inside trim, with a separate 3 mm bleed.
 const mm = 72/25.4, width = 216*mm, height = 303*mm, edge = 29*mm;
 const lineWidth = width-2*edge;
+class ExportError extends Error {}
 async function fetchOK(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error('Could not load '+path+'. Reopen the export page online once.');
+  const response = await fetch(path).catch(() => null);
+  if (!response?.ok) throw new ExportError('Reopen Print the handbook while online, then create the PDF again.');
   return response;
 }
 function fontInfo(data, checkLicence) {
@@ -17,9 +18,9 @@ function fontInfo(data, checkLicence) {
     const tag=String.fromCharCode(...new Uint8Array(data,offset,4));
     tags[tag]=v.getUint32(offset+8);
   }
-  if (!tags.cmap) throw new Error('Choose an individual TrueType or OpenType text font.');
+  if (!tags.cmap) throw new ExportError('Choose an individual TrueType or OpenType text font.');
   const rights=tags['OS/2'] ? v.getUint16(tags['OS/2']+8) : 0;
-  if (checkLicence && (rights & 0x302)) throw new Error('This font restricts PDF embedding or subsetting. Choose another typeface.');
+  if (checkLicence && (rights & 0x302)) throw new ExportError('This font restricts PDF embedding or subsetting. Choose another typeface.');
   let sub, format=0;
   for(let i=0;i<v.getUint16(tags.cmap+2);i++) {
     const off=tags.cmap+4+8*i, platform=v.getUint16(off), encoding=v.getUint16(off+2);
@@ -44,7 +45,7 @@ function fontInfo(data, checkLicence) {
       }
     }
   }
-  if(!ranges.has(65)||!ranges.has(97)) throw new Error('Choose a text font with Latin letters for this handbook.');
+  if(!ranges.has(65)||!ranges.has(97)) throw new ExportError('Choose a text font with Latin letters for this handbook.');
   return ranges;
 }
 async function loadFonts(face, local) {
@@ -248,14 +249,14 @@ async function paginate(model,data,maps) {
     const bytes=await pdfMake.createPdf(doc).getBuffer();
     const book=await PDFLib.PDFDocument.load(bytes,{updateMetadata:false});
     const actual=destinationPages(book);
-    if([...used].some(id=>!actual.has(id))) throw new Error('A printed reference has no destination.');
+    if([...used].some(id=>!actual.has(id))) throw new ExportError('A page reference could not be printed. Download the standard PDF for this volume.');
     if([...used].every(id=>actual.get(id)===numbers.get(id))) {
       return {doc,book};
     }
     numbers=actual;
     postMessage({message:'Checking the printed page references for this typeface…'});
   }
-  throw new Error('Pagination did not settle with this typeface. Choose another font.');
+  throw new ExportError('Pagination did not settle with this typeface. Choose another font.');
 }
 onmessage=async ({data})=>{
   try {
@@ -280,5 +281,8 @@ onmessage=async ({data})=>{
     }
     const pdf=await book.save();
     postMessage({pdf:pdf.buffer,pages:book.getPageCount()},[pdf.buffer]);
-  } catch(error) { postMessage({error:'PDF export could not finish. '+error.message}); }
+  } catch(error) {
+    const advice = error instanceof ExportError ? error.message : 'Try a handbook font or download the standard PDF for this volume.';
+    postMessage({error:'PDF export could not finish. '+advice});
+  }
 };

@@ -45,3 +45,24 @@ Record 7375 kHz and AM on your log sheet, or [open a browser log entry for Alder
 
 - Quote a heard detail before assigning confidence.
 - Record the file as the source of this identification.
+
+## Recordings used in the exercises
+
+**Section summary.** Open **kingbonj.github.io/shortwave-intelligence-handbook/practice.html** for the recordings below. Match the file to the input your software expects.
+
+| Exercise | File or player | First check |
+| --- | --- | --- |
+| Tune the practice AM broadcast | [Alder Beacon stereo IQ](../docs/assets/alder-beacon-iq.wav) · [Recovered mono audio](../docs/assets/alder-beacon-audio.wav) | Tune the IQ file 8 kHz above its centre. Compare the spoken name with the mono file. |
+| Recognise fading, interference and mistuning | [Listening atlas, clips A–E](03-operation.md#section-10) · [Clip C, interfering whistle](../docs/assets/listen-neighbour.wav) | Play A for the reference tune. In C, listen during a rest for the whistle that continues. |
+| Resolve two carriers | [Two-carrier stereo IQ](../docs/assets/two-carriers-iq.wav) | Open as I/Q at 48,000 pairs/s. The two peaks are at +1000 and +1040 Hz relative to the file centre. |
+| Set up fldigi for RTTY | [RTTY test audio](../docs/assets/test-rtty-audio.wav) | Feed this mono file to fldigi at 45.45 baud and 170 Hz shift. Look for the word TEST. |
+
+> [!NOTE]
+> **Why the IQ file sounds different in a music player**
+>
+> In the two-carrier file, left and right are the I and Q components of the same signal. A spectrum analyser combines them in that order to tell which side of centre each tone occupies. In the RTTY file the tones are already audio. A decoder can recover the letters directly from that single channel. The WAV extension alone tells you which container holds the samples. The channel description tells you how to use them.
+
+**Key points · Practice files**
+
+- Use stereo I/Q input when you need to tune or measure a recorded band.
+- Use the mono audio files for a listening comparison or an audio decoder.

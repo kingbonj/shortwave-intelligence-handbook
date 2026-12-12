@@ -204,7 +204,7 @@ def render(content, output, search_index, chapter):
         query = urlencode(dict(frequency=dial,mode='USB',station=code))
         worked = (f'<p><strong>Worked entry · {day} at {utc} UTC.</strong> The calendar lists E11 on {dial} kHz. '
                   f'Enter {Decimal(dial)/1000} MHz, select USB and listen for the three-digit call and “oblique”. '
-                  f'{a("operator-log.html?"+query,"Start an E11 log entry")} and add the time and what you heard.</p>')
+                  f'{a("operator-log.html?"+query,"Record the E11 dial and mode")} and add the time and what you heard.</p>')
     pieces['CALENDAR'] = (f'<p><strong>{start} to {end} UTC</strong> · {len(events):,} dated entries. '
         f'{a(CALENDAR,"Priyom calendar and legend")}</p>' + download('calendar','Download every UTC occurrence (CSV)')
         + worked + control('calendar','Find a calendar entry','M12, 07:30 or Search',True) + '<div id="register-calendar">'

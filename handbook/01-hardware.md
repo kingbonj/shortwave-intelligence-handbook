@@ -36,14 +36,15 @@ A suitable ferrite-equipped USB data cable can help reduce conducted interferenc
 **Section summary.** Trace the direction of RF and the sources of DC before mating the small threaded connector.
 
 ```text
-GA800 loop → GA800 controller → BNC coax → BNC/SMA adaptor → RSP1B
-                                                               │
-Linux computer  ←──────────── USB data and power ───────────────┘
-
-GA800 controller ← separate USB-C charging connection (as required)
+Radio signal: GA800 loop → controller RF output → coax → adaptor → RSP1B
+IQ samples:   RSP1B → USB data cable → Debian computer
+USB power:    Debian computer → same USB cable → RSP1B
+Loop power:   GA800 controller battery → active loop
 ```
 
-For initial commissioning leave the receiver end of the coax disconnected until you have selected the RSP1B in SDRconnect and confirmed bias-T off. Stop acquisition and disconnect USB power before fitting the SMA plug. With equipment unpowered, attach the loop to its controller according to its supplied instructions. Connect the **controller's RF output**, not its loop input, to the receiver. Seat the connectors without overtightening them. Connect the USB data cable to the computer after installing the relevant software as directed by SDRplay.
+1. Fit the loop to the switched-off controller as its leaflet directs. Disconnect its USB-C charger. Connect the coax to the controller’s **RF output** and leave the SMA end off the RSP1B.
+2. After installing SDRconnect, connect the computer’s USB data cable to the RSP1B. Start the local receiver, confirm that the waterfall moves and check that **bias-T is off**.
+3. Stop acquisition and unplug the RSP1B’s USB cable. Fit the SMA plug finger-tight, switch on the GA800, then reconnect the RSP1B to USB. Resume acquisition and recheck bias-T. [Illustrated first-connection procedure](00-first.md#section-3)
 
 Keep the RSP1B's **bias-T disabled** for this configuration. The GA800 has its own battery and charging system; do not feed DC into its output unless the specific manufacturer documentation explicitly permits it. Neither device is designed for transmitting. Avoid connection to a transmitting antenna system.
 

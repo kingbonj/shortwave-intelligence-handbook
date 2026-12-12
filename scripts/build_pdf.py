@@ -100,6 +100,11 @@ def assemble(volume):
         for widget in article.xpath('.//*[@data-screen-only] | .//audio'):
             widget.drop_tree()
         if volume == 'field' and slug == '26-frequency':
+            route = article.find('p[@class="chapter-route"]')
+            route.getparent().replace(route, html.fragment_fromstring(
+                '<p class="chapter-route"><strong>Start here</strong> Use the <a href="#section-2">station directory</a> '
+                'to compare the opening call and mode. For a UTC slot, dial lookup or broadcast timetable, '
+                'open the separately bound <em>Shortwave Frequency Supplement</em> or chapter 26 of the web handbook.</p>'))
             for register_id, label in [('register-calendar', 'Predictions by UTC'), ('register-frequencies', 'Dials in ascending kHz'), ('register-programmes', 'Cross-border broadcast rows')]:
                 register = article.get_element_by_id(register_id)
                 register.getparent().replace(register, html.fragment_fromstring(
@@ -153,15 +158,22 @@ def assemble(volume):
                 tail.insert(0, previous)
             tail[0].addprevious(group)
             group.extend(tail)
+        if slug == '06-logging':
+            log_intro = article.xpath('.//p[a[@href="operator-log.html"]]')[0]
         for link in article.xpath('.//a[@href]'):
             href = link.get('href')
             url = urlsplit(href)
             other = Path(url.path).stem if url.path else slug
             if not url.scheme and other in slugs and not url.query and not url.netloc:
                 link.set('href', '#' + other + ('--' + url.fragment if url.fragment else ''))
+            elif not url.scheme and not url.netloc and url.path.startswith('assets/') and url.path.endswith('.wav') and slug != 'practice' and 'practice' in slugs:
+                link.set('href', '#practice--section-3')
             else:
                 # Preserve the cited title and any emphasis in the print text.
                 link.drop_tag()
+        if slug == '06-logging':
+            log_intro.append(html.fragment_fromstring(
+                '<span> For a paper entry, use the <a href="#log-sheet">operator log sheet</a> at the back.</span>'))
         for tool in article.xpath('.//section[contains(@class,"instrument")]'):
             tool.getparent().replace(tool, html.fragment_fromstring(
                 f'<aside id="{tool.get("id")}"><strong>Passband calculator</strong><p>For a 7375 kHz carrier and a 6 kHz passband, subtract and add half the width. The lower edge is 7372 kHz and the upper edge is 7378 kHz.</p>'

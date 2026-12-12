@@ -11,7 +11,7 @@ On **Debian sid**, start with the [unstable package and maintainer build guide](
 | [SDRconnect and first broadcast](23-audiodesk.md#section-1) · [Record audio or IQ](23-audiodesk.md#section-2) | [PipeWire monitor](23-audiodesk.md#section-3) · [Audacity, VLC and Python](23-audiodesk.md#section-4) |
 | [fldigi](23-audiodesk.md#section-5) · [WSJT-X](23-audiodesk.md#section-6) · [Dream](24-iqdesk.md#section-6) | [Raw IQ and WAV conversion](24-iqdesk.md#section-3) · [SigMF round trip](24-iqdesk.md#section-7) |
 | [Vendor API and Soapy bridge](24-iqdesk.md#section-1) · [Gqrx](24-iqdesk.md#section-2) · [GNU Radio](24-iqdesk.md#section-3) | [SDRangel](24-iqdesk.md#section-4) · [SDR++](24-iqdesk.md#section-5) · [Headless and WebSocket checks](24-iqdesk.md#section-8) |
-| [Browser, Calc and site build tools](23-audiodesk.md#section-7) | [Debian command lookup](22-software.md#section-5) |
+| [Open the operator log and check a CSV in Calc](23-audiodesk.md#section-7) | [Debian command lookup](22-software.md#section-5) |
 
 ## Choose software by what goes into it
 
@@ -94,7 +94,7 @@ Download release updates from the product’s own page. Save the old and new ver
 
 | Programme or component | What to feed it and what it gives back | Operator check |
 | --- | --- | --- |
-| [Dream DRM receiver](https://github.com/Drm-tools/dream) | A compatible sampled DRM signal goes in. Synchronisation, service labels and, where the build supports the codec, programme audio come out. | Preserve the whole digital channel. Dream needs the sampled DRM channel before AM demodulation. Check the selected build’s input rate, format and codec support before a [scheduled DRM slot](21-timetable.md#section-1). |
+| [Dream DRM receiver](https://github.com/Drm-tools/dream) | A compatible sampled DRM signal goes in. Synchronisation, service labels and, where the build supports the codec, programme audio come out. | Preserve the whole digital channel. Dream needs the sampled DRM channel before AM demodulation. Check the selected build’s input rate, format and codec support before trying the [RRI French-service row marked DRM](21-timetable.md#section-1). |
 | [fldigi](https://w1hkj.org/) | Sound-card digital modem. Feed demodulated audio for the selected supported mode to obtain decoded text. | Choose the matching mode and audio input. Use a known public sample before diagnosing weak RF. |
 | [WSJT-X and user guide](https://wsjt.sourceforge.io/wsjtx.html) | Decodes time-slotted amateur weak-signal modes from audio. | Use receive-only operation. Try a supplied example WAV, then verify UTC synchronisation and the input route before live FT8 reception. |
 | [PipeWire](https://pipewire.org/) and [WirePlumber](https://pipewire.pages.freedesktop.org/wireplumber/) | PipeWire carries desktop audio streams. WirePlumber manages devices and routing policy. [wpctl](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) inspects them. | On a desktop using this stack, run `wpctl status` during playback. Locate the application stream and intended output. |

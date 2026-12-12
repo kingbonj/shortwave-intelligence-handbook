@@ -344,7 +344,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Section summary.** Use the generated IQ pair to predict two offsets before plotting.
 
-1. Leave the receiver stopped. Open [the measurement bench](09-lab.md), jump to **9.12**, and open Terminal on Debian. Copy the **entire first shell block**, including its final delimiter, into Terminal. Press Enter. It creates a private temporary directory and writes a one-second IQ WAV containing two tones 40 Hz apart.
+1. Leave the receiver stopped. Open the [two-carrier file generator and analysis in §9.12](09-lab.md#section-12), then open Terminal on Debian. Copy the **entire first shell block**, including its final delimiter, into Terminal. Press Enter. It creates a private temporary directory and writes a one-second IQ WAV containing two tones 40 Hz apart.
 2. In that same Terminal run `pwd` and `ls -lh two-carriers.wav`. Keep this window open so the second command block will find the file.
 3. Copy and run the **entire second shell block** in 9.12. It analyses the same samples with a Hann window at FFT lengths 1024 and 8192. Read the lines following each length. For the unmodified file expect one reported peak near 984 Hz on the short analysis and two near 1002 and 1037 Hz on the long one.
 4. Divide 48000 by each length to get bin spacing. Compare the two values with the 40 Hz separation. To try a closer pair, rerun the first block after editing the generator’s second tone from 1040 to 1020, then rerun the second block in the new directory.
@@ -392,7 +392,7 @@ If a candidate line is a mirror image of a fixed carrier, their midpoint lies at
 3. In Debian Calculator, subtract nominal Hz from each measured value. Divide that difference by nominal Hz, then multiply by 1,000,000. For a 10,000,020 Hz reading of a 10,000,000 Hz standard the apparent offset is +2 ppm. If your bin spacing or time variation exceeds 20 Hz, say so alongside the result.
 4. Without an audible standard, run exercise 16’s two Python blocks. Use the stronger long-window peak, subtract the known +1000 Hz tone and record the offset in **baseband Hz** alongside the 5.86 Hz bin spacing. Label the result “synthetic file”; the RSP1B was outside this measurement.
 
-**Keep** the nominal and observed frequencies, bin spacing and visible drift. Restore the normal display span. [Frequency measurement procedure](09-lab.md)
+**Keep** the nominal and observed frequencies, bin spacing and visible drift. Restore the normal display span. [Measure apparent tuning error](09-lab.md#section-10)
 
 **Desk diagram.** [How FFT bin spacing changes](09-lab.md#field-diagram)
 

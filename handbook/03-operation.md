@@ -43,7 +43,7 @@ Lay a straight edge vertically along the carrier in this schematic. Its frequenc
 
 This map uses **SDRconnect 1.0.12, build 136f71c1e**. Check the version in your title bar. This release groups sidebar panels by category and gives the keypad its own expandable panel. The controls can occupy different positions in compact view. [SDRplay release notes, page 2](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf#page=2) · [SDRplay’s introduction with the workspace on screen](https://www.youtube.com/watch?v=kHOVAJi1JBs)
 
-1. Beside **Play**, select the local **RSP1B**. Verify bias-T is off as described on the desk card, then start acquisition. Watch the leading edge of the waterfall for new rows.
+1. Beside **Play**, select the local **RSP1B**. If this is the first connection, follow the [bias-T check with the coax disconnected](00-first.md#section-3). For an assembled station, confirm bias-T is off and start acquisition. Watch the leading edge of the waterfall for new rows.
 2. Find the **frequency digits** on the primary display. Roll the wheel over a digit or use the keypad to set your chosen carrier. For the example, the digits must read **7,375,000 Hz**. Compare the highlighted tuning cursor with the peak.
 3. Find the **shaded filter** on the primary spectrum. Its centre line should run through the peak of the carrier. If the peak sits near one edge, check the dial before changing the width.
 4. In the **receiver controls**, choose **AM**, set the demodulator filter close to **6 kHz** and open squelch. Watch the filter edges on the spectrum. Zoom changes how large they look on screen. The filter setting changes what gets through to the detector.
@@ -185,7 +185,7 @@ The receiver can mix the selected channel down to baseband, filter it and recove
 
 A station announcement with a name, a language change at a published boundary, or the same programme on a documented parallel frequency can strengthen an identification. A familiar signature tune alone is weaker evidence. A relay can carry someone else’s programme. Record the service you heard and enter the transmitter site only when a dated schedule supports it.
 
-For a short evening session, keep one bookmark for a dependable public service and one for an unanswered question. Return to the dependable channel at the end. If both receptions have changed, consider propagation or a room noise source before saving a new gain setting. [Field notebook template](06-logging.md) · [20 listening exercises](10-workbook.md)
+For a short evening session, keep one bookmark for a dependable public service and one for an unanswered question. Return to the dependable channel at the end. If both receptions have changed, consider propagation or a room noise source before saving a new gain setting. [Fields to record in your listening notebook](06-logging.md#section-5) · [20 listening exercises](10-workbook.md)
 
 > [!NOTE]
 > **A station name can be part of the news**

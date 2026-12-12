@@ -76,29 +76,29 @@ fi
 <p class="section-summary"><strong>Section summary</strong> Build the channel in stages: source, frequency translation, anti-alias filter, decimation and file output.</p>
 <p>This graph makes a <strong>48 ksample/s complex baseband file</strong> centred on one station. That same file can feed the SDRangel, Dream and SigMF exercises. A frequency shift at source keeps the station away from a possible DC spike.</p>
 <ol>
-<li>Run <code>sudo apt install gnuradio gr-osmosdr python3-numpy</code>. Create <code>~/shortwave-lab/recordings</code>. From your Soapy terminal launch <code>gnuradio-companion</code>. In a new graph set <strong>Generate Options</strong> to <strong>No GUI</strong> and the sample-rate variable <code>samp_rate</code> to <code>2400000</code>. Use this example only if that rate is available in the device probe.</li>
+<li>Run <code>sudo apt install gnuradio gr-osmosdr python3-numpy</code>. In the terminal where the <a href="#section-1">Soapy device probe</a> found the RSP1B, run <code>mkdir -p ~/shortwave-lab/recordings</code> and launch <code>gnuradio-companion</code>. In a new graph set <strong>Generate Options</strong> to <strong>No GUI</strong> and the sample-rate variable <code>samp_rate</code> to <code>2400000</code>. Use this example only if that rate is available in the device probe.</li>
 <li>Add <strong>Osmocom Source</strong>. Enter device arguments <code>soapy=0,driver=sdrplay</code>, output complex, sample rate <code>samp_rate</code>. For a 7.375 MHz broadcast set channel 0 centre frequency to <strong>7350000 Hz</strong>. The station is now <strong>+25000 Hz</strong> within the acquired band. Choose a conservative supported gain and confirm bias-T off. For a different station set hardware centre to its frequency minus 25000 Hz.</li>
 <li>Connect the source to a <strong>Frequency Xlating FIR Filter</strong> set to complex input, complex output, real taps. Set centre frequency to <code>25000</code>, sampling frequency to <code>samp_rate</code>, decimation to <code>50</code> and taps to <code>firdes.low_pass(1.0, samp_rate, 8000, 4000)</code>. Add an <strong>Import</strong> block containing <code>from gnuradio.filter import firdes</code> if the expression is unresolved. This shifts the station to zero, limits its band and produces 48,000 pairs/s.</li>
-<li>Connect filter → <strong>Head</strong> (complex, <strong>2880000</strong> items) → <strong>File Sink</strong> (complex, append off). Use an absolute, previously unused output filename such as <code>/home/YOURNAME/shortwave-lab/recordings/channel.cf32</code>, replacing YOURNAME. Save the graph, generate and execute. After about 60 seconds of acquired data the Head block finishes. The hardware clocks the graph; there is no Throttle block in this live path.</li>
+<li>Connect filter → <strong>Head</strong> (complex, <strong>2880000</strong> items) → <strong>File Sink</strong> (complex, append off). In a terminal run <code>realpath ~/shortwave-lab/recordings</code>. In File Sink, select that directory and enter <code>channel.cf32</code> as the filename. If it already exists, use a new directory to preserve the earlier capture. Save the graph, generate and execute. After about 60 seconds of acquired data the Head block finishes. The hardware clocks the graph; there is no Throttle block in this live path.</li>
 <li>In the recording directory run <code>stat -c '%s bytes' channel.cf32</code>. Expect <strong>23,040,000 bytes</strong>: 60 × 48000 × 8. Check the console for overflows and save the actual UTC, station centre, channel rate and gain. Exact length proves the number of pairs written. An overflow can still leave a gap in represented time. For a spectrum check, branch the filter output to a <strong>QT GUI Frequency Sink</strong> (complex, bandwidth 48000, centre displayed as zero) and switch Generate Options to <strong>QT GUI</strong>. A tuned AM carrier should be near zero with modulation on either side. <a href="https://wiki.gnuradio.org/index.php/Frequency_Xlating_FIR_Filter">Frequency-translating FIR filter</a> · <a href="https://wiki.gnuradio.org/index.php/GNURadioCompanion">GNU Radio Companion</a></li>
 </ol>
-<p><strong>Rehearse the conversion without the radio.</strong> In a separate empty directory, save the supplied two-carrier WAV as two-carriers-iq.wav. Run this block to make a one-second raw file in precisely the graph’s format. Then run the same conversion and metadata steps as you would on a real capture. For this synthetic file set the SigMF frequency to zero and describe its origin as a simulated baseband pair.</p>
+<p><strong>Rehearse without the radio.</strong> For this file-only test, install <code>python3-numpy</code> with APT if it is missing. In an empty directory, save the <a href="assets/two-carriers-iq.wav">two-carrier recording</a> as <code>two-carriers-iq.wav</code>. Open a terminal in that directory and run the block below. It writes <code>practice.cf32</code>, one second of generated samples with tones at +1000 and +1040 Hz. The receiver capture uses a different name, <code>channel.cf32</code>.</p>
 <pre><code class="language-sh">python3 - &lt;&lt;'PY'
 import wave
 import numpy as np
 with wave.open(&quot;two-carriers-iq.wav&quot;, &quot;rb&quot;) as f:
     assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (2, 2, 48000)
     iq = np.frombuffer(f.readframes(f.getnframes()), dtype=&quot;&lt;i2&quot;)
-with open(&quot;channel.cf32&quot;, &quot;xb&quot;) as output:
+with open(&quot;practice.cf32&quot;, &quot;xb&quot;) as output:
     (iq.astype(&quot;&lt;f4&quot;) / 32768).tofile(output)
 PY
 </code></pre>
-<p><strong>Make the portable WAV.</strong> From the directory containing the completed <code>channel.cf32</code>, run the following. The example handles little-endian complex float32 as produced on the Debian amd64/arm64 systems in this guide. It preserves the sample rate and I/Q order while quantising to signed 16-bit PCM. A WAV header stores the sample rate; keep the RF centre in your companion note.</p>
+<p><strong>Make the portable WAV.</strong> For the two-tone exercise, run this block beside <code>practice.cf32</code>. For an on-air capture, run it beside <code>channel.cf32</code> and change the <code>source</code> line to that name. Both inputs are little-endian float32, I then Q, at 48,000 pairs/s. The output is a stereo 16-bit PCM WAV with the same sample rate and channel order.</p>
 <pre><code class="language-sh">python3 - &lt;&lt;'PY'
 from pathlib import Path
 import wave
 import numpy as np
-source = Path(&quot;channel.cf32&quot;)
+source = Path(&quot;practice.cf32&quot;)
 size = source.stat().st_size
 if size == 0 or size % 8:
     raise ValueError(&quot;Expected complete complex float32 pairs&quot;)
@@ -109,7 +109,7 @@ peak = float(np.max(np.abs(samples)))
 if peak == 0:
     raise ValueError(&quot;Capture is all zero&quot;)
 scale = 30000 / peak
-with open(&quot;channel-iq.wav&quot;, &quot;xb&quot;) as output:
+with source.with_name(source.stem + &quot;-iq.wav&quot;).open(&quot;xb&quot;) as output:
     with wave.open(output, &quot;wb&quot;) as wav:
         wav.setparams((2, 2, 48000, 0, &quot;NONE&quot;, &quot;PCM&quot;))
         for start in range(0, len(samples), 96000):
@@ -118,7 +118,7 @@ with open(&quot;channel-iq.wav&quot;, &quot;xb&quot;) as output:
 print(&quot;seconds:&quot;, size / (8 * 48000), &quot;PCM units per input unit:&quot;, scale)
 PY
 </code></pre>
-<p>Use a new filename for each capture. The conversion applies one gain to both components. It preserves relative phase and amplitude but changes the absolute scale. <strong>Keep the raw original</strong> for quantitative measurements.</p>
+<p>The converter writes <code>practice-iq.wav</code> for the tones or <code>channel-iq.wav</code> for the receiver capture. It stops if the output already exists. The conversion applies one gain to both components. It preserves relative phase and amplitude but changes the absolute scale. <strong>Keep the raw original</strong> for quantitative measurements.</p>
 <p><strong>Write the frequency ledger beside the graph.</strong> A hardware centre of 7.350 MHz and a wanted channel at 7.375 MHz put the channel at +25 kHz in the input samples. Select that offset in the translating filter, then describe the output near zero as centred on 7.375 MHz. Recording 7.350 MHz as the output metadata would introduce a 25 kHz error even if every stored sample were perfect. <a href="https://sigmf.org/">SigMF capture metadata</a></p>
 <aside class="field-note" id="note-what-decimation-buys-in-disk-space" aria-label="Field note. What decimation buys in disk space"><p class="field-note-title">What decimation buys in disk space</p><div class="field-note-body"><p>In the worked graph, decimation by 50 turns 2.4 million complex pairs/s into 48,000 pairs/s. For the same complex float32 encoding, the output payload per second is one fiftieth of the input. The filter ahead of that reduction matters because frequencies outside the new useful band could otherwise fold into the recording. <a href="https://pysdr.org/content/sampling">PySDR on complex samples</a></p></div></aside>
 <h3 id="channel-iq-route">Follow the 7.375 MHz station into the IQ file</h3>
@@ -196,7 +196,7 @@ flatpak run org.sdrangel.SDRangel
 <p class="section-summary"><strong>Section summary</strong> Use file playback to test the SDR++ signal path, then select the hardware source separately.</p>
 <ol>
 <li>Check <code>apt-cache policy sdrpp</code>. On sid, run <code>sudo apt install sdrpp</code> using your normal unstable archive and continue at step 2. <strong>Debian 13 only:</strong> one packaged route is <strong>trixie-backports</strong>. If you use backports, configure the trixie-backports source using <a href="https://backports.debian.org/Instructions/">Debian’s repository instructions</a>, run <code>sudo apt update</code>, then <code>sudo apt install -t trixie-backports sdrpp</code>. Alternatively download the upstream <strong>trixie</strong> build matching <code>dpkg --print-architecture</code> from the <a href="https://github.com/AlexandreRouma/SDRPlusPlus/releases/tag/nightly">SDR++ releases</a>. On amd64, from its download directory run <code>sudo apt install ./sdrpp_debian_trixie_amd64.deb</code>. The upstream arm64 filename uses <code>aarch64</code>. Use one packaging route.</li>
-<li>Launch <code>sdrpp</code>. Select <strong>File</strong> as source, select the two-carrier WAV, leave Float32 mode off for this PCM16 file, start playback and repeat the short recording as needed. Check the sample rate and positive offsets. Repeat with <code>channel-iq.wav</code>, select AM and tune to the carrier. This uses the actual RSP capture without a live hardware module.</li>
+<li>Launch <code>sdrpp</code>. Select <strong>File</strong> as source, select the two-carrier WAV, leave Float32 mode off for this PCM16 file, start playback and loop the file. At 48,000 pairs/s, look for the peaks 1000 and 1040 Hz above the file centre. For the receiver test, open <code>channel-iq.wav</code> from your AM capture, select AM and centre the filter on the recorded carrier to hear the programme.</li>
 <li>For live use stop playback, close SDRconnect, and look for the <strong>SDRplay</strong> source or a <strong>SoapySDR</strong> source in the installed build. Select the RSP1B and an advertised rate, check bias-T off, then start. Tune the same AM broadcast. If no compatible source is listed, inspect the module list and the vendor library. Successful file playback establishes the display and demodulator independently of device access. <a href="https://github.com/AlexandreRouma/SDRPlusPlus">SDR++ project and source modules</a></li>
 </ol>
 <aside class="field-note" id="note-a-sample-rate-error-stretches-the-frequency-ruler" aria-label="Field note. A sample-rate error stretches the frequency ruler"><p class="field-note-title">A sample-rate error stretches the frequency ruler</p><div class="field-note-body"><p>Give a replay source twice the true sample rate and it will label a known +1 kHz baseband tone near +2 kHz. It also runs through the file twice as quickly when paced at that declared rate. Checking both the offset and the duration is a useful way to catch a plausible-looking but wrongly scaled display.</p></div></aside>
@@ -208,7 +208,7 @@ flatpak run org.sdrangel.SDRangel
 <p class="section-summary"><strong>Section summary</strong> Start with a known DRM channel and preserve the complex waveform through capture.</p>
 <ol>
 <li>The Dream project moved to <a href="https://github.com/Drm-tools/dream">Drm-tools/dream</a>. A package named <code>dream</code> was absent from the Debian 13 main/contrib/non-free amd64 indices checked for this guide. The upstream Linux build uses Qt 5 and FDK AAC. On sid and trixie, <code>libfdk-aac-dev</code> is in <strong>non-free</strong>. If that component is acceptable for your station, add <code>non-free</code> to <strong>Components</strong> in your existing source configuration for your suite, run <code>sudo apt update</code> and check <code>apt-cache policy libfdk-aac-dev</code>. Proceed when APT shows a candidate.</li>
-<li>Build the reviewed source revision in a working directory. Keep this experimental Debian build separate from system binaries. The upstream <a href="https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/dream.pro">build configuration</a> and <a href="https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/.github/workflows/build_linux.yaml">Linux CI recipe</a> describe its dependencies.</li>
+<li>Build the Dream revision named in the checkout command in a working directory. Keep this experimental Debian build separate from system binaries. The upstream <a href="https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/dream.pro">build configuration</a> and <a href="https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/.github/workflows/build_linux.yaml">Linux CI recipe</a> describe its dependencies.</li>
 </ol>
 <pre><code class="language-sh">sudo apt install git build-essential pkg-config qt5-qmake qtbase5-dev qtbase5-dev-tools libqt5svg5-dev libqt5opengl5-dev libqwt-qt5-dev libfftw3-dev libsndfile1-dev libpulse-dev libpcap-dev libfdk-aac-dev libhamlib-dev libopus-dev libspeexdsp-dev libgps-dev libsoapysdr-dev zlib1g-dev
 mkdir -p ~/shortwave-lab/src
@@ -231,26 +231,32 @@ make -j2
 <li>If audio remains absent, distinguish channel quality, service type and codec availability.</li>
 </ul></div>
 <h2 id="section-7">SigMF and Python: exchange the same capture with its tuning information</h2>
-<p class="section-summary"><strong>Section summary</strong> Bind sample data to a machine-readable description before exchanging it.</p>
+<p class="section-summary"><strong>Section summary</strong> Store the raw samples alongside their format and sample rate. For a receiver capture, also record which RF frequency is at the centre of the saved channel.</p>
 <ol>
-<li>Install <code>sudo apt install python3-venv</code>. In the recordings directory create a project environment with <code>python3 -m venv ~/shortwave-lab/sigmf-env</code>, then <code>~/shortwave-lab/sigmf-env/bin/python -m pip install sigmf</code>. The following example uses the <strong>raw cf32</strong> output of the GNU Radio graph. It needs the actual station centre after translation and the <strong>48,000</strong> output rate.</li>
-<li>Run the block below alongside a completed 7375 kHz example capture. Change the frequency if yours differed. It copies the binary samples and writes a small text description in a new directory. Reopening the dataset through the SigMF library checks the association.</li>
+<li>Run <code>sudo apt install python3-venv</code>. Create a project environment with <code>python3 -m venv ~/shortwave-lab/sigmf-env</code> and install the reader with <code>~/shortwave-lab/sigmf-env/bin/python -m pip install sigmf</code>.</li>
+<li>For the file exercise, run this block in the directory containing <code>practice.cf32</code>. Leave <code>centre_hz = None</code> so the file has no assigned RF frequency. For a receiver capture, run it beside <code>channel.cf32</code> and set <code>centre_hz</code> to the output channel centre in hertz. In the worked graph that is <strong>7375000</strong> after translation. The script writes a new directory and leaves the raw input untouched.</li>
 </ol>
 <pre><code class="language-sh">~/shortwave-lab/sigmf-env/bin/python - &lt;&lt;'PY'
 from pathlib import Path
 import json, shutil
 from sigmf import sigmffile
-src = Path(&quot;channel.cf32&quot;)
+centre_hz = None
+src = Path(&quot;practice.cf32&quot; if centre_hz is None else &quot;channel.cf32&quot;)
 if not src.stat().st_size or src.stat().st_size % 8:
     raise ValueError(&quot;Expected complete complex float32 pairs&quot;)
-folder = Path(&quot;channel-sigmf&quot;)
+folder = Path(src.stem + &quot;-sigmf&quot;)
 folder.mkdir()
-base = folder / &quot;channel&quot;
+base = folder / src.stem
 shutil.copyfile(src, base.with_suffix(&quot;.sigmf-data&quot;))
+capture = {&quot;core:sample_start&quot;: 0}
+description = &quot;Generated two-tone IQ recording&quot;
+if centre_hz is not None:
+    capture[&quot;core:frequency&quot;] = centre_hz
+    description = &quot;RSP1B channel after frequency translation&quot;
 metadata = {
     &quot;global&quot;: {&quot;core:datatype&quot;: &quot;cf32_le&quot;, &quot;core:sample_rate&quot;: 48000,
-               &quot;core:version&quot;: &quot;1.2.0&quot;, &quot;core:description&quot;: &quot;RSP1B channel after translation&quot;},
-    &quot;captures&quot;: [{&quot;core:sample_start&quot;: 0, &quot;core:frequency&quot;: 7375000}],
+               &quot;core:version&quot;: &quot;1.2.0&quot;, &quot;core:description&quot;: description},
+    &quot;captures&quot;: [capture],
     &quot;annotations&quot;: []
 }
 meta = base.with_suffix(&quot;.sigmf-meta&quot;)
@@ -260,7 +266,7 @@ print(&quot;pairs:&quot;, record.sample_count, &quot;first four:&quot;, record.r
 PY
 </code></pre>
 <ol start="3">
-<li>For the 60-second capture expect <strong>2,880,000</strong> complex pairs. Open the JSON and read the centre and rate back. A file of the right size can still have swapped channels: use the <a href="09-lab.html#section-12">known positive-frequency pair</a> when comparing an unfamiliar reader. In the handbook’s synthetic check the conversion printed 1.0 seconds, SigMF reopened 48,000 complex pairs and the exported WAV retained peaks at +1000 and +1040 Hz. Add the actual UTC and antenna details to your station log. <a href="https://github.com/sigmf/sigmf-python">SigMF Python library</a> · <a href="https://sigmf.org/">SigMF specification</a></li>
+<li>For the one-second exercise, expect <strong>48,000 pairs</strong>. Open <code>practice-sigmf/practice.sigmf-meta</code> and check the sample rate, generated-file description and absence of an RF centre. For the 60-second receiver capture, expect <strong>2,880,000 pairs</strong>. Check <code>channel-sigmf/channel.sigmf-meta</code> against the frequency you recorded and keep the observation time and antenna settings in your log. <a href="https://github.com/sigmf/sigmf-python">SigMF Python library</a> · <a href="https://sigmf.org/#captures-array">SigMF capture fields</a></li>
 </ol>
 <aside class="field-note" id="note-a-sample-index-is-a-durable-bookmark" aria-label="Field note. A sample index is a durable bookmark"><p class="field-note-title">A sample index is a durable bookmark</p><div class="field-note-body"><p>In a continuous recording at 48,000 complex pairs/s, index 96,000 lies two seconds from the beginning. A sample index lets someone locate an event without depending on a player’s rounded time display. SigMF uses sample positions to associate metadata with parts of a dataset. The rate and any gaps determine how those positions relate to UTC. <a href="https://sigmf.org/">SigMF specification</a></p></div></aside>
 <div class="section-points"><strong>Key points · SigMF and Python: exchange the same capture with its tuning information</strong><ul>
