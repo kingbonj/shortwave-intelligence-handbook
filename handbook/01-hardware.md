@@ -1,6 +1,6 @@
 # How the GA800 and RSP1B work
 
-For a first installation, start with the reference station below. To see what each box does to the signal, [follow one AM broadcast through the hardware](01-hardware.md#section-7).
+For first assembly, use the [connector identification and bench walkthrough](00-first.md#section-1). To see what each box does to the signal, [follow one AM broadcast through the hardware](01-hardware.md#section-7).
 
 ## 1.1 Reference station
 
@@ -43,6 +43,13 @@ A bias-T can put DC on the same conductor that carries the incoming radio signal
 Start with the loop near a window, clear of large metal objects, computers, switching supplies and other electronics. Rotate it slowly while observing the desired signal and neighbouring noise floor. A position giving a lower noise floor may be preferable to one producing greater absolute signal strength. Keep the antenna dry; supplier documentation does not rate the GA800 as waterproof.
 
 The GA800 is advertised as tune-free: it does not require the physical resonant-frequency adjustment associated with the GA450. Changing station changes the software tuning. Turning the loop changes how strongly it couples to wanted and unwanted signals. Those two adjustments answer different questions. Its actual sensitivity across the band, USB-powered noise performance and long-term continuous-power behaviour need local validation. Use battery power as an initial noise reference. Do not assume indefinite charging is supported by every hardware revision.
+
+### Move the loop after the first successful broadcast
+
+1. With the directly mounted loop working, tune a clear AM programme. Mark the loop’s orientation and note how easily you can follow speech. Keep the receiver frequency, bandwidth and gain unchanged. This gives you a reference for judging the move.
+2. Stop acquisition, unplug the receiver USB and switch off the controller. Support the loop base and release its bayonet. If your kit includes a matching loop extension, fit it **between the loop base and the controller’s loop connection**. Keep the output coax in its original position. [Manufacturer’s split-layout illustration](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-remote-placement.webp)
+3. Support the ring upright at a dry indoor window. Leave slack at each joint and keep the feeder clear of the laptop power brick. Power up as in the [receiver check](00-first.md#section-3). On the same programme, rotate the ring about a quarter turn, pause, then return to the first angle. Compare how much of a sentence you can follow. A lower signal reading can still give clearer speech if the local buzz falls further.
+4. If the station disappears after the move, repeat the direct-mount test at the original position during the same transmission. If reception returns, check the extension and both bayonets before changing receiver settings. Repeat small differences to see whether they follow the antenna position or ordinary shortwave fading.
 
 ## Sources
 

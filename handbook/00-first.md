@@ -1,13 +1,27 @@
 # Hear your first shortwave broadcast on Debian
 
-Start with a charged GA800, the RSP1B, a Debian desktop with working sound and an internet connection for the installer and schedule. The radio programme itself comes through the loop. These are commissioning instructions based on supplier documentation. Reception and installation on this particular station still await a physical test.
+Clear a dry patch of desk and lay out the GA800, RSP1B and loose leads with both USB cables unplugged. Keep the loop and controller together for the first test. Once you hear a programme, you can move the loop and judge whether the new position improves reception. You need the internet for the installer and timetable. The broadcast itself comes through the loop.
 
 ## 1. Trace the two cables before applying power
 
-1. Set the GA800 controller on a dry surface and turn it off. Identify the connection for the loop and the separate RF output towards the radio using the markings and leaflet supplied with your unit. Charge the controller as directed, then unplug its USB-C charging lead for the listening test.
-2. Fit the loop to the controller in the configuration shown on your leaflet. If using the separate feeder between loop and controller, trace it end to end. Start with the loop upright near a window and give yourself space to turn it.
-3. Follow the signal from the controller’s receiver output along the BNC-to-BNC lead. For a lead ending in a male BNC plug, fit a BNC-female to standard SMA-male adaptor. Align the BNC lugs and turn the collar to lock. The SMA end mates with the RSP1B antenna input. Support the cable so its weight does not hang from the SMA socket. The 3.5 mm lead supplied with some kits is for a different receiver input.
-4. Leave the SMA end disconnected until you have confirmed the bias-T setting in section 3. The GA800 uses its own battery. The RSP1B receives power and sends samples through its square USB Type-B socket.
+### Identify the leads by their ends
+
+| Pick up | Look for | Where it goes |
+| --- | --- | --- |
+| BNC-to-BNC receiver lead | Round metal collar with two locking slots at each end | From the controller’s radio output to the adaptor at the receiver. It carries the radio-frequency signal (RF). |
+| BNC-female to standard SMA-male adaptor | Two lugs on the BNC end. The smaller end has a threaded nut and a centre **pin**. | The BNC lead locks onto the lugs. The pin mates with the centre socket in the RSP1B. A reverse-polarity SMA plug looks similar but has a centre socket and is unsuitable. |
+| Receiver USB data lead | Almost square Type-B plug with two bevelled corners, often called a printer plug | From the RSP1B to a data port on the computer. It powers the receiver and returns digital samples. Choose the computer end to fit your port. |
+| GA800 charging lead | Small oval USB-C plug | Into the controller to charge its battery. Set it aside during listening. |
+| Other leads in some kits | Slim 3.5 mm plug, or a separate loop extension | The slim plug serves radios with a different antenna socket. Keep the extension for the placement test. |
+
+Compare your parts with the [manufacturer’s photograph of the controller and leads](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-controller-and-cables.webp). Kit contents vary. Even if the antenna adaptor is missing, you can do the USB receiver test in section 3.
+
+### Assemble up to the receiver end of the coax
+
+1. **Charge the controller.** Switch it off and use its USB-C port with the charging supply specified in your leaflet. Stay nearby and unplug the charger when the leaflet’s full-charge indication appears. The battery powers the active antenna circuitry. Listening on battery also takes a possible source of radio noise, the charger, out of your first test. Published battery descriptions differ, so follow your unit’s leaflet for the indicator. [Illustrated GA800 guide from Passion Radio](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608)
+2. **Mount the loop directly.** Support the housing at the foot of the ring. Line up its connector with the loop connection on top of the controller, as shown in the assembly drawing. For the bayonet fitting, align the two slots with the lugs, press gently and turn the collar until it locks. Stand the loop upright with space to turn the assembly. Direct mounting takes an extension lead and two joints out of the first test. [GA800 assembly drawing](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608)
+3. **Attach the receiver lead.** Identify the controller’s separate radio output from its markings or leaflet. Lock one end of the BNC-to-BNC cable there. Fit the adaptor onto the far end of the cable the same way. Hold the metal bodies and lightly draw them apart to check each bayonet has caught. A half-locked connector can work until the cable moves.
+4. **Park the free SMA end beside the RSP1B.** Leave it disconnected while you install SDRconnect and check **Bias-T** in section 3. This switch can send DC power out through the receiver’s antenna socket. The GA800 already has its own supply. [RSP1B hardware and getting started](https://sdrplay.com/product/rsp1b/)
 
 **Bench check.** You should be able to trace one RF path from loop to receiver, and a separate USB data path from receiver to computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md) · [What happens to the signal inside each box](01-hardware.md#section-7)
 
@@ -37,8 +51,10 @@ Follow the [Debian installation procedure](02-linux.md), then return here. SDRpl
 
 1. Connect the RSP1B directly to the computer with a USB data cable. Run `lsusb` again and look for a new entry. If nothing changed, try another data cable or port before adjusting software.
 2. Open SDRconnect as your desktop user. Select the local RSP1B in the device selector at the top left and press **Play**. Watch the waterfall for fresh lines. If the receiver appears in Debian but acquisition fails, close any other programme using the receiver. [SDRplay startup instructions](https://sdrplay.com/product/rsp1b/)
-3. Check the RSP1B bias-T is off. With the SMA lead still disconnected, stop acquisition, disconnect the receiver’s USB power, fit the SMA adaptor finger-tight, then reconnect USB and resume with bias-T off. Switch on the charged GA800 according to its leaflet.
-4. Turn the listening volume down, unmute the receiver and disable squelch for this exercise. Bring the volume up gradually. With acquisition running, an empty AM channel normally produces hiss. A moving waterfall and silent headphones point first to audio routing, mute or squelch.
+3. With the antenna still disconnected, open the selected RSP1B’s device controls in SDRconnect. Find **Bias-T** and confirm it is **off**. If its state is unclear, leave the coax aside while you check the [SDRconnect documentation](https://sdrplay.com/sdrconnect/). Fresh waterfall lines at this stage already establish that the receiver and computer are exchanging samples.
+4. Stop acquisition and unplug the receiver’s USB lead to remove its power. Support the RSP1B and bring the SMA plug straight to its antenna socket. Start the nut gently with your fingers. It should turn freely for the first few turns. If it catches immediately, back it off and realign it. Finish finger-tight and rest the cable on the desk with a little slack so its weight cannot pull sideways on the socket.
+5. Switch on the charged GA800 using its marked power control. Reconnect the RSP1B’s USB cable, select the same receiver, resume acquisition and confirm Bias-T is still off. The controller’s operating indication checks antenna power. Fresh waterfall lines check the sample stream. Intelligible speech or music in section 5 checks the whole path.
+6. Turn the listening volume down, unmute the receiver and disable squelch for this exercise. Bring the volume up gradually. With acquisition running, an empty AM channel normally produces hiss. A moving waterfall and silent headphones point first to audio routing, mute or squelch.
 
 ## 4. Choose a transmission you can reasonably hear
 
