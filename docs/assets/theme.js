@@ -46,13 +46,21 @@
     const readable = (color, background) => contrast(color, background) >= 4.5;
     const ink = inkCandidates.find(color => readable(color, p.background));
     const byDistance = (a, b) => contrast(a, p.background) - contrast(b, p.background);
-    const nearest = [...new Set([p['selection-background'], ...p.ansi])].sort(byDistance);
-    const surface = nearest.find(color => contrast(color, p.background) >= 1.12 &&
+    // ANSI red, green and yellow are semantic accents. Structural colours come
+    // from the neutral slots, or the theme author's extended background ramp.
+    const gruvbox = theme.id === 'gruvbox';
+    const ramp = mode === 'dark' ? ['#3c3836', '#504945', '#665c54'] : ['#ebdbb2', '#d5c4a1', '#bdae93'];
+    const neutrals = [...new Set([p.ansi[0], p.ansi[8], p.ansi[7], p.ansi[15], ink])].sort(byDistance);
+    const surface = (gruvbox ? ramp : neutrals).find(color => contrast(color, p.background) >= 1.12 &&
       contrast(color, p.background) <= 1.65 && readable(ink, color)) || p.background;
     const readableOnBoth = color => readable(color, p.background) && readable(color, surface);
     const accent = [p.ansi[4], p.ansi[12], p.ansi[6], p.ansi[14], ...p.ansi, ink].find(readableOnBoth);
     const muted = [p.ansi[8], p.ansi[7], ink].find(readableOnBoth);
-    const rule = nearest.find(color => contrast(color, p.background) >= 3 && contrast(color, surface) >= 3) || ink;
+    const control = neutrals.find(color => contrast(color, p.background) >= 3 && contrast(color, surface) >= 3) || ink;
+    const rule = gruvbox ? ramp[1] : neutrals.find(color => contrast(color, p.background) >= 1.45) || control;
+    const title = gruvbox && readableOnBoth(p.ansi[10]) ? p.ansi[10] : ink;
+    const action = [p.ansi[11], p.ansi[3], accent].find(readableOnBoth);
+    const trace = [p.ansi[10], p.ansi[2], accent].find(readableOnBoth);
     let selection = p['selection-background'];
     let selected = [p['selection-foreground'], ink, p.background, ...inkCandidates].find(color => readable(color, selection));
     if (!selected || contrast(selection, p.background) < 1.2) {
@@ -61,7 +69,8 @@
     }
     const cursor = contrast(p['cursor-color'], surface) >= 3 && contrast(p['cursor-color'], p.background) >= 3
       ? p['cursor-color'] : ink;
-    const colors = {base: p.background, fg: ink, surface, muted, link: accent, divider: rule, selection, selected, cursor};
+    const colors = {base: p.background, fg: ink, surface, muted, link: accent, divider: rule, control,
+      title, action, trace, selection, selected, cursor};
     for (const [name, value] of Object.entries(colors)) root.style.setProperty('--terminal-' + name, value);
     document.querySelector('meta[name="theme-color"]').content = p.background;
     if (document.getElementById('theme-settings')) renderControls(theme, original, adapted);

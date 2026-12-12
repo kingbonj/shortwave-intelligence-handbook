@@ -217,11 +217,14 @@ dialog header { margin-bottom:1.1rem; }
     accent-color:var(--accent); caret-color:var(--terminal-cursor);
   }
   :root[data-palette]:not([data-palette=handbook]) {
-    .cover { background:var(--bg); color:var(--text); border:1px solid var(--line); }
-    .cover-kicker, .cover figcaption a { color:var(--accent); }
+    .cover { background:var(--terminal-surface); color:var(--text); border:1px solid var(--line); }
+    .cover h1 { color:var(--terminal-title); }
+    .cover-kicker { color:var(--terminal-action); }
+    .cover figcaption a { color:var(--accent); }
     .cover-copy > p:not(.cover-kicker), .cover figcaption span { color:var(--text); }
     .cover figcaption { border-color:var(--line); }
-    .cover-actions a:first-child { color:var(--bg); }
+    .cover-actions a:first-child { background:var(--terminal-action); color:var(--bg); }
+    :is(input,select,textarea,button:not(.section-pin)) { border-color:var(--terminal-control); }
     :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     input::placeholder, textarea::placeholder { color:var(--muted); opacity:1; }
     .logbook button[type=submit] { background:var(--accent); color:var(--bg); }
@@ -234,3 +237,7 @@ dialog header { margin-bottom:1.1rem; }
     .quick-links a:hover, .library a:hover, .sidebar a:hover { text-decoration:underline; }
   }
 }
+
+.cover-spectrum { display:block; width:100%; height:auto; background:var(--bg); color:var(--text); }
+.plot-grid { stroke:var(--line); }
+.plot-trace { stroke:var(--terminal-trace,var(--accent)); }
