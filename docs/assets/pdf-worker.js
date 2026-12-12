@@ -80,17 +80,20 @@ function glyphRuns(text, map, props={}) {
   if(part) out.push(fallback?{...props,text:part,font:'Mono'}:{...props,text:part});
   return out;
 }
-function resolveDrawing(svg,c) {
+function resolveDrawing(svg,c,fontMap) {
   const ink={f6f7ef:c.base,'17392e':c.fg,'254b40':c.fg,'62796f':c.control,'08734e':c.trace,
     '23684f':c.trace,'82b590':c.trace,b14c22:c.label,ffca70:c.label};
   // These fills identify alternating bands and panels in the original drawings.
   return svg.replace(/fill="#17392e"/gi,'fill="'+c.surface+'"')
     .replace(/#([\da-f]{6})\b/gi,(all,hex)=>ink[hex.toLowerCase()] ||
       (/^(d9eae6|dbe9e4|dbece3|e0ece1|e5f1e8|eef0e7|efe5d3|f5dfcc)$/i.test(hex)?c.surface:all))
-    .replace(/system-ui,\s*sans-serif/g,'Book');
+    .replace(/system-ui,\s*sans-serif/g,'Book')
+    .replace(/<text\b[^>]*>[\s\S]*?<\/text>/g,element=>element.split(/(<[^>]+>)/g).map(part=>
+      part.startsWith('<') ? part : [...part].map(char=>char>'\x7f' && !fontMap.has(char.codePointAt(0))
+        ? '<tspan font-family="Mono">'+char+'</tspan>' : char).join('')).join(''));
 }
 function unpack(node,c,maps) {
-  if(node.drawing) return {svg:resolveDrawing(node.drawing,c),fit:[335,310],font:'Book',margin:[0,4,0,2]};
+  if(node.drawing) return {svg:resolveDrawing(node.drawing,c,maps.normal),fit:[335,310],font:'Book',margin:[0,4,0,2]};
   if(node.field) {
     const rows=node.worksheet?3:1;
     return {unbreakable:true,stack:[{text:node.field,bold:true,fontSize:9,margin:[0,8,0,2]},
