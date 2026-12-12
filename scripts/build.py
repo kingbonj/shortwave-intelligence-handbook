@@ -61,7 +61,8 @@ def themed_drawing(asset, description):
     svg = (OUT / asset).read_text(encoding='utf-8')
     svg = re.sub(r'#([0-9a-fA-F]{6})\b', lambda m: f'var(--{tokens[m[1].lower()]},{m[0]})' if m[1].lower() in tokens else m[0], svg)
     # The waterfall uses the ink colour as a plot background in the original.
-    svg = svg.replace('fill="var(--terminal-fg,#17392e)"', 'fill="var(--terminal-surface,#17392e)"')
+    svg = re.sub(r'(<rect\b[^>]*?)fill="var\(--terminal-fg,#17392e\)"',
+                 r'\1fill="var(--terminal-surface,#17392e)"', svg)
     # Some exact terminal palettes give panel and paper the same colour.
     # Outline the diagram's labelled boxes so the stages remain visible.
     svg = re.sub(r'<rect\b(?=[^>]*fill="var\(--(?:terminal-surface|diagram-band),)(?![^>]*\bstroke=)',
@@ -103,12 +104,16 @@ def render_markdown(text):
             summary = ''
         stem = Path(asset).stem
         anchor = 'field-diagram' if re.match(r'^\d\d-', stem) else stem
+        # The numbered chapter plates share a 420-unit drawing grid and a
+        # 14-unit minimum label. Detail plates need the full reading measure.
+        layout = 'wrap' if anchor == 'field-diagram' else 'full'
         viewer = 'view-' + stem
         drawing = themed_drawing(asset, description)
-        return (f'<h3 id="{anchor}">{title}</h3>\n{summary or ""}<figure class="field-diagram">'
-                f'{drawing}<figcaption><p class="figure-description">{caption}</p>'
+        return (f'<h3 id="{anchor}">{title}</h3>\n{summary or ""}<figure class="field-diagram" data-layout="{layout}">'
+                f'<div class="figure-art">{drawing}'
                 f'<button class="enlarge" type="button" popovertarget="{viewer}">Enlarge diagram</button>'
-                f'<a href="{asset}">Open full-size diagram</a></figcaption></figure>'
+                f'<a href="{asset}">Open full-size diagram</a></div>'
+                f'<figcaption><p class="figure-description">{caption}</p></figcaption></figure>'
                 f'<div class="figure-viewer" id="{viewer}" popover role="dialog" aria-label="{title}">'
                 f'<header><strong>{title}</strong><button type="button" popovertarget="{viewer}" '
                 f'popovertargetaction="hide">Close</button></header>'

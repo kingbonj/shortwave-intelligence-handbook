@@ -193,7 +193,7 @@ dialog header { margin-bottom:1.1rem; }
 }
 @supports selector(:popover-open) {
   .enlarge { display:inline-block; }
-  .field-diagram figcaption > a { display:none; }
+  .figure-art > a { display:none; }
   .figure-viewer:popover-open { display:block; margin:auto; inset:0; width:min(62rem,calc(100% - 1rem)); max-height:90dvh; overflow:auto; padding:1rem; border:1px solid var(--rule); border-radius:.8rem; color:var(--text); background:var(--panel); }
   .figure-viewer::backdrop { background:#071510bd; }
   .figure-viewer header { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-block-end:.75rem; }
@@ -343,6 +343,53 @@ dialog header { margin-bottom:1.1rem; }
 }
 
 .figure-description { margin:.5em 0; color:var(--muted); }
+
+/* Keep detail plates together. Only the chapter illustrations can share a
+   measure with running text, and only if both sides have room at this font. */
+.figure-art { min-inline-size:0; }
+.figure-art :is(.enlarge, a) { margin-block-start:.45em; }
+.field-diagram figcaption { line-height:1.5; }
+@media screen {
+  .chapter-layout article { width:100%; max-inline-size:86ch; container:chapter / inline-size; }
+  .chapter-layout article > p { max-inline-size:74ch; }
+  .field-diagram { display:grid; grid-template-columns:minmax(0,1fr); gap:.5em; max-inline-size:min(100%, 40rem); }
+  .figure-art { display:contents; }
+  .figure-art .themed-drawing { grid-row:1; }
+  .figure-art > :is(button,a) { grid-row:3; justify-self:start; margin:0; }
+  .field-diagram figcaption { grid-row:2; margin:0; padding-inline-start:.85em; border-inline-start:2px solid var(--rule); }
+  .field-diagram .figure-description { margin:0; }
+  .chapter-layout h3:has(+ .field-diagram, + .section-summary + .field-diagram) { margin-block-end:.5em; }
+  @container chapter (min-width:calc(23rem + 36ch + 1.5em)) {
+    .field-diagram[data-layout="wrap"] { display:block; max-inline-size:none; margin-block:.85em .5em; }
+    .field-diagram[data-layout="wrap"] .figure-art {
+      display:block; float:right; float:inline-end;
+      inline-size:clamp(23rem, 47%, 29rem); max-inline-size:calc(100% - 36ch - 1.5em);
+      margin:0 0 .75em 1.5em;
+    }
+    .field-diagram[data-layout="wrap"] .figure-art > :is(button,a) { margin-block-start:.45em; }
+    .field-diagram[data-layout="wrap"] figcaption { margin:0; }
+    .field-diagram[data-layout="wrap"] + .figure-viewer + p { max-inline-size:none; }
+    .chapter-layout article > :where(h2,h3,h4,aside,div:not([popover]),form,ol,ul,pre,section,figure,nav,details,dl,table) { clear:both; }
+  }
+  .bench-preview {
+    max-inline-size:56rem; display:flex; flex-wrap:wrap; align-items:center;
+    gap:.65em 1.5em; font-size:var(--reader-font,1rem);
+  }
+  .bench-preview h2 { flex:0 0 100%; margin:0; }
+  .bench-preview .themed-drawing { flex:1.2 1 25rem; min-inline-size:0; }
+  .bench-preview figcaption { flex:1 1 34ch; margin:0; }
+}
+@media print {
+  .figure-art > :is(button,a),.section-jump { display:none; }
+  .chapter-layout article { width:100%; max-width:none; container:printed-chapter / inline-size; }
+  .field-diagram { max-width:min(100%, 150mm); }
+  .chapter-layout article h3,.section-summary { break-after:avoid; }
+  @container printed-chapter (min-width:calc(86mm + 34ch + 5mm)) {
+    .field-diagram[data-layout="wrap"] { max-width:none; }
+    .field-diagram[data-layout="wrap"] .figure-art { float:right; width:86mm; margin:0 0 2mm 5mm; }
+    .chapter-layout article > :where(h2,h3,h4,aside,div,form,ol,ul,pre,section,figure,nav,details,dl,table) { clear:both; }
+  }
+}
 @media screen and (max-width:800px) {
   .chapter-layout .enlarge,.figure-viewer button { min-height:44px; }
   .chapter-layout .section-jump { font-size:1em; }

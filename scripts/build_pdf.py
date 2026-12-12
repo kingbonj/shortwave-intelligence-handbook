@@ -118,13 +118,15 @@ def assemble(volume):
         entries.append((slug, title))
         for control in article.xpath('.//form[@class="register-filter"] | .//span[@class="register-shortcuts"]'):
             control.drop_tree()
-        for el in article.xpath('.//details[contains(@class,"section-jump")] | .//*[@popover] | .//label[@class="table-mode"] | .//figcaption/button | .//figcaption/a'):
+        for el in article.xpath('.//details[contains(@class,"section-jump")] | .//*[@popover] | .//label[@class="table-mode"] | .//div[@class="figure-art"]/*[self::button or self::a]'):
             el.drop_tree()
         for drawing in article.xpath('.//div[@class="themed-drawing"]'):
             img = drawing.find('img')
             asset = DOCS / img.get('src')
             img.set('src', 'data:image/svg+xml;base64,' + b64encode(asset.read_bytes()).decode())
             drawing.getparent().replace(drawing, img)
+        for art in article.xpath('.//div[@class="figure-art"]'):
+            art.drop_tag()
         for el in article.xpath('.//h3[@id][following-sibling::*[not(@class="section-summary")][1][self::figure]]'):
             diagrams.append((slug + '--' + el.get('id'), el.text_content()))
         for el in article.xpath('.//*[@id]'):
@@ -132,6 +134,15 @@ def assemble(volume):
         article.set('id', slug)
         if slug == '10-workbook':
             prepare_workbook(article)
+        # Contain the print float with the paragraph interpreting it. Later
+        # checklists and tables always begin at the full page measure.
+        for figure in article.xpath('.//figure[@data-layout="wrap"]'):
+            paragraph = figure.getnext()
+            group = html.Element('div', {'class': 'illustrated-passage'})
+            figure.addprevious(group)
+            group.append(figure)
+            if paragraph is not None and paragraph.tag == 'p' and not paragraph.attrib:
+                group.append(paragraph)
         for link in article.xpath('.//a[@href]'):
             href = link.get('href')
             url = urlsplit(href)

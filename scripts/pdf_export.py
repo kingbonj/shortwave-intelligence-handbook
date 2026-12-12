@@ -63,8 +63,15 @@ def block(el):
     elif tag == 'figure':
         img = el.find('img')
         svg = base64.b64decode(img.get('src').split(',',1)[1]).decode()
-        obj = {'stack': [{'drawing': svg}, {'text': rich_text(el.find('figcaption')),
-                                             'style': 'caption'}], 'unbreakable': True}
+        caption = {'text': rich_text(el.find('figcaption')), 'style': 'caption'}
+        if el.get('data-layout') == 'wrap':
+            obj = {'columns': [caption, {'width': 244, 'stack': [{'drawing': svg, 'width': 244}]}],
+                   'columnGap': 14, 'margin': [0, 4, 0, 4], 'unbreakable': True}
+        else:
+            desk_card = bool(el.xpath('ancestor::article[@id="desk-card"]'))
+            obj = {'stack': [{'drawing': svg, 'maxHeight': 124 if desk_card else 345}, caption],
+                   'unbreakable': True}
+        obj['figurePlate'] = True
     elif cls in ('log-field', 'worksheet-notes'):
         if el.find('table') is not None:
             obj = {'stack': [block(el.find('strong')), block(el.find('table'))], 'unbreakable': True}
@@ -92,7 +99,8 @@ def build_export_model(docs, entries, manuscript, volume='manual'):
     tree = html.fromstring(manuscript)
     articles = []
     for el in tree.xpath('//article'):
-        nodes = [block(child) for child in el]
+        nodes = [block(part) for child in el for part in
+                 (list(child) if child.get('class') == 'illustrated-passage' else [child])]
         # Chapter IDs must resolve to a text node for printed page references.
         heading = next(n for n in nodes if n.get('style') == 'h1')
         heading['id'] = el.get('id')

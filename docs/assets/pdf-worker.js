@@ -83,7 +83,7 @@ function resolveDrawing(svg,c,fontMap) {
   const ink={f6f7ef:c.base,'17392e':c.fg,'254b40':c.fg,'62796f':c.control,'08734e':c.trace,
     '23684f':c.trace,'82b590':c.trace,b14c22:c.label,ffca70:c.label};
   // These fills identify alternating bands and panels in the original drawings.
-  return svg.replace(/fill="#17392e"/gi,'fill="'+c.surface+'"')
+  return svg.replace(/(<rect\b[^>]*?)fill="#17392e"/gi,'$1fill="'+c.surface+'"')
     .replace(/#([\da-f]{6})\b/gi,(all,hex)=>ink[hex.toLowerCase()] ||
       (/^(d9eae6|dbe9e4|dbece3|e0ece1|e5f1e8|eef0e7|efe5d3|f5dfcc)$/i.test(hex)?c.surface:all))
     .replace(/system-ui,\s*sans-serif/g,'Book')
@@ -103,7 +103,8 @@ function unpack(node,c,maps) {
     return {unbreakable:true,margin:[0,5,0,6],table:{widths:['*'],body:[[title],[{stack:paragraphs,fillColor:c['note-paper'] || c.surface}]]},
       layout:'fieldNote'};
   }
-  if(node.drawing) return {svg:resolveDrawing(node.drawing,c,maps.normal),fit:[335,310],font:'Book',margin:[0,4,0,2]};
+  if(node.drawing) return {svg:resolveDrawing(node.drawing,c,maps.normal),fit:[node.width || lineWidth,node.maxHeight || 310],
+    alignment:'center',font:'Book',margin:[0,0,0,3]};
   if(node.field) {
     if(node.sketch) return {unbreakable:true,stack:[{text:node.field,bold:true,fontSize:9,margin:[0,6,0,3]},
       {canvas:[{type:'rect',x:0,y:0,w:lineWidth-1,h:95,lineColor:c.divider,lineWidth:.7}]}]};
@@ -167,6 +168,12 @@ function definition(model,c,maps,paper,stationImage) {
   const titles=new Map(model.entries);
   const articles=model.articles.map(({id,nodes})=>{
     const items=nodes.map(n=>unpack(n,c,maps));
+    if(id==='sources') {
+      for(const item of items) {
+        if(item.style==='h2') item.margin=[0,6,0,2];
+        if(item.table) item.margin=[0,2,0,2];
+      }
+    }
     // Avoid pushing the cursor onto a new, empty page with trailing spacing
     // immediately before the following section's mandatory page break.
     let end=items.at(-1);
@@ -178,7 +185,25 @@ function definition(model,c,maps,paper,stationImage) {
       h.outline=true; h.outlineText=h.text.map(s=>typeof s==='string'?s:s.text).join('');
       if(h.headlineLevel>1) h.outlineParentId=id;
     }
-    return {section:items,header:head(titles.get(id))};
+    // Keep the diagram title, its optional reading cue and the complete
+    // figure on the same sheet, including after a device font changes fit.
+    const flow=[];
+    for(const item of items) {
+      if(item.figurePlate) {
+        const titleIndex=flow.length-(flow.at(-1)?.style==='section-summary'?2:1);
+        if(flow[titleIndex]?.headlineLevel===3) {
+          flow.push({stack:[...flow.splice(titleIndex),item],unbreakable:true});
+          continue;
+        }
+      }
+      flow.push(item);
+    }
+    const lastNote=nodes.findLastIndex(n=>n.fieldNote);
+    if(lastNote>=0 && lastNote<items.length-1 && items.slice(lastNote+1).every(n=>n.style==='points')) {
+      const start=flow.indexOf(items[lastNote]);
+      if(start>=0) flow.push({stack:flow.splice(start),unbreakable:true});
+    }
+    return {section:flow,header:head(titles.get(id))};
   });
   pdfMake.addTableLayouts({fieldNote:{hLineWidth:()=>0.7,vLineWidth:()=>0.7,hLineColor:()=>c.fg,vLineColor:()=>c.fg,
     paddingLeft:()=>8,paddingRight:()=>8,paddingTop:()=>4,paddingBottom:()=>4},handbook:{hLineWidth:()=>.55,vLineWidth:()=>0,hLineColor:()=>c.divider,
