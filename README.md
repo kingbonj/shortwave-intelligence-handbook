@@ -89,6 +89,12 @@ The PDF build also generates the custom export manuscript from those same chapte
 
 The Debian walkthrough and advanced exercises await physical station testing. It is independent of SDRplay and the GA800 suppliers. A public reuse licence has not been selected; decide on one before inviting contributions.
 
+## Station artwork
+
+The station mark follows the radio path from the GA800 loop and controller through the RSP1B to the Debian laptop. Tux on the screen is a line-art interpretation of Larry Ewing’s Linux penguin, originally created with The GIMP. [Original artwork and credit](https://commons.wikimedia.org/wiki/File:Tux.jpg)
+
+After editing `docs/assets/station-mark.svg`, run `python scripts/prepare_station_icons.py` with Pillow, Playwright and Chrome installed to rebuild the compact badge and launcher icons. The regular site and PDF builds use the checked-in artwork.
+
 ## Updating the monitoring appendix
 
 The appendix is built from a dated snapshot in `handbook/data/monitoring.json`. A normal handbook build is offline. To fetch a new snapshot, install `lxml` and run `python scripts/refresh_monitoring.py`. Then run `python scripts/build.py`, `python scripts/check_monitoring.py`, the PDF build above, and a final site build to refresh the offline cache. A failed fetch leaves the previous snapshot intact.

@@ -152,7 +152,11 @@ function definition(model,c,maps,paper) {
     const stack=[{text:data.edition,bold:true,fontSize:10,color:accent,margin:[0,0,0,62]},
       {text:data.title,fontSize:38,bold:true,color:ink,margin:[0,0,0,15]},
       {text:data.deck,fontSize:17,color:ink,margin:[0,0,0,23]}];
-    if(front) stack.push({canvas:[{type:'ellipse',x:80,y:90,r1:73,r2:73,lineWidth:3,lineColor:accent}]});
+    if(front) {
+      const colors = {'#d4e7cf':c.fg,'#a6c99f':c.label,'#172f2b':c.base,'#355449':c.surface};
+      const mark = paper ? data.station : data.station.replace(/#(?:d4e7cf|a6c99f|172f2b|355449)\b/g,hex=>colors[hex]);
+      stack.push({svg:mark.replaceAll('font-family="monospace"','font-family="Mono"'),width:lineWidth,margin:[0,18,0,0]});
+    }
     else stack.push({ol:data.steps.map(text=>({text,margin:[0,0,0,7]})),color:ink},
       {text:'kingbonj.github.io/shortwave-intelligence-handbook',link:'https://kingbonj.github.io/shortwave-intelligence-handbook/',color:accent,margin:[0,8,0,0]});
     const footer={text:glyphRuns(data.foot,maps.normal),fontSize:8,color:accent,margin:[edge,4,edge,0]};

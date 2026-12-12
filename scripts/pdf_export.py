@@ -98,5 +98,6 @@ def build_export_model(docs, entries, manuscript):
                 'deck': el.find('p').text_content(), 'foot': el.xpath('./div[@class="cover-foot"]')[0].text_content(),
                 'steps': [li.text_content() for li in el.xpath('./ol/li')]}
     model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles}
+    model['front']['station'] = base64.b64decode(front.find('img').get('src').split(',',1)[1]).decode('utf-8')
     (docs/'assets'/'pdf'/'manual.json').write_text(json.dumps(model, ensure_ascii=False,
                 separators=(',', ':')), encoding='utf-8')

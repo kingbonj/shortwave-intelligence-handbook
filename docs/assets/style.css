@@ -250,9 +250,18 @@ dialog header { margin-bottom:1.1rem; }
 }
 
 .bench-preview h2 { font:inherit; font-size:var(--reader-font,1rem); font-weight:700; margin:0 0 .65em; }
-.cover .bench-preview figcaption { font-size:var(--reader-font,1rem); gap:.45em; }
+.bench-preview { margin:2rem 0; max-width:48rem; }
+.bench-preview figcaption { font-size:var(--reader-font,1rem); display:grid; gap:.45em; margin-top:.65em; }
 .bench-preview figcaption p { margin:0; line-height:1.5; }
-.cover .bench-preview figcaption a { font-size:inherit; }
+.bench-preview figcaption a { font-size:inherit; }
+.station-plate svg { width:100%; height:auto; display:block; }
+.station-plate figcaption { margin-top:1em; font-size:.9em; }
+:root[data-palette] .station-plate [stroke="#d4e7cf"] { stroke:var(--terminal-fg); }
+:root[data-palette] .station-plate [fill="#d4e7cf"] { fill:var(--terminal-fg); }
+:root[data-palette] .station-plate [stroke="#a6c99f"] { stroke:var(--terminal-label); }
+:root[data-palette] .station-plate [fill="#a6c99f"] { fill:var(--terminal-label); }
+:root[data-palette] .station-plate [fill="#172f2b"] { fill:var(--terminal-base); }
+:root[data-palette] .station-plate [fill="#355449"] { fill:var(--terminal-surface); }
 .figure-viewer .figure-description { max-width:68ch; color:var(--text); }
 @media screen {
   :root[data-palette] {

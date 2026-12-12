@@ -10,25 +10,25 @@
   "theme_color": "#172b22",
   "icons": [
     {
-      "src": "assets/loop-round-192.png",
+      "src": "assets/station-round-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/loop-maskable-192.png",
+      "src": "assets/station-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "assets/loop-round-512.png",
+      "src": "assets/station-round-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/loop-maskable-512.png",
+      "src": "assets/station-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

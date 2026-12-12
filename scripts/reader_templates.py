@@ -31,7 +31,7 @@ def chapter_groups(chapters, active='', cards=False):
     return ''.join(blocks)
 
 
-def home(title, subtitle, chapters, cover_plot):
+def home(title, subtitle, chapters, station_mark, cover_plot):
     jump_links = []
     for name, numbers in ROUTES.items():
         label = f'{numbers[0]:02}' if len(numbers) == 1 else f'{numbers[0]:02}–{numbers[-1]:02}'
@@ -42,15 +42,17 @@ def home(title, subtitle, chapters, cover_plot):
 <h1>{escape(title)}</h1><p>{escape(subtitle)}</p>
 <div class="cover-actions"><a href="00-first.html">Hear your first broadcast <span aria-hidden="true">→</span></a>
 <a href="#library">Explore the chapters</a></div></div>
-<figure class="bench-preview"><h2>Can you see both carriers?</h2>{cover_plot}
-<figcaption><p>The test file contains two tones at +1,000 and +1,040 Hz, marked by the dashed lines. Each dot is one measured frequency bin. With 21 ms of samples you see one peak. With 171 ms you can pick out the weaker tone on the right, 6.76 dB below the stronger one.</p>
-<a href="09-lab.html#two-carrier-spectrum">Read the plot and repeat the experiment →</a></figcaption></figure></section>
+<figure class="station-plate">{station_mark}
+<figcaption>RF coax carries the signal from the GA800 controller to the RSP1B. USB carries the samples to Debian.</figcaption></figure></section>
 <nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse the diagrams</a>
 <a href="26-frequency.html">Look up a shortwave frequency</a>
 <a href="13-passband.html#passband-tool">Calculate filter edges</a><a href="10-workbook.html">Try the 20 exercises</a></nav>
 <section id="library" class="library"><h2>Chapter library</h2>
 <details class="library-jump"><summary>Jump to a chapter group</summary><nav aria-label="Chapter groups">{jumps}</nav></details>
 {chapter_groups(chapters,cards=True)}</section>
+<figure class="bench-preview"><h2>Can you see both carriers?</h2>{cover_plot}
+<figcaption><p>The test file contains two tones at +1,000 and +1,040 Hz, marked by the dashed lines. Each dot is one measured frequency bin. With 21 ms of samples you see one peak. With 171 ms you can pick out the weaker tone on the right, 6.76 dB below the stronger one.</p>
+<a href="09-lab.html#two-carrier-spectrum">Read the plot and repeat the experiment →</a></figcaption></figure>
 <p class="validation-note">The Debian setup awaits a physical station test. The handbook identifies published specifications, worked examples and synthetic measurements. <a href="08-reference.html">Official documents and glossary</a></p>'''
 
 

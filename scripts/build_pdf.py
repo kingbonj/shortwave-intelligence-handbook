@@ -147,6 +147,7 @@ def assemble():
 
 
 def document(entries, content, numbers):
+    cover_art = b64encode((DOCS/'assets/station-mark.svg').read_bytes()).decode('ascii')
     page_rules = []
     for idx,(anchor,name) in enumerate(entries):
         running = (anchor[:2] + '  /  ' if anchor[0].isdigit() else '') + name
@@ -158,7 +159,7 @@ def document(entries, content, numbers):
 <style>{Path(__file__).with_name("manual.css").read_text(encoding="utf-8")}{"".join(page_rules)}</style>
 <section class="cover front"><div class="edition">FIELD HANDBOOK &nbsp; / &nbsp; EDITION 0.9 &nbsp; / &nbsp; 12 DECEMBER 2026</div>
 <h1>The Shortwave<br>Intelligence<br>Monitoring Handbook</h1><p class="deck">An operator’s guide to the SDRplay RSP1B, GA800 and Debian Linux</p>
-<div class="ring" aria-hidden="true"></div><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
+<img class="cover-station" src="data:image/svg+xml;base64,{cover_art}" alt="GA800 loop and controller connected by coax to the RSP1B, then by USB to a Debian laptop showing Tux."><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
 <section class="contents"><h1>Contents</h1><ol>{toc}</ol></section>{content}
 <section class="cover back"><div class="edition">SHORTWAVE &nbsp; / &nbsp; FIELD HANDBOOK</div><h1>At the listening desk</h1>
 <p class="deck">Opening the station</p><ol class="jacket-check"><li>Follow the loop lead into the battery-powered controller. Confirm that receiver bias-T is off before connecting the RF feed.</li><li>Start the RSP1B stream. Check for fresh waterfall rows, select AM and open the squelch.</li><li>Use a current UTC schedule. Tune the carrier, then listen through an announcement.</li><li>Record the frequency, UTC, mode, filter width and what established the station’s identity.</li></ol>
