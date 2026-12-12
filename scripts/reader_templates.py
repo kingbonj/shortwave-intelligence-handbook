@@ -46,9 +46,14 @@ PASSBAND = '''<section class="instrument" id="passband-tool"><h3>Passband calcul
 <output id="edges" for="carrier width" aria-live="polite">6 kHz wide · 7372 to 7378 kHz</output>
 <noscript><p>Subtract half the width from the carrier for the lower edge and add it for the upper edge.</p></noscript></section>'''
 
-TOOLS = '''<button class="reader-button" id="open-tools" type="button" hidden>Bookmarks</button>
+TOOLS = '''<button class="reader-button" id="open-tools" type="button" hidden>Bookmarks &amp; theme</button>
 <dialog id="reader-dialog" aria-labelledby="reader-title"><header><h2 id="reader-title">Bookmarks and reading settings</h2>
 <form method="dialog"><button aria-label="Close reading tools">Close</button></form></header>
+<fieldset class="theme-settings" id="theme-settings" hidden><legend>Appearance</legend>
+<label>Colour mode <select id="theme-mode"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label><span id="theme-label">Palette</span> <select id="theme-palette"></select></label>
+<div id="theme-swatches" aria-hidden="true"></div><a id="theme-source" href="https://terminalcolors.com/">Terminal Colors</a>
+</fieldset>
 <label class="size-label">Text size <select id="reader-size"><option value="standard">Standard</option>
 <option value="large">Large</option><option value="larger">Extra large</option></select></label>
 <h3>Your bookmarks</h3><p id="current-place"></p><button id="save-place">Save this place</button>
