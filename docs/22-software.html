@@ -97,7 +97,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<p>The RSP1B produces radio samples. Some programmes need those samples; others need sound <strong>after</strong> a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. <a href="06-logging.html#field-diagram">See the recording branch diagram</a>.</p>
+<p>The RSP1B produces radio samples. Some programmes need those samples; others need sound <em>after</em> a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. <a href="06-logging.html#field-diagram">See the recording branch diagram</a>.</p>
 <p><strong>Choose by the next piece of evidence.</strong> For “was that a station ID?”, take a short demodulated audio clip. For “would another sideband have been clearer?”, save IQ covering both sides. For “does the decoder work?”, start with its known sample and then change only the input source. This order limits how many new components can explain a failure. The <a href="23-audiodesk.html">audio lab</a> and <a href="24-iqdesk.html">IQ lab</a> use that division throughout.</p>
 <aside class="field-note" id="note-the-file-extension-is-only-the-outer-wrapping" aria-label="Field note. The file extension is only the outer wrapping"><p class="field-note-title">The file extension is only the outer wrapping</p><div class="field-note-body"><p>A stereo WAV might contain left and right programme audio, or it might contain I and Q describing one complex signal. A sound editor can open either. A detector that expects complex samples needs to know which interpretation the writer intended. Choose the next tool by the contents and their meaning before trusting the extension. <a href="https://docs.python.org/3/library/wave.html">Python WAV documentation</a></p></div></aside>
 <div class="section-points"><strong>Key points · Choose software by what goes into it</strong><ul>
@@ -147,7 +147,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<p>Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a record/replay cycle. <a href="08-reference.html#section-6">Software updates and support routes</a>.</p>
+<p>Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a <strong>record/replay cycle</strong>. <a href="08-reference.html#section-6">Software updates and support routes</a>.</p>
 <aside class="field-note" id="note-a-frontend-is-also-a-reference-instrument" aria-label="Field note. A frontend is also a reference instrument"><p class="field-note-title">A frontend is also a reference instrument</p><div class="field-note-body"><p>Keep one known-working receiver application available when trying a second one. If both can acquire the hardware but only one delivers audio, you have already established a shared working USB path. Return to the same frequency, mode, width and output device so the comparison tests the application instead of several settings at once.</p></div></aside>
 <div class="section-points"><strong>Key points · The reference receiver and vendor software</strong><ul>
 <li>Use the vendor installer matching the host architecture.</li>
@@ -261,7 +261,7 @@
 </ul></div>
 <h2 id="section-5">Debian command and package index</h2>
 <p class="section-summary"><strong>Section summary</strong> Use Debian’s package names to locate software and the installed manual to confirm its options.</p>
-<p>These tools appear in the installation, diagnostic and recording procedures. Most are standard system tools or small utilities. Follow the package link for your Debian release when a command is missing. <a href="https://packages.debian.org/">Debian package search</a> · <a href="https://www.debian.org/security/">Debian security updates</a> · <a href="https://tracker.debian.org/">Package tracker</a>.</p>
+<p>These tools appear in the installation, diagnostic and recording procedures. Most are standard system tools or small utilities. Follow the <strong>package link for your Debian release</strong> when a command is missing. <a href="https://packages.debian.org/">Debian package search</a> · <a href="https://www.debian.org/security/">Debian security updates</a> · <a href="https://tracker.debian.org/">Package tracker</a>.</p>
 <div class="table-block"><label class="table-mode"><input type="checkbox"> Compare columns</label><div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr>
@@ -318,7 +318,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<aside class="field-note" id="note-installed-available-and-actually-launched" aria-label="Field note. Installed, available and actually launched"><p class="field-note-title">Installed, available and actually launched</p><div class="field-note-body"><p>A package query can name an installed version even while your shell launches a locally built copy from an earlier directory on its search path. Compare the executable location with the package record before reporting a version mismatch. This matters particularly on sid stations that retain a maintainer build beside the packaged tool. <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference</a></p></div></aside>
+<aside class="field-note" id="note-installed-available-and-actually-launched" aria-label="Field note. Installed, available and actually launched"><p class="field-note-title">Installed, available and actually launched</p><div class="field-note-body"><p>A package query can name an installed version even while your shell launches a locally built copy from an earlier directory on its search path. Compare the executable location with the package record before reporting a version mismatch. This matters particularly on sid stations that retain a maintainer build beside the packaged tool. <a href="https://www.debian.org/doc/manuals/debian-reference/"><em>Debian Reference</em></a></p></div></aside>
 <div class="section-points"><strong>Key points · Debian command and package index</strong><ul>
 <li>Check suite and architecture before interpreting a missing candidate.</li>
 <li>A package can omit an optional receiver module.</li>

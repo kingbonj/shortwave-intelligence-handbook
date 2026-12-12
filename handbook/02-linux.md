@@ -19,12 +19,12 @@ uname -m
 uname -r
 ```
 
-Use the release name and package architecture in your log. The vendor installer distinguishes x86-64 and AArch64. A 64-bit processor running a 32-bit userland needs a matching 64-bit operating system for this application. Play a local sound file and check the desktop output device.
+Use the release name and **package architecture** in your log. The vendor installer distinguishes x86-64 and AArch64. A 64-bit processor running a 32-bit userland needs a matching 64-bit operating system for this application. Play a local sound file and check the desktop output device.
 
 > [!NOTE]
 > **Which architecture is the installer asking about?**
 >
-> The processor name on the case and the package architecture can answer different questions. Debian’s dpkg reports the architecture used for native packages. A build can therefore be unsuitable for an installation even if its product description says “Linux”. Record the output of dpkg --print-architecture beside the exact download name before diagnosing an installer failure. [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
+> The processor name on the case and the package architecture can answer different questions. Debian’s dpkg reports the architecture used for native packages. A build can therefore be unsuitable for an installation even if its product description says “Linux”. Record the output of dpkg --print-architecture beside the exact download name before diagnosing an installer failure. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
 **Key points · 2.1 Check the host**
 
@@ -35,7 +35,7 @@ Use the release name and package architecture in your log. The vendor installer 
 
 **Section summary.** Read the installer’s dependency checks before deciding how to handle a Debian-specific failure.
 
-Leave the RSP1B disconnected during installation. The commands below describe the Linux installer linked by SDRplay at the December 2026 source check. Recheck its download page when using a later release. Work in your own terminal on the Debian desktop. If the machine uses sudo, install these Debian utilities as follows. With a separate administrator account, ask that administrator to install the packages.
+**Leave the RSP1B disconnected** during installation. The commands below describe the Linux installer linked by SDRplay at the December 2026 source check. Recheck its download page when using a later release. Work in your own terminal on the Debian desktop. If the machine uses sudo, install these Debian utilities as follows. With a separate administrator account, ask that administrator to install the packages.
 
 ```sh
 sudo apt update
@@ -73,8 +73,8 @@ bash install.sh
 **Section summary.** Move from the kernel’s device list to the application and finally to the speaker.
 
 1. Run `lsusb` with the receiver disconnected. Plug the RSP1B into the computer, run it again and look for the new device. `lsusb -t` shows the USB tree if a hub is involved.
-2. Launch **SDRconnect** from the desktop application menu as the normal user. For the installer inspected here, running `/opt/sdrconnect/SDRconnect` from a desktop terminal also exposes startup diagnostics. Save the first specific error if the application exits.
-3. Select the local RSP1B and press Play. Fresh waterfall lines show that samples are arriving. Stop and start once more to check that the application can release and reopen the receiver.
+2. Launch SDRconnect from the desktop application menu **as the normal user**. For the installer inspected here, running `/opt/sdrconnect/SDRconnect` from a desktop terminal also exposes startup diagnostics. Save the first specific error if the application exits.
+3. Select the local RSP1B and press **Play**. Fresh waterfall lines show that samples are arriving. Stop and start once more to check that the application can release and reopen the receiver.
 4. Record Debian release, architecture, kernel, software build, hardware revision, date and the result of each check. Continue with the [first-broadcast walkthrough](00-first.md).
 
 ### What each Debian check proves
@@ -85,7 +85,7 @@ bash install.sh
 
 **Figure reading.** Work down the three rows. A new lsusb entry checks enumeration, fresh waterfall rows after Play check acquisition, and a familiar WAV through the headphones checks desktop playback. A frozen waterfall can still have a convincing picture.
 
-Run the USB comparison with the same terminal open so both lists remain visible. An added entry means the kernel could read a device descriptor. It still leaves open whether your desktop user can start a sample stream. Press Play and watch for **new** waterfall rows. A stationary trace can be the last frame from an earlier run. Finally, play a familiar local audio file through the intended output. If that succeeds while the receiver display moves silently, move on to SDRconnect’s mute, squelch and demodulation settings. The [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/) covers the host, and the [fault-bench procedure](17-debian.md#section-2) follows a reconnect.
+Run the USB comparison with the same terminal open so both lists remain visible. An added entry means the kernel could read a device descriptor. It still leaves open whether your desktop user can start a sample stream. Press Play and watch for **new** waterfall rows. A stationary trace can be the last frame from an earlier run. Finally, play a familiar local audio file through the intended output. If that succeeds while the receiver display moves silently, move on to SDRconnect’s mute, squelch and demodulation settings. The [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/) covers the host, and the [fault-bench procedure](17-debian.md#section-2) follows a reconnect.
 
 > [!NOTE]
 > **What a USB device number remembers**
@@ -161,7 +161,7 @@ lsusb -t
 timedatectl status
 ```
 
-Add three observations by hand: the SDRconnect version shown by the installed application, the name of the selected sound output, and whether pressing Play produced new waterfall lines. Run the same checklist after a change. For example, the same kernel, USB tree and moving waterfall with a newly selected HDMI audio sink makes the output route a better first suspect than the antenna. A changed kernel alongside a disappearing USB entry calls for the kernel journal around the disconnect. [Clock status fields](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html) · [Fault diagnosis](07-troubleshooting.md)
+Add three observations by hand: the SDRconnect version shown by the installed application, the name of the selected sound output, and whether pressing **Play** produced new waterfall lines. Run the same checklist after a change. For example, the same kernel, USB tree and moving waterfall with a newly selected HDMI audio sink makes the output route a better first suspect than the antenna. A changed kernel alongside a disappearing USB entry calls for the kernel journal around the disconnect. [Clock status fields](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html) · [Fault diagnosis](07-troubleshooting.md)
 
 For a dated USB baseline and a repeatable suspend or recording fault, use [Debian at the fault bench](17-debian.md).
 

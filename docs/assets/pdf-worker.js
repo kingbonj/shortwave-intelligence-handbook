@@ -60,11 +60,10 @@ async function loadFonts(face, local) {
   const bundled=['normal-400','normal-700','italic-400','italic-700'];
   const keys=['normal','bold','italics','bolditalics'];
   for(const [i,key] of keys.entries()) {
-    if(local && !local[key]) continue;
-    const {path,map}=await add(key,face==='default'?serif[i]:slug+'-'+bundled[i]+'.ttf',local?.[key]);
+    const fallbackFile = local || face==='default' ? serif[i] : slug+'-'+bundled[i]+'.ttf';
+    const {path,map}=await add(key,fallbackFile,local?.[key]);
     names[key]=path; maps[key]=map;
   }
-  for(const key of keys) {names[key] ||= names.normal; maps[key] ||= maps.normal;}
   const mono=await add('Mono','DejaVuSansMono.ttf');
   pdfMake.addVirtualFileSystem(vfs);
   pdfMake.addFonts({Book:names,Mono:Object.fromEntries(keys.map(key=>[key,mono.path]))});

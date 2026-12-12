@@ -8,7 +8,7 @@ A working USB radio depends on several agreements: the kernel must see a device,
 
 **Section summary.** Capture the state visible to your ordinary account before changing services or permissions.
 
-Run the following in a terminal on the Debian desktop while the station is working. The commands inspect the host and create one private text file in a directory under your home. Each run uses a UTC timestamp so a later check can be compared with the original. Keep the log locally and redact hardware identifiers before sharing excerpts.
+Run the following in a terminal on the Debian desktop **while the station is working**. The commands inspect the host and create one private text file in a directory under your home. Each run uses a UTC timestamp so a later check can be compared with the original. Keep the log locally and redact hardware identifiers before sharing excerpts.
 
 ```sh
 mkdir -p ~/shortwave-lab
@@ -64,11 +64,11 @@ A line printed at the same second as an audible click is a correlation. Repeat t
 
 **Section summary.** A disk can have sufficient space but still fall behind a sustained write stream.
 
-Free space determines how long a recording can grow. Sustained write rate helps determine whether the recorder can keep up. A nearly empty removable drive can still be a poor destination for wide IQ. First run `df -h .` in the chosen directory. Make an authorised 30-second trial and verify playback; increase duration only after that succeeds.
+*Free space* determines how long a recording can grow. *Sustained write rate* helps determine whether the recorder can keep up. A nearly empty removable drive can still be a poor destination for wide IQ. First run `df -h .` in the chosen directory. Make an authorised 30-second trial and verify playback; increase duration only after that succeeds.
 
 If glitches begin during recording, note when they start relative to pressing Record. Repeat once with audio only, then with a lower IQ rate if selectable. Keep the same RF signal and output device. If only wide IQ fails, retain the original rate in the report along with the trial file size and duration. If all live audio stutters with recording off, the disk test addresses the wrong boundary.
 
-Compare a saved file twice. If a gap reappears at exactly the same elapsed time, try a different playback output. A file defect follows the timestamp. Resource contention on playback may move with other activity. A successful read of a small test file does not prove sustained operation for a full evening.
+Compare a saved file twice. If a gap reappears at **exactly the same elapsed time**, try a different playback output. A file defect follows the timestamp. Resource contention on playback may move with other activity. A successful read of a small test file does not prove sustained operation for a full evening.
 
 ### What a recording buffer does during a stall
 
@@ -117,7 +117,7 @@ If the device exists but the reopened application retains a stale selection, exp
 
 **Section summary.** Build a record that separates one changed package or setting from background churn.
 
-When an upgrade precedes a fault, list the last successful session and first failed one, then record the relevant package, kernel and SDRconnect build dates. Debian packages and the vendor’s desktop installer have different release histories. An updated browser or unrelated package arriving the same day provides little evidence about a USB failure. Check the package’s actual change notes and the vendor’s release notes before drawing conclusions. [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/) · [SDRconnect releases](https://sdrplay.com/sdrconnect/)
+When an upgrade precedes a fault, list the last successful session and first failed one, then record the relevant package, kernel and SDRconnect build dates. Debian packages and the vendor’s desktop installer have different release histories. An updated browser or unrelated package arriving the same day provides little evidence about a USB failure. Check the package’s actual change notes and the vendor’s release notes before drawing conclusions. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/) · [SDRconnect releases](https://sdrplay.com/sdrconnect/)
 
 Use `diff -u` on the two saved baseline files, quoting their actual paths. Expect the time and possibly the USB bus address to differ. Look for a changed kernel release, missing device, new hub or change of architecture information. Add manual observations about output route and application build. A short excerpt around the meaningful difference is easier for a maintainer to use than two unannotated inventories.
 
@@ -135,7 +135,7 @@ Use `diff -u` on the two saved baseline files, quoting their actual paths. Expec
 
 **Section summary.** Close a fault using the workload that originally triggered it.
 
-A repair is demonstrated by reproducing the condition that used to fail and observing it succeed. If a fault appeared after fifteen minutes of IQ capture, a thirty-second audio test is encouraging but incomplete. Repeat the intended duration with room to spare on the destination, listen during capture and replay the critical interval.
+A repair is demonstrated by reproducing the condition that used to fail and observing it succeed. If a fault appeared after fifteen minutes of IQ capture, a thirty-second audio test is encouraging but incomplete. **Repeat the intended duration** with room to spare on the destination, listen during capture and replay the critical interval.
 
 Record the result as “zero failures in three 20-minute trials after changing the USB cable” if those are your actual observations. Preserve an unresolved alternative, such as an incidental port change, when you could not isolate it. A careful conclusion makes the next failure easier to interpret. [Receiver fault cases](07-troubleshooting.md)
 

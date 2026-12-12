@@ -6,9 +6,9 @@
 
 **Section summary.** Learn the three coordinates of the display before touching gain or bandwidth.
 
-The spectrum shows signal strength against frequency; the waterfall shows the same spectral information over successive time intervals. Brightness or colour depends on display settings. A strong-looking carrier is not necessarily an intelligible signal. Receiver bandwidth, propagation and interference all affect listening quality.
+The *spectrum* shows signal strength against frequency; the *waterfall* shows the same spectral information over successive time intervals. Brightness or colour depends on display settings. A strong-looking carrier is not necessarily an intelligible signal. Receiver bandwidth, propagation and interference all affect listening quality.
 
-The centre frequency locates the span of captured spectrum. The selected receive frequency is the channel you are demodulating. The demodulation filter defines which nearby frequency components are passed to audio. These controls are related but are not the same thing.
+The *centre frequency* locates the span of captured spectrum. The *selected receive frequency* is the channel you are demodulating. The *demodulation filter* defines which nearby frequency components are passed to audio. These controls are related but are not the same thing.
 
 ### One AM station on a waterfall
 
@@ -81,7 +81,7 @@ Widths are approximate starting points. Display conventions can differ between a
 
 **Section summary.** More gain helps only while the receiver still handles the strongest signals linearly.
 
-The GA800 is active, so the receiver is already being fed an amplified signal. Maximum gain is not always best. Reduce gain if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.
+The GA800 is active, so the receiver is already being fed an amplified signal. Maximum gain is not always best. **Reduce gain** if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.
 
 For a repeatable gain comparison, sideband selection during fading and FFT interpretation, follow the [advanced receiving exercises](09-lab.md).
 
@@ -185,7 +185,7 @@ Imagine a programme centred at 7375 kHz with a strong neighbour at 7380 kHz. Wit
 
 Keep the wanted VFO at 7375 kHz and look at the upper edge on Aux SP. Narrow from roughly 8 to 6 kHz, then listen to the consonants of the wanted voice. If the neighbour subsides but the wanted speech becomes too dull, restore the wider setting and move only the upper edge inward using asymmetric filtering. Save the clearest phrase and the final edge positions. Put the symmetric preset back before tuning another channel. [SDRplay asymmetric-filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 
-If both voices remain equally centred through all three settings, consider a co-channel broadcast. A frequency filter cannot separate programmes occupying the same spectrum. Try turning the loop or checking a parallel frequency. An identification announcement from the stronger voice establishes only that one of the programmes was present.
+If both voices remain equally centred through all three settings, consider a *co-channel* broadcast. A frequency filter cannot separate programmes occupying the same spectrum. Try turning the loop or checking a parallel frequency. An identification announcement from the stronger voice establishes only that one of the programmes was present.
 
 To calculate the filter edges for any tuned channel and compare detector choices, open [Inside the passband](13-passband.md).
 

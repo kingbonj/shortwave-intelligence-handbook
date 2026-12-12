@@ -32,7 +32,7 @@ A wide IQ file can include signals beyond your intended programme. Choose the na
 
 **Section summary.** Convert sample pairs into a byte rate before promising a recording duration.
 
-For PCM audio, multiply sample rate by channels and bytes per sample. For raw complex samples, use pairs per second and bytes per pair. At 2 million complex pairs/s, 16-bit I plus 16-bit Q consumes 8 million bytes/s. A nominal 30-minute capture needs 14.4 GB before headers or file splitting. If the file uses 32-bit floating point for each component, the same interval needs twice that space.
+For PCM audio, multiply sample rate by channels and bytes per sample. For raw complex samples, use **pairs per second and bytes per pair**. At 2 million complex pairs/s, 16-bit I plus 16-bit Q consumes 8 million bytes/s. A nominal 30-minute capture needs 14.4 GB before headers or file splitting. If the file uses 32-bit floating point for each component, the same interval needs twice that space.
 
 Open the intended directory in Terminal and run `pwd` followed by `df -h .`. The dot selects the filesystem containing that working directory; checking the home filesystem while writing to a removable drive gives the wrong budget. Record a 30-second trial with the chosen rate and recorder settings. Use the actual file length in bytes divided by actual duration. Multiply that measured rate by the intended session duration. Allow for other writes, filesystem overhead and an orderly stop.
 
@@ -83,7 +83,7 @@ Permission or source terms relevant to retention:
 Replay software, date and result:
 ```
 
-For a raw interchange file, byte order, sample type and component order are essential. The Signal Metadata Format describes a structured way of pairing sample data with metadata, including datatype and sample rate. Its specification is useful even if you keep ordinary notes. Giving an existing file a new suffix does not convert its encoding or supply missing metadata. [SigMF specification](https://sigmf.org/)
+For a raw interchange file, *byte order, sample type and component order* are essential. The Signal Metadata Format describes a structured way of pairing sample data with metadata, including datatype and sample rate. Its specification is useful even if you keep ordinary notes. Giving an existing file a new suffix does not convert its encoding or supply missing metadata. [SigMF specification](https://sigmf.org/)
 
 > [!NOTE]
 > **The missing coordinate in a narrow IQ file**
@@ -121,7 +121,7 @@ Listen once near a quiet interval as well as near the loudest passage. Clipping 
 
 Suppose an IQ recording shows the expected carrier but a second reference known to be above it appears below. Before assigning a surprising frequency, check whether the analyser expects I+jQ or the opposite sign convention. Exchanging the components or reversing the sign of one component can mirror frequency orientation. Use a known positive-offset synthetic tone to test the analysis path.
 
-If every offset and duration is wrong by the same factor, inspect the effective sample rate. Playing samples acquired at 48,000 pairs/s as 96,000 pairs/s doubles frequency offsets and halves duration. A correct-looking centre label can hide the mistake because the centre is often metadata supplied separately from the samples.
+If every offset and duration is wrong by the same factor, inspect the **effective sample rate**. Playing samples acquired at 48,000 pairs/s as 96,000 pairs/s doubles frequency offsets and halves duration. A correct-looking centre label can hide the mistake because the centre is often metadata supplied separately from the samples.
 
 If the shape looks reasonable but levels are wildly wrong, inspect integer versus float representation and amplitude normalisation. Preserve the original bytes and experiment on a copy. Write down each assumed format rather than trying random combinations until the waterfall looks familiar. [Known two-tone reference](09-lab.md)
 
@@ -139,7 +139,7 @@ If the shape looks reasonable but levels are wildly wrong, inspect integer versu
 
 **Section summary.** Build an archive around the evidence you may want to retrieve.
 
-Keep separate directories for original captures, derived audio and notes. A filtered replay exported to share with a colleague is a derivative. Record the input filename, time offsets, mode, filter edges and any processing so the result can be reproduced. Retain original timestamps and avoid publishing material for which you lack permission.
+Keep separate directories for original captures, derived audio and notes. A filtered replay exported to share with a colleague is a *derivative*. Record the input filename, time offsets, mode, filter edges and any processing so the result can be reproduced. Retain original timestamps and avoid publishing material for which you lack permission.
 
 An index can start as a small table: UTC, frequency, source, identity confidence, interesting timestamp and filename. Give an uncertain station a neutral label. If a later identification changes, append the evidence rather than silently renaming history. Six well-described examples of fading, overload and adjacent interference make a more useful training collection than hundreds of unexplained recordings.
 

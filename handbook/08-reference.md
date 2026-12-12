@@ -16,7 +16,7 @@ For a package-by-package lookup, open the [software directory and official proje
 | Check controller power and impedance | [Chelegance controller specification photograph](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-controller-interface-e1793159944835.webp) | The pictured version specifies a 50 Ω interface, internal rechargeable cell and USB-C charging. Its maximum gain figure is a supplier specification. |
 | Set the loop away from the desk | [Chelegance remote-placement illustration](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-remote-placement.webp) | Compare the separated loop and controller arrangement with the direct-mount option. |
 
-The official GA800 materials located for this edition are the product record and manufacturer illustrations. A separately downloadable manufacturer-issued GA800 instruction manual could not be verified. Use the leaflet supplied with your revision for switch markings and charging indications. The GA450 is a different model. For kit variations, [K-PO’s listing](https://www.k-po.com/product/deshibo-ga-800/) and [WiMo’s listing](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna) are distributor references.
+The official GA800 materials located for this edition are the product record and manufacturer illustrations. A separately downloadable manufacturer-issued GA800 instruction manual could not be verified. Use the **leaflet supplied with your revision** for switch markings and charging indications. The GA450 is a different model. For kit variations, [K-PO’s listing](https://www.k-po.com/product/deshibo-ga-800/) and [WiMo’s listing](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna) are distributor references.
 
 > [!NOTE]
 > **Models can share a product photograph**
@@ -59,14 +59,14 @@ The official GA800 materials located for this edition are the product record and
 | Official resource | When to use it |
 | --- | --- |
 | [Debian downloads and installation manuals](https://www.debian.org/distrib/) | Choose the image and installation guide for the host architecture, and verify installation media. |
-| [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/) | Look up shell basics, administrator access, package management and diagnostic commands. |
+| [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/) | Look up shell basics, administrator access, package management and diagnostic commands. |
 | [Debian package search](https://packages.debian.org/) | Look up a dependency for your release and architecture after an installer error. |
 | [Debian usbutils package](https://packages.debian.org/trixie/usbutils) | Identifies the package that supplies the USB enumeration tool used in this handbook. The linked entry is for Debian 13 (trixie). |
 
 > [!NOTE]
 > **The manual on the machine has a date**
 >
-> A web manual often follows the latest software. The local man page usually belongs to the package installed on the machine. Compare the package version first when an option in an online example is rejected. The local page describes what you can try today, while the release history can explain when the newer option appeared. [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
+> A web manual often follows the latest software. The local man page usually belongs to the package installed on the machine. Compare the package version first when an option in an online example is rejected. The local page describes what you can try today, while the release history can explain when the newer option appeared. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
 **Key points · 8.3 Debian Linux**
 
@@ -77,7 +77,7 @@ The official GA800 materials located for this edition are the product record and
 
 **Section summary.** A broadcaster’s service page and a regulator’s guidance answer different desk questions.
 
-A schedule identifies a planned transmission. Use the edition covering the listening date and check your UTC clock. The [Radio Romania International winter 2026–27 schedule](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) supplies the French-service example in the walkthrough. For the historical material, [Priyom](https://priyom.org/number-stations/station-schedule) is an independent research source.
+A schedule identifies a *planned transmission*. Use the edition covering the listening date and check your UTC clock. The [Radio Romania International winter 2026–27 schedule](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) supplies the French-service example in the walkthrough. For the historical material, [Priyom](https://priyom.org/number-stations/station-schedule) is an independent research source.
 
 For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) and [section 48 of the Wireless Telegraphy Act 2006](https://www.legislation.gov.uk/ukpga/2006/36/section/48). For other countries use the local regulator.
 
@@ -97,26 +97,26 @@ For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.
 
 | Term | Meaning at the receiver |
 | --- | --- |
-| ADC | Analogue-to-digital converter. Its sampling and input range constrain what the software can recover. |
-| AGC | Automatic gain control. It reduces level changes and can mask differences in loudness during comparisons. |
-| AM / SAM | Amplitude modulation / synchronous AM detection. SAM uses a locally recovered carrier reference. |
-| Bandwidth | Width of a frequency interval. State whether it is capture bandwidth, demodulator width or audio bandwidth. |
-| Bias-T | Adds DC to the RF coax. Leave it off when connecting the battery-powered GA800 output. |
-| Carrier | The central RF component of a conventional AM broadcast. Programme information occupies sidebands. |
-| CW | Continuous wave. Keying a carrier produces Morse signals which a receiver can render as an audible tone. |
-| dB / dBFS | A ratio on a logarithmic scale / level referenced to digital full scale. |
-| DRM | Digital Radio Mondiale. Digital broadcast modulation requiring a compatible decoder. |
-| FFT | Fast Fourier transform, used to estimate the frequency content of a block of samples. |
-| HF / RF | High frequency (3–30 MHz) / radio frequency. |
-| IQ | In-phase and quadrature sample pairs representing a captured frequency span. |
-| LSB / USB | Lower / upper sideband. In cabling instructions USB means Universal Serial Bus. |
-| Notch / passband | A rejected frequency region / the region a filter passes. |
-| SNR | Signal-to-noise ratio, meaningful when its measurement bandwidth is known. |
-| SDR | Software-defined radio. Here the computer selects and demodulates signals from the receiver’s samples. |
-| Squelch | Mutes audio below a threshold. Disable it when looking for a weak first broadcast. |
-| UTC | Coordinated Universal Time. Record the UTC date as well as the hour near midnight. |
-| VFO | Variable frequency oscillator. In the application its tuned frequency identifies the channel you are listening to. |
-| Waterfall | Successive spectra arranged in time. Each new line shows that another display interval has elapsed. |
+| **ADC** | Analogue-to-digital converter. Its sampling and input range constrain what the software can recover. |
+| **AGC** | Automatic gain control. It reduces level changes and can mask differences in loudness during comparisons. |
+| **AM / SAM** | Amplitude modulation / synchronous AM detection. SAM uses a locally recovered carrier reference. |
+| **Bandwidth** | Width of a frequency interval. State whether it is capture bandwidth, demodulator width or audio bandwidth. |
+| **Bias-T** | Adds DC to the RF coax. **Leave it off** when connecting the battery-powered GA800 output. |
+| **Carrier** | The central RF component of a conventional AM broadcast. Programme information occupies sidebands. |
+| **CW** | Continuous wave. Keying a carrier produces Morse signals which a receiver can render as an audible tone. |
+| **dB / dBFS** | A ratio on a logarithmic scale / level referenced to digital full scale. |
+| **DRM** | Digital Radio Mondiale. Digital broadcast modulation requiring a compatible decoder. |
+| **FFT** | Fast Fourier transform, used to estimate the frequency content of a block of samples. |
+| **HF / RF** | High frequency (3–30 MHz) / radio frequency. |
+| **IQ** | In-phase and quadrature sample pairs representing a captured frequency span. |
+| **LSB / USB** | Lower / upper sideband. In cabling instructions USB means Universal Serial Bus. |
+| **Notch / passband** | A rejected frequency region / the region a filter passes. |
+| **SNR** | Signal-to-noise ratio, meaningful when its measurement bandwidth is known. |
+| **SDR** | Software-defined radio. Here the computer selects and demodulates signals from the receiver’s samples. |
+| **Squelch** | Mutes audio below a threshold. Disable it when looking for a weak first broadcast. |
+| **UTC** | Coordinated Universal Time. Record the UTC date as well as the hour near midnight. |
+| **VFO** | Variable frequency oscillator. In the application its tuned frequency identifies the channel you are listening to. |
+| **Waterfall** | Successive spectra arranged in time. Each new line shows that another display interval has elapsed. |
 
 **Evidence at the bench, 12 December 2026.** Check the model and revision against the item on your desk. The available GA800 illustrations and distributor leaflet leave the charge indication and supplied adaptors dependent on the kit. SDRplay documents its Linux targets. A Debian archive entry confirms that a binary exists for that architecture. To establish that a sid station works, keep the kernel, API and application versions with a receiver-open, tune, record and replay log. An off-air observation establishes reception for one place and time. The publisher’s schedule alone establishes a plan. Hardware specifications and package lists describe the linked versions. The worked exercises are operating procedures awaiting a local station log.
 
@@ -171,7 +171,7 @@ For dated monitoring reports, archives and current signal schedules, use the [nu
 | The recorder reports pairs/s | Bytes/s = pairs/s × bytes per I/Q pair | 2 million pairs/s × 4 bytes = 8 MB/s |
 | A listening slot is 01:00 on Saturday in Japan | Subtract nine hours and adjust the date | 16:00 UTC on Friday |
 
-**Reading a level.** dBm expresses power relative to one milliwatt; 0 dBm is 1 mW. dBFS expresses level relative to a digital full-scale reference. A dB value on its own expresses a ratio. Record the unit shown on the actual display. A numerical conversion from dBFS to antenna-input dBm requires the applicable calibration and receiver settings. [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [Measurement procedures](09-lab.md)
+**Reading a level.** dBm expresses power relative to *one milliwatt*; 0 dBm is 1 mW. dBFS expresses level relative to a *digital full-scale reference*. A dB value on its own expresses a *ratio*. Record the unit shown on the actual display. A numerical conversion from dBFS to antenna-input dBm requires the applicable calibration and receiver settings. [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [Measurement procedures](09-lab.md)
 
 > [!NOTE]
 > **A factor of a thousand hiding in plain sight**
@@ -186,7 +186,7 @@ For dated monitoring reports, archives and current signal schedules, use the [nu
 
 **Figure reading.** Read down from 7.375 MHz to 7,375 kHz to 7,375,000 Hz. All three entries name the same dial setting. Before entering a schedule frequency, match its unit to the unit beside the receiver control.
 
-Read the unit printed **beside** the digits before moving the dial. In a schedule expressed in kHz, the entry 7375 calls for 7.375 MHz on a MHz display. A 5 kHz step from there goes to 7.380 MHz. If you moved to 7.425 MHz instead, you changed by 50 kHz and may have crossed several channels. This is a convenient scale check on an unfamiliar tuning control. Keep the source’s original unit in your log and enter the [detector width separately](13-passband.md#field-diagram). Both fields can be written in kHz but describe different quantities.
+Read the unit printed *beside* the digits before moving the dial. In a schedule expressed in kHz, the entry 7375 calls for 7.375 MHz on a MHz display. A 5 kHz step from there goes to 7.380 MHz. If you moved to 7.425 MHz instead, you changed by 50 kHz and may have crossed several channels. This is a convenient scale check on an unfamiliar tuning control. Keep the source’s original unit in your log and enter the [detector width separately](13-passband.md#field-diagram). Both fields can be written in kHz but describe different quantities.
 
 **Key points · One dial reading in three units**
 

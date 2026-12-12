@@ -38,7 +38,7 @@ At HF, ionospheric electron density, path angle and frequency all matter. A wave
 
 At the lower end, absorption and the noise at the receiving site can make a returned signal useless for speech. At the upper end, the ionosphere may no longer return sufficient energy along the path. Between these limits lies a range that varies over the day. Broadcasters often choose different frequencies for different UTC windows to follow that range. A high band remaining open after your sunset is quite plausible when much of the path is still sunlit. [Introduction to HF radio propagation, Australian Space Weather Services](https://www.sws.bom.gov.au/Category/Educational/Other%20Topics/Radio%20Communication/Intro%20to%20HF%20Radio.pdf)
 
-Take a sheet of paper and sketch transmitter, receiver and a rough midpoint. Note whether it is daylight, twilight or dark at each during the proposed slot. Choose a lower and higher **scheduled** channel if offered. Write down which you expect to be clearer and why. Keep the prediction even if the opposite happens.
+Take a sheet of paper and sketch transmitter, receiver and a rough midpoint. Note whether it is daylight, twilight or dark at each during the proposed slot. Choose a lower and higher *scheduled* channel if offered. Write down which you expect to be clearer and why. Keep the prediction even if the opposite happens.
 
 ### A one-hop HF path through the ionosphere
 
@@ -69,7 +69,7 @@ Imagine a listener halfway along the ground between the two dots. The ray drawn 
 
 **Section summary.** A path diary is most valuable when it includes missed predictions.
 
-Suppose a service lists two simultaneous analogue channels to your region. Check whether the sites, times and languages match. Fix gain and AM bandwidth and listen A–B–A for 30 seconds per interval. Record both the carrier and whether you could follow a sentence. A strong carrier with a competing co-channel voice may be the worse channel.
+Suppose a service lists two simultaneous analogue channels to your region. **Check whether the sites, times and languages match**. Fix gain and AM bandwidth and listen A–B–A for 30 seconds per interval. Record both the carrier and whether you could follow a sentence. A strong carrier with a competing co-channel voice may be the worse channel.
 
 | Illustrative sequence | Lower channel | Higher channel | What you can infer |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ If several normally readable public signals fade together, try a broadcast on a 
 
 A second copy of the same words can come from a relay, a second receiver running through the speakers, a browser stream or propagation over different paths. First close the browser player and mute other desktop sources. Stop acquisition briefly: if the voice continues, the sound has another route. Restart the RSP1B and check the programme returns.
 
-If two voices persist only on-air, note whether they speak identical words at a consistent delay. Inspect whether two carriers are resolvable. Narrow a filter edge and observe which voice changes. A shared channel can carry unrelated programmes; matching language alone is weak evidence. Slow fading or a changing tonal quality may reflect multipath without an audibly distinct second programme.
+If two voices persist only on-air, note whether they speak identical words at a *consistent delay*. Inspect whether two carriers are resolvable. Narrow a filter edge and observe which voice changes. A shared channel can carry unrelated programmes; matching language alone is weak evidence. Slow fading or a changing tonal quality may reflect multipath without an audibly distinct second programme.
 
 > [!NOTE]
 > **How far could an echo travel?**

@@ -26,7 +26,7 @@ On **Debian sid**, start with the [unstable package and maintainer build guide](
 | Hear a Digital Radio Mondiale broadcast | A compatible digital IF or IQ feed | [Dream](https://github.com/Drm-tools/dream) | The decoder synchronises and displays service information. Audio also requires codec support. |
 | Keep reception notes | UTC, frequency and what you heard | [Handbook operator log](operator-log.html) or [LibreOffice Calc](https://www.libreoffice.org/discover/calc/) | Save a trial entry and reopen it or its exported CSV. |
 
-The RSP1B produces radio samples. Some programmes need those samples; others need sound **after** a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. [See the recording branch diagram](06-logging.md#field-diagram).
+The RSP1B produces radio samples. Some programmes need those samples; others need sound *after* a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. [See the recording branch diagram](06-logging.md#field-diagram).
 
 **Choose by the next piece of evidence.** For “was that a station ID?”, take a short demodulated audio clip. For “would another sideband have been clearer?”, save IQ covering both sides. For “does the decoder work?”, start with its known sample and then change only the input source. This order limits how many new components can explain a failure. The [audio lab](23-audiodesk.md) and [IQ lab](24-iqdesk.md) use that division throughout.
 
@@ -53,7 +53,7 @@ The RSP1B produces radio samples. Some programmes need those samples; others nee
 | [SDRconnect WebSocket interface](https://sdrplay.com/websocket-api/) | Documented control interface to a running SDRconnect instance. A client can use supported controls for a repeatable session. | Optional automation. Consult the documentation for your installed release. The handbook website and operator log work independently of this interface. |
 | [SDRuno](https://sdrplay.com/sdruno/) | SDRplay’s Windows receiver suite. Older SDRplay tutorials and plug-ins often refer to its panels. | Windows alternative. For the Debian procedures follow SDRconnect’s controls and release notes. |
 
-Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a record/replay cycle. [Software updates and support routes](08-reference.md#section-6).
+Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a **record/replay cycle**. [Software updates and support routes](08-reference.md#section-6).
 
 > [!NOTE]
 > **A frontend is also a reference instrument**
@@ -117,7 +117,7 @@ Download release updates from the product’s own page. Save the old and new ver
 
 **Section summary.** Use Debian’s package names to locate software and the installed manual to confirm its options.
 
-These tools appear in the installation, diagnostic and recording procedures. Most are standard system tools or small utilities. Follow the package link for your Debian release when a command is missing. [Debian package search](https://packages.debian.org/) · [Debian security updates](https://www.debian.org/security/) · [Package tracker](https://tracker.debian.org/).
+These tools appear in the installation, diagnostic and recording procedures. Most are standard system tools or small utilities. Follow the **package link for your Debian release** when a command is missing. [Debian package search](https://packages.debian.org/) · [Debian security updates](https://www.debian.org/security/) · [Package tracker](https://tracker.debian.org/).
 
 | Command or package | Purpose at the listening desk | Maintainer or package documentation |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ These tools appear in the installation, diagnostic and recording procedures. Mos
 > [!NOTE]
 > **Installed, available and actually launched**
 >
-> A package query can name an installed version even while your shell launches a locally built copy from an earlier directory on its search path. Compare the executable location with the package record before reporting a version mismatch. This matters particularly on sid stations that retain a maintainer build beside the packaged tool. [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
+> A package query can name an installed version even while your shell launches a locally built copy from an earlier directory on its search path. Compare the executable location with the package record before reporting a version mismatch. This matters particularly on sid stations that retain a maintainer build beside the packaged tool. [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
 **Key points · Debian command and package index**
 

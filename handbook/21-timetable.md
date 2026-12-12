@@ -2,13 +2,13 @@
 
 **Chapter route.** Choose a row that applies to your UTC date and region. Use broadcaster plans, time stations and monitoring calendars to answer different listening questions.
 
-Use the UTC date as well as the time. The tables below were checked on **12 December 2026**. They show published transmission plans and monitoring references. To record what actually reached your antenna, open the [operator log](operator-log.html).
+Use the **UTC date** as well as the time. The tables below were checked on **12 December 2026**. They show published transmission plans and monitoring references. To record what actually reached your antenna, open the [operator log](operator-log.html).
 
 ## Daily international broadcasts
 
 **Section summary.** Choose a current UTC slot before entering its frequency into the receiver.
 
-Radio Romania International publishes these French-service slots for **25 October 2026 to 27 March 2027**. Select a primary frequency to start a log entry with the station, mode and frequency filled in. Tune the primary first. The reserve is for transmitter faults and may be quiet during normal service. [Original schedule and reserve frequencies](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) · [Seasonal updates and transmitter notices](https://www.rri.ro/en/useful-information-en/how-to-listen)
+Radio Romania International publishes these French-service slots for **25 October 2026 to 27 March 2027**. Select a primary frequency to start a log entry with the station, mode and frequency filled in. **Tune the primary first**. The reserve is for transmitter faults and may be quiet during normal service. [Original schedule and reserve frequencies](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) · [Seasonal updates and transmitter notices](https://www.rri.ro/en/useful-information-en/how-to-listen)
 
 | Daily UTC | Target | Primary kHz | Reserve kHz | Primary mode |
 | --- | --- | ---: | ---: | --- |
@@ -67,7 +67,7 @@ NIST’s station record, updated 3 December 2026, includes WWV on 25 MHz at 2.5 
 
 Open the [updated UTC calendar](26-frequency.md#section-3) for a particular date, the [frequency appendix](26-frequency.md#section-4) for a dial reading, or the [cross-border broadcast timetable](26-frequency.md#section-5) for public programmes.
 
-These are selected December E11 predictions from the community timetable. Use its current month column and check the legend for retired or uncertain slots before planning a session. Compare any identification with the [profile and recordings](https://priyom.org/number-stations/english/e11) and the [dated observations](05-signals.md#section-5).
+These are selected December E11 predictions from the community timetable. Use its **current month column** and check the legend for retired or uncertain slots before planning a session. Compare any identification with the [profile and recordings](https://priyom.org/number-stations/english/e11) and the [dated observations](05-signals.md#section-5).
 
 | UTC days in December | Start UTC | Frequency and mode | Monitoring reference |
 | --- | --- | --- | --- |

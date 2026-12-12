@@ -31,7 +31,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Section summary.** Build a drawing whose arrows distinguish RF from the two power paths.
 
-1. Disconnect the RSP1B’s USB cable. Turn the GA800 controller off and unplug its USB-C charger. On the desk place the loop, controller, BNC-to-BNC lead, BNC-female to SMA-male adaptor and receiver in that order. Set aside the 3.5 mm lead.
+1. **Disconnect the RSP1B’s USB cable**. Turn the GA800 controller off and unplug its USB-C charger. On the desk place the loop, controller, BNC-to-BNC lead, BNC-female to SMA-male adaptor and receiver in that order. Set aside the 3.5 mm lead.
 2. Fit the loop to the controller’s loop connection as shown on your unit’s leaflet. Start in the direct-mount configuration if your kit permits it. Align the lugs on each BNC socket with the plug slots, push gently and turn the collar until it stops.
 3. Attach one end of the BNC lead to the controller’s **receiver output**. Couple the other end to the adaptor. Leave the adaptor’s threaded SMA end free until you check the receiver’s bias-T in exercise 02. Support the cable so it cannot pull on the socket.
 4. Draw the connections you actually made. Use a second colour for the cable between the computer and the RSP1B’s square USB Type-B socket. Mark the separate charging port on the GA800. If your controller differs from the picture, identify its two RF connections from its leaflet before proceeding.
@@ -51,7 +51,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 1. With the RSP1B unplugged, open **Terminal** from the Debian application menu. Run `mkdir -p ~/shortwave-lab`, then `lsusb > ~/shortwave-lab/usb-before.txt`. If Debian reports “command not found”, install the Debian usbutils package as described in [Debian setup](02-linux.md).
 2. Connect the receiver directly to the computer with the USB data cable. Run `lsusb > ~/shortwave-lab/usb-after.txt` and then `diff -u ~/shortwave-lab/usb-before.txt ~/shortwave-lab/usb-after.txt`. Find the new device line marked with a plus sign. Run `lsusb -t` to view the port tree.
-3. Open **SDRconnect** from the desktop menu. In the device selector at the top left choose the local **RSP1B**, then press **Play**. In **Device Settings**, locate **Bias-T** and check it is off. Watch for new waterfall lines.
+3. Open SDRconnect from the desktop menu. In the device selector at the top left choose the local RSP1B, then press **Play**. In **Device Settings**, locate **Bias-T** and check it is off. Watch for new waterfall lines.
 4. Stop acquisition and unplug the receiver’s USB cable. Screw the SMA adaptor from exercise 01 onto the RSP1B finger-tight, supporting the adaptor body. Reconnect USB, select the receiver, start acquisition again and verify bias-T remains off. Switch on the GA800 on battery power.
 
 **Checkpoint.** A new USB line proves enumeration; a moving waterfall proves the application is streaming. If the first is missing, try a different cable. If only the second is missing, close other receiver applications and reselect the local device. [SDRplay startup sequence](https://sdrplay.com/product/rsp1b/)
@@ -109,7 +109,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Section summary.** Test whether a saved frequency is recoverable at the next session.
 
 1. Tune an identified public broadcast and write down its VFO, mode and bandwidth. Open the **Frequencies** tab to find the stored-frequency list. SDRplay documents the bottom-right column as its default location from v1.0.6; a customised layout can place it elsewhere.
-2. Select a personal list or create one in the module. Enable its edit mode and use its add-entry control. Check the new row against the live VFO; if it opens empty, enter the frequency using the units in the column. Give it a name that includes the service and season.
+2. Select a personal list or create one in the module. Enable its edit mode and use its add-entry control. **Check the new row against the live VFO**; if it opens empty, enter the frequency using the units in the column. Give it a name that includes the service and season.
 3. Finish editing the cell, then **leave edit mode** to save the list in builds following the v1.0.6 behaviour. Tune away by changing a VFO digit. Activate the saved frequency row and check that the VFO returns. Restore AM and the filter yourself if the row only restores frequency.
 4. Stop acquisition, close SDRconnect normally and reopen it. Select the local receiver, check bias-T off, reopen your list and recall the row. Compare its settings with your notes.
 
@@ -172,7 +172,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Section summary.** Treat an old bookmark as a test of the schedule date.
 
 1. In a browser, open a broadcaster’s current and previous seasonal schedules. Locate the **same language, target area and service** in both. Copy the effective dates, weekdays, UTC windows, frequencies and any DRM marking into two rows. [Schedule directory](05-signals.md)
-2. Run `date -u` and select a current analogue slot. During that slot, turn on the GA800, select the RSP1B, press Play and choose AM. Multiply the current kHz entry by 1000 for the VFO readout in Hz.
+2. Run `date -u` and select a current analogue slot. During that slot, turn on the GA800, select the RSP1B, press **Play** and choose AM. Multiply the current kHz entry by 1000 for the VFO readout in Hz.
 3. Hover over the VFO digits and scroll until the readout matches. Check for a carrier and listen for an announcement. Store the entry in your personal list using exercise 05 and include the season in the name.
 4. Open the saved entry again and compare its time and units with your two rows. Mark the old entry as historical in your notes. If the frequency stayed the same, look for a changed time or target; an unchanged schedule is also a result.
 
@@ -264,7 +264,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 1. Find a public AM programme with interference stronger on one side of its carrier. Select AM and a roughly 6 kHz **Filter Preset**. On **Aux SP**, zoom until the carrier and shaded passband edges are easy to distinguish. Leave loop and RF gain fixed.
 2. Listen for 20 seconds. Note which side contains the neighbour: above the wanted carrier is the upper sideband, below it is the lower. Choose the next narrower AM preset and repeat. Listen for both improved speech and lost treble.
-3. Return to the original width. Enable asymmetric filter adjustment on **Aux SP**. Move the passband edge on the interfering side inward towards the carrier, keeping the opposite edge in place. Watch the shaded region to verify which edge moved. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
+3. Return to the original width. Enable asymmetric filter adjustment on **Aux SP**. Move the passband edge on the interfering side inward towards the carrier, **keeping the opposite edge in place**. Watch the shaded region to verify which edge moved. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 4. Select **SAM** if offered in your build and give the detector time to settle. Compare the cleaner side at similar audio volume. For a fair repeat, replay the same IQ passage using exercise 14. Return to AM and restore the original filter afterwards.
 
 **Checkpoint.** You should be able to describe which side you rejected and whether speech became easier to follow. If both sides narrowed together, check the asymmetric-filter toggle before repeating.
@@ -318,7 +318,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Section summary.** Locate a broken connection using the last known good observation.
 
 1. Tune a readable AM programme. Note the application volume position, VFO and current UTC. Play a local sound file briefly through the same desktop output and then stop the file.
-2. Slide only the SDRconnect volume to zero. Leave the receiver streaming. Run `lsusb` in Terminal, watch the waterfall for five seconds and briefly replay the local sound file. Record which checks still pass.
+2. Slide only the SDRconnect volume to zero. **Leave the receiver streaming**. Run `lsusb` in Terminal, watch the waterfall for five seconds and briefly replay the local sound file. Record which checks still pass.
 3. Restore the SDRconnect volume. Confirm programme audio returns. Now press the receiver’s **Stop** control instead. Repeat the USB, waterfall and local sound checks.
 4. Compare the two cases: with volume zero the waterfall should continue; with acquisition stopped new samples should cease. Press **Play**, check the receiver is live and restore the original settings.
 
@@ -388,7 +388,7 @@ If a candidate line is a mirror image of a fixed carrier, their midpoint lies at
 **Section summary.** Separate display precision from the uncertainty of the observation.
 
 1. For a hardware reading, identify an audible public frequency standard as in exercise 09. Fix the loop and gain, enter its nominal frequency, then open the spectrum display settings and note the effective sample rate, **FFT Size** and window. Zoom until its peak is clear of neighbours. Do not apply a frequency correction.
-2. With the peak away from the exact capture centre if possible, read its frequency against the calibrated horizontal scale or a frequency marker. Take three readings 20 seconds apart without moving the VFO. Record displayed precision and bin spacing (rate divided by FFT length). A VFO that says exactly 10 MHz only tells you what you requested.
+2. With the peak away from the exact capture centre if possible, read its frequency against the calibrated horizontal scale or a frequency marker. Take **three readings 20 seconds apart** without moving the VFO. Record displayed precision and bin spacing (rate divided by FFT length). A VFO that says exactly 10 MHz only tells you what you requested.
 3. In Debian Calculator, subtract nominal Hz from each measured value. Divide that difference by nominal Hz, then multiply by 1,000,000. For a 10,000,020 Hz reading of a 10,000,000 Hz standard the apparent offset is +2 ppm. If your bin spacing or time variation exceeds 20 Hz, say so alongside the result.
 4. Without an audible standard, run exercise 16’s two Python blocks. Use the stronger long-window peak, subtract the known +1000 Hz tone and record the offset in **baseband Hz** alongside the 5.86 Hz bin spacing. Label the result “synthetic file”; the RSP1B was outside this measurement.
 
@@ -412,7 +412,7 @@ Five measurements that agree closely can all inherit the same offset from a rece
 3. Move the loop in the order **A, B, B, A**, allowing the same settling and observation time at each mark, e.g. ten seconds each. Make the second B a separate observation. Repeat three rounds for twelve rows. Return to the initial position at the end.
 4. Separate the six A values and six B values. Sort each group. In Debian Calculator average its third and fourth values for its median; subtract smallest from largest for its range. Compare the difference between medians with the repeated readings’ spread. Displayed peak-to-floor separation is a relative metric dependent on FFT settings.
 
-**Check your arithmetic.** For illustrative A readings of 18, 19, 19, 20, 21 and 23 dB, the median is 19.5 dB and the range is 5 dB. Keep the time order in the original log and sort a copy for this calculation.
+**Check your arithmetic.** For illustrative A readings of 18, 19, 19, 20, 21 and 23 dB, the median is 19.5 dB and the range is 5 dB. Keep the time order in the original log and **sort a copy** for this calculation.
 
 **Keep** all twelve rows. If two visits to A disagree more than the apparent A/B improvement, report that the test did not resolve the difference. [Power and uncertainty](09-lab.md)
 
@@ -428,7 +428,7 @@ Five measurements that agree closely can all inherit the same offset from a rece
 **Section summary.** Test whether another operator can reproduce your successful station.
 
 1. Select a public programme you may record with at least ten minutes left in its UTC slot. Write a handover sheet with primary and backup kHz, mode, filter, schedule link and intended UTC start/stop. Draw the RF cable path and note the GA800 power state and orientation.
-2. Have the operator start at the desk with acquisition stopped. Follow the sheet to check the connections, launch SDRconnect, select the local RSP1B, verify bias-T off and press Play. Set AM, enter the primary VFO frequency and confirm a moving waterfall and audible programme. Write down the actual start UTC using `date -u`.
+2. Have the operator start at the desk with acquisition stopped. Follow the sheet to check the connections, launch SDRconnect, select the local RSP1B, verify bias-T off and press **Play**. Set AM, enter the primary VFO frequency and confirm a moving waterfall and audible programme. Write down the actual start UTC using `date -u`.
 3. Select the recording directory and format as in exercise 14. Check `df -h .` in that directory. For the same mode and rate, multiply the measured size of a 30-second trial by 20 to estimate ten minutes. Start the recorder and note its running indication. If the primary is absent, try the documented backup and log the switch time.
 4. Stop the **recorder** at the planned finish, then stop **acquisition**. Find the file with `ls -lht` and replay its beginning and end using the appropriate IQ or audio player. Write down the actual duration, identification evidence and any interruption.
 5. Give just the sheet to a second operator, or use it yourself another day. Record the first step where a cable, setting or file path had to be guessed. Add that missing detail and repeat that step.

@@ -31,7 +31,7 @@ The example is a template, not an actual reception log. Private logs and recordi
 
 **Section summary.** Choose the point in the receiver chain that preserves what you may need later.
 
-Demodulated audio contains the output of the chosen receive mode and filter. In-phase and quadrature (IQ) samples retain information about a captured spectrum segment, permitting later signal analysis within that segment. IQ recordings consume substantially more storage; their size depends on sample rate, sample format, channel count and duration.
+*Demodulated audio* contains the output of the chosen receive mode and filter. *In-phase and quadrature* (IQ) samples retain information about a captured spectrum segment, permitting later signal analysis within that segment. IQ recordings consume substantially more storage; their size depends on sample rate, sample format, channel count and duration.
 
 Only record material you are authorised to receive and retain. Check disk space, time synchronisation and recording metadata before an extended session.
 
@@ -68,7 +68,7 @@ Suppose the last word of a station name is buried under a whistle. A programme-a
 
 SDRplay offers a low-level hardware API for IQ acquisition and advertises a higher-level WebSocket API for SDRconnect integration. Before giving software control, rehearse a two-minute capture of material you may record. Write the intended UTC start and stop, select the local RSP1B, confirm mode and VFO, and start acquisition. Start the recorder separately. At the end stop the recorder first and reopen the file. Record the actual duration and destination. [SDRconnect WebSocket interface](https://sdrplay.com/websocket-api/)
 
-For an automated session, require observable evidence at each transition: device available, samples flowing, requested frequency read back, file growing, file closed, and a successful replay. If the device is busy, report the missed slot. If the file stops growing, preserve the partial file and report the last successful time. A start command alone cannot tell you how much of a programme was captured. The [measurement bench](09-lab.md) describes the corresponding manual trial.
+For an automated session, require observable evidence at each transition: device available, samples flowing, requested frequency read back, file growing, file closed, and a successful replay. If the device is busy, report the missed slot. If the file stops growing, **preserve the partial file** and report the last successful time. A start command alone cannot tell you how much of a programme was captured. The [measurement bench](09-lab.md) describes the corresponding manual trial.
 
 The GA800's tune-free design removes one manual operation, but an unattended station still needs verified power stability, thermal behaviour, USB reliability and adequate storage. Do not leave an unverified charging arrangement unattended.
 
@@ -147,7 +147,7 @@ These are decimal payload sizes before headers. Check the actual file format and
 
 **Worked notebook entry, illustrative.** “21:06–21:08 UTC, 7375 kHz, AM, 6 kHz total. Loop on battery parallel to the window. French speech intelligible except for two fades; no station announcement heard. Candidate from published winter schedule. Retain as tentative.” If a later announcement confirms the service, append the time and words that established it. Keeping the first observation intact explains why your confidence changed.
 
-After saving a permitted recording, open it, listen near both ends and check that the duration covers the intended interval. For IQ, move the VFO within the captured span and back again to verify replay. Store a text note beside the file with UTC, centre frequency, **listening** frequency, sample format, rate and station identification evidence. To check that a later copy contains the same bytes on Debian, run `sha256sum` on the original and copy and compare the two digests. A matching digest verifies the copy; replay tests whether the original was useful.
+After saving a permitted recording, open it, **listen near both ends** and check that the duration covers the intended interval. For IQ, move the VFO within the captured span and back again to verify replay. Store a text note beside the file with UTC, centre frequency, *listening* frequency, sample format, rate and station identification evidence. To check that a later copy contains the same bytes on Debian, run `sha256sum` on the original and copy and compare the two digests. A matching digest verifies the copy; replay tests whether the original was useful.
 
 For storage budgets and sample-format checks, see [Preserve and replay a recording](14-recordings.md). For a report to a broadcaster, see [Write a reception report](16-reports.md).
 

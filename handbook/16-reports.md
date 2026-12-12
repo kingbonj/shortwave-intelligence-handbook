@@ -8,7 +8,7 @@ A good report lets a broadcaster, another listener or your future self answer th
 
 **Section summary.** Identify programme, service and transmitter in layers rather than assigning a single confidence score.
 
-Start with raw observations. “Speech in French followed by music, 21:07 UTC” is an observation. “Consistent with the listed French broadcast” is an inference. “Announcer named the service at 21:15 UTC” supplies stronger identification. Repeating the first inference in several databases does not turn it into an independent observation.
+Start with raw observations. “Speech in French followed by music, 21:07 UTC” is an *observation*. “Consistent with the listed French broadcast” is an *inference*. “Announcer named the service at 21:15 UTC” supplies stronger identification. Repeating the first inference in several databases does not turn it into an independent observation.
 
 | Evidence | What it can support | What remains open |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ SINPO has five positions. Signal strength, interference, noise, propagation dist
 
 Imagine a steady broadcast with adequate signal, intrusive adjacent speech, little background noise, little fading and only fair overall intelligibility. An illustrative report might be **42543**: good strength, severe interference, negligible noise, slight propagation disturbance and fair overall merit. Another operator might reasonably grade a boundary differently. Add the audible explanation, which survives the difference in judgement.
 
-Do not compute overall merit by averaging the first four digits. A very strong co-channel programme can make the wanted voice unreadable even when the wanted carrier looks strong and the background is quiet. If the broadcaster asks for a simpler readability description, give the requested format and preserve detailed settings in the private notebook.
+**Do not compute overall merit by averaging the first four digits**. A very strong co-channel programme can make the wanted voice unreadable even when the wanted carrier looks strong and the background is quiet. If the broadcaster asks for a simpler readability description, give the requested format and preserve detailed settings in the private notebook.
 
 > [!NOTE]
 > **Five judgements that travel well**
@@ -111,7 +111,7 @@ Notice what was left out: a transmitter power guessed from the strength, a count
 
 **Section summary.** Before comparing logs, align their dates, locations and definitions of success.
 
-Line up UTC date, frequency, mode, observation location and the source’s time convention. Check whether an online receiver displays its own time zone or the observer’s. Where two reports reproduce the same contributor credit and identical detail, count them as one provenance chain. Independently timestamped observations from different receivers are stronger evidence of on-air activity.
+Line up UTC date, frequency, mode, observation location and the source’s time convention. Check whether an online receiver displays its own time zone or the observer’s. Where two reports reproduce the same contributor credit and identical detail, **count them as one provenance chain**. Independently timestamped observations from different receivers are stronger evidence of on-air activity.
 
 Different receivers disagree for good reasons: local noise, target beam, distance, ionospheric conditions and operator technique. “Another listener heard it, so my receiver must be faulty” ignores these variables. First establish that your station can receive some public programme in the relevant region of spectrum. Then ask whether a nearby listener with a comparable antenna heard the same target at the same time.
 
@@ -129,7 +129,7 @@ Different receivers disagree for good reasons: local noise, target beam, distanc
 
 **Section summary.** An annual notebook makes seasonal changes visible only if the observations are comparable.
 
-Use one row per listening interval, including unsuccessful attempts. At the end of a month group by band, UTC hour and target region. Record how often you tried each combination. Ten successes on a band you visited fifty times and three successes on a band you visited three times tell a different story from raw counts alone.
+Use one row per listening interval, **including unsuccessful attempts**. At the end of a month group by band, UTC hour and target region. Record how often you tried each combination. Ten successes on a band you visited fifty times and three successes on a band you visited three times tell a different story from raw counts alone.
 
 Keep conclusions conditional. A month of clear evening reception in one room supports a practical listening habit for that operator. It is weak evidence for a universal best band. Pick one unanswered question for the next month and change the schedule of your observations to address it. [Station log template](06-logging.md) · [Public monitoring directories](05-signals.md)
 

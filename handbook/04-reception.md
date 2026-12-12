@@ -24,7 +24,7 @@ Absence of a signal on a known frequency does not prove the receiver is faulty. 
 
 **Section summary.** Judge each adjustment by the difference between programme and background.
 
-Test one change at a time. Compare a permitted reference broadcast from two antenna positions, then repeat with different loop orientations. Note the change in signal relative to the nearby noise floor, not just a larger signal reading. The antenna's directional response can help reject a local noise source.
+**Test one change at a time**. Compare a permitted reference broadcast from two antenna positions, then repeat with different loop orientations. Note the change in signal relative to the nearby noise floor, not just a larger signal reading. The antenna's directional response can help reject a local noise source.
 
 If possible, compare battery-only antenna operation against USB charging, using the same gain and filter settings. This establishes whether the charging source introduces noise in your specific installation. It does not establish whether indefinite charging is safe; consult the documentation for your unit.
 
@@ -45,7 +45,7 @@ Common interference sources include LED lighting, chargers, computers, displays 
 
 Imagine the source stays still while you turn the loop through half a revolution. In the sketch the distance from the centre represents the received amplitude. It falls to a minimum twice per full turn, so a minimum alone cannot distinguish opposite directions. A desk, the coax and nearby wiring can spoil this ideal shape. Mark the position where a particular buzz is weakest, then check whether speech is easier to follow there. Keep gain fixed and [return to the starting mark](10-workbook.md#field-diagram) before crediting the change to the antenna. Keep separate notes for different noise sources because they may have different minima.
 
-On the broad top of an ideal loop response, a small turn changes pickup only slightly. Near a deep minimum, a small turn can make a buzz reappear distinctly. Approach the quiet angle from each side and mark both points where the buzz returns. Their midpoint is a more repeatable desk setting than a guess made in one sweep.
+On the broad top of an ideal loop response, a small turn changes pickup only slightly. Near a deep minimum, a small turn can make a buzz reappear distinctly. Approach the quiet angle from each side and **mark both points where the buzz returns**. Their midpoint is a more repeatable desk setting than a guess made in one sweep.
 
 **Key points · Turn the loop through a noise null**
 
@@ -112,7 +112,7 @@ Daylight absorption can weaken lower HF signals. Higher frequencies can travel w
 
 Choose a quiet patch beside a public broadcast and leave the receiver settings fixed. Compare the window, desk and an interior wall with the loop orientation unchanged. At each position note the noise pattern and whether the nearby broadcast is intelligible. Then repeat at the best position with the loop turned a quarter-turn. This separates the benefit of placement from the benefit of rotation.
 
-Switch one nearby light or charger you control off and back on. A comb of evenly spaced lines that disappears and returns with that device provides a repeatable clue. Record the device and cable positions. With impulsive clicks, compare the receiver’s noise blanker at a low setting. With steady hiss, try modest noise reduction and listen for watery speech. Restore the baseline after each comparison. [SDRplay noise processing application note](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf)
+Switch one nearby light or charger you control **off and back on**. A comb of evenly spaced lines that disappears and returns with that device provides a repeatable clue. Record the device and cable positions. With impulsive clicks, compare the receiver’s noise blanker at a low setting. With steady hiss, try modest noise reduction and listen for watery speech. Restore the baseline after each comparison. [SDRplay noise processing application note](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf)
 
 > [!NOTE]
 > **A map of a single buzz**
@@ -128,7 +128,7 @@ Switch one nearby light or charger you control off and back on. A comb of evenly
 
 **Section summary.** Think of the path as a circuit through a changing ionosphere, rather than ranking stations by distance alone.
 
-Some energy reaches nearby receivers along the surface. Some travels upwards and returns after refraction through ionised regions of the atmosphere. Between useful surface coverage and the first returning skywave there can be a skip zone. Distance alone is therefore a poor guide to which programme will sound strongest.
+Some energy reaches nearby receivers along the surface. Some travels upwards and returns after refraction through ionised regions of the atmosphere. Between useful surface coverage and the first returning skywave there can be a *skip zone*. Distance alone is therefore a poor guide to which programme will sound strongest.
 
 The path changes over the day. Increasing ionisation can support a higher usable frequency, while absorption lower in the ionosphere can weaken a lower-frequency daytime path. The useful frequency depends on the whole route, its length and angle, and conditions at the time. Compare a broadcaster’s lower and higher parallel channels when its schedule gives the same transmitter site and target. Different antenna beams or powers are still possible confounders.
 
@@ -174,7 +174,7 @@ These illustrative readings come from a paper exercise using a single public car
 | B | −71 dBFS | −95 dBFS | 24 dB | Clearer pauses |
 | Back at A | −66 dBFS | −85 dBFS | 19 dB | Background buzz returns |
 
-At B the wanted signal fell by 6 dB, but the local floor fell by 10 dB. Choosing the largest carrier would have sent you back to A. The 4 dB improvement in displayed separation is worth repeating. The return visit tells you how much the path changed while you moved the loop. Repeat B–A–B before making B the permanent location.
+At B the wanted signal fell by 6 dB, but the local floor fell by 10 dB. Choosing the largest carrier would have sent you back to A. The **4 dB improvement in displayed separation** is worth repeating. The return visit tells you how much the path changed while you moved the loop. Repeat B–A–B before making B the permanent location.
 
 Consider a different observation: with the loop stationary, the carrier drops 12 dB, the floor hardly moves, and the programme recovers half a minute later. Try a parallel channel and note whether its fades coincide. If a dip moves across one sideband as speech becomes rough, compare synchronous AM. If the floor rises across many channels together, revisit the room noise test. Each pattern suggests a different next move, even though all three sound like a weak station.
 

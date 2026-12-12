@@ -55,12 +55,12 @@ Stop acquisition before disconnecting the receiver. Support the adaptor and pack
 **Section summary.** At the second site, separate moving the station from changing its power source.
 
 1. Listen to the laptop’s local audio before starting SDRconnect. Reconnect the USB receiver and use the same USB port where practical. Select the local RSP1B, check bias-T off and assemble the RF path as in the first-listen procedure.
-2. Restore the recorded mode, filter and gain. Confirm the VFO by reading the digits. A bookmark may also recall settings you did not intend to vary.
+2. Restore the recorded mode, filter and gain. **Confirm the VFO by reading the digits**. A bookmark may also recall settings you did not intend to vary.
 3. Recreate the antenna geometry as closely as the new room permits. Let the cable settle and step back. Run the same minute of observations on the same broadcast.
 4. Try the clear patch at the same offset. Listen for broad hiss, a buzz that changes with activity, or evenly spaced narrow lines. Record what actually changed.
-5. If time permits, return to the first site during the same transmission. If this is impossible, label it a two-site survey and repeat in the opposite site order another day.
+5. If time permits, return to the first site during the same transmission. If this is impossible, label it a *two-site survey* and repeat in the opposite site order another day.
 
-A lower floor on an automatically rescaled display can appear just as bright as a high one. Compare the numeric vertical scale before comparing waterfall colours. If either site required a different gain to prevent overload, record two trials: one at the common usable setting and another at each site’s preferred setting.
+A lower floor on an automatically rescaled display can appear just as bright as a high one. Compare the **numeric vertical scale** before comparing waterfall colours. If either site required a different gain to prevent overload, record two trials: one at the common usable setting and another at each site’s preferred setting.
 
 > [!NOTE]
 > **Why a move takes longer than a fade**
@@ -75,7 +75,7 @@ A lower floor on an automatically rescaled display can appear just as bright as 
 
 **Figure reading.** Read A to B across the desk row to test the laptop charger. Read A to C down the battery column to test position. If only D is noisy, repeat C to D at the window to check whether the charger effect depends on location.
 
-Here the power column refers to the laptop; the GA800 stays on its own battery throughout. Start at A and compare B at the same desk. Restore A before moving to C. A change from A directly to D alters two things, so a quieter signal there cannot distinguish distance from charger noise. Keep cable layout as similar as the move allows, and check that unplugging the charger leaves the computer awake. Record a nearby clear frequency as well as the wanted programme. The [loop response diagram](04-reception.md#field-diagram) explains why a small accidental rotation can complicate a site comparison.
+Here the power column refers to the *laptop*; the GA800 stays on its own battery throughout. Start at A and compare B at the same desk. Restore A before moving to C. A change from A directly to D alters two things, so a quieter signal there cannot distinguish distance from charger noise. Keep cable layout as similar as the move allows, and check that unplugging the charger leaves the computer awake. Record a nearby clear frequency as well as the wanted programme. The [loop response diagram](04-reception.md#field-diagram) explains why a small accidental rotation can complicate a site comparison.
 
 **Key points · Separate site and power changes**
 

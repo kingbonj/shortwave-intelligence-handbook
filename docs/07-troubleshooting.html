@@ -75,7 +75,7 @@
 </ul></div>
 <h2 id="section-3">7.3 When a test is inconclusive</h2>
 <p class="section-summary"><strong>Section summary</strong> An inconclusive test often changed two variables or used an uncertain signal.</p>
-<p>Change a single variable, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.</p>
+<p><strong>Change a single variable</strong>, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.</p>
 <aside class="field-note" id="note-a-test-with-two-possible-answers" aria-label="Field note. A test with two possible answers"><p class="field-note-title">A test with two possible answers</p><div class="field-note-body"><p>If both a dead antenna and a wrong UTC slot explain an empty frequency, opening the same schedule again tests neither at the receiver. Try a strong, independently identified channel with the same setup. Hearing it establishes a working RF path on that channel. Then try the target again in its published window. If both fail but a saved IQ recording plays, you have narrowed the fault to the live path without yet proving the antenna defective.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.3 When a test is inconclusive</strong><ul>
 <li>Return to the previous configuration.</li>
@@ -83,7 +83,7 @@
 </ul></div>
 <h2 id="section-4">7.4 Follow silence through the receive chain</h2>
 <p class="section-summary"><strong>Section summary</strong> Follow silence from the output back towards the antenna.</p>
-<p>Start at the first checkpoint whose result you do not know. Use the same public AM target while moving between checkpoints.</p>
+<p>Start at the <strong>first checkpoint whose result you do not know</strong>. Use the same public AM target while moving between checkpoints.</p>
 <div class="table-block"><label class="table-mode"><input type="checkbox"> Compare columns</label><div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr>
@@ -175,7 +175,7 @@
 </ul></div>
 <h2 id="section-5">7.5 Dropouts after several minutes</h2>
 <p class="section-summary"><strong>Section summary</strong> A delayed failure needs a timed workload and a record of what happened at the transition.</p>
-<p>First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. Note the UTC second when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.</p>
+<p>First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. <strong>Note the UTC second</strong> when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.</p>
 <pre><code class="language-sh">date -u
 lsusb -t
 journalctl -k -b --utc --since &quot;10 minutes ago&quot; --no-pager
@@ -241,8 +241,8 @@ df -h .
 </ul></div>
 <h2 id="section-7">7.7 Make a fault reproducible for another operator</h2>
 <p class="section-summary"><strong>Section summary</strong> Make a report small enough to reproduce and detailed enough to distinguish similar faults.</p>
-<p>Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.</p>
-<p>If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. <a href="https://sdrplay.com/support/">SDRplay support and FAQ</a> · <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference</a></p>
+<p>Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the <strong>single change that restores operation</strong>. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.</p>
+<p>If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. <a href="https://sdrplay.com/support/">SDRplay support and FAQ</a> · <a href="https://www.debian.org/doc/manuals/debian-reference/"><em>Debian Reference</em></a></p>
 <aside class="field-note" id="note-the-missing-step-in-a-reproducible-fault" aria-label="Field note. The missing step in a reproducible fault"><p class="field-note-title">The missing step in a reproducible fault</p><div class="field-note-body"><p>Starting a second receiver application while the first still owns the device is a different test from starting it after the first has exited. A report that says only “opened both programs” loses the distinction. Include the order and whether the first stream was still acquiring when the second application tried to open it.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.7 Make a fault reproducible for another operator</strong><ul>
 <li>Include a working comparison and one failing change.</li>

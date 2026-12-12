@@ -48,7 +48,7 @@ Include distribution and version, architecture, kernel, SDRconnect version, RSP1
 
 **Section summary.** An inconclusive test often changed two variables or used an uncertain signal.
 
-Change a single variable, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.
+**Change a single variable**, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.
 
 > [!NOTE]
 > **A test with two possible answers**
@@ -64,7 +64,7 @@ Change a single variable, compare against the baseline and repeat. An online pub
 
 **Section summary.** Follow silence from the output back towards the antenna.
 
-Start at the first checkpoint whose result you do not know. Use the same public AM target while moving between checkpoints.
+Start at the **first checkpoint whose result you do not know**. Use the same public AM target while moving between checkpoints.
 
 | Checkpoint | Pass condition | If it fails |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ Begin with a known local audio file. If it is silent too, check the desktop outp
 
 **Section summary.** A delayed failure needs a timed workload and a record of what happened at the transition.
 
-First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. Note the UTC second when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.
+First establish whether the symptom is missing audio, frozen samples or a whole USB disconnect. **Note the UTC second** when it happens. On a systemd Debian host the following read-only commands give useful context. Access to the kernel journal depends on account permissions.
 
 ```sh
 date -u
@@ -163,9 +163,9 @@ For raw IQ playback, first verify the complex sample rate, signedness, width, by
 
 **Section summary.** Make a report small enough to reproduce and detailed enough to distinguish similar faults.
 
-Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.
+Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the **single change that restores operation**. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.
 
-If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. [SDRplay support and FAQ](https://sdrplay.com/support/) · [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
+If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. [SDRplay support and FAQ](https://sdrplay.com/support/) · [*Debian Reference*](https://www.debian.org/doc/manuals/debian-reference/)
 
 > [!NOTE]
 > **The missing step in a reproducible fault**

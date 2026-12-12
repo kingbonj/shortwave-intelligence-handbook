@@ -34,7 +34,7 @@ NIST publishes the schedule and signal format for WWV and WWVH. Check their publ
 
 Draw a rectangle divided into sixty seconds. Leave room below it for observations. Mark where you expect a minute boundary, a voice announcement and any distinctive event described in the current format. Align the notebook clock to UTC and record its synchronisation status. Do not reset the computer clock to a perceived tick. A delayed output can make a correct clock look wrong.
 
-With the GA800 on battery, select AM in SDRconnect and open squelch. Start with enough demodulator width to hear speech and ticks clearly. On a candidate channel, listen through several minute boundaries before making an identification. A handful of evenly spaced clicks is only a candidate. Copy the feature that established the station, its frequency and UTC interval. [NIST time-code and broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
+With the GA800 on battery, select AM in SDRconnect and open squelch. Start with enough demodulator width to hear speech and ticks clearly. On a candidate channel, **listen through several minute boundaries** before making an identification. A handful of evenly spaced clicks is only a candidate. Copy the feature that established the station, its frequency and UTC interval. [NIST time-code and broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
 > [!NOTE]
 > **The spoken minute is still in the future**
@@ -77,9 +77,9 @@ If the higher-frequency voice is clearer, inspect whether the carrier-to-floor s
 
 Suppose a tick appears 180 ms later from a wireless speaker than from wired headphones. The transmitter has not moved between these tests. The difference is evidence about playback routing, though operating-system buffering can change too. If you want an absolute arrival time, every significant delay between RF input and your timestamp must be characterised. The simple listening test supplies no such calibration.
 
-A different calculation illustrates why propagation cannot be ignored. A path length of 3000 km divided by approximately 300,000 km/s gives about 10 ms of travel time in free space. An ionospheric path can be longer than the surface distance and can change. This arithmetic gives the scale, not a correction to subtract from a particular recording. [NIST discussion of received time accuracy](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
+A different calculation illustrates why propagation cannot be ignored. A path length of 3000 km divided by approximately 300,000 km/s gives about 10 ms of *travel time* in free space. An ionospheric path can be longer than the surface distance and can change. This arithmetic gives the scale, not a correction to subtract from a particular recording. [NIST discussion of received time accuracy](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
 
-For a frequency comparison, measure the carrier itself and the effective FFT bin spacing. At 10 MHz an apparent +10 Hz shift is +1 ppm. If the display bins are 50 Hz apart and you simply select the nearest bin, reporting +1.00 ppm promises more precision than that method provides. Repeat on a second reference and record both warm-up time and short-term scatter. [Receiver measurement bench](09-lab.md)
+For a frequency comparison, **measure the carrier itself** and the effective FFT bin spacing. At 10 MHz an apparent +10 Hz shift is +1 ppm. If the display bins are 50 Hz apart and you simply select the nearest bin, reporting +1.00 ppm promises more precision than that method provides. Repeat on a second reference and record both warm-up time and short-term scatter. [Receiver measurement bench](09-lab.md)
 
 > [!NOTE]
 > **The journey before the first sample**
@@ -112,7 +112,7 @@ Suppose a recorded tick appears 0.2 seconds later than a computer clock display.
 
 **Section summary.** Carrier standards began as tools for calibrating radio equipment. Use their history to interpret the modern service.
 
-In 1923 WWV began its standard-frequency service. The practical question was whether stations could keep transmitters on their assigned frequencies. Quartz oscillators were introduced at WWV in 1927. In a modern SDR, the display may offer eight or nine digits even when the last digits describe only the setting requested from software. The older question survives in a new form: what observation supports the digits you wrote down? [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
+In 1923 WWV began its standard-frequency service. The practical question was whether stations could keep transmitters on their assigned frequencies. Quartz oscillators were introduced at WWV in 1927. In a modern SDR, the display may offer eight or nine digits even when the last digits describe only the setting requested from software. The older question survives in a new form: *what observation supports the digits you wrote down?* [NIST history of WWV](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv)
 
 Try the question on an archive sample if no standard is audible. Identify the format from the publisher’s documentation, time two recurring features within the file and write down the sample’s provenance. You can learn the structure and test your analysis software. An archived file bypasses your loop, RF front end and live path, so keep hardware calibration as a separate future trial.
 

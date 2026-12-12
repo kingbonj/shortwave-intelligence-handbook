@@ -38,7 +38,7 @@ A voice reading groups, a political programme broadcast from exile, and a transm
 
 1. Open the Priyom calendar and note the time zone it displays. Use UTC in your notebook. On Debian, `date -u` gives the current UTC date as well as the hour. Around midnight the weekday can differ from the one on your wall calendar.
 2. Open the station profile and its full schedule. Check the **month column**, weekday, frequency unit and the page’s legend. On the E11 schedule, italic entries are old slots awaiting an update. Convert kHz to MHz by dividing by 1000. [E11 schedule and legend](https://priyom.org/number-stations/english/e11/schedule)
-3. Check the profile’s emission mode. For example, USB means upper sideband here. Use a published recording to learn the cadence of the opening, pauses between groups and closing pattern. Silence between groups should remain audible when comparing examples. [E11 profile and audio](https://priyom.org/number-stations/english/e11)
+3. Check the profile’s emission mode. For example, USB means *upper sideband* here. Use a published recording to learn the cadence of the opening, pauses between groups and closing pattern. Silence between groups should remain audible when comparing examples. [E11 profile and audio](https://priyom.org/number-stations/english/e11)
 4. Open the annual log as a semicolon-delimited table. Search the exact code and compare dates, UTC and frequency. Check whether several websites cite the same contributor. An entry in two databases may represent one observation.
 5. Save your conclusion with its evidence. “Listed for this month”, “reported on this date” and “recognisable in this archive recording” answer different questions. For live reception, check the rules in your jurisdiction first. Published recordings provide a way to do the whole identification exercise offline.
 
@@ -55,7 +55,7 @@ These examples are taken from non-italic rows in Priyom’s E11 timetable, edite
 | Saturday and Sunday | 07:00 | 5371 kHz | 9079 kHz |
 | Monday and Thursday | 13:00 | 4909 kHz | 5371 kHz |
 
-Notice how 5371 kHz appears in both examples but belongs to different time slots in different months. Keeping season, UTC and weekday together prevents a plausible but mistaken match.
+Notice how 5371 kHz appears in both examples but belongs to **different time slots in different months**. Keeping season, UTC and weekday together prevents a plausible but mistaken match.
 
 **Key points · Practice reading a seasonal schedule**
 
@@ -184,7 +184,7 @@ Two pairs are worth comparing. On 30 November the same 12177 kHz channel carried
 
 **Section summary.** Compare a service’s stated audience with independent listings of transmitter and frequency.
 
-A clandestine broadcaster can conceal its location or sponsor while speaking openly to a large audience. An exile news service can openly identify its editors and lease transmitter time in a third country. Record the programme name, claimed origin, documented producer, relay site and target audience as separate fields. An empty field is preferable to guessing a location from the language.
+A *clandestine broadcaster* can conceal its location or sponsor while speaking openly to a large audience. An *exile news service* can openly identify its editors and lease transmitter time in a third country. Record the programme name, claimed origin, documented producer, relay site and target audience as separate fields. An empty field is preferable to guessing a location from the language.
 
 | Public service to look up | Dated lead | Where to verify or update it |
 | --- | --- | --- |

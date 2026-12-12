@@ -66,7 +66,7 @@ def block(el):
     elif tag == 'figure':
         img = el.find('img')
         svg = base64.b64decode(img.get('src').split(',',1)[1]).decode()
-        obj = {'stack': [{'drawing': svg}, {'text': el.find('figcaption').text_content().strip(),
+        obj = {'stack': [{'drawing': svg}, {'text': rich_text(el.find('figcaption')),
                                              'style': 'caption'}], 'unbreakable': True}
     elif cls in ('log-field', 'worksheet-notes'):
         obj = {'field': el.text_content().strip(), 'worksheet': cls == 'worksheet-notes'}

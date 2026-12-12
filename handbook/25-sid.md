@@ -20,7 +20,7 @@ apt-get -s install sdrpp
 ```
 
 2. In the policy output, find the Debian archive entry with `a=unstable,n=sid` and your architecture. Under each package, read **Candidate** and the suite beside the version. The simulation on the last line shows what installing one receiver would change. Replace `sdrpp` with the package you intend to install. If APT proposes removing working receiver packages, keep the current station configuration while you investigate the transition.
-3. For a missing candidate, check architecture, enabled components and pin priorities. A completely unknown package may produce no policy entry. Compare your result with the [Debian package search](https://packages.debian.org/) and the [unstable archive](https://deb.debian.org/debian/dists/sid/). A package that exists but has temporarily unsatisfiable dependencies often appears on its [Debian Package Tracker](https://tracker.debian.org/) page with migration or build information. Use repositories for your own suite. Mixing a stable receiver binary with sid’s Qt, GNU Radio or audio libraries makes failures harder to reproduce.
+3. For a missing candidate, check architecture, enabled components and pin priorities. A completely unknown package may produce no policy entry. Compare your result with the [Debian package search](https://packages.debian.org/) and the [unstable archive](https://deb.debian.org/debian/dists/sid/). A package that exists but has temporarily unsatisfiable dependencies often appears on its [Debian Package Tracker](https://tracker.debian.org/) page with migration or build information. **Use repositories for your own suite**. Mixing a stable receiver binary with sid’s Qt, GNU Radio or audio libraries makes failures harder to reproduce.
 
 > [!NOTE]
 > **Why sid never graduates**
@@ -84,7 +84,7 @@ git -C "$work/src" rev-parse HEAD &&
 "$py" -c 'from importlib.metadata import version; import sigmf; print(version("sigmf"))'
 ```
 
-Expect **1.14.0**. The build and dependency installation need network access. Finish with the [SigMF round trip](24-iqdesk.md#section-7) using your own raw IQ recording. Importing the library verifies installation. Reading the data back verifies the file pairing, format and capture metadata.
+Expect **1.14.0**. The build and dependency installation need network access. Finish with the [SigMF round trip](24-iqdesk.md#section-7) using your own raw IQ recording. Importing the library verifies installation. **Reading the data back** verifies the file pairing, format and capture metadata.
 
 > [!NOTE]
 > **A branch name is a moving target**
@@ -102,7 +102,7 @@ Expect **1.14.0**. The build and dependency installation need network access. Fi
 
 Use this example when comparing a maintainer release with a packaged build. APT can supply build dependencies even when the receiver binary is temporarily missing for your architecture, provided sid still contains its source package. In a deb822 Debian source definition enable `Types: deb deb-src` on the existing sid stanza. For traditional sources, add the corresponding `deb-src` line using the same mirror, sid suite and components. [Debian source packages and APT](https://www.debian.org/doc/manuals/debian-reference/ch02.en.html)
 
-1. Refresh the source indexes and simulate the dependency install. If it resolves cleanly, install the build dependencies.
+1. Refresh the source indexes and **simulate the dependency install**. If it resolves cleanly, install the build dependencies.
 
 ```sh
 sudo apt update
@@ -126,7 +126,7 @@ cmake --install "$work/build" &&
 "$prefix/bin/gqrx"
 ```
 
-3. Launch from the shell containing your Soapy module path. Use the [Gqrx source selection and AM test](24-iqdesk.md#section-2). Use the same RF frequency, filter and antenna as for SDRconnect, closing each receiver before opening the other. Save the private executable’s full path and the printed Git revision with your reception log. Use `/usr/bin/gqrx` to repeat the comparison with the Debian package when installed.
+3. Launch from the shell containing your Soapy module path. Use the [Gqrx source selection and AM test](24-iqdesk.md#section-2). Use the same RF frequency, filter and antenna as for SDRconnect, **closing each receiver before opening the other**. Save the private executable’s full path and the printed Git revision with your reception log. Use `/usr/bin/gqrx` to repeat the comparison with the Debian package when installed.
 4. For the exact Debian-patched source instead, run `apt-get source gqrx-sdr` as your ordinary user in an empty directory. Inspect `debian/patches/series` if present and `debian/changelog` in the extracted tree. Run `dpkg-buildpackage -b -uc -us` inside that tree to produce local packages in its parent. The [Gqrx package tracker](https://tracker.debian.org/pkg/gqrx-sdr) links Debian revisions, build logs and reported bugs.
 
 > [!NOTE]

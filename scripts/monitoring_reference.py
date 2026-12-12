@@ -218,9 +218,9 @@ def render(content, output, search_index, chapter):
         search_index.append(dict(chapter=chapter,title=f'{band} MHz frequency index',
                                  body=', '.join(row[0]+' kHz' for row in rows),
                                  url=f'26-frequency.html#band-{band}'))
-    pieces['FREQUENCIES'] = (f'<p><strong>{qty:,} distinct numerical dials</strong>. Calendar = predicted in this window. '
-        'Timetable = listed on a source schedule, including other months and entries with special status. '
-        'Profile = listed dial. Last used = historical search hint. A shared F03/P03 timetable lists channels for both families collectively. '
+    pieces['FREQUENCIES'] = (f'<p><strong>{qty:,} distinct numerical dials</strong>. <em>Calendar</em> = predicted in this window. '
+        '<em>Timetable</em> = listed on a source schedule, including other months and entries with special status. '
+        '<em>Profile</em> = listed dial. <em>Last used</em> = historical search hint. A shared F03/P03 timetable lists channels for both families collectively. '
         'The log column gives the latest source entry for each designation on that dial and the number of matching entries.</p>'
         f'<p>{download("frequencies","Download the complete frequency index (CSV)")}</p><p>Jump by dial band · {band_links}</p>'
         + control('frequencies','Find a dial or designation','7842, E11 or 2974.6') + '<div id="register-frequencies">'+band_html+'</div>')

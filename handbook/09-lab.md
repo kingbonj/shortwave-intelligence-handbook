@@ -49,7 +49,7 @@ Try synchronous AM (SAM) during fading. Give the demodulator time to lock to the
 
 Each horizontal slice is one spectrum estimate. A vertical line recurring at one frequency suggests a carrier. Speech causes changing energy around it. Measure spacing between peaks against the frequency axis before assigning a signal type. Repeated peaks at regular intervals can be a local noise source.
 
-For an FFT with 4096 points at a complex sample rate of 2.048 million samples/s, the bin spacing is 500 Hz. At the same rate, 16384 points give 125 Hz. A longer analysis window can distinguish close steady carriers but smears short events in time. Window shape and averaging also affect the result. These numbers illustrate the calculation and need not be selectable presets. Repeat a comparison with a saved IQ segment so propagation stays identical between trials.
+For an FFT with 4096 points at a complex sample rate of 2.048 million samples/s, the *bin spacing* is 500 Hz. At the same rate, 16384 points give 125 Hz. A longer analysis window can distinguish close steady carriers but smears short events in time. Window shape and averaging also affect the result. These numbers illustrate the calculation and need not be selectable presets. Repeat a comparison with a saved IQ segment so propagation stays identical between trials.
 
 > [!NOTE]
 > **Measuring a slope on the waterfall**
@@ -65,7 +65,7 @@ For an FFT with 4096 points at a complex sample rate of 2.048 million samples/s,
 
 **Section summary.** A weak station can fade while the antenna is turning. Reverse the experiment to separate the two effects.
 
-Mark two repeatable orientations on the table, A and B. Keep the cable, receiver gain, filter and reference frequency fixed. Listen for 20 seconds at A, 20 at B and 20 back at A. During each interval, record how much speech you could follow, plus the wanted signal and neighbouring noise readings. Repeat in reverse order.
+Mark two repeatable orientations on the table, A and B. Keep the cable, receiver gain, filter and reference frequency fixed. Listen for **20 seconds at A, 20 at B and 20 back at A**. During each interval, record how much speech you could follow, plus the wanted signal and neighbouring noise readings. Repeat in reverse order.
 
 If B consistently lowers the noise while speech remains readable and both A readings agree, B is a useful operating position. If the two A readings differ substantially, fading confounds that trial. Repeat later or use a stronger public station. Indoor reflections and nearby conductors can shift or fill the loop null. A single orientation is poor evidence of a transmitter bearing.
 
@@ -83,7 +83,7 @@ If B consistently lowers the noise while speech remains readable and both A read
 
 **Section summary.** Plan a recording from the question you want to ask on replay.
 
-1. Decide what you need to recover. Audio preserves the programme as demodulated. IQ lets you retune and change the filter later within the recorded span. Select a narrow enough span for the intended public broadcast.
+1. **Decide what you need to recover**. Audio preserves the programme as demodulated. IQ lets you retune and change the filter later within the recorded span. Select a narrow enough span for the intended public broadcast.
 2. Estimate raw storage as **complex sample rate × bytes per I/Q pair × duration**. Signed 16-bit I and 16-bit Q use four bytes per pair. At 2 million pairs/s, one minute uses about 480 MB and ten minutes about 4.8 GB, before headers. A 14-bit receiver specification does not determine the file encoding.
 3. Check free space on the actual destination with `df -h .` from that directory. Record a short authorised sample. Inspect its duration and size, open it for playback and verify that the carrier, sidebands and audio can be recovered.
 4. Write down centre frequency, tuned frequency, effective sample rate, encoding, software version and UTC start. For raw samples also record byte order and I/Q order. A plausible-looking waterfall with reversed frequency order can indicate an I/Q convention mismatch.
@@ -102,7 +102,7 @@ If B consistently lowers the noise while speech remains readable and both A read
 
 **Section summary.** A reception report should let the broadcaster recognise its programme and judge how it reached you.
 
-Distinguish interference from noise and fading. A second voice on the channel is interference. A broad hiss or buzzing comb can be noise. A wanted signal that rises and falls over tens of seconds may be fading. Combining all three into “weak” hides the change the next operator should try.
+Distinguish interference from noise and fading. A second voice on the channel is *interference*. A broad hiss or buzzing comb can be *noise*. A wanted signal that rises and falls over tens of seconds may be *fading*. Combining all three into “weak” hides the change the next operator should try.
 
 For a broadcaster that accepts SINPO reports, assign each of **signal strength, interference, noise, propagation disturbance and overall merit** a score from 1 (worst) to 5 (best). Add a sentence in plain language. “Speech readable except during two deep fades” tells the reader more than a bare score. Include target region, UTC interval, frequency and a programme detail that supports the identification. Keep the original observation if a later schedule check changes your conclusion.
 
@@ -173,7 +173,7 @@ Take I = 3 and Q = 4 in arbitrary units. Together they describe a point whose di
 
 **Section summary.** Noise power depends on the amount of spectrum admitted by the measurement.
 
-A spectrum display can look quieter when you increase FFT length because each bin admits less noise. Doubling FFT length at fixed sample rate halves bin spacing. For white noise, unchanged window type and a display reporting power per bin, expect about 3 dB less noise power per bin. A display normalised to power per hertz behaves differently. Write down the units before interpreting the change.
+A spectrum display can look quieter when you increase FFT length because each bin admits less noise. Doubling FFT length at fixed sample rate halves bin spacing. For white noise, unchanged window type and a display reporting *power per bin*, expect about 3 dB less noise power per bin. A display normalised to *power per hertz* behaves differently. Write down the units before interpreting the change.
 
 To estimate **in-channel SNR**, measure mean power across the chosen channel during a steady reference interval, then estimate noise over an equal bandwidth in a nearby clear region under the same gain and filtering. Convert dB readings to linear power before subtracting. If total power is ten arbitrary units and noise is one, estimated signal power is nine and SNR is 10 log₁₀(9/1), about 9.5 dB. A nearby interfering signal or sloping noise floor invalidates the substitution. Quote the bandwidth and how noise was estimated. [Frequency-domain power and FFT concepts](https://pysdr.org/content/frequency_domain)
 
@@ -216,7 +216,7 @@ Time ticks pose a different question. Their arrival includes path delay and rece
 
 **Section summary.** Design the comparison before looking at the result.
 
-Before changing settings, write down a hypothesis and a result that would count against it. For example, if a laptop charger supplies the dominant noise, the comb should drop when the charger is unplugged and return when reconnected, with antenna position and receiver gain fixed. Use only equipment that can be switched safely during the test.
+Before changing settings, write down a hypothesis and **a result that would count against it**. For example, if a laptop charger supplies the dominant noise, the comb should drop when the charger is unplugged and return when reconnected, with antenna position and receiver gain fixed. Use only equipment that can be switched safely during the test.
 
 Repeat the A/B comparison in reverse order. Record exceptions and preserve one baseline sample. Report the spread between repetitions alongside the typical change. If differences between repeated baseline readings are larger than the claimed improvement, the experiment has not distinguished the configurations. Publish enough settings for another operator to reproduce the procedure with their own lawful test source. [Try the progression of 20 exercises](10-workbook.md)
 
@@ -338,7 +338,7 @@ The marks are possible bin centres. A tone can lie between marks. At 48,000 samp
 
 ![Two spectra share a frequency scale. One peak in the short observation becomes two in the long observation. Dashed lines mark the two generated tones.](../docs/assets/two-carrier-spectrum.svg)
 
-**Figure reading.** Start at the two dashed lines. They mark the frequencies built into the file, +1,000 and +1,040 Hz above baseband zero. The dots are frequencies the analysis actually sampled. In the upper panel both tones feed one broad peak. In the lower panel the dip between two peaks lets you distinguish them.
+**Figure reading.** Start at the two *dashed lines*. They mark the frequencies built into the file, +1,000 and +1,040 Hz above baseband zero. The *dots* are frequencies the analysis actually sampled. In the upper panel both tones feed one broad peak. In the lower panel the dip between two peaks lets you distinguish them.
 
 **Read the height.** In each panel the tallest dot sets 0 dB. The lower panel’s right peak reads −6.76 dB relative to its left peak. The generator used half the amplitude for the second tone (−6.02 dB). Each tone falls a different distance from its nearest bin, which changes the height sampled on its peak. Values below −60 dB are drawn at the bottom edge. That straight edge is a plotting limit.
 

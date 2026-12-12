@@ -4,13 +4,13 @@
 
 On **Debian sid**, start with the [unstable package and maintainer build guide](25-sid.md). Use this chapter when an application needs complex samples from the RSP1B. Begin with a short **file-only** test wherever possible. A known file lets you separate a decoder or display problem from receiver permissions and propagation. The [audio lab](23-audiodesk.md) covers the mandatory SDRconnect setup and programmes that need demodulated audio.
 
-Save the [two-carrier IQ WAV](../docs/assets/two-carriers-iq.wav) to Downloads. It is **one second, 48,000 IQ pairs/s, signed 16-bit PCM, left = I, right = Q**. Its two signals are at **+1000 and +1040 Hz** relative to the centre. There is no absolute RF frequency in this file. Loop the recording and zoom the spectrum or use the [printed Python frequency measurement](09-lab.md#section-12) to resolve both peaks. The example is generated mathematically and can be reproduced from that chapter.
+Save the [two-carrier IQ WAV](../docs/assets/two-carriers-iq.wav) to Downloads. It is one second, 48,000 IQ pairs/s, signed 16-bit PCM, **left = I, right = Q**. Its two signals are at **+1000 and +1040 Hz** relative to the centre. There is no absolute RF frequency in this file. Loop the recording and zoom the spectrum or use the [printed Python frequency measurement](09-lab.md#section-12) to resolve both peaks. The example is generated mathematically and can be reproduced from that chapter.
 
 ## Install the SDRplay runtime and SoapySDRPlay3 bridge
 
 **Section summary.** Work up from the vendor runtime to Soapy discovery and then to a real receiver probe.
 
-1. Use the ordinary [SDRconnect first-signal check](23-audiodesk.md#section-1) first. Note the release and serial locally. Close SDRconnect and any headless receiver process before another frontend opens the same device. With a new frontend, verify bias-T off before attaching the battery-powered GA800.
+1. Use the ordinary [SDRconnect first-signal check](23-audiodesk.md#section-1) first. Note the release and serial locally. Close SDRconnect and any headless receiver process before another frontend opens the same device. With a new frontend, **verify bias-T off** before attaching the battery-powered GA800.
 2. Check whether your application already has its required driver. For the Soapy route below, use SDRplay hardware API **3.15 or later compatible v3**. Obtain the Linux installer for your architecture from the [vendor hardware API page](https://sdrplay.com/hardware-api/). Copy the downloaded Linux `.run` file into an otherwise empty working directory and open a terminal there. Run `ls -lh` to identify the file. Type `chmod u+x ./`, complete its filename with Tab, and press Enter. Then type `./`, complete the same filename and execute it. Follow the licence, library and service installation prompts. Use the installation’s normal library paths. This separate runtime is for the third-party stack.
 3. Check `ldconfig -p | grep sdrplay_api` (use `/sbin/ldconfig` if necessary). Inspect `systemctl list-units --all | grep -i sdrplay` on a systemd host. If the installer provided a service but it is stopped, use `systemctl status UNIT` and `sudo systemctl start UNIT` with its actual unit name. A library listing establishes only that the loader can find it. The device probe below is the next check.
 4. Install the Debian build tools. Build the upstream bridge against the installed system Soapy library. The private prefix keeps this module identifiable. Run in the same terminal:
@@ -41,7 +41,7 @@ else
 fi
 ```
 
-6. Look for the **sdrplay** factory, your device model or serial and an RX channel with supported rates. If another Soapy installation appears in the search path, compare the ABI and module directory printed by `--info`. If discovery works but opening fails, check which application owns the device. Open an alternative receiver below only after the probe has exited. Save the module path to your station notes and repeat the export in a new terminal. [SoapySDRPlay3 source and requirements](https://github.com/pothosware/SoapySDRPlay3) · [SoapySDR project](https://github.com/pothosware/SoapySDR)
+6. Look for the **sdrplay** factory, your device model or serial and an RX channel with supported rates. If another Soapy installation appears in the search path, compare the ABI and module directory printed by `--info`. If discovery works but opening fails, check which application owns the device. Open an alternative receiver below **only after the probe has exited**. Save the module path to your station notes and repeat the export in a new terminal. [SoapySDRPlay3 source and requirements](https://github.com/pothosware/SoapySDRPlay3) · [SoapySDR project](https://github.com/pothosware/SoapySDR)
 
 > [!NOTE]
 > **Discovery is a chain of agreements**
@@ -58,7 +58,7 @@ fi
 **Section summary.** Use one known AM carrier to compare Gqrx with the vendor frontend.
 
 1. From the terminal containing the Soapy environment, install `sudo apt install gqrx-sdr gr-osmosdr` and start `gqrx`. Open device configuration. Select the discovered SDRplay/Soapy source, or use the gr-osmosdr device string `soapy=0,driver=sdrplay` for a single matching receiver. With multiple receivers select your own serial. Choose a sample rate reported by the probe, for example **2,400,000 samples/s** if offered.
-2. Confirm the source opens and bias-T is disabled. Start DSP, set the RF frequency to the same public AM service you verified in SDRconnect and choose AM. Centre the channel filter on the carrier at about 6 kHz total width. Select the normal desktop audio output.
+2. Confirm the source opens and **bias-T is disabled**. Start DSP, set the RF frequency to the same public AM service you verified in SDRconnect and choose AM. Centre the channel filter on the carrier at about 6 kHz total width. Select the normal desktop audio output.
 3. Tune across the carrier and return. The waterfall should move continuously and the programme should regain clarity. Compare both receivers sequentially at the same UTC and filter width. If Gqrx reports no source but the probe works, inspect the backend selection and ensure Gqrx inherited the module path. [Gqrx project](https://gqrx.dk/) · [Debian package](https://packages.debian.org/trixie/gqrx-sdr)
 
 > [!NOTE]
@@ -125,7 +125,7 @@ print("seconds:", size / (8 * 48000), "PCM units per input unit:", scale)
 PY
 ```
 
-Use a new filename for each capture. The conversion applies one gain to both components. It preserves relative phase and amplitude but changes the absolute scale. Keep the raw original for quantitative measurements.
+Use a new filename for each capture. The conversion applies one gain to both components. It preserves relative phase and amplitude but changes the absolute scale. **Keep the raw original** for quantitative measurements.
 
 **Write the frequency ledger beside the graph.** A hardware centre of 7.350 MHz and a wanted channel at 7.375 MHz put the channel at +25 kHz in the input samples. Select that offset in the translating filter, then describe the output near zero as centred on 7.375 MHz. Recording 7.350 MHz as the output metadata would introduce a 25 kHz error even if every stored sample were perfect. [SigMF capture metadata](https://sigmf.org/)
 
@@ -142,7 +142,7 @@ Use a new filename for each capture. The conversion applies one gain to both com
 
 **Figure reading.** At the top, subtract the hardware centre from the station frequency to get +25 kHz. After translation, a frequency display connected to the filter should put the carrier near zero. At the file sink, 60 seconds of complex float32 at the reduced rate should occupy 23,040,000 bytes.
 
-If the carrier is near zero but playback runs at the wrong speed, check the replay sample rate against the **output** of the filter. The file contains 48,000 pairs per second. Preserve 7.375 MHz as the RF centre of that narrow recording in the accompanying note.
+If the carrier is near zero but playback runs at the wrong speed, check the replay sample rate against the *output* of the filter. The file contains 48,000 pairs per second. Preserve 7.375 MHz as the RF centre of that narrow recording in the accompanying note.
 
 **Key points · Follow the 7.375 MHz station into the IQ file**
 
@@ -167,7 +167,7 @@ flatpak run org.sdrangel.SDRangel
 ```
 
 2. Add a receive device set if one is not open. In its sampling-device selector choose **File Input**. While playback is stopped, use the file chooser to open the [two-carrier IQ WAV](../docs/assets/two-carriers-iq.wav). Start the receive device and replay or loop the file. The file-input panel should report **48 kS/s**. The two positive offsets are close enough to merge at coarse FFT resolution.
-3. Stop playback, open the RSP-derived **channel-iq.wav** from the previous exercise, add an **AM Demodulator** receive channel and place its marker on the captured carrier (zero offset in this file). Set about 6 kHz bandwidth and start playback. Hearing the same programme and seeing the playback position advance checks both the sample path and detector. A plain WAV has no reliable RF-centre tag, so use **offset from centre** and your note.
+3. Stop playback, open the RSP-derived `channel-iq.wav` from the previous exercise, add an **AM Demodulator** receive channel and place its marker on the captured carrier (zero offset in this file). Set about 6 kHz bandwidth and start playback. Hearing the same programme and seeing the playback position advance checks both the sample path and detector. A plain WAV has no reliable RF-centre tag, so use **offset from centre** and your note.
 4. For a native Linux build that exposes a compatible SDRplay source, stop other receiver software, select the v3 or Soapy input that identifies your device, set centre/rate, then reuse the AM channel check. The file recipe also works on the upstream Flatpak without exposing the host’s vendor service to it. [Upstream install and Flatpak hardware limitations](https://github.com/f4exb/sdrangel/wiki/Quick-start) · [Supported File Input formats](https://github.com/f4exb/sdrangel/blob/master/plugins/samplesource/fileinput/readme.md)
 
 > [!NOTE]
@@ -185,7 +185,7 @@ flatpak run org.sdrangel.SDRangel
 **Section summary.** Use file playback to test the SDR++ signal path, then select the hardware source separately.
 
 1. Check `apt-cache policy sdrpp`. On sid, run `sudo apt install sdrpp` using your normal unstable archive and continue at step 2. **Debian 13 only:** one packaged route is **trixie-backports**. If you use backports, configure the trixie-backports source using [Debian’s repository instructions](https://backports.debian.org/Instructions/), run `sudo apt update`, then `sudo apt install -t trixie-backports sdrpp`. Alternatively download the upstream **trixie** build matching `dpkg --print-architecture` from the [SDR++ releases](https://github.com/AlexandreRouma/SDRPlusPlus/releases/tag/nightly). On amd64, from its download directory run `sudo apt install ./sdrpp_debian_trixie_amd64.deb`. The upstream arm64 filename uses `aarch64`. Use one packaging route.
-2. Launch `sdrpp`. Select **File** as source, select the two-carrier WAV, leave Float32 mode off for this PCM16 file, start playback and repeat the short recording as needed. Check the sample rate and positive offsets. Repeat with **channel-iq.wav**, select AM and tune to the carrier. This uses the actual RSP capture without a live hardware module.
+2. Launch `sdrpp`. Select **File** as source, select the two-carrier WAV, leave Float32 mode off for this PCM16 file, start playback and repeat the short recording as needed. Check the sample rate and positive offsets. Repeat with `channel-iq.wav`, select AM and tune to the carrier. This uses the actual RSP capture without a live hardware module.
 3. For live use stop playback, close SDRconnect, and look for the **SDRplay** source or a **SoapySDR** source in the installed build. Select the RSP1B and an advertised rate, check bias-T off, then start. Tune the same AM broadcast. If no compatible source is listed, inspect the module list and the vendor library. Successful file playback establishes the display and demodulator independently of device access. [SDR++ project and source modules](https://github.com/AlexandreRouma/SDRPlusPlus)
 
 > [!NOTE]
@@ -279,7 +279,7 @@ PY
 
 **Section summary.** Separate the computer that owns the USB receiver from the client that controls or listens to it.
 
-1. The same SDRconnect installer provides the vendor components. For a private LAN **SDRconnect client** session, stop local desktop acquisition and run `/opt/sdrconnect/SDRconnect --server --help` on the Debian receiver host. Review that build’s device/port options and launch `/opt/sdrconnect/SDRconnect --server` in the foreground. Note its listening port (normally **50000**) and host LAN address. On the listening desktop open SDRconnect, add/select the remote server using that address and port, select its receiver and press Play. Tune a known AM carrier, change the VFO and verify the returned spectrum and audio follow. Stop the server with Ctrl+C when finished. [Vendor software and documentation](https://sdrplay.com/sdrconnect/)
+1. The same SDRconnect installer provides the vendor components. For a private LAN **SDRconnect client** session, stop local desktop acquisition and run `/opt/sdrconnect/SDRconnect --server --help` on the Debian receiver host. Review that build’s device/port options and launch `/opt/sdrconnect/SDRconnect --server` in the foreground. Note its listening port (normally **50000**) and host LAN address. On the listening desktop open SDRconnect, add/select the remote server using that address and port, select its receiver and press **Play**. Tune a known AM carrier, change the VFO and verify the returned spectrum and audio follow. Stop the server with Ctrl+C when finished. [Vendor software and documentation](https://sdrplay.com/sdrconnect/)
 2. For **WebSocket** control or sample events, use the SDRconnect WebSocket facility instead. First use the desktop receiver locally with acquisition already running. Enable the WebSocket service in its settings and note the configured port. Alternatively stop the GUI and run `/opt/sdrconnect/SDRconnect_headless --help`, then `/opt/sdrconnect/SDRconnect_headless --websocket_port=5454` if supported by the installed build. Keep the test on your own machine. The headless executable is a separate device owner; a LAN server port speaks a different protocol.
 3. Install `sudo apt install python3-websockets`. With SDRconnect already acquiring a known station, run the following local test. It reads the VFO, enables audio and IQ separately, prints the size of one binary frame from each subscription, then disables the subscription. Set the port to the one configured on your host. For an idle headless instance with **only your RSP1B attached**, set `headless_start` to True to select device index zero and request acquisition first. This example uses a local endpoint configured for plain WebSocket; installations configured for TLS or login need the matching vendor client settings.
 

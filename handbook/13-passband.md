@@ -4,7 +4,7 @@
 
 For digital broadcasts see the [decoder and input-format directory](22-software.md#section-4).
 
-A shortwave receiver makes three different selections before you hear a word. Its front end admits a region of radio spectrum. Its digital tuning selects a channel inside the captured span. Its demodulator converts the changing radio waveform into something the loudspeaker can reproduce. A control at the wrong stage can make a problem quieter while leaving its cause untouched.
+A shortwave receiver makes three different selections before you hear a word. Its *front end* admits a region of radio spectrum. Its *digital tuning* selects a channel inside the captured span. Its *demodulator* converts the changing radio waveform into something the loudspeaker can reproduce. A control at the wrong stage can make a problem quieter while leaving its cause untouched.
 
 ## 13.1 Draw the edges before choosing a preset
 
@@ -12,7 +12,7 @@ A shortwave receiver makes three different selections before you hear a word. It
 
 Take a wanted carrier at 7375 kHz. A symmetric 6 kHz receive filter spans roughly 7372–7378 kHz. A neighbour at 7380 kHz lies outside that interval, yet its speech components extend down towards your upper edge. If the neighbour has useful sideband energy 3 kHz below its carrier, some of it reaches 7377 kHz. Both programmes occupy that part of the spectrum. The filter cannot assign the overlapping energy to its original speaker.
 
-Narrow the filter to 4 kHz total and the upper edge falls at 7377 kHz. Listen for two effects: reduced interference and the loss of high-frequency detail in the wanted voice. A real filter has a transition region; its labelled edge is not a brick wall. Changing width by 100 Hz may have little audible effect until the interfering sideband is well into the attenuated region. [PySDR filter diagrams and frequency response](https://pysdr.org/content/filters)
+Narrow the filter to 4 kHz total and the upper edge falls at 7377 kHz. Listen for two effects: reduced interference and the loss of high-frequency detail in the wanted voice. A real filter has a *transition region*; its labelled edge is not a brick wall. Changing width by 100 Hz may have little audible effect until the interfering sideband is well into the attenuated region. [PySDR filter diagrams and frequency response](https://pysdr.org/content/filters)
 
 Use the passband calculator below to put numbers on that choice. Its edges are idealised arithmetic limits. Actual attenuation depends on the receiver’s filter shape.
 
@@ -51,7 +51,7 @@ For ordinary double-sideband AM, each sideband contains a version of the program
 
 Listen to an entire sentence at a fixed volume before deciding. Some sounds that distinguish words carry little energy. A narrow passband can sound pleasantly quiet while removing those sounds. Test a word you could not understand with the wider setting; if it remains unintelligible, the gain in listening comfort has not solved the original problem.
 
-For synchronous AM, the detector uses a local carrier reference locked to the received signal. This can reduce some distortion from selective fading. A carrier too weak or unstable for reliable lock can produce poor results. Compare AM and SAM on the same replayed interval. Repeating the comparison live may simply select different moments in a fade. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
+For synchronous AM, the detector uses a local carrier reference locked to the received signal. This can reduce some distortion from selective fading. A carrier too weak or unstable for reliable lock can produce poor results. Compare AM and SAM on **the same replayed interval**. Repeating the comparison live may simply select different moments in a fade. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 
 > [!NOTE]
 > **A whistle tells you which side to borrow**
@@ -82,7 +82,7 @@ The frequency sketch earlier in this chapter spread the signal out along the dia
 
 **Section summary.** Tuning error sounds different with different detectors.
 
-Imagine a single upper-sideband tone transmitted 1000 Hz above its suppressed carrier reference. With the receiver tuned 100 Hz too high, that component lies 900 Hz above the receiver reference. The recovered tone shifts down. A voice contains many components; shifting them all by the same amount changes the relationships that make speech sound natural. This is why moving the dial slightly can transform an unintelligible SSB voice.
+Imagine a single upper-sideband tone transmitted 1000 Hz above its suppressed carrier reference. With the receiver tuned 100 Hz too high, that component lies 900 Hz above the receiver reference. **The recovered tone shifts down**. A voice contains many components; shifting them all by the same amount changes the relationships that make speech sound natural. This is why moving the dial slightly can transform an unintelligible SSB voice.
 
 On an authorised voice recording with a known dial frequency, start at that frequency in the correct sideband. Move the VFO one small step, listen, return to the reference, then step the other way. Keep the filter and volume fixed. Record the offset at which the voice sounded most natural **and** the nominal reference. Without independent identification, choosing the most natural pitch does not establish a transmitter frequency to laboratory accuracy.
 
