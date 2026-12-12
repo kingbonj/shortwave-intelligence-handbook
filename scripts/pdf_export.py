@@ -110,7 +110,8 @@ def build_export_model(docs, entries, manuscript, volume='manual'):
         return {'edition': el.find('div').text_content(), 'title': ' '.join(el.find('h1').itertext()),
                 'deck': el.find('p').text_content(), 'foot': ''.join(el.xpath('./div[@class="cover-foot"]/text()')),
                 'address': ''.join(el.xpath('.//span[@class="cover-address"]/text()')),
-                'steps': [li.text_content() for li in el.xpath('./ol/li')]}
+                'body': [p.text_content() for p in el.findall('p')[1:]],
+                'steps': []}  # Previous offline workers expect this list.
     model = {'entries': entries, 'front': cover(front), 'back': cover(back), 'articles': articles}
     model['front']['stationImage'] = front.find('img').get('src')
     # Installed copies of the previous PDF worker still read the vector field.

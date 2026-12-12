@@ -13,6 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
+import mistune
 from lxml import html
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
@@ -265,15 +266,18 @@ def document(entries, content, numbers, volume, snapshot):
     if volume == 'supplement':
         cover_title = 'Shortwave<br>Frequency Supplement'
         deck = f'Station recognition, UTC predictions and dial tables · Source snapshot {snapshot}'
+    back_copy = mistune.html((DOCS.parent/'handbook'/'covers'/f'{volume}.md').read_text(encoding='utf-8'))
+    back_edition = VOLUMES[volume][0].upper() + ' &nbsp; / &nbsp; EDITION 0.9'
+    if volume == 'supplement':
+        back_edition += f' &nbsp; / &nbsp; {snapshot}'
     return f'''<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>{TITLE} · {VOLUMES[volume][0]}</title>
 <style>{Path(__file__).with_name("manual.css").read_text(encoding="utf-8")}{"".join(page_rules)}</style>
 <section class="cover front"><div class="edition">{VOLUMES[volume][0].upper()} &nbsp; / &nbsp; EDITION 0.9 &nbsp; / &nbsp; {snapshot}</div>
 <h1>{cover_title}</h1><p class="deck">{deck}</p>
 <img class="cover-station" src="data:image/png;base64,{cover_art}" alt="GA800 loop and controller connected by coax to the RSP1B, then by USB to a Debian laptop showing Tux."><div class="cover-foot">GA800 LOOP &nbsp; → &nbsp; CONTROLLER &nbsp; → &nbsp; RSP1B &nbsp; → &nbsp; USB &nbsp; → &nbsp; DEBIAN</div></section>
 <section class="contents"><h1>Contents</h1><ol>{toc}</ol></section>{content}
-<section class="cover back"><div class="edition">SHORTWAVE &nbsp; / &nbsp; FIELD HANDBOOK</div><h1>At the listening desk</h1>
-<p class="deck">Opening the station</p><ol class="jacket-check"><li>Follow the loop lead into the battery-powered controller. Confirm that receiver bias-T is off before connecting the RF feed.</li><li>Start the RSP1B stream. Check for fresh waterfall rows, select AM and open the squelch.</li><li>Use a current UTC schedule. Tune the carrier, then listen through an announcement.</li><li>Record the frequency, UTC, mode, filter width and what established the station’s identity.</li></ol>
-<div class="cover-foot"><span class="cover-address">{SITE}</span>SDRPLAY RSP1B &nbsp; / &nbsp; DESHIBO GA800 &nbsp; / &nbsp; DEBIAN</div></section></html>'''
+<section class="cover back"><div class="edition">{back_edition}</div>{back_copy}
+<div class="cover-foot">WEB EDITION<span class="cover-address">{SITE}</span></div></section></html>'''
 
 
 def build():

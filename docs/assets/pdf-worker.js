@@ -152,14 +152,19 @@ function definition(model,c,maps,paper,stationImage) {
   function cover(data,front) {
     const ink=paper?'#f5edd9':c.fg, accent=paper?'#c3d5ad':c.title;
     const stack=[{text:data.edition,bold:true,fontSize:10,color:accent,margin:[0,0,0,62]},
-      {text:data.title,fontSize:38,bold:true,color:ink,margin:[0,0,0,15]},
-      {text:data.deck,fontSize:17,color:ink,margin:[0,0,0,23]}];
+      {text:data.title,fontSize:front?38:31,bold:true,color:ink,margin:[0,0,0,front?15:24]},
+      {text:data.deck,fontSize:front?17:15,lineHeight:front?1.14:1.22,color:ink,margin:[0,0,0,front?23:16]}];
     if(front) {
       stack.push({image:stationImage || data.stationImage,width:lineWidth,margin:[0,18,0,0]});
     }
-    else stack.push({ol:data.steps.map(text=>({text,margin:[0,0,0,7]})),color:ink});
-    const footer={stack:[...(data.address ? [{text:data.address,margin:[0,0,0,3]}] : []),
-      {text:glyphRuns(data.foot,maps.normal)}],fontSize:8,color:accent,margin:[edge,4,edge,0]};
+    else for(const paragraph of data.body || data.steps || []) {
+      stack.push({text:glyphRuns(paragraph,maps.normal),fontSize:12.5,lineHeight:1.24,color:ink,margin:[0,0,0,12]});
+    }
+    const footer=front ? {text:glyphRuns(data.foot,maps.normal),fontSize:8,color:accent,margin:[edge,4,edge,0]} : null;
+    if(!front) stack.push({absolutePosition:{x:edge,y:height-edge-35},stack:[
+      {canvas:[{type:'line',x1:0,y1:0,x2:lineWidth,y2:0,lineWidth:.6,lineColor:accent}],margin:[0,0,0,6]},
+      {text:data.foot,fontSize:8,bold:true,color:accent},
+      {text:data.address,fontSize:9.5,color:accent,margin:[0,3,0,0]}]});
     return {section:stack,header:null,footer,background:bg(paper?'#172f2b':c.base)};
   }
   const contents={section:[{text:'Contents',style:'h1'},...model.entries.map(([id,title])=>({
