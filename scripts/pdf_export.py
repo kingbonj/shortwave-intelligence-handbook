@@ -57,6 +57,8 @@ def block(el):
         obj = {'table': {'headerRows': len(el.xpath('./thead/tr')), 'dontBreakRows': True,
                          'widths': ['*'] * len(body[0]), 'body': body},
                'layout': 'handbook', 'margin': [0, 4, 0, 6]}
+    elif cls == 'field-note':
+        obj = {'fieldNote': {'title': rich_text(el.find('p')), 'paragraphs': [rich_text(p) for p in el.find('div')]}}
     elif tag == 'figure':
         img = el.find('img')
         svg = base64.b64decode(img.get('src').split(',',1)[1]).decode()

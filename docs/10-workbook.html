@@ -122,6 +122,7 @@
 </ol>
 <p><strong>Keep</strong> one observation per control: what changed on screen, what changed by ear and what stayed steady. If you lost the station, retune using the VFO digits rather than dragging the plot.</p>
 <p><strong>Desk diagram.</strong> <a href="03-operation.html#field-diagram">One AM station on a waterfall</a></p>
+<aside class="field-note" id="note-a-filter-reaches-the-consonants-first" aria-label="Field note. A filter reaches the consonants first"><p class="field-note-title">A filter reaches the consonants first</p><div class="field-note-body"><p>A narrow AM passband can leave much of the vowel sound while removing higher audio frequencies that distinguish consonants. A familiar phrase can still seem clear because you know the missing words. An unfamiliar voice reading names makes a more revealing test of what the filter has removed.</p></div></aside>
 <div class="section-points"><strong>Key points · 04. Put names to the controls by ear</strong><ul>
 <li>A volume change should affect loudness.</li>
 <li>A bandwidth change can alter both sound and admitted noise.</li>
@@ -198,6 +199,7 @@
 </ol>
 <p><strong>Checkpoint.</strong> WWV in Colorado and WWVH in Hawaii share several frequencies. NIST uses different voices and announcement timing so listeners can distinguish the two when both paths are open. Ticks alone cannot distinguish them. Record a positive identity only when the announcement or another documented identifying feature supports it.</p>
 <p><strong>Desk diagram.</strong> <a href="15-time.html#field-diagram">Where a received time tick can be delayed</a></p>
+<aside class="field-note" id="note-two-voices-sharing-a-minute" aria-label="Field note. Two voices sharing a minute"><p class="field-note-title">Two voices sharing a minute</p><div class="field-note-body"><p>NIST arranges WWVH’s spoken time announcement earlier in the minute than WWV’s. On a path where both arrive, the order of the voices can help distinguish the signals. Compare a complete minute against the official format and record which parts you actually heard through the fading. <a href="https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code">NIST broadcast format</a></p></div></aside>
 <div class="section-points"><strong>Key points · 09. Search for a public time signal</strong><ul>
 <li>Try more than one listed frequency.</li>
 <li>A tick without an identifying feature remains tentative.</li>
@@ -232,6 +234,7 @@
 </ol>
 <p><strong>Keep</strong> first and fifth frequencies, spacing, UTC and each switch state. If no comb is present, record the clear patch and try a different band. A null result is preferable to labelling an unexplained signal.</p>
 <p><strong>Desk diagram.</strong> <a href="11-portable.html#field-diagram">Separate site and power changes</a></p>
+<aside class="field-note" id="note-the-spacing-of-a-comb-has-a-reciprocal" aria-label="Field note. The spacing of a comb has a reciprocal"><p class="field-note-title">The spacing of a comb has a reciprocal</p><div class="field-note-body"><p>Equally spaced spectral teeth 20 kHz apart are consistent with a waveform repeating every 50 microseconds. That arithmetic gives a candidate repetition rate, not an identification of the appliance. Watch whether the teeth vanish together when you change one known source, and whether the spacing returns when it is restored.</p></div></aside>
 <div class="section-points"><strong>Key points · 11. Discover what powers a comb of noise</strong><ul>
 <li>Switch or move one permitted device at a time.</li>
 <li>Restore its original state and look for the pattern to return.</li>
@@ -309,6 +312,7 @@
 </ol>
 <p><strong>Checkpoint.</strong> Keep both outputs and the exact generated frequencies. If Python reports a missing WAV file, return to the directory printed by the generator. If Terminal shows a continuation prompt, make sure the closing line containing only <code>PY</code> was included.</p>
 <p><strong>Desk diagram.</strong> <a href="09-lab.html#field-diagram">How FFT bin spacing changes</a></p>
+<aside class="field-note" id="note-forty-hertz-in-the-time-domain" aria-label="Field note. Forty hertz in the time domain"><p class="field-note-title">Forty hertz in the time domain</p><div class="field-note-body"><p>The relative phase of two tones 40 Hz apart goes through a full turn every 25 ms. A 1,024-sample observation at 48 kHz lasts only about 21 ms. The 8,192-sample observation lasts about 171 ms. This gives a time-domain intuition for why the longer window can distinguish the two tones in this file.</p></div></aside>
 <div class="section-points"><strong>Key points · 16. Resolve two nearby carriers</strong><ul>
 <li>Keep sample rate and I/Q order fixed.</li>
 <li>Compare bin spacing against the known 40 Hz separation.</li>
@@ -323,6 +327,7 @@
 </ol>
 <p><strong>Keep</strong> centre, wanted RF frequency, suspect RF frequency and RF gain for every row. Restore the original centre and VFO. <a href="07-troubleshooting.html">Troubleshooting unwanted lines</a></p>
 <p><strong>Desk diagram.</strong> <a href="18-cases.html#field-diagram">Compare a fixed carrier and a centre spur</a></p>
+<p>If a candidate line is a mirror image of a fixed carrier, their midpoint lies at the tuning centre. Average the two absolute frequencies before each centre change. This extra arithmetic check can expose a wrongly copied dial reading even before you compare the size of the movements.</p>
 <div class="section-points"><strong>Key points · 17. Identify a spur by moving the centre</strong><ul>
 <li>Keep the same span while comparing both displays.</li>
 <li>A centre-locked line follows the tuning change.</li>
@@ -337,6 +342,7 @@
 </ol>
 <p><strong>Keep</strong> nominal frequency, each observation, FFT settings, range and uncertainty. Restore the normal display span. <a href="09-lab.html">Frequency measurement procedure</a></p>
 <p><strong>Desk diagram.</strong> <a href="09-lab.html#field-diagram">How FFT bin spacing changes</a></p>
+<p>Five measurements that agree closely can all inherit the same offset from a receiver clock. Their spread tells you about repeatability over those observations. Comparison with a suitable reference addresses accuracy. Give the spread and the reference separately so the next reader can see which uncertainty you actually tested.</p>
 <div class="section-points"><strong>Key points · 18. Put an uncertainty on a frequency reading</strong><ul>
 <li>State the reference frequency and measurement interval.</li>
 <li>Include the effect of bin spacing or observed drift.</li>

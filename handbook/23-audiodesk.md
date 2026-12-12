@@ -34,6 +34,11 @@ less install.sh
 
 **First failure to investigate:** no new USB entry means check the USB data path. A new entry and stationary waterfall means check device selection, permissions or another process holding the RSP. Fresh waterfall and silence means check mute, squelch and the selected desktop output. Hiss with no carrier warrants another scheduled frequency.
 
+> [!NOTE]
+> **A live waterfall and a silent application**
+>
+> The SDR can continue to deliver IQ even when the desktop routes its audio to an unplugged output. Use the application’s mute control and watch the playback stream in the mixer as you toggle it. Seeing that stream respond connects a specific receiver instance to a named audio destination, an important check on a machine with several outputs.
+
 **Key points · Install SDRconnect and prove the first signal**
 
 - Match the binary to the host CPU and check desktop sound separately.
@@ -47,6 +52,11 @@ less install.sh
 2. With speech audible, select **audio** recording for the active receiver. Choose uncompressed WAV for the following file exercises. Start recording, wait about 15 seconds, stop the recorder and let it finish writing. Name or copy this file as `~/shortwave-lab/recordings/programme.wav`. Open it in VLC. You should hear the phrase you heard live.
 3. Repeat with **IQ** recording, using a span wide enough to include the station and an adjacent visible carrier. Note the **sample rate, hardware centre and format**. After stopping, select the recording as an IQ playback device in SDRconnect. Start playback, tune away within the saved span and return. A changing selected channel over the same repeatable segment demonstrates retunable samples.
 4. Compare file growth with `ls -lht ~/shortwave-lab/recordings`. Audio and IQ may both be labelled WAV. Keep their filenames and notes distinct. Use SDRconnect itself to establish that a vendor IQ recording replays before attempting any format conversion. [SDRplay recording demonstration, starting at 8:54](https://www.youtube.com/watch?v=kHOVAJi1JBs&t=534s)
+
+> [!NOTE]
+> **Why save two recordings of one phrase?**
+>
+> Preserve a phrase in demodulated audio and also in IQ, then compare what you can change during replay. Both can reproduce the words. Only the IQ recording gives a suitable receiver the opportunity to adjust the channel filter before detecting them again. The common phrase provides a time landmark across the two files.
 
 **Key points · Make two reference recordings in SDRconnect**
 
@@ -74,6 +84,11 @@ pactl list short sources
 6. At the end move SDRconnect playback back to the headphones, then run `pactl unload-module "$radio_module"` in the original terminal. If you closed it, identify the matching RadioFeed module using `pactl list short modules` before unloading its numeric ID. [Pulse-compatible virtual sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
 
 **Prove separation as well as signal.** While the decoder input meter follows SDRconnect, briefly mute the receiver’s playback stream. The decoder meter should fall with it. Play an unrelated desktop sound on the normal speakers. If that sound appears at the decoder too, inspect the selected monitor and application routing before interpreting a decode. Restore the receiver stream, then repeat with a known test signal. [PipeWire Pulse-compatible null sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
+
+> [!NOTE]
+> **A private sink with an audible consequence**
+>
+> A null sink accepts a playback stream without driving a physical loudspeaker. Its monitor makes that stream available to a recording application. The sudden loss of speaker sound can therefore be the expected consequence of moving SDRconnect to RadioFeed. Observe the monitor meter and test a short capture to establish where the sound went. [PipeWire null sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
 
 ### Which end of RadioFeed goes in each tab?
 
@@ -113,6 +128,11 @@ PY
 
 4. For an exact comparison without propagation or hardware, follow the [known-gap Python recipe](19-waveform.md#section-1). Its two-second mono file contains a deliberate quarter-second silence. Open it in Audacity and measure the interval with the selection tool, then compare it with the chapter’s sample count. [Audacity import guide](https://manual.audacityteam.org/man/importing_audio.html) · [Python wave documentation](https://docs.python.org/3/library/wave.html)
 
+> [!NOTE]
+> **One phrase can test three tools**
+>
+> Choose a clip containing a short distinctive word near the end. In the player, note the elapsed time. In the editor, locate the waveform at the same point. In Python, compare the file duration calculated from frames and rate. Agreement joins a listening observation, a visual position and a numerical check on one unchanged file.
+
 **Key points · Audacity, VLC and Python: prove the saved audio**
 
 - Verify duration against the known recording interval.
@@ -126,6 +146,11 @@ PY
 2. Select RTTY **45.45 baud**, **170 Hz shift**, five-bit Baudot. Save the handbook’s [generated RTTY test audio](../docs/assets/test-rtty-audio.wav) to Downloads. This is a mono audio file with a 2125 Hz mark and 1955 Hz space. It contains six repetitions of **TEST**.
 3. Create RadioFeed as above. Start fldigi receiving and select **Monitor of RadioFeed** for it. From a terminal run `paplay --device=RadioFeed "$HOME/Downloads/test-rtty-audio.wav"` (adjust the path if your browser saved it elsewhere). Click the pair of traces in fldigi’s waterfall so the two tuning markers straddle both tones, centred around **2040 Hz**. Replay the file to give the decoder a fresh start. Read **TEST** repeatedly. If the traces line up but only gibberish appears, check baud, shift and the reverse setting; change one at a time.
 4. For live reception, stop the test player. Choose a public amateur RTTY transmission, use USB on SDRconnect, route its playback to RadioFeed, and line up fldigi’s two markers on the received tones. The test file proves the decoder path even on an empty band. A live two-tone signal alone cannot establish that the transmission uses this RTTY format. [fldigi project and operating guides](https://w1hkj.org/)
+
+> [!NOTE]
+> **Two tones are only the start of a teleprinter message**
+>
+> In the supplied RTTY exercise, mark and space are 170 Hz apart. At 45.45 baud a symbol takes about 22 ms. Seeing two tones with the correct spacing checks one part of the setup. Recovering the expected text also exercises symbol timing and character interpretation, which is why the known message makes a better check than a busy waterfall. [fldigi documentation](https://www.w1hkj.org/)
 
 **Key points · fldigi: decode a known RTTY message, then switch to RF**
 
@@ -141,6 +166,11 @@ PY
 3. As a worked example use the 20 m FT8 entry in the programme’s frequency list, conventionally **14.074 MHz USB**. Manually set SDRconnect to the same dial frequency and a passband covering approximately 0.2–3 kHz of audio. Route its playback to RadioFeed. Verify UTC and synchronisation with `timedatectl status`. Watch several complete 15-second periods.
 4. Expect bursts of parallel traces and, when a signal decodes, time-stamped rows with audio offsets. The software frequency selector alone cannot move a manually controlled receiver. If the known file decodes but live audio does not, check the receiver dial, USB mode, clock, recording source and whether the received band is active. Reduce receiver audio level if the meter is pinned.
 
+> [!NOTE]
+> **Why a sample can decode while live FT8 stays blank**
+>
+> A known file already contains a complete transmission at a defined point in the recording. On air, the computer must also capture the appropriate 15-second interval and receive the audio in its passband. A successful file decode therefore narrows the remaining investigation to the live path, clock and signal conditions. [WSJT-X and user guide](https://wsjt.sourceforge.io/wsjtx.html)
+
 **Key points · WSJT-X: compare a sample FT8 decode with the live 15-second cycle**
 
 - Confirm a sample decode before routing live USB audio.
@@ -154,6 +184,11 @@ PY
 2. Install `sudo apt install libreoffice-calc`. Export the log to CSV, open it in Calc and use the import preview to select comma as separator and double quote as text delimiter. Set the UTC column to text if you want to retain its exact spelling. Check that a note containing a comma stays in one cell and that the logged frequency matches the receiver dial.
 3. Most shell tools are present already. If the documented diagnostics are missing, install packages for the specific command: `usbutils` for `lsusb`, `coreutils` for `date`, `df`, `stat` and `sha256sum`, and `diffutils` for `diff`. APT and dpkg are Debian system components. On a systemd installation `journalctl -k -b --utc` reads kernel events and `timedatectl status` shows clock state. These utilities consume system records or files. Check their output against one timed USB reconnect or the size of a completed recording. [Complete command index](22-software.md#section-5)
 4. **Maintainers only:** install `sudo apt install git python3-venv`. Clone the [handbook repository](https://github.com/kingbonj/shortwave-intelligence-handbook), enter it, then run `python3 -m venv .venv`, `. .venv/bin/activate`, `python -m pip install -r requirements.txt`, `python scripts/build.py` and `python -m http.server 8000 --directory docs`. Open `http://localhost:8000/` and follow a chapter link. This checks the Mistune build and local preview. These tools take Markdown and site assets as input; they have no radio or audio configuration.
+
+> [!NOTE]
+> **A spreadsheet can quietly rewrite your evidence**
+>
+> A UTC time or an identifier beginning with zero may be reinterpreted during import. For a trial export, include an entry such as 00:05 and a group recorded as 00123. Reopen the file using explicit text columns where needed and verify both strings. Losing a leading zero can change a radio observation rather than merely its appearance.
 
 **Key points · Browser log, spreadsheet and maintenance utilities**
 

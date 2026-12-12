@@ -1,5 +1,6 @@
 """Navigation and interactive reading aids for the static handbook."""
-from html import escape
+from html import escape, unescape
+import re
 
 ROUTES = {
     'Set up the station': range(0, 4),
@@ -46,6 +47,15 @@ def home(title, subtitle, chapters, cover_plot):
 <details class="library-jump"><summary>Jump to a chapter group</summary><nav aria-label="Chapter groups">{jumps}</nav></details>
 {chapter_groups(chapters,cards=True)}</section>
 <p class="validation-note">The Debian setup awaits a physical station test. The handbook identifies published specifications, worked examples and synthetic measurements. <a href="08-reference.html">Official documents and glossary</a></p>'''
+
+
+def field_note(title, body):
+    """Wrap already-rendered inline Markdown and paragraphs in a named print-safe aside."""
+    label = unescape(re.sub(r'<[^>]+>', '', title))
+    anchor = 'note-' + re.sub(r'[^a-z0-9]+', '-', label.casefold()).strip('-')
+    return (f'<aside class="field-note" id="{anchor}" aria-label="Field note. {escape(label, quote=True)}">'
+            f'<p class="field-note-title">{title}</p>'
+            f'<div class="field-note-body">{body}</div></aside>')
 
 
 PASSBAND = '''<section class="instrument" id="passband-tool"><h3>Passband calculator</h3>

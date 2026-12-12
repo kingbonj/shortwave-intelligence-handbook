@@ -94,6 +94,11 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [One AM station on a waterfall](03-operation.md#field-diagram)
 
+> [!NOTE]
+> **A filter reaches the consonants first**
+>
+> A narrow AM passband can leave much of the vowel sound while removing higher audio frequencies that distinguish consonants. A familiar phrase can still seem clear because you know the missing words. An unfamiliar voice reading names makes a more revealing test of what the filter has removed.
+
 **Key points · 04. Put names to the controls by ear**
 
 - A volume change should affect loudness.
@@ -193,6 +198,11 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [Where a received time tick can be delayed](15-time.md#field-diagram)
 
+> [!NOTE]
+> **Two voices sharing a minute**
+>
+> NIST arranges WWVH’s spoken time announcement earlier in the minute than WWV’s. On a path where both arrive, the order of the voices can help distinguish the signals. Compare a complete minute against the official format and record which parts you actually heard through the fading. [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
+
 **Key points · 09. Search for a public time signal**
 
 - Try more than one listed frequency.
@@ -237,6 +247,11 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Keep** first and fifth frequencies, spacing, UTC and each switch state. If no comb is present, record the clear patch and try a different band. A null result is preferable to labelling an unexplained signal.
 
 **Desk diagram.** [Separate site and power changes](11-portable.md#field-diagram)
+
+> [!NOTE]
+> **The spacing of a comb has a reciprocal**
+>
+> Equally spaced spectral teeth 20 kHz apart are consistent with a waveform repeating every 50 microseconds. That arithmetic gives a candidate repetition rate, not an identification of the appliance. Watch whether the teeth vanish together when you change one known source, and whether the spacing returns when it is restored.
 
 **Key points · 11. Discover what powers a comb of noise**
 
@@ -338,6 +353,11 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [How FFT bin spacing changes](09-lab.md#field-diagram)
 
+> [!NOTE]
+> **Forty hertz in the time domain**
+>
+> The relative phase of two tones 40 Hz apart goes through a full turn every 25 ms. A 1,024-sample observation at 48 kHz lasts only about 21 ms. The 8,192-sample observation lasts about 171 ms. This gives a time-domain intuition for why the longer window can distinguish the two tones in this file.
+
 **Key points · 16. Resolve two nearby carriers**
 
 - Keep sample rate and I/Q order fixed.
@@ -356,6 +376,8 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [Compare a fixed carrier and a centre spur](18-cases.md#field-diagram)
 
+If a candidate line is a mirror image of a fixed carrier, their midpoint lies at the tuning centre. Average the two absolute frequencies before each centre change. This extra arithmetic check can expose a wrongly copied dial reading even before you compare the size of the movements.
+
 **Key points · 17. Identify a spur by moving the centre**
 
 - Keep the same span while comparing both displays.
@@ -373,6 +395,8 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Keep** nominal frequency, each observation, FFT settings, range and uncertainty. Restore the normal display span. [Frequency measurement procedure](09-lab.md)
 
 **Desk diagram.** [How FFT bin spacing changes](09-lab.md#field-diagram)
+
+Five measurements that agree closely can all inherit the same offset from a receiver clock. Their spread tells you about repeatability over those observations. Comparison with a suitable reference addresses accuracy. Give the spread and the reference separately so the next reader can see which uncertainty you actually tested.
 
 **Key points · 18. Put an uncertainty on a frequency reading**
 

@@ -43,6 +43,11 @@ fi
 
 6. Look for the **sdrplay** factory, your device model or serial and an RX channel with supported rates. If another Soapy installation appears in the search path, compare the ABI and module directory printed by `--info`. If discovery works but opening fails, check which application owns the device. Open an alternative receiver below only after the probe has exited. Save the module path to your station notes and repeat the export in a new terminal. [SoapySDRPlay3 source and requirements](https://github.com/pothosware/SoapySDRPlay3) · [SoapySDR project](https://github.com/pothosware/SoapySDR)
 
+> [!NOTE]
+> **Discovery is a chain of agreements**
+>
+> The USB device, vendor runtime, Soapy module and application each provide a different interface. A successful Soapy probe verifies more of this chain than a USB listing, but still leaves the application’s stream settings to test. Save both outputs from the same session so a later failure can be located before or after the bridge.
+
 **Key points · Install the SDRplay runtime and SoapySDRPlay3 bridge**
 
 - Finding a module proves library discovery.
@@ -55,6 +60,11 @@ fi
 1. From the terminal containing the Soapy environment, install `sudo apt install gqrx-sdr gr-osmosdr` and start `gqrx`. Open device configuration. Select the discovered SDRplay/Soapy source, or use the gr-osmosdr device string `soapy=0,driver=sdrplay` for a single matching receiver. With multiple receivers select your own serial. Choose a sample rate reported by the probe, for example **2,400,000 samples/s** if offered.
 2. Confirm the source opens and bias-T is disabled. Start DSP, set the RF frequency to the same public AM service you verified in SDRconnect and choose AM. Centre the channel filter on the carrier at about 6 kHz total width. Select the normal desktop audio output.
 3. Tune across the carrier and return. The waterfall should move continuously and the programme should regain clarity. Compare both receivers sequentially at the same UTC and filter width. If Gqrx reports no source but the probe works, inspect the backend selection and ensure Gqrx inherited the module path. [Gqrx project](https://gqrx.dk/) · [Debian package](https://packages.debian.org/trixie/gqrx-sdr)
+
+> [!NOTE]
+> **Two frontends can disagree while both are right**
+>
+> One application may display the hardware centre while another prominently displays the demodulated channel frequency. Compare the position of a recognisable carrier relative to both markers before concluding there is a tuning discrepancy. Two screenshots of the same programme can contain different large numbers for entirely valid reasons.
 
 **Key points · Gqrx: tune the same AM broadcast through a different frontend**
 
@@ -119,6 +129,11 @@ Use a new filename for each capture. The conversion applies one gain to both com
 
 **Write the frequency ledger beside the graph.** A hardware centre of 7.350 MHz and a wanted channel at 7.375 MHz put the channel at +25 kHz in the input samples. Select that offset in the translating filter, then describe the output near zero as centred on 7.375 MHz. Recording 7.350 MHz as the output metadata would introduce a 25 kHz error even if every stored sample were perfect. [SigMF capture metadata](https://sigmf.org/)
 
+> [!NOTE]
+> **What decimation buys in disk space**
+>
+> In the worked graph, decimation by 50 turns 2.4 million complex pairs/s into 48,000 pairs/s. For the same complex float32 encoding, the output payload per second is one fiftieth of the input. The filter ahead of that reduction matters because frequencies outside the new useful band could otherwise fold into the recording. [PySDR on complex samples](https://pysdr.org/content/sampling)
+
 ### Follow the 7.375 MHz station into the IQ file
 
 **Section summary.** Keep track of RF centre, channel offset and sample rate at the three places you can verify them.
@@ -155,6 +170,11 @@ flatpak run org.sdrangel.SDRangel
 3. Stop playback, open the RSP-derived **channel-iq.wav** from the previous exercise, add an **AM Demodulator** receive channel and place its marker on the captured carrier (zero offset in this file). Set about 6 kHz bandwidth and start playback. Hearing the same programme and seeing the playback position advance checks both the sample path and detector. A plain WAV has no reliable RF-centre tag, so use **offset from centre** and your note.
 4. For a native Linux build that exposes a compatible SDRplay source, stop other receiver software, select the v3 or Soapy input that identifies your device, set centre/rate, then reuse the AM channel check. The file recipe also works on the upstream Flatpak without exposing the host’s vendor service to it. [Upstream install and Flatpak hardware limitations](https://github.com/f4exb/sdrangel/wiki/Quick-start) · [Supported File Input formats](https://github.com/f4exb/sdrangel/blob/master/plugins/samplesource/fileinput/readme.md)
 
+> [!NOTE]
+> **The file supplies its own radio environment**
+>
+> Replaying portable IQ substitutes a saved band for a live source. Moving the physical loop during replay should have no effect on the programme. Try retuning within the file while leaving the desk alone. This distinguishes real replay controls from a frontend that has quietly returned to a live receiver.
+
 **Key points · SDRangel: install a desktop build and play the RSP1B recording**
 
 - Confirm the indicated file sample rate before reading peak offsets.
@@ -167,6 +187,11 @@ flatpak run org.sdrangel.SDRangel
 1. Check `apt-cache policy sdrpp`. On sid, run `sudo apt install sdrpp` using your normal unstable archive and continue at step 2. **Debian 13 only:** one packaged route is **trixie-backports**. If you use backports, configure the trixie-backports source using [Debian’s repository instructions](https://backports.debian.org/Instructions/), run `sudo apt update`, then `sudo apt install -t trixie-backports sdrpp`. Alternatively download the upstream **trixie** build matching `dpkg --print-architecture` from the [SDR++ releases](https://github.com/AlexandreRouma/SDRPlusPlus/releases/tag/nightly). On amd64, from its download directory run `sudo apt install ./sdrpp_debian_trixie_amd64.deb`. The upstream arm64 filename uses `aarch64`. Use one packaging route.
 2. Launch `sdrpp`. Select **File** as source, select the two-carrier WAV, leave Float32 mode off for this PCM16 file, start playback and repeat the short recording as needed. Check the sample rate and positive offsets. Repeat with **channel-iq.wav**, select AM and tune to the carrier. This uses the actual RSP capture without a live hardware module.
 3. For live use stop playback, close SDRconnect, and look for the **SDRplay** source or a **SoapySDR** source in the installed build. Select the RSP1B and an advertised rate, check bias-T off, then start. Tune the same AM broadcast. If no compatible source is listed, inspect the module list and the vendor library. Successful file playback establishes the display and demodulator independently of device access. [SDR++ project and source modules](https://github.com/AlexandreRouma/SDRPlusPlus)
+
+> [!NOTE]
+> **A sample-rate error stretches the frequency ruler**
+>
+> Give a replay source twice the true sample rate and it will label a known +1 kHz baseband tone near +2 kHz. It also runs through the file twice as quickly when paced at that declared rate. Checking both the offset and the duration is a useful way to catch a plausible-looking but wrongly scaled display.
 
 **Key points · SDR++: install and compare file and live sources**
 
@@ -195,6 +220,11 @@ make -j2
 3. For a worked RF input, choose a **DRM-designated** broadcast in the [timetable](21-timetable.md#section-1). For the dated 9720 kHz example set the GNU Radio hardware centre to **9695000 Hz**, keep the translator at **+25000 Hz**, and capture during the published slot. Use the 48 kHz complex output and WAV conversion above. Choose a fresh filename/directory so the earlier AM capture survives.
 4. Run Dream from the build directory, using the absolute path of the **new DRM** IQ WAV. Example: `./dream -R 48000 -c 5 -f "$HOME/shortwave-lab/recordings/drm/channel-iq.wav"`. The project manual defines input selection **5** as positive I/Q at zero IF. If the installed version presents a file-open dialogue instead, select the same file, DRM receive mode and positive zero-IF IQ input. Set its output to the normal sound device. [Dream command-line options](https://github.com/Drm-tools/dream/blob/7b38ce59637a588960f7f379ca36f1851f68ce6e/linux/dream.1)
 5. Watch acquisition, **FAC**, **SDC**, then the service label and audio. FAC lock indicates that the fast access channel was recovered. A service name indicates further successful decoding. A label with silent audio calls for checking the service type, audio codec, main-channel quality and output route. No lock calls first for checking the scheduled mode, RF centre, capture width and I/Q order. A recording of DRM played through an AM detector has already lost information this decoder needs. The two-carrier test file has no DRM service to decode.
+
+> [!NOTE]
+> **Why a service label can precede intelligible audio**
+>
+> Digital Radio Mondiale carries information that describes the service as well as the encoded programme itself. A receiver may recover enough signalling to name the service before it can sustain audio. Record the order of acquisition and the uninterrupted listening interval. Seeing the label establishes an intermediate result during a marginal reception. [Digital Radio Mondiale](https://www.drm.org/)
 
 **Key points · Dream: turn a DRM RF channel into a service label and audio**
 
@@ -234,6 +264,11 @@ PY
 ```
 
 3. For the 60-second capture expect **2,880,000** complex pairs. Open the JSON and read the centre and rate back. A file of the right size can still have swapped channels: use the [known positive-frequency pair](09-lab.md#section-12) when comparing an unfamiliar reader. In the handbook’s synthetic check the conversion printed 1.0 seconds, SigMF reopened 48,000 complex pairs and the exported WAV retained peaks at +1000 and +1040 Hz. Add the actual UTC and antenna details to your station log. [SigMF Python library](https://github.com/sigmf/sigmf-python) · [SigMF specification](https://sigmf.org/)
+
+> [!NOTE]
+> **A sample index is a durable bookmark**
+>
+> In a continuous recording at 48,000 complex pairs/s, index 96,000 lies two seconds from the beginning. A sample index lets someone locate an event without depending on a player’s rounded time display. SigMF uses sample positions to associate metadata with parts of a dataset. The rate and any gaps determine how those positions relate to UTC. [SigMF specification](https://sigmf.org/)
 
 **Key points · SigMF and Python: exchange the same capture with its tuning information**
 
@@ -296,6 +331,11 @@ PY
 4. Compare the returned frequency with the dial in **Hz**. Non-empty frames while each subscription is enabled are a transport check. For audio playback or IQ analysis, strip the documented binary header and interpret the samples using the encoding and rate specified by your API release. If the VFO reads back but no frames arrive, verify that the device is selected and acquisition is active. Stop the foreground test process when finished. [Vendor WebSocket specification, example clients and releases](https://sdrplay.com/websocket-api/)
 
 5. **SDRuno is a Windows application.** Use SDRconnect for the native Debian workflow. If you also have a Windows station, install the RSP1B-compatible [SDRuno release](https://sdrplay.com/sdruno/) there, attach the receiver to that machine, select it, start acquisition and compare the same broadcast. To bring the result back to Debian, transfer an audio WAV and repeat the VLC check. The GA800 itself needs no software install or USB data connection.
+
+> [!NOTE]
+> **Two network links can carry very different material**
+>
+> Remote tuning controls require little data compared with streaming a broad band of IQ. Stereo programme audio is another workload again. Before diagnosing a remote receiver by a smooth control response, identify which stream the client is actually requesting. A responsive dial can coexist with insufficient sustained delivery of the selected signal stream.
 
 **Key points · SDRconnect server, headless WebSocket and the Windows alternative**
 

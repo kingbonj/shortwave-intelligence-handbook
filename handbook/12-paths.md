@@ -20,6 +20,11 @@ A shortwave programme may originate in one country, travel over a contribution l
 
 Use the broadcaster’s own current timetable and cross-check coordination data where available. HFCC’s published schedules describe planned frequency use. Their absence or presence alone does not establish what went on air. Record the date you consulted the source. [HFCC public schedule data](https://new.hfcc.org/data/guidepost.phtml)
 
+> [!NOTE]
+> **A target area belongs to the transmitter plan**
+>
+> A schedule can list a service in your language whose antenna is directed towards a different region. The programme may still be audible via another propagation path. Keep the target area in your notes alongside your receiving location. A missed slot outside its intended area is weak evidence of a transmitter outage.
+
 **Key points · 12.1 Read past the frequency column**
 
 - Check the schedule season and UTC weekday.
@@ -50,7 +55,10 @@ Imagine a listener halfway along the ground between the two dots. The ray drawn 
 - An oblique path samples a different geometry from a vertical sounding.
 - A schematic path is a hypothesis until reception supports it.
 
-**Think in terms of two thresholds.** For a given route and time, a low frequency may suffer excessive absorption while a high frequency passes through the ionosphere without returning along that route. A service operating on two bands gives you a way to bracket the usable region. The thresholds depend on path and time. Do not infer either boundary numerically from one station heard and one missed; their powers, beams and interference may differ. [NOAA HF propagation conditions](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
+> [!NOTE]
+> **The lower and upper limits come from different losses**
+>
+> For a given route and time, a low frequency may suffer excessive absorption while a high frequency passes through the ionosphere without returning along that route. A service operating on two bands gives you a way to bracket the usable region. The thresholds depend on path and time. Do not infer either boundary numerically from one station heard and one missed; their powers, beams and interference may differ. [NOAA HF propagation conditions](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
 
 **Key points · 12.2 Predict two plausible bands**
 
@@ -71,6 +79,11 @@ Suppose a service lists two simultaneous analogue channels to your region. Check
 
 Repeat at the same UTC on another day. Consider programme power, antenna beam, local noise and interference before attributing the entire difference to propagation. If one frequency was transmitted from a different site, you have compared two complete services. You can still select the better programme channel, but cannot isolate a frequency effect.
 
+> [!NOTE]
+> **Write tomorrow’s test before tonight’s result**
+>
+> Make a dated prediction such as “the higher frequency will carry recognisable speech for longer after 18:00 UTC”. Define the same listening interval for both bands and allow the outcome “neither heard”. Writing down what would count against the prediction keeps a surprise from disappearing into a much vaguer retrospective explanation.
+
 **Key points · 12.3 A path diary that can disprove a prediction**
 
 - Write a reason for the original choice and the observed outcome.
@@ -83,6 +96,11 @@ Repeat at the same UTC on another day. Consider programme power, antenna beam, l
 NOAA’s D-RAP product gives modelled HF absorption associated with enhanced solar X-rays and energetic protons. Start with the map timestamp and legend. Compare the affected region with your proposed path; a coloured region on the other side of Earth may have little bearing on your listening session. A path crossing the polar regions deserves a different interpretation from a short mid-latitude path. [NOAA D-region absorption predictions](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)
 
 If several normally readable public signals fade together, try a broadcast on a different path and check whether the local floor changed. Open the desktop clock and verify UTC. Save a reference to the map valid at the time of the observation. A map viewed two hours later might depict a different event. Write “consistent with absorption along the path” until other explanations have been examined.
+
+> [!NOTE]
+> **A flare reaches one side of Earth first in radio terms**
+>
+> Solar X-rays increase ionisation in the sunlit lower ionosphere and can sharply increase HF absorption there. Note how much of the relevant route was in daylight when reception changed. A second listener on a different route can experience a very different loss during the same event. [NOAA on radio blackouts](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
 
 **Key points · 12.4 Read a disturbance report without losing the local evidence**
 
@@ -97,6 +115,11 @@ A second copy of the same words can come from a relay, a second receiver running
 
 If two voices persist only on-air, note whether they speak identical words at a consistent delay. Inspect whether two carriers are resolvable. Narrow a filter edge and observe which voice changes. A shared channel can carry unrelated programmes; matching language alone is weak evidence. Slow fading or a changing tonal quality may reflect multipath without an audibly distinct second programme.
 
+> [!NOTE]
+> **How far could an echo travel?**
+>
+> An extra 3,000 km of path takes roughly 10 ms at the speed of light. A second voice a whole second behind would require about 300,000 km of extra free-space travel. That order-of-magnitude check makes programme distribution or a delayed relay worth investigating before explaining a long, distinct echo solely by terrestrial skywave.
+
 **Key points · 12.5 Disentangle a delayed second voice**
 
 - Compare whether the delay follows a recording or only a live output.
@@ -109,6 +132,11 @@ If two voices persist only on-air, note whether they speak identical words at a 
 A blank band can still narrow the possibilities. If the receiver opens, the floor responds to loop rotation, and a regional public service is readable, a distant target’s absence is a path or scheduling question worth revisiting. If the whole span changes when the controller’s output cable moves, fix the hardware first. If all activity is concentrated on the wrong side of the dial by a factor of 1000, check the frequency units before looking up solar conditions.
 
 Close the log with the next discriminating observation: another UTC slot on the same band, a parallel frequency at the same UTC, or a known reference signal on a different path. Each changes one major variable. Three intentional comparisons tell you more than an hour spent spinning the dial at random.
+
+> [!NOTE]
+> **A missed slot can narrow the next search**
+>
+> Return to the same UTC on a different day but add a second scheduled frequency carrying the programme. If the parallel is identifiable, the programme was available on at least one route. This is a more informative next observation than spending twice as long on the original empty channel.
 
 **Key points · 12.6 Turn a missed slot into tomorrow’s plan**
 

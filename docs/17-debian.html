@@ -35,6 +35,7 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 } &gt; &quot;$HOME/shortwave-lab/baseline-$stamp.txt&quot;
 </code></pre>
 <p>Append a short human note to your notebook: which port on the computer, cable, RSP1B, GA800 power state, selected SDRconnect source and selected sound output were in use? A USB bus/device address can change after reconnection. Avoid making that temporary address the station’s only identifier. The physical port and observed topology help explain why moving the receiver to a dock changed behaviour. <a href="https://packages.debian.org/trixie/usbutils">Debian usbutils</a></p>
+<aside class="field-note" id="note-a-baseline-made-as-the-ordinary-user" aria-label="Field note. A baseline made as the ordinary user"><p class="field-note-title">A baseline made as the ordinary user</p><div class="field-note-body"><p>A program launched with elevated privileges may read a device that your normal desktop session cannot open. That makes a privileged test a different experiment. Capture the first successful receiver, playback and recording observations as the user who will operate the station. They form a much better comparison after a permissions or login change.</p></div></aside>
 <div class="section-points"><strong>Key points · 17.1 Capture a baseline without root</strong><ul>
 <li>Save OS, kernel, USB and application versions.</li>
 <li>Record permission errors rather than treating missing log output as evidence of normal operation.</li>
@@ -74,6 +75,7 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 </tbody>
 </table></div></div>
 <p>A line printed at the same second as an audible click is a correlation. Repeat the trial with one changed variable. Do not copy somebody else’s USB permissions rule into a system that already streams normally.</p>
+<aside class="field-note" id="note-a-reconnect-is-a-short-sequence-of-events" aria-label="Field note. A reconnect is a short sequence of events"><p class="field-note-title">A reconnect is a short sequence of events</p><div class="field-note-body"><p>The cable first changes electrical state, then USB enumeration takes place, then user software may reopen the stream. A log message at one stage cannot stand in for all three. Note the UTC when you unplugged, the new kernel event and the moment fresh waterfall rows appeared. A delay between the last two can reveal a user-space problem.</p></div></aside>
 <div class="section-points"><strong>Key points · 17.2 Follow one reconnect through the kernel</strong><ul>
 <li>Timestamp the physical reconnect and compare the kernel event.</li>
 <li>If enumeration succeeds, look next at ownership or application access.</li>
@@ -125,7 +127,7 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 <li>A brief stall can be absorbed while there is spare buffer capacity.</li>
 <li>A sustained input rate above the output rate eventually causes loss.</li>
 </ul></div>
-<p><strong>Translate a stall into a buffer requirement.</strong> At one million pairs/s and four bytes per pair, the recorder receives 4 MB/s. A 0.5 s write stall would need roughly 2 MB of spare queue capacity at its start, before overhead. A drive can exceed 4 MB/s on average and still cause a dropout if individual stalls exhaust the free buffer. Compare short and sustained writes and note the timing of the first failure.</p>
+<aside class="field-note" id="note-a-buffer-measured-in-seconds" aria-label="Field note. A buffer measured in seconds"><p class="field-note-title">A buffer measured in seconds</p><div class="field-note-body"><p>At one million pairs/s and four bytes per pair, the recorder receives 4 MB/s. A 0.5 s write stall would need roughly 2 MB of spare queue capacity at its start, before overhead. A drive can exceed 4 MB/s on average and still cause a dropout if individual stalls exhaust the free buffer. Compare short and sustained writes and note the timing of the first failure.</p></div></aside>
 <div class="section-points"><strong>Key points · 17.3 Separate disk throughput from free space</strong><ul>
 <li>Calculate the expected byte rate from the actual sample format.</li>
 <li>Compare a short recording with a longer run on the intended destination.</li>
@@ -134,6 +136,7 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 <p class="section-summary"><strong>Section summary</strong> After suspend, identify the first resource that did not return.</p>
 <p>Reproduce the sequence deliberately while you can observe it. First stop and restart SDRconnect normally without suspending. Record whether the device can be reopened. Then stop acquisition, suspend the laptop, resume and repeat the USB inventory. Reopen the desktop application and confirm the local device, audio sink and streaming state.</p>
 <p>If the device exists but the reopened application retains a stale selection, explicitly reselect the local receiver. If USB has disappeared, change one hardware variable. If both are healthy but sound is lost, check whether the desktop restored HDMI or a wireless sink instead of the original headphones. This sequence creates a report that separates a resume issue from a generic “sometimes it fails”.</p>
+<aside class="field-note" id="note-the-same-plug-can-acquire-a-new-identity" aria-label="Field note. The same plug can acquire a new identity"><p class="field-note-title">The same plug can acquire a new identity</p><div class="field-note-body"><p>Suspend and resume can leave an application holding an old device handle even though the receiver is back in the USB listing. Stop acquisition, reselect the device in the application and watch for new rows. Document whether a fresh application session differs from the resumed one before changing drivers.</p></div></aside>
 <div class="section-points"><strong>Key points · 17.4 Catch a stale device after suspend</strong><ul>
 <li>Compare USB enumeration before and after resume.</li>
 <li>Close stale clients and retest the same receiver before rebuilding drivers.</li>
@@ -142,6 +145,7 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 <p class="section-summary"><strong>Section summary</strong> Build a record that separates one changed package or setting from background churn.</p>
 <p>When an upgrade precedes a fault, list the last successful session and first failed one, then record the relevant package, kernel and SDRconnect build dates. Debian packages and the vendor’s desktop installer have different release histories. An updated browser or unrelated package arriving the same day provides little evidence about a USB failure. Check the package’s actual change notes and the vendor’s release notes before drawing conclusions. <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference</a> · <a href="https://sdrplay.com/sdrconnect/">SDRconnect releases</a></p>
 <p>Use <code>diff -u</code> on the two saved baseline files, quoting their actual paths. Expect the time and possibly the USB bus address to differ. Look for a changed kernel release, missing device, new hub or change of architecture information. Add manual observations about output route and application build. A short excerpt around the meaningful difference is easier for a maintainer to use than two unannotated inventories.</p>
+<aside class="field-note" id="note-a-change-record-needs-a-return-route" aria-label="Field note. A change record needs a return route"><p class="field-note-title">A change record needs a return route</p><div class="field-note-body"><p>Write the old value next to the new one and include the command or control that restores it. Changing two settings can appear to fix an intermittent fault even when the fault simply failed to recur. A reversible change makes it possible to test whether the symptom returns under its original conditions.</p></div></aside>
 <div class="section-points"><strong>Key points · 17.5 Keep a useful change record</strong><ul>
 <li>Keep old versions and the first new symptom together.</li>
 <li>Record the rollback or alternative configuration that restored service.</li>
@@ -150,6 +154,7 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 <p class="section-summary"><strong>Section summary</strong> Close a fault using the workload that originally triggered it.</p>
 <p>A repair is demonstrated by reproducing the condition that used to fail and observing it succeed. If a fault appeared after fifteen minutes of IQ capture, a thirty-second audio test is encouraging but incomplete. Repeat the intended duration with room to spare on the destination, listen during capture and replay the critical interval.</p>
 <p>Record the result as “zero failures in three 20-minute trials after changing the USB cable” if those are your actual observations. Preserve an unresolved alternative, such as an incidental port change, when you could not isolate it. A careful conclusion makes the next failure easier to interpret. <a href="07-troubleshooting.html">Receiver fault cases</a></p>
+<aside class="field-note" id="note-a-short-pass-and-a-long-failure-can-coexist" aria-label="Field note. A short pass and a long failure can coexist"><p class="field-note-title">A short pass and a long failure can coexist</p><div class="field-note-body"><p>A playback check samples seconds of audio. A scheduled capture may run for an hour and exercise storage, power management and buffering throughout. After a repair, repeat the duration and destination associated with the fault. Report the observation window explicitly so the reader knows how much continuous running the successful result covered.</p></div></aside>
 <div class="section-points"><strong>Key points · 17.6 Close the fault with the original workload</strong><ul>
 <li>Repeat the same duration, rate, storage path and receiving setup.</li>
 <li>A short successful launch cannot clear a failure that took minutes to appear.</li>

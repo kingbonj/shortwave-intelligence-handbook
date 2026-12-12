@@ -24,6 +24,11 @@ For the evening European service, enter **7.375 MHz**, select AM and listen acro
 
 **Check the row you intend to use.** For western Europe, the winter French schedule lists 9720 kHz at 17:00 UTC in DRM and 7375 kHz at 21:00 UTC in analogue AM. A working AM receiver may produce noise-like audio on the first and intelligible speech on the second. That contrast tests your choice of detector only when both slots actually reach your station. The reserved frequencies are alternatives for transmitter failures. [RRI winter 2026–27 operating table](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html)
 
+> [!NOTE]
+> **Why a daily listing can miss today’s programme**
+>
+> A frequency row can be valid for the season while the particular language or transmission has a narrower date or weekday range. Read the dates and day mask together before converting to local time. A frequency active every day in the combined table may carry several different programme rows over the course of the week.
+
 **Key points · Daily international broadcasts**
 
 - Check the region, season and modulation column as well as the time.
@@ -46,6 +51,11 @@ For the evening European service, enter **7.375 MHz**, select AM and listen acro
 
 NIST’s station record, updated 3 December 2026, includes WWV on 25 MHz at 2.5 kW. This is a Colorado channel. A check of the shared 10 MHz channel exercises a different path and may reveal both stations. Check the [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) and [station test-signal notes](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv). Compare two frequencies within a few minutes with the same antenna setting. Log “ticks only” if you cannot distinguish the two services.
 
+> [!NOTE]
+> **One letter separates two very different time services**
+>
+> WWV carries audible time announcements on shortwave. WWVB sends a time code on 60 kHz that is used by many radio-controlled clocks in North America. Looking for a spoken minute announcement on WWVB would make a working receiver seem faulty. Match the complete callsign, frequency unit and expected identification cue before taking a blank audio check as evidence of poor propagation. [NIST guide to WWVB clocks](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb/help-wwvb-radio-controlled)
+
 **Key points · Time stations and identification windows**
 
 - A voice and its timing give more evidence than a steady carrier.
@@ -61,6 +71,11 @@ These are selected December E11 predictions from the community timetable. Use it
 | --- | --- | --- | --- |
 | Saturday and Sunday | 07:00 | 5371 kHz USB | [E11 timetable](https://priyom.org/number-stations/english/e11/schedule) |
 | Monday and Thursday | 13:00 | 4909 kHz USB | [E11 timetable](https://priyom.org/number-stations/english/e11/schedule) |
+
+> [!NOTE]
+> **An old schedule can still be good evidence**
+>
+> Priyom preserves the format and timetable of the inactive Lincolnshire Poacher service. Those records can help date a historical logging or recognise an old recording, while the profile’s status gives the period essential to interpretation. Include the observation date whenever you copy a frequency from an archive into research notes. [Priyom’s E03 archive](https://priyom.org/number-stations/english/e03)
 
 **Key points · Numbers-station monitoring timetable**
 
@@ -81,6 +96,11 @@ These are selected December E11 predictions from the community timetable. Use it
 | Political and cross-border programme leads | [Handbook guide to services and direct sources](05-signals.md#section-6) | Follow the service notice, language and intended audience. Preserve uncertainty about relay sites. |
 
 When a frequency disappears, save the date, band and duration you checked. A log entry marked “not heard” can later help distinguish a schedule change from a poor path, especially if another station was audible on the same band.
+
+> [!NOTE]
+> **A timetable has two different dates**
+>
+> The date you downloaded a list tells you when you saw that version. Its effective dates tell you when its entries are meant to apply. Preserve both with a saved row, especially around a season boundary. A freshly downloaded file can perfectly legitimately describe the forthcoming season rather than tonight’s transmissions.
 
 **Key points · Where to find updated lists**
 

@@ -18,6 +18,11 @@ For a package-by-package lookup, open the [software directory and official proje
 
 The official GA800 materials located for this edition are the product record and manufacturer illustrations. A separately downloadable manufacturer-issued GA800 instruction manual could not be verified. Use the leaflet supplied with your revision for switch markings and charging indications. The GA450 is a different model. For kit variations, [K-PO’s listing](https://www.k-po.com/product/deshibo-ga-800/) and [WiMo’s listing](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna) are distributor references.
 
+> [!NOTE]
+> **Models can share a product photograph**
+>
+> A single sales page may show several cables or mounting arrangements together. The useful comparison begins with your actual controller markings and the supplied leaflet. Photograph the labelled connector face before fitting the leads. A later owner can use that view to match the correct drawing even if the product page or supplied accessories change. [GA800 illustrated guide](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608)
+
 **Key points · 8.1 GA800 antenna and controller**
 
 - Verify the radio output by marking, not connector appearance.
@@ -37,6 +42,11 @@ The official GA800 materials located for this edition are the product record and
 | [Noise blanking and noise reduction application note, PDF](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf) | Compare the tools for short impulses and background noise. Listen for speech distortion as processing increases. |
 | [Hardware API](https://sdrplay.com/hardware-api/) and [SDRconnect WebSocket API](https://sdrplay.com/websocket-api/) | Choose between direct receiver integration and control of an SDRconnect session. Check the documentation for the installed version. |
 
+> [!NOTE]
+> **The model suffix earns its place in a citation**
+>
+> RSP1B is a model identifier. A family guide may accurately describe software common to several receivers while a nearby drawing shows connectors on a different unit. Attach a hardware claim to the model-specific datasheet and a control claim to the software guide. This keeps a correct software instruction from quietly acquiring an incorrect hardware diagram. [SDRplay RSP1B documentation](https://sdrplay.com/product/rsp1b/)
+
 **Key points · 8.2 RSP1B and SDRconnect**
 
 - A datasheet describes the receiver; application menus depend on the installed build.
@@ -53,6 +63,11 @@ The official GA800 materials located for this edition are the product record and
 | [Debian package search](https://packages.debian.org/) | Look up a dependency for your release and architecture after an installer error. |
 | [Debian usbutils package](https://packages.debian.org/trixie/usbutils) | Identifies the package that supplies the USB enumeration tool used in this handbook. The linked entry is for Debian 13 (trixie). |
 
+> [!NOTE]
+> **The manual on the machine has a date**
+>
+> A web manual often follows the latest software. The local man page usually belongs to the package installed on the machine. Compare the package version first when an option in an online example is rejected. The local page describes what you can try today, while the release history can explain when the newer option appeared. [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
+
 **Key points · 8.3 Debian Linux**
 
 - Use the package tracker for source history and the local man page for installed options.
@@ -65,6 +80,11 @@ The official GA800 materials located for this edition are the product record and
 A schedule identifies a planned transmission. Use the edition covering the listening date and check your UTC clock. The [Radio Romania International winter 2026–27 schedule](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) supplies the French-service example in the walkthrough. For the historical material, [Priyom](https://priyom.org/number-stations/station-schedule) is an independent research source.
 
 For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) and [section 48 of the Wireless Telegraphy Act 2006](https://www.legislation.gov.uk/ukpga/2006/36/section/48). For other countries use the local regulator.
+
+> [!NOTE]
+> **Two kinds of authority on the same desk**
+>
+> A broadcaster is a good source for its intended programme and time. A regulator is the appropriate source for a legal question in its jurisdiction. A listener’s log contributes a third kind of evidence, the sound received at one place. Write which kind of question you were answering beside a saved link so a future reader can follow it.
 
 **Key points · 8.4 Broadcast schedules and UK references**
 
@@ -100,6 +120,11 @@ For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.
 
 **Evidence at the bench, 12 December 2026.** Check the model and revision against the item on your desk. The available GA800 illustrations and distributor leaflet leave the charge indication and supplied adaptors dependent on the kit. SDRplay documents its Linux targets. A Debian archive entry confirms that a binary exists for that architecture. To establish that a sid station works, keep the kernel, API and application versions with a receiver-open, tune, record and replay log. An off-air observation establishes reception for one place and time. The publisher’s schedule alone establishes a plan. Hardware specifications and package lists describe the linked versions. The worked exercises are operating procedures awaiting a local station log.
 
+> [!NOTE]
+> **A decibel needs a reference**
+>
+> A 6 dB change describes a ratio, whereas a reading in dBm refers power to one milliwatt. A graph normalised to its own highest peak can label that peak 0 dB even when the absolute input power is unknown. The small print on the vertical axis determines which comparisons survive between two screenshots. [PySDR on the frequency domain](https://pysdr.org/content/frequency_domain)
+
 **Key points · 8.5 Glossary**
 
 - Distinguish RF frequency, sampled bandwidth and demodulated audio.
@@ -122,7 +147,10 @@ For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.
 
 For dated monitoring reports, archives and current signal schedules, use the [numbers-station and clandestine-radio directory](05-signals.md).
 
-**Which document wins at the bench?** For connector limits use the model-specific datasheet. For software behaviour use release notes matching the installed build. For a broadcast use the current broadcaster notice; use a monitoring log for evidence of what someone actually heard. Keep the page title, revision or season and retrieval date. A retailer’s packing list can settle whether an adaptor was advertised in a particular bundle but cannot establish a receiver’s safe input level.
+> [!NOTE]
+> **An old guide can explain a new problem**
+>
+> For connector limits use the model-specific datasheet. For software behaviour use release notes matching the installed build. For a broadcast use the current broadcaster notice; use a monitoring log for evidence of what someone actually heard. Keep the page title, revision or season and retrieval date. A retailer’s packing list can settle whether an adaptor was advertised in a particular bundle but cannot establish a receiver’s safe input level.
 
 **Key points · 8.6 Manuals, repairs and software updates**
 
@@ -144,6 +172,11 @@ For dated monitoring reports, archives and current signal schedules, use the [nu
 | A listening slot is 01:00 on Saturday in Japan | Subtract nine hours and adjust the date | 16:00 UTC on Friday |
 
 **Reading a level.** dBm expresses power relative to one milliwatt; 0 dBm is 1 mW. dBFS expresses level relative to a digital full-scale reference. A dB value on its own expresses a ratio. Record the unit shown on the actual display. A numerical conversion from dBFS to antenna-input dBm requires the applicable calibration and receiver settings. [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [Measurement procedures](09-lab.md)
+
+> [!NOTE]
+> **A factor of a thousand hiding in plain sight**
+>
+> An entry of 7.375 in a field expecting kilohertz describes a frequency a thousand times lower than 7.375 MHz. The decimal point looks reasonable in both places. Keep the written source unit next to the original value and make the conversion once when transferring it to the control or log.
 
 ### One dial reading in three units
 
@@ -176,6 +209,11 @@ Read the unit printed **beside** the digits before moving the dial. In a schedul
 | How can two stations announce UTC on the same channel? | [NIST broadcast FAQ](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently). Look up the order of the voice announcements. | Sketch the last seconds of a minute and mark which voice, if any, you recognised. |
 | What can a recording tell me about a clandestine broadcaster? | [Radio Venceremos collection guide, University of Texas](https://archives.lib.utexas.edu/repositories/5/resources/263). Read the scope and provenance, then compare the [archive exercise](20-archives.md). | Record the collection identifier and the source of the date. Keep an audible cue alongside the catalogue attribution. |
 | Which change in sid could explain a new failure? | [Debian Package Tracker](https://tracker.debian.org/). Search for the source package and open its changelog. Compare the version with your [host record](25-sid.md). | Write down the installed version, the last working one, and a test that exercises the affected component. |
+
+> [!NOTE]
+> **Why a time-service diagram belongs in a radio library**
+>
+> The Greenwich six-pip broadcast began in February 1924. The Observatory’s contemporary account distinguishes the equipment that established time from the circuits that distributed it to the BBC. Read that distinction into a present-day timing diagram. A station can keep excellent time while a particular route to a listener adds delay. A source describing the clock and a source describing the delivery chain answer different questions. [Greenwich Time Department account](https://www.royalobservatorygreenwich.org/articles.php?article=1286)
 
 **Key points · Follow a question into the literature**
 

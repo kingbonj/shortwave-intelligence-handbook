@@ -20,6 +20,11 @@ Choose one question for the outing. “Can I read the evening broadcast more eas
 
 Keep the equipment dry. A feeder long enough to place the loop elsewhere does not confer a weatherproof rating. Begin at another indoor window or a sheltered dry location under your control. Keep the receiver disconnected from transmitting equipment. [Hardware and assembly](01-hardware.md)
 
+> [!NOTE]
+> **A cable can be a control specimen**
+>
+> Pack the lead used in the last successful home session and label it. If a borrowed lead at the new site behaves differently, the familiar lead gives you a reversible comparison. A bag of several unlabelled leads offers more possible combinations while giving you less evidence about any one failure.
+
 **Key points · 11.1 Pack for a question**
 
 - Bring the adaptor and a known working data lead.
@@ -34,6 +39,11 @@ Run the laptop and GA800 on their batteries for the first comparison if charge a
 Observe for a minute. Every twenty seconds record whether a whole sentence was intelligible, whether the floor changed and whether the carrier faded. Draw the loop plane relative to the window. An entry reading “parallel to glass, controller on sill, coax drops straight down” is reproducible. “Facing the station” is surprisingly difficult to reconstruct.
 
 Stop acquisition before disconnecting the receiver. Support the adaptor and pack the lead loosely. Photograph the routing if it is the very thing you are testing.
+
+> [!NOTE]
+> **Take the room’s signature with you**
+>
+> A brief recording of an empty frequency can be as useful as a favourite station. Save it with the gain, passband and charger state. At the second room, a similar recording gives you two noise backgrounds to compare even if the programme schedule has changed during the move.
 
 **Key points · 11.2 Establish the home reference**
 
@@ -51,6 +61,11 @@ Stop acquisition before disconnecting the receiver. Support the adaptor and pack
 5. If time permits, return to the first site during the same transmission. If this is impossible, label it a two-site survey and repeat in the opposite site order another day.
 
 A lower floor on an automatically rescaled display can appear just as bright as a high one. Compare the numeric vertical scale before comparing waterfall colours. If either site required a different gain to prevent overload, record two trials: one at the common usable setting and another at each site’s preferred setting.
+
+> [!NOTE]
+> **Why a move takes longer than a fade**
+>
+> By the time the loop is packed, carried and reconnected, a shortwave path may have changed. Include a nearby interference feature or a stable local reference as well as the distant station. If the local buzz changes reproducibly on returning home, the site comparison has evidence beyond one distant broadcaster’s fading signal.
 
 ### Separate site and power changes
 
@@ -88,6 +103,11 @@ Here the power column refers to the laptop; the GA800 stays on its own battery t
 
 A useful result can be modest. A spot that removes one lighting comb from the 49 m band during evening listening may be valuable even if it changes little elsewhere. Retain the frequency range, room state and observation date with the conclusion.
 
+> [!NOTE]
+> **Move the smallest part that reproduced the benefit**
+>
+> Suppose the loop by the window is quieter while the computer remains on the desk. Before moving the entire station, repeat with the feeder following its proposed permanent route. A cable placed parallel to a noisy power lead can reintroduce interference even though the loop itself occupies the successful test position.
+
 **Key points · 11.4 Decide which part to move permanently**
 
 - Move the loop while holding the receiver and computer fixed if possible.
@@ -100,6 +120,11 @@ A useful result can be modest. A spot that removes one lighting comb from the 49
 Give each site a neutral name, such as Desk A or Window B. Keep exact household locations out of public reports. Save the original settings and compress your conclusion into three sentences: what improved, the evidence for it, and what changed unintentionally. If the programme ended during the move, keep the trial in the log. It tells you how long your next scheduled window must be.
 
 Before the next visit, replay a short authorised reference clip through the same headphones. It gives you a reminder of the sound you were trying to improve. Playback through the laptop cannot test the antenna, but it can expose a changed audio route that would otherwise invalidate the next listening comparison.
+
+> [!NOTE]
+> **Record where the loop was pointing**
+>
+> “Window sill” identifies a location but leaves the angle unknown. Photograph a fixed feature in line with the plane of the loop and include the nearest section of feeder. This turns a vague place name into a reproducible arrangement even if the desk has been cleared before the next visit.
 
 **Key points · 11.5 Return with a usable record**
 

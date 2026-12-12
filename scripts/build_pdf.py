@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
 from pdf_export import build_export_model
+from reader_templates import field_note
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
 SITE = 'https://kingbonj.github.io/shortwave-intelligence-handbook/'
@@ -107,7 +108,8 @@ def assemble():
         chapters.append(markup(article))
     for anchor, name in [('drawings','Diagram index'),('sources','Field reading list'),('log-sheet','Operator log sheet'),('station-card','Station baseline card')]:
         entries.append((anchor,name))
-    chapters.append('<article id="drawings"><p class="eyebrow">REFERENCE</p><h1>Diagram index</h1><ol>'
+    chapters.append('<article id="drawings"><p class="eyebrow">REFERENCE</p><h1>Diagram index</h1>'
+                    + field_note('Follow the axes between drawings', '<p>The same station can appear as a line on a frequency plot, a stripe in a waterfall or a changing voltage over time. Before comparing two drawings, read the horizontal unit in each. A recurring pattern along a time axis describes a rhythm. Repeated peaks along a frequency axis describe spacing in the spectrum.</p>') + '<ol>'
                     + ''.join(f'<li><a href="#{anchor}" data-page-ref="{anchor}">{escape(name)}</a></li>' for anchor,name in diagrams) + '</ol></article>')
     readings = [
         ('GA800 assembly', 'Match the antenna, controller and supplied leads to the photographs.', 'https://chelegance.com/products/deshibo-ga800-active-loop-antenna/'),
@@ -119,11 +121,13 @@ def assemble():
         ('Broadcast history', 'Read the Radio Venceremos collection scope and dates before attributing an individual recording.', 'https://archives.lib.utexas.edu/repositories/5/resources/263'),
         ('Propagation', 'Compare the daylight portion of the route with the time of a reported flare.', 'https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts')
     ]
-    chapters.append('<article id="sources"><p class="eyebrow">REFERENCE</p><h1>Field reading list</h1><p>Use these addresses from a printed copy. Chapter 08 gives the document register and further reading by question.</p><dl>'
+    chapters.append('<article id="sources"><p class="eyebrow">REFERENCE</p><h1>Field reading list</h1><p>Use these addresses from a printed copy. Chapter 08 gives the document register and further reading by question.</p>'
+                    + field_note('Save the edition behind the address', '<p>A link to a product page may survive several revisions of a manual. Write the document title, revision and page beside a value you use at the bench. That small citation allows another reader to recover the same specification when the download button later points to a newer edition.</p>') + '<dl>'
                     + ''.join(f'<dt>{escape(name)}</dt><dd>{escape(why)}<br><a href="{url}">{url}</a></dd>' for name,why,url in readings) + '</dl></article>')
     fields = ['UTC date and time','Frequency and mode','Station or signal','Antenna position and power','Filter width and gain','What you heard','Identification evidence']
     chapters.append('<article id="log-sheet"><p class="eyebrow">FIELD RECORD</p><h1>Operator log sheet</h1>'
                     '<p>Use one sheet per observation. Keep the expected station and the identification you heard as separate entries.</p>'
+                    + field_note('Midnight in the notebook', '<p>If you tune in at 23:58 UTC and hear an identification at 00:03, the identification belongs to the following date. Give the event its full date, or write the start date plus elapsed time. A search by weekday can otherwise put a perfectly good reception in the wrong schedule.</p>')
                     + ''.join(f'<div class="log-field">{field}</div>' for field in fields)
                     + f'<p><a href="{SITE}operator-log.html">Open the digital operator log</a></p></article>')
     fields = ['GA800 markings, controller power and lead arrangement',
@@ -135,6 +139,7 @@ def assemble():
               'One change to test next and how to restore the baseline']
     chapters.append('<article id="station-card"><p class="eyebrow">FIELD RECORD</p><h1>Station baseline card</h1>'
                     '<p>Complete this after a successful reception. Keep it with the kit and use the same settings for the first test after moving the station or upgrading Debian.</p>'
+                    + field_note('A baseline needs an observable result', '<p>Alongside the settings, describe one result you could recognise again. A test file whose two peaks reappear at known offsets checks replay. Speech recovered from a scheduled broadcast exercises more of the station. Keep both results if you want the card to distinguish a failed file path from a change at the antenna.</p>')
                     + ''.join(f'<div class="log-field">{field}</div>' for field in fields) + '</article>')
     return entries, ''.join(chapters)
 

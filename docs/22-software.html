@@ -99,6 +99,7 @@
 </table></div></div>
 <p>The RSP1B produces radio samples. Some programmes need those samples; others need sound <strong>after</strong> a receiver has selected and demodulated a channel. This distinction explains why a decoder can show a working audio meter yet decode nothing. <a href="06-logging.html#field-diagram">See the recording branch diagram</a>.</p>
 <p><strong>Choose by the next piece of evidence.</strong> For “was that a station ID?”, take a short demodulated audio clip. For “would another sideband have been clearer?”, save IQ covering both sides. For “does the decoder work?”, start with its known sample and then change only the input source. This order limits how many new components can explain a failure. The <a href="23-audiodesk.html">audio lab</a> and <a href="24-iqdesk.html">IQ lab</a> use that division throughout.</p>
+<aside class="field-note" id="note-the-file-extension-is-only-the-outer-wrapping" aria-label="Field note. The file extension is only the outer wrapping"><p class="field-note-title">The file extension is only the outer wrapping</p><div class="field-note-body"><p>A stereo WAV might contain left and right programme audio, or it might contain I and Q describing one complex signal. A sound editor can open either. A detector that expects complex samples needs to know which interpretation the writer intended. Choose the next tool by the contents and their meaning before trusting the extension. <a href="https://docs.python.org/3/library/wave.html">Python WAV documentation</a></p></div></aside>
 <div class="section-points"><strong>Key points · Choose software by what goes into it</strong><ul>
 <li>Demodulated audio and complex IQ require different routing.</li>
 <li>Start with a file fixture to test a decoder independently of antenna conditions.</li>
@@ -147,6 +148,7 @@
 </tbody>
 </table></div></div>
 <p>Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a record/replay cycle. <a href="08-reference.html#section-6">Software updates and support routes</a>.</p>
+<aside class="field-note" id="note-a-frontend-is-also-a-reference-instrument" aria-label="Field note. A frontend is also a reference instrument"><p class="field-note-title">A frontend is also a reference instrument</p><div class="field-note-body"><p>Keep one known-working receiver application available when trying a second one. If both can acquire the hardware but only one delivers audio, you have already established a shared working USB path. Return to the same frequency, mode, width and output device so the comparison tests the application instead of several settings at once.</p></div></aside>
 <div class="section-points"><strong>Key points · The reference receiver and vendor software</strong><ul>
 <li>Use the vendor installer matching the host architecture.</li>
 <li>Record the first successfully tuned analogue programme and settings.</li>
@@ -194,7 +196,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<p><strong>Trace one optional stack.</strong> Stop the application currently streaming from the RSP1B. For a Soapy route, run <code>SoapySDRUtil --info</code> to see the installation and module search paths, then <code>SoapySDRUtil --find</code> to check discovery. If the module is missing, work on the module/runtime pairing. If the device is discovered, open it in the frontend, start a waterfall and tune the same known broadcast used in SDRconnect. Discovery alone does not test throughput or audio. Keep the working SDRconnect setup recorded while evaluating alternatives.</p>
+<aside class="field-note" id="note-the-moment-a-driver-bridge-becomes-relevant" aria-label="Field note. The moment a driver bridge becomes relevant"><p class="field-note-title">The moment a driver bridge becomes relevant</p><div class="field-note-body"><p>Stop the application currently streaming from the RSP1B. For a Soapy route, run <code>SoapySDRUtil --info</code> to see the installation and module search paths, then <code>SoapySDRUtil --find</code> to check discovery. If the module is missing, work on the module/runtime pairing. If the device is discovered, open it in the frontend, start a waterfall and tune the same known broadcast used in SDRconnect. Discovery alone does not test throughput or audio. Keep the working SDRconnect setup recorded while evaluating alternatives.</p></div></aside>
 <div class="section-points"><strong>Key points · Alternative receivers and the driver chain</strong><ul>
 <li>Probe the backend before opening the frontend.</li>
 <li>Close the previous client before testing exclusive access.</li>
@@ -252,6 +254,7 @@
 </tr>
 </tbody>
 </table></div></div>
+<aside class="field-note" id="note-two-successful-meters-can-still-hide-a-routing-mistake" aria-label="Field note. Two successful meters can still hide a routing mistake"><p class="field-note-title">Two successful meters can still hide a routing mistake</p><div class="field-note-body"><p>The receiver output meter and a decoder input meter can both move when the decoder is accidentally listening to a room microphone. Temporarily mute only the receiver stream and leave a separate sound on the physical speakers. A decoder meter that follows the other sound reveals a path the two independent moving meters could not distinguish.</p></div></aside>
 <div class="section-points"><strong>Key points · Decoders, sound routing and recording analysis</strong><ul>
 <li>A playback meter shows what an application emits.</li>
 <li>The selected monitor source establishes what the decoder is receiving.</li>
@@ -315,6 +318,7 @@
 </tr>
 </tbody>
 </table></div></div>
+<aside class="field-note" id="note-installed-available-and-actually-launched" aria-label="Field note. Installed, available and actually launched"><p class="field-note-title">Installed, available and actually launched</p><div class="field-note-body"><p>A package query can name an installed version even while your shell launches a locally built copy from an earlier directory on its search path. Compare the executable location with the package record before reporting a version mismatch. This matters particularly on sid stations that retain a maintainer build beside the packaged tool. <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference</a></p></div></aside>
 <div class="section-points"><strong>Key points · Debian command and package index</strong><ul>
 <li>Check suite and architecture before interpreting a missing candidate.</li>
 <li>A package can omit an optional receiver module.</li>
@@ -347,6 +351,7 @@
 </tr>
 </tbody>
 </table></div></div>
+<aside class="field-note" id="note-a-backup-is-a-reading-test" aria-label="Field note. A backup is a reading test"><p class="field-note-title">A backup is a reading test</p><div class="field-note-body"><p>Export one sample observation and open it outside the handbook. Check a UTC time, an accented station name and a note containing punctuation. A file can exist and still import with the wrong character encoding or split columns. A successful small round trip is a more useful maintenance check than a large backup nobody has tried to read.</p></div></aside>
 <div class="section-points"><strong>Key points · Logging, reading and maintaining the handbook</strong><ul>
 <li>Export the operator log before clearing browser storage.</li>
 <li>Keep original recordings and metadata together outside the browser.</li>

@@ -14,6 +14,11 @@ Now read the catalogue entry. In a second column write the archive’s identifie
 
 E03’s old schedule illustrates an easy historical mistake. A table can be internally consistent and precisely timed long after the service ceased. Check its effective period and the station’s status before adding it to a present-day listening plan. [Former E03 schedule](https://priyom.org/number-stations/english/e03/schedule)
 
+> [!NOTE]
+> **The catalogue can change what you hear**
+>
+> Once a label suggests a station name, ambiguous syllables are easier to hear as that name. On a first pass write phonetic fragments, voice changes and timings with the title hidden. On the second pass open the description and mark which details you can independently recover. Agreement then has a more useful meaning.
+
 **Key points · 20.1 Listen once with the catalogue closed**
 
 - Record the language, sounds and sequence that you actually recognise.
@@ -28,6 +33,11 @@ The Radio Venceremos collection connects a clandestine broadcaster in El Salvado
 Choose one item or series that interests you and record the catalogue identifier exactly. Preserve the description’s language for names and organisations. Make a separate note of your interpretation. If an item is described as a news programme, that establishes how it is catalogued. It does not settle the accuracy of every assertion in the broadcast. Programme production, recorded content and independent historical corroboration have different evidential roles.
 
 Compare this with a listening log made at a kitchen table. The log might document what an audience member actually heard at a certain UTC. The archive might document what a producer intended to make. A timing difference between the two could arise from editing, relay delays, a different programme edition or an incorrect date. It is a question to investigate before choosing a single explanation.
+
+> [!NOTE]
+> **Why a finding aid might stop at the collection**
+>
+> Radio Venceremos material at the University of Texas is arranged chronologically. A collection description gives the history of the holdings, while an individual item may supply a recording date. Preserve which level provided each detail. A collection-wide language or date range is useful context for an unidentified excerpt without being an identification of it. [Radio Venceremos collection guide](https://archives.lib.utexas.edu/repositories/5/resources/263)
 
 **Key points · 20.2 Follow a programme into a finding aid**
 
@@ -47,6 +57,11 @@ Compare this with a listening log made at a kitchen table. The log might documen
 | File digest | Hash two permitted local copies | Identical bytes establish an identical file; re-encoding changes the digest. |
 
 Two recordings of the same transmitted programme can contain identical announcer words while showing different local fading and noise. Two websites hosting the identical recording provide two access points to one observation. If a newer upload has been trimmed, a file hash will differ even when every shared syllable derives from the same capture. Use more than one comparison.
+
+> [!NOTE]
+> **The same click is a small piece of history**
+>
+> A click at the same syllable in two otherwise different-sounding transfers can be a signature of a common earlier copy. Listen for a second defect at a different elapsed time. A matching sequence of accidents is stronger evidence of descent than two recordings of the same tune, which might have been captured independently.
 
 ### How two copies can share a single witness
 
@@ -78,6 +93,11 @@ Political purpose, editorial independence, transmitter location and secrecy of s
 
 At the Hoover Institution, the Radio Free Europe/Radio Liberty collections include both administrative and broadcast records. An enthusiast can follow a programme from editorial context to a surviving recording. Set that alongside a numbers-station profile built from listener observations. The two collections have different strengths: a production archive can preserve intent, while a monitoring log can preserve an independent time and frequency report. [Hoover collection guide](https://www.hoover.org/library-archives/collections/radio-free-europeradio-liberty-records)
 
+> [!NOTE]
+> **Swiss shortwave on paper**
+>
+> Swissinfo describes researchers working through documents from Switzerland’s wartime shortwave service, which broadcast in several languages to audiences abroad. A surviving script can reveal the language, intended audience and editorial choices even when an aircheck is unavailable. On an evidence card, identify something as a script, studio recording or off-air recording. Each preserves a different part of the broadcaster’s work. [Swissinfo’s account of the archive](https://www.swissinfo.ch/eng/culture/wartime-radio-archives-come-to-light/33301906)
+
 **Key points · 20.4 Compare public broadcasters with clandestine services**
 
 - A political message alone cannot identify a transmitter site.
@@ -102,6 +122,11 @@ Date consulted:
 
 Leave unknown fields empty or mark them unknown. A date attached to a webpage may be a revision date; a filename can carry a local date rather than UTC. When copying a frequency, preserve whether the source used a dial frequency, centre frequency or approximate channel label. In an audio-only archive you generally cannot retune the receiver or inspect neighbouring RF channels.
 
+> [!NOTE]
+> **Keep the old attribution after a correction**
+>
+> Suppose a catalogue revisit reveals that a clip previously labelled with a station name is an excerpt from a documentary about that station. Add the revised attribution, the source and the date of the correction to the evidence card. Keeping the previous label helps explain why a search still turns up conflicting descriptions.
+
 **Key points · 20.5 Make an evidence card**
 
 - Preserve catalogue identifier, access date and item description.
@@ -114,6 +139,11 @@ Leave unknown fields empty or mark them unknown. A date attached to a webpage ma
 Choose one historical clip with known provenance, one currently scheduled public broadcast and one technical question that connects them. For example, compare how interval music and announcements allow identification during a fade. Listen to the archival clip first and list two recognition cues. Then tune the current public programme during its published interval and note which cues survive on your own receiver.
 
 Keep the historical and live entries distinct. The older clip may have been edited for clarity; the live signal includes your room noise, antenna pattern and current propagation. An audible contrast can make an excellent enthusiast observation without being a controlled sensitivity measurement. If the live target is missed, finish the evening by consulting the historical clip’s source trail and planning a different UTC window. [Signals and monitoring resources](05-signals.md) · [Reception reporting](16-reports.md)
+
+> [!NOTE]
+> **An archive with a second life**
+>
+> In 2010 the Museo de la Palabra y la Imagen and the University of Texas Libraries began a partnership to digitise Radio Venceremos holdings and make them accessible online. That date belongs to the preservation story. The broadcast, the surviving physical recording and the digital access copy can each have a different date on the same evidence card. [Radio Venceremos collection guide](https://archives.lib.utexas.edu/repositories/5/resources/263)
 
 **Key points · 20.6 Design a listening evening that links past and present**
 

@@ -60,6 +60,7 @@
 </tr>
 </tbody>
 </table></div></div>
+<aside class="field-note" id="note-a-fault-report-needs-one-success" aria-label="Field note. A fault report needs one success"><p class="field-note-title">A fault report needs one success</p><div class="field-note-body"><p>“No sound” covers failures at several stages. Add the most recent thing that definitely worked, such as hearing a known WAV through the same headphones a minute earlier. That single success places a boundary around the investigation and is especially useful to a second operator who cannot see your screen.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.1 Establish a baseline</strong><ul>
 <li>Check USB, waterfall and desktop audio separately.</li>
 <li>A broadcast known to be on air is a better RF test than an empty channel.</li>
@@ -67,6 +68,7 @@
 <h2 id="section-2">7.2 Collect a useful diagnostic report</h2>
 <p class="section-summary"><strong>Section summary</strong> Collect the information that lets another operator repeat the failure.</p>
 <p>Include distribution and version, architecture, kernel, SDRconnect version, RSP1B hardware model, GA800 seller/revision, USB cable and topology, antenna position and power state. Include the exact error message and what changed before the problem occurred. Redact identifiers and any private information. Do not upload intercepted communications as diagnostic examples.</p>
+<aside class="field-note" id="note-a-timestamp-gives-two-witnesses-a-meeting-point" aria-label="Field note. A timestamp gives two witnesses a meeting point"><p class="field-note-title">A timestamp gives two witnesses a meeting point</p><div class="field-note-body"><p>A kernel message at 20:11:03 and an audio hole near the fourth minute of a file might describe the same event. To compare them, someone needs the file’s start time and the clock convention used by the log. Record those once at the start of the trial, before trying to align a fault by ear.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.2 Collect a useful diagnostic report</strong><ul>
 <li>Keep software versions and the exact error text.</li>
 <li>Describe the smallest sequence that reproduces the symptom.</li>
@@ -74,7 +76,7 @@
 <h2 id="section-3">7.3 When a test is inconclusive</h2>
 <p class="section-summary"><strong>Section summary</strong> An inconclusive test often changed two variables or used an uncertain signal.</p>
 <p>Change a single variable, compare against the baseline and repeat. An online public WebSDR can be useful for comparing expected public broadcast activity, but a receiver in a different location experiences different propagation and noise. Agreement or disagreement is not definitive proof of a local fault.</p>
-<p><strong>Choose a test that can change your diagnosis.</strong> If both a dead antenna and a wrong UTC slot explain an empty frequency, opening the same schedule again tests neither at the receiver. Try a strong, independently identified channel with the same setup. Hearing it establishes a working RF path on that channel. Then try the target again in its published window. If both fail but a saved IQ recording plays, you have narrowed the fault to the live path without yet proving the antenna defective.</p>
+<aside class="field-note" id="note-a-test-with-two-possible-answers" aria-label="Field note. A test with two possible answers"><p class="field-note-title">A test with two possible answers</p><div class="field-note-body"><p>If both a dead antenna and a wrong UTC slot explain an empty frequency, opening the same schedule again tests neither at the receiver. Try a strong, independently identified channel with the same setup. Hearing it establishes a working RF path on that channel. Then try the target again in its published window. If both fail but a saved IQ recording plays, you have narrowed the fault to the live path without yet proving the antenna defective.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.3 When a test is inconclusive</strong><ul>
 <li>Return to the previous configuration.</li>
 <li>Try a known recording when the live path cannot be controlled.</li>
@@ -128,6 +130,7 @@
 </tr>
 </tbody>
 </table></div></div>
+<aside class="field-note" id="note-silence-at-the-wrong-side-of-the-detector" aria-label="Field note. Silence at the wrong side of the detector"><p class="field-note-title">Silence at the wrong side of the detector</p><div class="field-note-body"><p>A squelch can suppress audio while frequency samples continue to reach the display. Watching a moving waterfall alone cannot establish that a detector is delivering sound to the desktop. Open squelch on a quiet channel and use the mute control once. A change tied to those controls is a clue about where the surviving signal path ends.</p></div></aside>
 <h3 id="field-diagram">Locate silence with two observations</h3>
 <p class="section-summary"><strong>Section summary</strong> Two observations can split a long silence investigation into short branches.</p>
 <figure class="field-diagram"><div class="themed-drawing" role="img" aria-label="No fresh waterfall points towards acquisition. Fresh rows plus silence point towards the audio path. Fresh rows plus hiss move the investigation towards tuning and RF."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 194" width="420" height="194" role="img" aria-label="Locate silence with two observations">
@@ -216,6 +219,7 @@ df -h .
 </tbody>
 </table></div></div>
 <p>A system load spike near one audible click is a lead. To test causality, repeat under the lighter setting and restore the original setting once. If the symptom persists during offline playback at exactly the same file position on another output, inspect the recording itself. Variable glitch positions suggest a playback or resource problem.</p>
+<aside class="field-note" id="note-why-a-slow-fault-can-look-sudden" aria-label="Field note. Why a slow fault can look sudden"><p class="field-note-title">Why a slow fault can look sudden</p><div class="field-note-body"><p>Imagine incoming data exceeding sustained write speed by only 0.2 MB/s. An initially empty 60 MB buffer could hide the mismatch for roughly five minutes. The first audible fault then appears long after acquisition started. A ten-second test can pass every time, which makes duration an important part of a believable reproduction.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.5 Dropouts after several minutes</strong><ul>
 <li>Check whether the USB device remains present at the first dropout.</li>
 <li>Compare recording to disk with monitoring the same stream without writing it.</li>
@@ -230,6 +234,7 @@ df -h .
 <li>A comb of evenly spaced lines that follows a nearby powered device suggests local interference. Change one device you control, then restore it to verify the association.</li>
 </ul>
 <p>For raw IQ playback, first verify the complex sample rate, signedness, width, byte order, I/Q ordering and recorded centre frequency. A wrong sample rate stretches the frequency and time scales. Reversed spectral orientation suggests checking I/Q convention. Compare with a known recording before inferring a hardware defect. <a href="https://pysdr.org/content/sampling">IQ interpretation</a></p>
+<aside class="field-note" id="note-three-different-rulers-for-a-moving-line" aria-label="Field note. Three different rulers for a moving line"><p class="field-note-title">Three different rulers for a moving line</p><div class="field-note-body"><p>Record absolute RF, the hardware centre and the candidate’s offset from that centre. Changing the centre by 5 kHz moves a zero-offset artefact by 5 kHz on the absolute dial. A fixed broadcast stays at the same absolute RF and changes its displayed offset. Writing both columns prevents a moving screen position from masquerading as a moving transmitter.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.6 Identify an unwanted line without chasing it around the band</strong><ul>
 <li>Change the hardware centre while holding the suspect RF frequency in view.</li>
 <li>A line tied to centre is evidence of a receiver-relative artefact.</li>
@@ -238,6 +243,7 @@ df -h .
 <p class="section-summary"><strong>Section summary</strong> Make a report small enough to reproduce and detailed enough to distinguish similar faults.</p>
 <p>Write a five-line report: last known working configuration, first failing configuration, shortest reproducing sequence, observed result and the single change that restores operation. Include exact UTC times, hardware revision, Debian release, kernel, SDRconnect build and the source used. For a failure that occurs intermittently, report a count such as “two interruptions in five ten-minute trials”. A screen capture without settings or a denominator is hard to compare.</p>
 <p>If the antenna and software were both changed, return one to the known baseline before deciding where the fault lies. If neither can be restored, describe the result as unresolved and list the missing comparison. <a href="https://sdrplay.com/support/">SDRplay support and FAQ</a> · <a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference</a></p>
+<aside class="field-note" id="note-the-missing-step-in-a-reproducible-fault" aria-label="Field note. The missing step in a reproducible fault"><p class="field-note-title">The missing step in a reproducible fault</p><div class="field-note-body"><p>Starting a second receiver application while the first still owns the device is a different test from starting it after the first has exited. A report that says only “opened both programs” loses the distinction. Include the order and whether the first stream was still acquiring when the second application tried to open it.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.7 Make a fault reproducible for another operator</strong><ul>
 <li>Include a working comparison and one failing change.</li>
 <li>Avoid posting serial numbers or personal paths unnecessarily.</li>
@@ -272,6 +278,7 @@ df -h .
 </table></div></div>
 <p>A useful repair report ends with the test that would expose the fault again. For the headphones case, disconnect and reconnect them once, restore the intended output and confirm the programme returns. For intermittent IQ loss, repeat the original duration and sample rate. A five-second success cannot close a fault first observed after twenty minutes.</p>
 <p>Practise choosing a discriminating test in <a href="18-cases.html">six worked fault cases</a>.</p>
+<aside class="field-note" id="note-three-controls-that-can-silence-a-healthy-station" aria-label="Field note. Three controls that can silence a healthy station"><p class="field-note-title">Three controls that can silence a healthy station</p><div class="field-note-body"><p>Audio mute acts after detection. Squelch opens or closes according to its threshold. Moving the channel away from the broadcaster changes the input to the detector. All three can remove a voice. Watch the carrier, the audio meter and the effect of opening squelch to tell which change actually restored it.</p></div></aside>
 <div class="section-points"><strong>Key points · 7.8 Three faults that all sound like silence</strong><ul>
 <li>Desktop mute and an empty RF channel can both sound silent.</li>
 <li>A single positive observation can eliminate several unrelated causes at once.</li>

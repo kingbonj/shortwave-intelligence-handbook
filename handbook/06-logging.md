@@ -17,6 +17,11 @@ utc,frequency_khz,mode,source,antenna_power,quality,notes
 
 The example is a template, not an actual reception log. Private logs and recordings should remain outside the public project repository.
 
+> [!NOTE]
+> **Why a notebook needs two clocks**
+>
+> An absolute UTC time lets another operator compare your listening with a schedule. Elapsed time lets someone find a syllable inside your file. If recording began at 19:58:30 UTC, an announcement at file time 02:10 began around 20:00:40 UTC, subject to your clock and recording continuity. Keep both readings when an identification rests on that announcement.
+
 **Key points · 6.1 Keep a reproducible station log**
 
 - Pair the UTC interval with the dial frequency and mode.
@@ -29,6 +34,11 @@ The example is a template, not an actual reception log. Private logs and recordi
 Demodulated audio contains the output of the chosen receive mode and filter. In-phase and quadrature (IQ) samples retain information about a captured spectrum segment, permitting later signal analysis within that segment. IQ recordings consume substantially more storage; their size depends on sample rate, sample format, channel count and duration.
 
 Only record material you are authorised to receive and retain. Check disk space, time synchronisation and recording metadata before an extended session.
+
+> [!NOTE]
+> **A recording fixes a decision in time**
+>
+> An audio recording commits to the filter and detector selected during listening. IQ can preserve a wider piece of the band for another decision later. Think of a whistle on only one side of an AM channel. Saving both sides in IQ may let a later listener build a cleaner audio version, provided the original capture included the useful side.
 
 ### Where audio and IQ recordings branch
 
@@ -62,6 +72,11 @@ For an automated session, require observable evidence at each transition: device
 
 The GA800's tune-free design removes one manual operation, but an unattended station still needs verified power stability, thermal behaviour, USB reliability and adequate storage. Do not leave an unverified charging arrangement unattended.
 
+> [!NOTE]
+> **Which second starts the recording?**
+>
+> A scheduled start can refer to launching a process, opening an output file or receiving its first samples. Those events need not coincide. Rehearse on a known public programme with a margin before a predictable announcement. Play back the beginning and record how much lead-in you actually obtained before relying on a tighter schedule.
+
 **Key points · 6.3 Rehearse a timed capture**
 
 - Check free space and the destination directory before the slot.
@@ -73,6 +88,11 @@ The GA800's tune-free design removes one manual operation, but an unattended sta
 
 - [SDRplay hardware API and WebSocket API overview](https://sdrplay.com/hardware-api/)
 - [SDRplay software](https://sdrplay.com/sdrconnect/)
+
+> [!NOTE]
+> **A format specification can outlive the recorder**
+>
+> A raw file may still be readable after its original application disappears, provided someone knows its numeric encoding and sample rate. SigMF records those facts in a companion description and can associate a capture with a tuning frequency. Saving the description beside the samples makes the recording usable by software the original listener never installed. [SigMF specification](https://sigmf.org/)
 
 **Key points · Sources**
 
@@ -101,6 +121,11 @@ One change made / result / baseline restored:
 
 Use a consistent orientation description such as “plane of loop parallel to window”. A note saying “pointed north” is ambiguous unless you specify the plane or its perpendicular. For storage calculations, playback checks and reception reporting, use the [advanced exercises](09-lab.md).
 
+> [!NOTE]
+> **The value of an empty identification field**
+>
+> A log with “language heard” completed and “station” left open can be corrected when better evidence appears. A guessed station name tends to propagate automatically into filenames and search results. Use an observation identifier that stays valid after an attribution changes, then add the later identification and the evidence that justified it.
+
 **Key points · 6.4 A reusable listening record**
 
 - Use UTC dates across midnight.
@@ -125,6 +150,11 @@ These are decimal payload sizes before headers. Check the actual file format and
 After saving a permitted recording, open it, listen near both ends and check that the duration covers the intended interval. For IQ, move the VFO within the captured span and back again to verify replay. Store a text note beside the file with UTC, centre frequency, **listening** frequency, sample format, rate and station identification evidence. To check that a later copy contains the same bytes on Debian, run `sha256sum` on the original and copy and compare the two digests. A matching digest verifies the copy; replay tests whether the original was useful.
 
 For storage budgets and sample-format checks, see [Preserve and replay a recording](14-recordings.md). For a report to a broadcaster, see [Write a reception report](16-reports.md).
+
+> [!NOTE]
+> **A digest follows bytes through an archive**
+>
+> Copy a recording and its checksum to a second drive. If the digest of the copy matches, you have tested byte-for-byte preservation with a strong hash. Convert the recording to another format and the digest normally changes even if the programme sounds identical. Keep the conversion as a related file with its own note and digest.
 
 **Key points · 6.5 Follow one recording from the receiver to the archive**
 

@@ -16,6 +16,11 @@ Narrow the filter to 4 kHz total and the upper edge falls at 7377 kHz. Listen fo
 
 Use the passband calculator below to put numbers on that choice. Its edges are idealised arithmetic limits. Actual attenuation depends on the receiver’s filter shape.
 
+> [!NOTE]
+> **How much room does one audio tone need?**
+>
+> A 2 kHz tone in ideal conventional AM makes components 2 kHz below and above the carrier. The distance between them is 4 kHz. This is why a receiver setting expressed as total RF width can have a different number from the useful audio range. Check which quantity a preset displays before drawing its edges.
+
 ### Read a 6 kHz AM passband
 
 **Section summary.** Draw the lower and upper edge relative to the tuned carrier.
@@ -48,6 +53,11 @@ Listen to an entire sentence at a fixed volume before deciding. Some sounds that
 
 For synchronous AM, the detector uses a local carrier reference locked to the received signal. This can reduce some distortion from selective fading. A carrier too weak or unstable for reliable lock can produce poor results. Compare AM and SAM on the same replayed interval. Repeating the comparison live may simply select different moments in a fade. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 
+> [!NOTE]
+> **A whistle tells you which side to borrow**
+>
+> With an AM carrier at 6,000 kHz, an unwanted narrow carrier at 6,001 kHz lies on the upper side. Recovering the lower sideband alone can retain the broadcaster’s speech while rejecting much of that whistle. Try it on a recording containing both sides and compare the very same word before judging the improvement.
+
 ### How an AM carrier carries one tone
 
 **Section summary.** Follow the envelope over several RF cycles, then connect its repetition rate to the spacing of the sidebands.
@@ -78,6 +88,11 @@ On an authorised voice recording with a known dial frequency, start at that freq
 
 CW reception takes advantage of the same difference-frequency idea. A keyed RF carrier has no audio pitch of its own. The receiver produces an audible beat. A narrower CW filter rejects nearby noise and signals, but a very narrow filter can make short elements sound less distinct. Use an authorised practice sample to compare comfortable tone pitch and readable timing independently.
 
+> [!NOTE]
+> **The musical effect of a misplaced reference**
+>
+> A receiver-generated reference displaced by 100 Hz shifts recovered SSB audio components by roughly 100 Hz in magnitude, with direction depending on sideband. A 500 Hz tone and a 1,000 Hz tone can become 600 and 1,100 Hz. Their original two-to-one ratio is lost, one reason mistuned speech has such an unnatural timbre.
+
 **Key points · 13.3 Hear a tuning error**
 
 - In SSB a small frequency offset shifts the recovered audio pitch.
@@ -97,6 +112,11 @@ CW reception takes advantage of the same difference-frequency idea. A keyed RF c
 
 For a strong interferer well outside your tuned channel, the RSP1B’s relevant front-end notch may help because it acts before later stages. A software notch applied to an already distorted stream can erase a visible line without undoing the intermodulation it caused upstream. Test notches one at a time, log the wanted signal and restore the baseline. [RSP1B hardware specifications](https://sdrplay.com/product/rsp1b/)
 
+> [!NOTE]
+> **A downstream filter cannot undo earlier mixing**
+>
+> If two strong signals have already produced an unwanted mixing product inside an overloaded stage, that product can sit directly inside the desired channel. Narrowing a later filter may leave it untouched. A change made before the overloaded stage can affect the product and the wanted signal differently, providing a more revealing comparison.
+
 **Key points · 13.4 Decide where an unwanted signal entered**
 
 - An RF overload product generated upstream survives a narrower audio filter.
@@ -110,6 +130,11 @@ Digital Radio Mondiale transports coded programme and service information across
 
 Separate three tasks: seeing energy at the right RF frequency, acquiring a digital signal with a compatible decoder, and successfully recovering the selected audio service. Losing audio in a digital receiver can occur abruptly as the channel deteriorates. A visible digital-looking signal can remain on screen below the threshold needed for sustained audio decoding. Use the DRM Consortium’s handbook for transmission modes and service structure, and verify receiver-software compatibility independently. [DRM Consortium handbook](https://www.drm.org/about-drm/drm-handbook/)
 
+> [!NOTE]
+> **A digital broadcast can announce itself in layers**
+>
+> A receiver may find a digital signal’s structure or service label before it delivers continuous programme audio. These are separate outcomes, each needing enough useful data. Note which indicator appeared and for how long. A service label is a meaningful reception observation even during an interval when the speaker remains quiet.
+
 **Key points · 13.5 Recognise the limit of an analogue listening mode**
 
 - Verify the scheduled transmission mode and the complete channel capture.
@@ -122,6 +147,11 @@ Separate three tasks: seeing energy at the right RF frequency, acquiring a digit
 Start a short permitted IQ recording before making the difficult filter choice. Note the centre frequency and sample rate so the wanted channel and its neighbour are both inside the recorded span. On replay, select a short sentence, write the approximate timestamp and compare three settings on those same words: ordinary AM at the starting width, narrower AM, and asymmetric or synchronous reception as appropriate.
 
 Report the setting, the actual filter edges if available and one audible consequence. “Upper edge reduced until the second voice receded, but the final consonant disappeared” gives a later listener a testable trade-off. “Best filter 4 kHz” leaves out the programme, the neighbour and the reason for choosing it. [Recording and replay](06-logging.md)
+
+> [!NOTE]
+> **The best comparison starts at the same syllable**
+>
+> Bookmark an elapsed time in the source IQ and start both listening passes a few seconds earlier. That lead-in lets gain or detector behaviour settle before the target passage. Record the source offset with the filter settings so a second listener can audition the same consonant or interfering whistle.
 
 **Key points · 13.6 Preserve a useful comparison**
 

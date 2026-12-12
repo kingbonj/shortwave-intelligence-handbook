@@ -366,3 +366,11 @@ article .chapter-points ul { margin:.25em 0; padding-inline-start:1.35em; }
 #pdf-sample { padding:1.2em; margin:1em 0; border:1px solid var(--line); border-radius:.35em; }
 #pdf-sample > * { display:block; } #pdf-sample strong { margin:.2em 0; font-size:1.8em; line-height:1.2; }
 #pdf-create { background:var(--accent); color:var(--bg); font-weight:bold; cursor:pointer; }
+
+.field-note { scroll-margin-block-start:6rem; margin:1.25em 0; border:1px solid var(--text); background:var(--panel); color:var(--text); overflow-wrap:anywhere; }
+.field-note .field-note-title { margin:0; padding:.38em .85em; font:inherit; font-weight:700; line-height:1.35; color:var(--bg); background:var(--text); }
+.field-note-body { padding:.65em .85em .75em; background:var(--terminal-note-paper,var(--panel)); color:var(--terminal-note-ink,var(--text)); }
+.field-note-body a { color:var(--terminal-note-link,var(--accent)); }
+.field-note-body p { margin:0; }
+.field-note-body p + p { margin-top:.5em; }
+@media print { .field-note { break-inside:avoid; print-color-adjust:exact; } }

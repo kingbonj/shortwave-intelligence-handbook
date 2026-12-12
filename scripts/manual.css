@@ -80,3 +80,8 @@ a[data-folio]::after { content:attr(data-folio); font:8.4pt Arial,sans-serif; wh
 :is([id="09-lab"],[id="14-recordings"],[id="20-archives"]) h2 { margin-top:5mm; padding-top:1.5mm; }
 :is([id="09-lab"],[id="14-recordings"],[id="20-archives"]) :is(.section-summary,.section-points) { margin-block:1.6mm; }
 :is([id="09-lab"],[id="14-recordings"],[id="20-archives"]) p { margin-block:2mm; }
+
+.field-note { padding:0; break-inside:avoid; margin:3mm 0; border:.7pt solid #345348; background:#f0f3ed; }
+article .field-note p { margin:0; }
+.field-note .field-note-title { padding:1.4mm 3mm; background:#304e42; color:white; font-weight:bold; line-height:1.25; }
+.field-note-body { padding:2mm 3mm; font-size:9.7pt; line-height:1.36; }

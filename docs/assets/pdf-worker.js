@@ -93,6 +93,17 @@ function resolveDrawing(svg,c,fontMap) {
         ? '<tspan font-family="Mono">'+char+'</tspan>' : char).join('')).join(''));
 }
 function unpack(node,c,maps) {
+  if(node.fieldNote) {
+    const note=node.fieldNote;
+    const title=unpack({text:note.title,bold:true,fontSize:10.3,color:c.base,fillColor:c.fg},c,maps);
+    if(node.id) title.id=node.id;
+    const paragraphs=note.paragraphs.map(text=>{
+      const spans=text.map(span=>span.style==='link'?{...span,color:c['note-link'] || c.link}:span);
+      return unpack({text:spans,color:c['note-ink'] || c.fg,fontSize:9.5,lineHeight:1.18},c,maps);
+    });
+    return {unbreakable:true,margin:[0,5,0,6],table:{widths:['*'],body:[[title],[{stack:paragraphs,fillColor:c['note-paper'] || c.surface}]]},
+      layout:'fieldNote'};
+  }
   if(node.drawing) return {svg:resolveDrawing(node.drawing,c,maps.normal),fit:[335,310],font:'Book',margin:[0,4,0,2]};
   if(node.field) {
     const rows=node.worksheet?3:1;
@@ -165,7 +176,8 @@ function definition(model,c,maps,paper) {
     }
     return {section:items,header:head(model.entries[i][1])};
   });
-  pdfMake.addTableLayouts({handbook:{hLineWidth:()=>.55,vLineWidth:()=>0,hLineColor:()=>c.divider,
+  pdfMake.addTableLayouts({fieldNote:{hLineWidth:()=>0.7,vLineWidth:()=>0.7,hLineColor:()=>c.fg,vLineColor:()=>c.fg,
+    paddingLeft:()=>8,paddingRight:()=>8,paddingTop:()=>4,paddingBottom:()=>4},handbook:{hLineWidth:()=>.55,vLineWidth:()=>0,hLineColor:()=>c.divider,
     paddingLeft:()=>4,paddingRight:()=>4,paddingTop:()=>3,paddingBottom:()=>3}});
   return {info:{title:'The Shortwave Intelligence Monitoring Handbook'},language:'en-GB',
     pageSize:{width,height},pageMargins:[edge,edge,edge,edge],defaultStyle:{font:'Book',fontSize:10,lineHeight:1.14,color:c.fg},

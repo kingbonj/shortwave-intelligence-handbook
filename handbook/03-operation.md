@@ -20,6 +20,11 @@ The centre frequency locates the span of captured spectrum. The selected receive
 
 Lay a straight edge vertically along the carrier in this schematic. Its frequency stays put while the surrounding occupied bandwidth varies. Now read across just one strip. You are looking at many frequencies at one instant. On the live display, find the edge where new rows arrive before describing which event happened first. A pause in speech can leave the carrier standing. A carrier alone therefore cannot tell you the language, or even that a programme is audible. [PySDR’s spectrogram explanation](https://pysdr.org/content/frequency_domain) shows how successive spectra become an image. Use the [filter-edge diagram](13-passband.md#field-diagram) to relate it to what reaches the speaker.
 
+> [!NOTE]
+> **A waterfall has a shutter speed**
+>
+> Each row represents an observation that took some time to collect. A very brief burst may occupy only part of that interval and appear faint. Changing the row rate or averaging changes the appearance of the same event. A screenshot gains scientific value when its note includes the time span represented from top to bottom.
+
 **Key points · One AM station on a waterfall**
 
 - A carrier can persist through a pause in speech.
@@ -37,6 +42,11 @@ Lay a straight edge vertically along the carrier in this schematic. Its frequenc
 Choose a public shortwave broadcast appropriate to your region and time of day, using a current broadcaster schedule. Tune to its published frequency, select AM and start with a receive filter approximately 6–8 kHz wide in total. This is an illustrative starting range, not an official preset. Reduce the width if adjacent stations interfere, balancing clarity and intelligibility. Adjust RF gain conservatively, especially near strong broadcast transmitters.
 
 Save a frequency bookmark and note its mode, filter width, time and reception quality. Use the receiver's frequency units consistently: 1 MHz equals 1,000 kHz. A GA800 does not need manual retuning whenever a saved frequency is selected.
+
+> [!NOTE]
+> **The value of an ordinary spoken sentence**
+>
+> A single recognisable word is a poor test of tuning because memory can supply missing consonants. Choose an unfamiliar sentence and try to transcribe it once. Then change the filter and try another sentence. A written phrase gives you something to compare after the initial impression of extra loudness has worn off.
 
 **Key points · 3.2 First listening exercise**
 
@@ -57,7 +67,10 @@ Save a frequency bookmark and note its mode, filter width, time and reception qu
 
 Widths are approximate starting points. Display conventions can differ between applications. Do not interpret mode labels as authorisation to receive particular communications.
 
-**Predict the sound before switching detector.** Suppose the carrier is at 7375 kHz and a single 1 kHz tone modulates it. An ideal AM spectrum has a carrier and sidebands at 7374 and 7376 kHz. An SSB receiver inserts its own carrier reference. Tuning that reference 100 Hz away changes the pitch of a recovered sideband tone by 100 Hz in magnitude. Restore the reference before comparing speech. The [passband chapter](13-passband.md#section-3) turns that prediction into a listening test.
+> [!NOTE]
+> **Why an SSB voice can change pitch**
+>
+> Suppose the carrier is at 7375 kHz and a single 1 kHz tone modulates it. An ideal AM spectrum has a carrier and sidebands at 7374 and 7376 kHz. An SSB receiver inserts its own carrier reference. Tuning that reference 100 Hz away changes the pitch of a recovered sideband tone by 100 Hz in magnitude. Restore the reference before comparing speech. The [passband chapter](13-passband.md#section-3) turns that prediction into a listening test.
 
 **Key points · 3.3 Demodulation reference**
 
@@ -71,6 +84,11 @@ Widths are approximate starting points. Display conventions can differ between a
 The GA800 is active, so the receiver is already being fed an amplified signal. Maximum gain is not always best. Reduce gain if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.
 
 For a repeatable gain comparison, sideband selection during fading and FFT interpretation, follow the [advanced receiving exercises](09-lab.md).
+
+> [!NOTE]
+> **When less gain reveals more**
+>
+> A receiver stage driven beyond its linear range can create energy at frequencies absent from its input. A strong local signal can therefore damage reception some distance away on the dial. Reduce gain before the affected stage if the controls allow it. If several apparent stations collapse together while one wanted voice becomes clearer, note that pattern.
 
 **Key points · 3.4 Gain and overload**
 
@@ -88,6 +106,11 @@ Start with the [first-broadcast walkthrough](00-first.md) if this station has ne
 3. Narrow the display for closer inspection. Listen with a modest filter width, then widen by one step. If a neighbour breaks through, return one step and note which side of the wanted signal it occupies.
 4. Give a weak programme time to fade up. Write down a phrase, language or time announcement that supports an identification. If all you hear is a carrier, log that observation and try the second target.
 5. Save the useful settings with the station name, target area and season. At the next visit check the schedule again before treating silence as a fault.
+
+> [!NOTE]
+> **The intervals between channels**
+>
+> During a band scan, tune one empty-looking interval as carefully as a strong carrier. The background there gives you a reference for later. If it rises across much of the band after plugging in a charger, an unchanged broadcaster can become difficult to read even though its carrier appears at the same absolute level.
 
 **Key points · 3.5 Work a band from a cold start**
 
@@ -108,6 +131,11 @@ Start with the [first-broadcast walkthrough](00-first.md) if this station has ne
 | Restoring quiet between strong stations | Squelch threshold | Turn it off again for weak-signal searches. Fading speech can fall below the threshold. |
 | Comfort during deep fading | AGC, if available for the selected mode | Listen to the gaps. A rapid gain recovery can make background noise surge between words. |
 
+> [!NOTE]
+> **A volume control after the damage**
+>
+> Lowering speaker volume can make a distorted programme comfortable without removing any distortion introduced earlier. Listen for harsh syllables at two volume settings, then try a receiver gain change while returning headphone loudness to roughly the same level. Recovery tied to the second adjustment locates the effect earlier in the chain.
+
 **Key points · 3.6 Which control should I turn?**
 
 - Filter width changes the admitted channel. Volume changes playback level.
@@ -121,6 +149,11 @@ Imagine a broadcaster transmitting a steady audio tone at 1 kHz in conventional 
 
 The receiver can mix the selected channel down to baseband, filter it and recover the audio envelope. In single-sideband reception the detector supplies a local carrier reference instead. A small tuning error can therefore leave an AM voice intelligible while making an SSB voice sound unnaturally high or low. Use archived, authorised samples to compare the two. [IQ and sampling diagrams](https://pysdr.org/content/sampling) · [Frequency-domain illustrations](https://pysdr.org/content/frequency_domain)
 
+> [!NOTE]
+> **One whistle, three views**
+>
+> Imagine a short whistle during a broadcast. On a spectrum it can put narrow peaks either side of an AM carrier. On the waterfall those peaks last only for the duration of the whistle. In the speaker they combine into one pitch. Matching the beginning and end across the three views is often easier than matching amplitudes.
+
 **Key points · 3.7 Three displays of the same programme**
 
 - Two signals can share a filter even when one carrier dominates the display.
@@ -133,6 +166,11 @@ The receiver can mix the selected channel down to baseband, filter it and recove
 A station announcement with a name, a language change at a published boundary, or the same programme on a documented parallel frequency can strengthen an identification. A familiar signature tune alone is weaker evidence. A relay can carry someone else’s programme. Record the service you heard and enter the transmitter site only when a dated schedule supports it.
 
 For a short evening session, keep one bookmark for a dependable public service and one for an unanswered question. Return to the dependable channel at the end. If both receptions have changed, consider propagation or a room noise source before saving a new gain setting. [Field notebook template](06-logging.md) · [20 listening exercises](10-workbook.md)
+
+> [!NOTE]
+> **A station name can be part of the news**
+>
+> A presenter might name another broadcaster when quoting it. Keep the words immediately before and after the name. A phrase introducing the next programme or giving the station’s own contact details can make the identification much stronger. A second visit at the same announcement point lets you test what you thought you heard.
 
 **Key points · 3.8 Listen for the identity, then return another day**
 
@@ -150,6 +188,11 @@ Keep the wanted VFO at 7375 kHz and look at the upper edge on Aux SP. Narrow fro
 If both voices remain equally centred through all three settings, consider a co-channel broadcast. A frequency filter cannot separate programmes occupying the same spectrum. Try turning the loop or checking a parallel frequency. An identification announcement from the stronger voice establishes only that one of the programmes was present.
 
 To calculate the filter edges for any tuned channel and compare detector choices, open [Inside the passband](13-passband.md).
+
+> [!NOTE]
+> **Two programmes behind one carrier line**
+>
+> Two broadcasters close enough in frequency may look like a single line at the selected display resolution. One can dominate whenever the other fades. Listen for two unrelated rhythms of speech and note when dominance changes. A narrower filter helps mainly if the unwanted energy sits farther from the wanted channel centre.
 
 **Key points · 3.9 Two voices in one filter**
 

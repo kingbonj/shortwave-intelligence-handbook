@@ -10,6 +10,11 @@ Shortwave (HF) occupies 3–30 MHz. Ionospheric refraction can permit reception 
 
 Absence of a signal on a known frequency does not prove the receiver is faulty. The transmitter may be silent, the schedule may have changed, or propagation may not support the path at that time.
 
+> [!NOTE]
+> **The band changes at both ends of the path**
+>
+> Sunset at the listening desk is only one point on a long route. The transmitter and the ionosphere between the two sites may still be sunlit. Mark local sunset beside the UTC of a signal change and look at daylight along the route. A station can strengthen gradually despite a sharp local sunset time.
+
 **Key points · 4.1 The HF environment**
 
 - Sunlit and dark portions of the path can behave differently.
@@ -25,6 +30,11 @@ If possible, compare battery-only antenna operation against USB charging, using 
 
 Common interference sources include LED lighting, chargers, computers, displays and power-line networking. Switch only equipment you can safely control; do not open mains equipment or disconnect protective earth. Keep receiving cables away from mains leads and noisy electronics.
 
+> [!NOTE]
+> **The loudest position can lose the most words**
+>
+> As a worked comparison, let a loop movement lower the carrier by 3 dB and the interfering noise by 9 dB at fixed gain and width. The wanted signal is now 6 dB better placed relative to the noise. That is why it is worth listening at the quiet angle even when the meter favours another position.
+
 ### Turn the loop through a noise null
 
 **Section summary.** Compare a noise minimum with the wanted programme at the same angle.
@@ -34,6 +44,8 @@ Common interference sources include LED lighting, chargers, computers, displays 
 **Figure reading.** The centre of the figure-eight is the loop position. Read the distance to the curve as relative pickup from that direction. The two minima lie 180° apart. Aim one at a steady buzz and listen to what happens to the wanted voice.
 
 Imagine the source stays still while you turn the loop through half a revolution. In the sketch the distance from the centre represents the received amplitude. It falls to a minimum twice per full turn, so a minimum alone cannot distinguish opposite directions. A desk, the coax and nearby wiring can spoil this ideal shape. Mark the position where a particular buzz is weakest, then check whether speech is easier to follow there. Keep gain fixed and [return to the starting mark](10-workbook.md#field-diagram) before crediting the change to the antenna. Keep separate notes for different noise sources because they may have different minima.
+
+On the broad top of an ideal loop response, a small turn changes pickup only slightly. Near a deep minimum, a small turn can make a buzz reappear distinctly. Approach the quiet angle from each side and mark both points where the buzz returns. Their midpoint is a more repeatable desk setting than a guess made in one sweep.
 
 **Key points · Turn the loop through a noise null**
 
@@ -59,6 +71,11 @@ Imagine the source stays still while you turn the loop through half a revolution
 
 Repeat on different days before treating a result as a general finding. No controlled measurements for this handbook's particular reference station have yet been supplied.
 
+> [!NOTE]
+> **A fair comparison survives a missing reading**
+>
+> Write a line for a trial you abandoned when the station signed off. Otherwise the notebook may suggest you compared two loop positions on a continuous programme. The reason a value is absent can matter more than an extra decimal place in the readings that survived.
+
 **Key points · 4.3 Test record**
 
 - Record UTC, frequency, mode and total filter width.
@@ -79,6 +96,11 @@ The band names are approximate wavelengths. A quick conversion is wavelength in 
 
 Daylight absorption can weaken lower HF signals. Higher frequencies can travel well when ionospheric conditions support the path, or pass through the ionosphere when they do not. Consider daylight at both ends and along the path. A parallel broadcast from a different transmitter site changes two variables at once.
 
+> [!NOTE]
+> **Two bands can bracket an opening**
+>
+> If the lower band is noisy and the higher band returns no recognisable station, an intermediate band is an informative third trial. Absorption and the ability of the path to return a signal to Earth vary with frequency in different ways. Record what you heard on each band in a short interval so a changing path does not obscure the comparison.
+
 **Key points · 4.4 Choose a second band when the first is quiet**
 
 - Check both frequencies are in service during the test.
@@ -91,6 +113,11 @@ Daylight absorption can weaken lower HF signals. Higher frequencies can travel w
 Choose a quiet patch beside a public broadcast and leave the receiver settings fixed. Compare the window, desk and an interior wall with the loop orientation unchanged. At each position note the noise pattern and whether the nearby broadcast is intelligible. Then repeat at the best position with the loop turned a quarter-turn. This separates the benefit of placement from the benefit of rotation.
 
 Switch one nearby light or charger you control off and back on. A comb of evenly spaced lines that disappears and returns with that device provides a repeatable clue. Record the device and cable positions. With impulsive clicks, compare the receiver’s noise blanker at a low setting. With steady hiss, try modest noise reduction and listen for watery speech. Restore the baseline after each comparison. [SDRplay noise processing application note](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf)
+
+> [!NOTE]
+> **A map of a single buzz**
+>
+> Give one recognisable interference sound its own map. A buzz that gets louder toward a monitor and a whistle that gets louder toward a window need separate marks. Combining them into one “noise level” map can hide the fact that moving the loop helped one interference source and worsened the other.
 
 **Key points · 4.5 Make a noise map of the room**
 
@@ -107,6 +134,11 @@ The path changes over the day. Increasing ionisation can support a higher usable
 
 Two paths from the same transmitter can arrive with slightly different delays. Their contributions reinforce or cancel differently across the signal bandwidth. During *selective fading*, a carrier and one sideband may fade differently from the other sideband. Distorted AM speech accompanied by a moving dip across the sidebands is a reason to try synchronous detection or the cleaner sideband. Record which worked and how long the improvement lasted.
 
+> [!NOTE]
+> **Distance along the ground can mislead**
+>
+> A ray launched at one angle may return to Earth beyond a nearer listener. A farther listener near that return can hear a stronger programme. Imagine two listeners at different points under the same arch. Distance on a road map alone does not tell you which one lies near the ground end of a usable radio path.
+
 **Key points · 4.6 Why an overseas broadcaster can beat a nearer one**
 
 - A higher band can reach a distant target while skipping a nearer one.
@@ -120,7 +152,10 @@ NOAA’s D-Region Absorption Predictions product estimates HF absorption associa
 
 Keep the map time in UTC alongside the log. Look for a change over several observations, including a comparison interval when the map was quiet. An isolated missed announcement cannot establish that a solar event caused the loss. [NOAA D-RAP product and interpretation](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)
 
-**Read the timestamp on a blackout map.** An X-ray flare can increase absorption on sunlit HF paths quickly. A noisy evening desk is a different observation. Mark the approximate transmitter, receiver and daylight portion of the route, then compare the time of the drop with the map timestamp. If a local noise comb also rises across the display, both effects remain possible. Repeat a short comparison on a second band and after the event. [NOAA explanation of flares and radio blackouts](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
+> [!NOTE]
+> **The timestamp behind a blackout map**
+>
+> An X-ray flare can increase absorption on sunlit HF paths quickly. A noisy evening desk is a different observation. Mark the approximate transmitter, receiver and daylight portion of the route, then compare the time of the drop with the map timestamp. If a local noise comb also rises across the display, both effects remain possible. Repeat a short comparison on a second band and after the event. [NOAA explanation of flares and radio blackouts](https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts)
 
 **Key points · 4.7 Read a space-weather map alongside your log**
 
@@ -144,6 +179,11 @@ At B the wanted signal fell by 6 dB, but the local floor fell by 10 dB. Choosing
 Consider a different observation: with the loop stationary, the carrier drops 12 dB, the floor hardly moves, and the programme recovers half a minute later. Try a parallel channel and note whether its fades coincide. If a dip moves across one sideband as speech becomes rough, compare synchronous AM. If the floor rises across many channels together, revisit the room noise test. Each pattern suggests a different next move, even though all three sound like a weak station.
 
 Build a path diary from an actual schedule with [Plan a path across the ionosphere](12-paths.md).
+
+> [!NOTE]
+> **How a fade became evidence for the ionosphere**
+>
+> Edward Appleton’s Nobel lecture describes an experiment prompted by a familiar annoyance. A signal arriving along the ground could combine with a second signal arriving from above. Changing the transmitted wavelength changed how the two added and produced a measurable sequence of maxima and minima. At your desk, a voice that sounds hollow as its sidebands fade unequally offers a smaller reminder that several paths can reach one antenna. [Appleton’s Nobel lecture](https://www.nobelprize.org/uploads/2018/06/appleton-lecture.pdf)
 
 **Key points · 4.8 Read a fade as a sequence of events**
 

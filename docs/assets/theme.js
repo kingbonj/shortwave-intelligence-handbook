@@ -74,8 +74,27 @@
     }
     const cursor = contrast(p['cursor-color'], surface) >= 3 && contrast(p['cursor-color'], p.background) >= 3
       ? p['cursor-color'] : ink;
+    // Some palettes use the same colour for the page and its panels. Tint
+    // the note paper with the palette's own ink in that case.
+    function tintPaper(toward, amount) {
+      const channels = [1, 3, 5].map(i => {
+        const base = parseInt(surface.slice(i, i + 2), 16);
+        const target = parseInt(toward.slice(i, i + 2), 16);
+        return Math.round(base + (target - base) * amount).toString(16).padStart(2, '0');
+      });
+      return '#' + channels.join('');
+    }
+    let notePaper = surface;
+    if (surface.toLowerCase() === p.background.toLowerCase()) {
+      notePaper = tintPaper(ink, 0.08);
+      if (!inkCandidates.some(color => readable(color, notePaper))) {
+        notePaper = tintPaper(luminance(surface) > luminance(ink) ? '#ffffff' : '#000000', 0.3);
+      }
+    }
+    const noteInk = [ink, ...inkCandidates].find(color => readable(color, notePaper)) || ink;
+    const noteLink = [accent, ...p.ansi, noteInk].find(color => readable(color, notePaper)) || noteInk;
     const colors = {base: p.background, fg: ink, surface, muted, link: accent, divider: rule, control,
-      title, label, action, trace, 'tab-mark': p.preview.active, selection, selected, cursor};
+      title, label, action, trace, 'note-paper': notePaper, 'note-ink': noteInk, 'note-link': noteLink, 'tab-mark': p.preview.active, selection, selected, cursor};
     return {theme, mode, original, adapted, p, colors};
   }
 

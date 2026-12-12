@@ -8,6 +8,11 @@ Clear a dry patch of desk and lay out the GA800, RSP1B and loose leads with both
 
 **Section summary.** Before you plug anything in, follow the two separate paths for radio signals and power.
 
+> [!NOTE]
+> **What travels in each direction?**
+>
+> A voice from the loudspeaker has already crossed the desk in three forms. A voltage varying millions of times a second came down the coax. Numbers representing part of that signal travelled up USB. Only after detection did Debian have an audio waveform it could send to the speakers. This explains why changing the speaker volume leaves the radio-frequency display alone.
+
 ### Identify the leads by their ends
 
 **Section summary.** Recognise the cable by both ends before reaching for the receiver.
@@ -37,6 +42,8 @@ Compare your parts with the [manufacturer’s photograph of the controller and l
 4. **Park the free SMA end beside the RSP1B.** Leave it disconnected while you install SDRconnect and check **Bias-T** in section 3. This switch can send DC power out through the receiver’s antenna socket. The GA800 already has its own supply. [RSP1B hardware and getting started](https://sdrplay.com/product/rsp1b/)
 
 **Bench check.** You should be able to trace one RF path from loop to receiver, and a separate USB data path from receiver to computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md) · [What happens to the signal inside each box](01-hardware.md#section-7)
+
+A short metal adaptor feels almost weightless in your hand. Add a hanging length of coax and an accidental movement at the far end can twist the small receiver connector. Lay the cable on the desk with a relaxed curve near the RSP1B. Moving the computer slightly should take up slack before it pulls on that fitting.
 
 **Key points · Assemble up to the receiver end of the coax**
 
@@ -81,6 +88,11 @@ The installer offers x64 and ARM64 builds. On Debian these normally correspond t
 
 Follow the [Debian installation procedure](02-linux.md), then return here. SDRplay specifies Ubuntu LTS for supported Linux operation. Its non-Ubuntu installer option skips dependency checks. A successful download alone tells you nothing about USB access or sound. [SDRconnect downloads and support](https://sdrplay.com/sdrconnect/)
 
+> [!NOTE]
+> **The installer and the radio have different lifetimes**
+>
+> A downloaded installer is a snapshot of the software available on a particular day. A receiver can stay on the same desk for years. Keep the installer name and its release information beside the first successful setup notes. If a future update changes the device selector, those details tell you which edition of the instructions your notes describe.
+
 **Key points · 2. Prepare Debian and install SDRconnect**
 
 - Record the CPU architecture before choosing the installer.
@@ -97,6 +109,11 @@ Follow the [Debian installation procedure](02-linux.md), then return here. SDRpl
 5. Switch on the charged GA800 using its marked power control. Reconnect the RSP1B’s USB cable, select the same receiver, resume acquisition and confirm Bias-T is still off. The controller’s operating indication checks antenna power. Fresh waterfall lines check the sample stream. Intelligible speech or music in section 5 checks the whole path.
 6. Turn the listening volume down, unmute the receiver and disable squelch for this exercise. Bring the volume up gradually. With acquisition running, an empty AM channel normally produces hiss. A moving waterfall and silent headphones point first to audio routing, mute or squelch.
 
+> [!NOTE]
+> **Why a waterfall can show yesterday’s work**
+>
+> A waterfall is a history drawn one row at a time. Stopping acquisition can leave a convincing station on screen because the application still has the pixels. Watch the edge where new rows enter, then deliberately stop and restart once. You now know the visual difference between this receiver acquiring samples and a display retaining its last frame.
+
 **Key points · 3. Start the receiver and prove samples are arriving**
 
 - Look for the new USB entry first, then for fresh waterfall rows.
@@ -109,6 +126,11 @@ Follow the [Debian installation procedure](02-linux.md), then return here. SDRpl
 Read the broadcaster’s season dates, target region, UTC interval, language and transmission mode. Choose analogue shortwave. A digital DRM broadcast needs a decoder and sounds noise-like in ordinary AM. Compare the time with `date -u` before tuning.
 
 **Worked example for western Europe.** Radio Romania International lists its French service on **7375 kHz, 21:00–21:30 UTC**, from **25 October 2026 to 27 March 2027**. Its published backup is 6030 kHz in the event of transmitter trouble. On a receiver displaying MHz, enter **7.375 MHz**. This is a scheduled opportunity, not a reception report. Outside that season, region or time slot, select a current entry aimed at your area. [Broadcaster’s winter schedule](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html)
+
+> [!NOTE]
+> **A broadcast timed for distant listeners**
+>
+> In 1932 George V’s first Christmas radio broadcast was scheduled at 3 pm in Britain. The time was chosen to reach listeners across the Empire over shortwave. That old scheduling problem is still recognisable at the dial. A programme timed for listeners far away can be on air while its chosen path gives a poor signal at your desk. [History of the Christmas broadcast](https://www.royal.uk/the-christmas-broadcast)
 
 **Key points · 4. Choose a transmission you can reasonably hear**
 
@@ -126,6 +148,11 @@ Read the broadcaster’s season dates, target region, UTC interval, language and
 5. Wait for a station announcement. Hearing intelligible programme audio completes the receiver check. Record the station as tentative until an announcement or distinctive programme detail supports its identity.
 
 **A first-tune rehearsal.** At the dial, say the following aloud: “seven megahertz, three hundred and seventy-five kilohertz.” On a display in hertz that puts the leading 7 in the millions position. The receiver may show a wide stretch of spectrum while the narrow shaded filter sits beside the carrier. Centre the *filter* on the line. If the line persists but the voice fades, leave the VFO still through a whole phrase before changing gain. This makes a tune error easier to distinguish from a fading path. [Read the control walkthrough](03-operation.md#section-1)
+
+> [!NOTE]
+> **The carrier can outlast a word**
+>
+> During a pause in ordinary full-carrier AM, the transmitter can continue sending the carrier with very little energy in its sidebands. You may see a strong central line while the speaker goes quiet. Watch the shoulders of the signal when speech returns. Their changes give you a second clue that the voice belongs to this carrier.
 
 **Key points · 5. Turn a visible carrier into intelligible audio**
 
@@ -148,6 +175,11 @@ Read the broadcaster’s season dates, target region, UTC interval, language and
 **At the end of the first ten minutes.** If you heard speech but missed the station name, you have already proved the aerial, sample stream and audio path work together. Leave the controls alone and listen through the next programme boundary. If two scheduled channels produced only hiss, keep the last working checkpoint and start next time with a different band or UTC window. There is no need to repeat installation to investigate an unidentified programme.
 
 For a first log, write one line with UTC date and time, frequency, AM filter width, antenna position, power state, what you heard and how you identified it. Save the frequency as a bookmark. On the next session, try the same broadcast and change just one setting. [Receiver controls](03-operation.md) · [Station log](06-logging.md) · [Troubleshooting](07-troubleshooting.md)
+
+> [!NOTE]
+> **Two different sorts of quiet**
+>
+> Lift the headphones off one ear and compare a muted receiver with an open AM channel between stations. The first can be completely quiet. The second often contains steady noise. Writing down which one you heard immediately narrows a fault report, especially if someone else must diagnose it without access to the original desk.
 
 **Key points · 6. If the first attempt is quiet**
 

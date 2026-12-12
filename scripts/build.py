@@ -7,7 +7,7 @@ import re
 import mistune
 import hashlib
 from spectrum_figure import write_spectrum
-from reader_templates import chapter_groups, home, PASSBAND, TOOLS
+from reader_templates import field_note, chapter_groups, home, PASSBAND, TOOLS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
@@ -82,6 +82,8 @@ def render_markdown(text):
     # Keep relative chapter links usable in both Markdown and the static site.
     text = re.sub(r'\]\((\d{2}-[a-z]+)\.md(?=[)#])', r'](\1.html', text)
     html = md(text.replace('](../docs/assets/', '](assets/'))
+    html = re.sub(r'<blockquote>\s*<p>\[!NOTE\]\s*<strong>(.*?)</strong></p>\s*(.*?)</blockquote>',
+                  lambda match: field_note(match[1], match[2].strip()), html, flags=re.S)
     html = html.replace('<p><strong>Section summary.</strong> ',
                         '<p class="section-summary"><strong>Section summary</strong> ')
     html = html.replace('<p><strong>Chapter route.</strong> ', '<p class="chapter-route"><strong>Chapter route</strong> ')
@@ -118,6 +120,10 @@ def render_markdown(text):
     html = re.sub(r'<p><strong>([^<]+)\.</strong></p>\s*' + image, figure, html)
     if re.search(r'<p><img src="assets/[^"]+\.svg"', html):
         raise ValueError('Give each field diagram a heading and Figure reading paragraph')
+    sections = re.split(r'<h2\b[^>]*>(.*?)</h2>', html, flags=re.S)
+    for heading, section in zip(sections[1::2], sections[2::2]):
+        if '<aside class="field-note"' not in section:
+            raise ValueError(f'Missing field note in main section {unescape(heading)}')
     return html
 
 def nav(active):

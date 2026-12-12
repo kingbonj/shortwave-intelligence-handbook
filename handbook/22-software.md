@@ -30,6 +30,11 @@ The RSP1B produces radio samples. Some programmes need those samples; others nee
 
 **Choose by the next piece of evidence.** For “was that a station ID?”, take a short demodulated audio clip. For “would another sideband have been clearer?”, save IQ covering both sides. For “does the decoder work?”, start with its known sample and then change only the input source. This order limits how many new components can explain a failure. The [audio lab](23-audiodesk.md) and [IQ lab](24-iqdesk.md) use that division throughout.
 
+> [!NOTE]
+> **The file extension is only the outer wrapping**
+>
+> A stereo WAV might contain left and right programme audio, or it might contain I and Q describing one complex signal. A sound editor can open either. A detector that expects complex samples needs to know which interpretation the writer intended. Choose the next tool by the contents and their meaning before trusting the extension. [Python WAV documentation](https://docs.python.org/3/library/wave.html)
+
 **Key points · Choose software by what goes into it**
 
 - Demodulated audio and complex IQ require different routing.
@@ -50,6 +55,11 @@ The RSP1B produces radio samples. Some programmes need those samples; others nee
 
 Download release updates from the product’s own page. Save the old and new version numbers. After an update, repeat a device-open test, a short AM reception and a record/replay cycle. [Software updates and support routes](08-reference.md#section-6).
 
+> [!NOTE]
+> **A frontend is also a reference instrument**
+>
+> Keep one known-working receiver application available when trying a second one. If both can acquire the hardware but only one delivers audio, you have already established a shared working USB path. Return to the same frequency, mode, width and output device so the comparison tests the application instead of several settings at once.
+
 **Key points · The reference receiver and vendor software**
 
 - Use the vendor installer matching the host architecture.
@@ -68,7 +78,10 @@ Download release updates from the product’s own page. Save the old and new ver
 | [GNU Radio and GNU Radio Companion](https://www.gnuradio.org/) | Signal-processing toolkit and visual flowgraph editor. Connect sample sources, filters, demodulators and displays. | Start with a generated tone or known IQ file. A live flowgraph additionally needs a source block that supports the installed receiver backend. |
 | [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus) | Modular desktop receiver with selectable sources, tuning and demodulation. | Inspect the source modules shipped in the Linux build and their driver requirements. An SDRplay source in another build does not verify the installed one. |
 
-**Trace one optional stack.** Stop the application currently streaming from the RSP1B. For a Soapy route, run `SoapySDRUtil --info` to see the installation and module search paths, then `SoapySDRUtil --find` to check discovery. If the module is missing, work on the module/runtime pairing. If the device is discovered, open it in the frontend, start a waterfall and tune the same known broadcast used in SDRconnect. Discovery alone does not test throughput or audio. Keep the working SDRconnect setup recorded while evaluating alternatives.
+> [!NOTE]
+> **The moment a driver bridge becomes relevant**
+>
+> Stop the application currently streaming from the RSP1B. For a Soapy route, run `SoapySDRUtil --info` to see the installation and module search paths, then `SoapySDRUtil --find` to check discovery. If the module is missing, work on the module/runtime pairing. If the device is discovered, open it in the frontend, start a waterfall and tune the same known broadcast used in SDRconnect. Discovery alone does not test throughput or audio. Keep the working SDRconnect setup recorded while evaluating alternatives.
 
 **Key points · Alternative receivers and the driver chain**
 
@@ -89,6 +102,11 @@ Download release updates from the product’s own page. Save the old and new ver
 | [Audacity](https://www.audacityteam.org/) and [VLC](https://www.videolan.org/vlc/) | Audacity displays and edits audio waveforms or spectrograms. VLC plays supported media files for a quick listening check. | Work on a copy. A stereo WAV can also contain I/Q components. Check the recorder’s metadata before treating its channels as left and right sound. |
 | [Python 3 standard library](https://docs.python.org/3/library/) | The two-tone and gap labs use `math`, `cmath`, `struct` and [wave](https://docs.python.org/3/library/wave.html) to generate and inspect known samples. | Only Python 3 is needed for the printed code. Begin with the [two-carrier experiment](09-lab.md#section-12) or the [known-gap exercise](19-waveform.md#section-1). |
 | [SigMF specification and tools](https://sigmf.org/) | A documented way to pair RF sample data with metadata such as datatype, sample rate and capture frequency. The [Python implementation](https://github.com/sigmf/sigmf-python) reads and writes SigMF metadata and datasets. | Use when exchanging compatible IQ captures. Renaming a receiver recording cannot supply missing metadata or convert the encoding. |
+
+> [!NOTE]
+> **Two successful meters can still hide a routing mistake**
+>
+> The receiver output meter and a decoder input meter can both move when the decoder is accidentally listening to a room microphone. Temporarily mute only the receiver stream and leave a separate sound on the physical speakers. A decoder meter that follows the other sound reveals a path the two independent moving meters could not distinguish.
 
 **Key points · Decoders, sound routing and recording analysis**
 
@@ -113,6 +131,11 @@ These tools appear in the installation, diagnostic and recording procedures. Mos
 | `cat`, `uname`, `date`, `mkdir`, `mktemp`, `ls`, `df`, `stat`, `sha256sum` | Read OS details, note kernel and UTC, create working directories, inspect files and free space, measure byte counts and compare checksums. | [GNU Coreutils manual](https://www.gnu.org/software/coreutils/manual/coreutils.html) · [Debian manuals](https://manpages.debian.org/coreutils) |
 | `diff` (diffutils) | Compare saved before/after USB listings or station configuration snapshots. | [GNU Diffutils manual](https://www.gnu.org/software/diffutils/manual/) · [Debian manuals](https://manpages.debian.org/unstable/diffutils/diff.1.en.html) |
 
+> [!NOTE]
+> **Installed, available and actually launched**
+>
+> A package query can name an installed version even while your shell launches a locally built copy from an earlier directory on its search path. Compare the executable location with the package record before reporting a version mismatch. This matters particularly on sid stations that retain a maintainer build beside the packaged tool. [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/)
+
 **Key points · Debian command and package index**
 
 - Check suite and architecture before interpreting a missing candidate.
@@ -127,6 +150,11 @@ These tools appear in the installation, diagnostic and recording procedures. Mos
 | Keep a reception diary | The [operator log](operator-log.html) runs in the browser. [Firefox](https://www.mozilla.org/firefox/) and [Chromium](https://www.chromium.org/) are browser options on Debian. | Saved entries and bookmarks belong to that browser profile. Export CSV for an independent copy. Installable-web-app controls vary by browser and platform. |
 | Compare reports and schedules | [LibreOffice Calc](https://www.libreoffice.org/discover/calc/) opens the exported log and monitoring datasets. | Choose the delimiter shown in the file preview. Preserve identifiers and UTC strings when importing. |
 | Edit or rebuild the site | [Git](https://git-scm.com/), [Python venv](https://docs.python.org/3/library/venv.html), [pip](https://pip.pypa.io/), [Mistune](https://mistune.lepture.com/), Python’s [http.server](https://docs.python.org/3/library/http.server.html) and [GitHub Pages](https://docs.github.com/en/pages) support the publishing workflow. | Maintainers use the repository’s requirements file and [build instructions](https://github.com/kingbonj/shortwave-intelligence-handbook#publication). Reading the published handbook needs only the browser. |
+
+> [!NOTE]
+> **A backup is a reading test**
+>
+> Export one sample observation and open it outside the handbook. Check a UTC time, an accented station name and a note containing punctuation. A file can exist and still import with the wrong character encoding or split columns. A successful small round trip is a more useful maintenance check than a large backup nobody has tried to read.
 
 **Key points · Logging, reading and maintaining the handbook**
 

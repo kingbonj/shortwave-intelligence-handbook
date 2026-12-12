@@ -16,6 +16,11 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 **What to retain.** The gain setting in the units shown, notch state, a known carrier, the positions of two unwanted lines and the two listening outcomes. This record is more useful than “gain too high”.
 
+> [!NOTE]
+> **Why three false signals may disappear together**
+>
+> Two large inputs can mix in a nonlinear stage and generate several products. Reduce the drive to that stage and a group of apparent stations may weaken much faster than the wanted broadcaster. Their coordinated change is more informative than their individual frequencies. Verify it with the same gain step on the return trial.
+
 **Key points · 18.1 The strongest setting loses the programme**
 
 - Reduce gain while keeping audio volume comparable.
@@ -33,6 +38,11 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 **What to retain.** Frequency, time interval, source dates and competing explanations. If the organisations cannot be reconciled, “programme identified, transmitter unresolved” is an honest and informative outcome.
 
+> [!NOTE]
+> **The danger of a perfect timetable match**
+>
+> Two services can share a language and carry the same news item, especially near an hourly bulletin. Even an exact frequency and time may leave the identity uncertain. Listen beyond the shared item for a local continuity announcement. Preserve the earlier observation if later evidence changes the name you assign to it.
+
 **Key points · 18.2 A clear voice with the wrong name**
 
 - Check schedule season and competing services.
@@ -49,6 +59,11 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 **Interpretation.** For white noise, a bin that covers a quarter as much effective bandwidth contains roughly a quarter as much noise power under comparable normalisation. That is about 6 dB. A steady narrow carrier can remain concentrated in a few bins, depending on its frequency relative to the grid and window shape. The antenna and captured samples were unchanged. A density-normalised display need not show this apparent improvement.
 
 **What to retain.** FFT length, rate, window and units. To support a reception improvement, compare the same **in-channel** measurement or intelligibility metric at both settings. [Measurement bench](09-lab.md)
+
+> [!NOTE]
+> **A six-decibel jump without a better signal**
+>
+> A display with automatic scaling can make two traces look dramatically different after the strongest station leaves the band. Check the labelled vertical scale and a nearby reference line before comparing heights. If the wanted carrier and local noise moved together, the change in apparent level may have bought no extra intelligible words.
 
 **Key points · 18.3 An apparent improvement of six decibels**
 
@@ -97,7 +112,10 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 - Write down both centre frequencies.
 - Compare absolute frequency as well as offset.
 
-**Use signed offsets.** With hardware centre 10.000 MHz a genuine 10.012 MHz carrier appears at +12 kHz. Move the centre to 10.005 MHz and it should appear at +7 kHz, provided the signal remains in the sampled passband. A fixed +12 kHz receiver artefact instead appears at 10.017 MHz on the absolute scale. Write both coordinates for both trials. That four-number record is more informative than “the spike moved.”
+> [!NOTE]
+> **The sign that reveals a mirror**
+>
+> With hardware centre 10.000 MHz a genuine 10.012 MHz carrier appears at +12 kHz. Move the centre to 10.005 MHz and it should appear at +7 kHz, provided the signal remains in the sampled passband. A fixed +12 kHz receiver artefact instead appears at 10.017 MHz on the absolute scale. Write both coordinates for both trials. That four-number record is more informative than “the spike moved.”
 
 **Key points · 18.4 A signal that moves twice as far as the dial**
 
@@ -116,6 +134,11 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 
 **What to retain.** Keep the file labelled with what it actually contains. Preserve the intended target as a separate field. A well-named wrong file can otherwise become false evidence of a future reception.
 
+> [!NOTE]
+> **The wrong source can make a flawless file**
+>
+> A recorder connected to the desktop mix can capture a news stream from a browser while the SDR application is silent. The WAV header, duration and checksum can all be correct. Briefly mute only the receiver stream during a rehearsal. The presence or absence of the matching gap separates source selection from file integrity.
+
 **Key points · 18.5 A recorder that succeeds with the wrong programme**
 
 - Reopen it and check tuning, start time and actual content.
@@ -132,6 +155,11 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 **Interpretation.** Changes synchronised with daylight can be local electrical activity as well as propagation. A broad increase in local noise with steady carriers points to a different cause from several distant carriers fading on an otherwise steady floor. A smoothly moving ionospheric path and a timer-controlled light can even affect the same interval.
 
 **What to retain.** Log UTC, local time, noise pattern, loop orientation, device state and one return-to-baseline observation. If the source is beyond your control, a quieter receiving position may be achievable even while its precise identity remains unknown. [Portable station comparison](11-portable.md)
+
+> [!NOTE]
+> **A sunset coincidence worth challenging**
+>
+> A lamp or charger switched on every evening can make the loss of a broadcaster look solar. Watch a clear nearby frequency during the change as well as the wanted channel. An abrupt new noise pattern that recurs with an appliance provides a different lead from a gradual fall of distant carriers across a band.
 
 **Key points · 18.6 The band shuts down when the sun sets**
 

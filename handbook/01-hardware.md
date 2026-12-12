@@ -22,6 +22,11 @@ The RSP1B is a USB-powered, receive-only radio with a single SMA antenna input. 
 
 A suitable ferrite-equipped USB data cable can help reduce conducted interference. Confirm each seller's actual GA800 kit contents before purchasing extra accessories. One distributor lists the BNC–SMA adaptor, two RF output leads, an extension lead and a USB-C charging lead; other product listings give shorter accessory lists.
 
+> [!NOTE]
+> **A wavelength too large for the room**
+>
+> At 6 MHz a free-space wavelength is about 50 metres, found by dividing the speed of light by frequency. The GA800 fits on a desk. Its usefulness therefore depends on how the small loop picks up a changing field and how its electronics deliver that signal to the receiver. Its physical size alone tells you little about which station will be clearest.
+
 **Key points · 1.1 Reference station**
 
 - Antenna coverage and receiver coverage must overlap at your target frequency.
@@ -42,6 +47,11 @@ GA800 controller ← separate USB-C charging connection (as required)
 For initial commissioning leave the receiver end of the coax disconnected until you have selected the RSP1B in SDRconnect and confirmed bias-T off. Stop acquisition and disconnect USB power before fitting the SMA plug. With equipment unpowered, attach the loop to its controller according to its supplied instructions. Connect the controller's RF output, not its loop input, to the receiver. Seat the connectors without overtightening them. Connect the USB data cable to the computer after installing the relevant software as directed by SDRplay.
 
 Keep the RSP1B's bias-T disabled for this configuration. The GA800 has its own battery and charging system; do not feed DC into its output unless the specific manufacturer documentation explicitly permits it. Neither device is designed for transmitting. Avoid connection to a transmitting antenna system.
+
+> [!NOTE]
+> **What the coax shield carries**
+>
+> Coax has a centre conductor and a surrounding shield. The intended RF circuit uses both. Currents can also flow on the outside of the shield, where the lead can couple to wiring near the desk. This helps explain why two otherwise identical assemblies can sound different after someone tidies the cables.
 
 ### Two power paths at the desk
 
@@ -71,6 +81,11 @@ Start with the loop near a window, clear of large metal objects, computers, swit
 
 The GA800 is advertised as tune-free: it does not require the physical resonant-frequency adjustment associated with the GA450. Changing station changes the software tuning. Turning the loop changes how strongly it couples to wanted and unwanted signals. Those two adjustments answer different questions. Its actual sensitivity across the band, USB-powered noise performance and long-term continuous-power behaviour need local validation. Use battery power as an initial noise reference. Do not assume indefinite charging is supported by every hardware revision.
 
+> [!NOTE]
+> **A quiet corner can be very local**
+>
+> The antenna hears fields from the room as well as from the sky. A change of half a metre is a tiny fraction of a shortwave wavelength, yet a large change in distance from a laptop power brick. If a rasp falls sharply over that move while a broadcaster scarcely changes, the result is worth mapping before buying a longer feeder.
+
 ### Move the loop after the first successful broadcast
 
 **Section summary.** The first working station gives you a reference for testing split placement.
@@ -99,6 +114,11 @@ The GA800 is advertised as tune-free: it does not require the physical resonant-
 - [K-PO GA800 package contents](https://www.k-po.com/product/deshibo-ga-800/)
 - [WiMo GA800 specifications and dry-use requirement](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna)
 
+> [!NOTE]
+> **Why a photograph can settle a manual question**
+>
+> A specification table may tell you that a controller has an RF output without showing which of two similar sockets it is. A photograph of the same revision can settle the physical question, while the leaflet supplies the operating instruction. Match the lettering, orientation and surrounding controls before drawing a conclusion from a seller’s photograph. [GA800 illustrated guide](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608)
+
 **Key points · Sources**
 
 - Compare the pictured connectors with the parts in hand.
@@ -116,6 +136,11 @@ Leave some slack between the desk and the loop. Turning the loop should not twis
 | Receiver on USB | Compare the USB list before and after connection. Open the local device in SDRconnect. | A stable device entry and a running stream are two separate checkpoints. |
 | Antenna connected | Check bias-T off, power the GA800 from its charged battery and acquire a known public broadcast. | This becomes the reference for checking subsequent placement or cable changes. |
 | Station put away and rebuilt | Stop acquisition, power down and reassemble from your notes. Recall the reference channel during its scheduled window. | A repeatable setup reveals an undocumented adaptor, saved control or power dependency. |
+
+> [!NOTE]
+> **A positive control for the desk**
+>
+> A familiar broadcast can serve as a positive control during commissioning. Once you have heard it, record its UTC slot, filter and loop position. Return to that arrangement after each change. An expected result that you can recover gives much stronger evidence about a new fault than several unsuccessful attempts on unfamiliar frequencies.
 
 ### What to keep with the station
 
@@ -149,6 +174,11 @@ For a room survey, record the controller position and coax route alongside loop 
 
 For a controlled comparison between rooms, follow the [portable station field procedure](11-portable.md).
 
+> [!NOTE]
+> **Your hand becomes part of the setup**
+>
+> A hand brought near a lead changes capacitive coupling to the room. Pressing on a poor connection can change contact at the same time. Approach without touching, withdraw, then repeat with the lead supported. A change before contact directs attention to coupling. A change only under mechanical pressure gives you a different fault to investigate.
+
 **Key points · 1.5 When touching the cable changes the station**
 
 - First approach without touching, then move a slack length of cable.
@@ -177,6 +207,11 @@ Imagine a broadcaster on **7375 kHz** transmitting a steady **1 kHz** audio tone
 
 This is a **functional diagram**. The published specifications identify filters, IF modes and converter performance. They do not establish a component-by-component schematic of the two boxes. The [RSP1B datasheet, page 2](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2) describes the hardware facilities. The [AM envelope drawing](13-passband.md#am-envelope) shows the same signal against time.
 
+> [!NOTE]
+> **A mixer preserves a distance**
+>
+> Suppose a mixer translates a 7,375 kHz carrier to 100 kHz without inverting the spectrum. Its 7,376 kHz upper sideband then lands at 101 kHz. The frequencies have changed dramatically, but their 1 kHz separation survives. That separation carries the audio information onwards through the receiver. The 100 kHz value here is an illustrative choice.
+
 **Key points · Signal path inside the receiving station**
 
 - The coax carries a mixture of RF signals.
@@ -193,7 +228,10 @@ This is a **functional diagram**. The published specifications identify filters,
 
 At 7375 kHz the free-space wavelength is approximately **40.7 m**. The 26 cm ring listed by K-PO has a circumference of about **0.82 m**, roughly one fiftieth of that wavelength. That makes an electrically small loop a useful first model at this frequency. Its geometric area is about **0.053 m²**. Area matters because the induced voltage depends on how rapidly the magnetic flux through that area changes. The loop samples the component of magnetic field passing through its face. Tilting the loop changes that component even when its centre stays in the same place. [GA800 dimensions and kit details](https://www.k-po.com/product/deshibo-ga-800/) · [Small-loop antenna theory](https://www.antenna-theory.com/antennas/smallLoop.php)
 
-**Which way should the hole face?** For an ideal small loop receiving a distant wave, a wave travelling along the axis through the hole has its magnetic field parallel to the loop face. Very little flux crosses the loop in that orientation. A distant source can therefore fall in a null when you point the hole towards it. The strongest response depends on polarisation. A nearby charger is a more complicated source, and skywave signals can arrive by several paths. To suppress a buzz, turn the actual loop to find its minimum by ear, mark that angle, then listen to what happened to the programme. [Loop response drawing](04-reception.md#field-diagram)
+> [!NOTE]
+> **The direction behind a loop minimum**
+>
+> For an ideal small loop receiving a distant wave, a wave travelling along the axis through the hole has its magnetic field parallel to the loop face. Very little flux crosses the loop in that orientation. A distant source can therefore fall in a null when you point the hole towards it. The strongest response depends on polarisation. A nearby charger is a more complicated source, and skywave signals can arrive by several paths. To suppress a buzz, turn the actual loop to find its minimum by ear, mark that angle, then listen to what happened to the programme. [Loop response drawing](04-reception.md#field-diagram)
 
 **Why give the antenna its own battery?** A small ring develops little signal voltage. Active circuitry can deliver enough RF to the feeder and receiver for the receiver’s own noise to matter less. The battery supplies energy to that circuitry. It cannot selectively amplify a weak announcer while leaving the electrical noise already entering the ring untouched. Chelegance identifies the GA800 as an active, tune-free receiving antenna. Its published material gives no gain-versus-frequency curve, amplifier compression point or circuit schematic from which to calculate this particular unit’s overload margin. Treat a headline gain figure as a supplier rating. [Chelegance GA800 product and controller details](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/)
 
@@ -218,7 +256,10 @@ The RSP1B contains automatically selected front-end filters as well as switchabl
 | IF filter | The listed 3 dB bandwidths span 200 kHz to 8 MHz, with discrete settings. | Even the 200 kHz setting can pass many shortwave channels. The 3 dB points describe a response curve with sloping edges. |
 | Software channel filter | A **6 kHz total** AM filter is a listening example. | The nominal edges are 7372 and 7378 kHz. Narrowing the channel can reject a nearby whistle. Distortion already present inside those edges stays audible. |
 
-**Recognise a phantom station.** A nonlinear stage receiving two strong carriers can produce energy at combinations of their frequencies. With hypothetical inputs at 7000 and 7100 kHz, one third-order product falls at twice 7100 minus 7000, or **7200 kHz**. That line can survive a perfectly good software filter centred on 7200 kHz because the unwanted product now occupies the listening channel. Reduce receiver RF gain one step while keeping mode, filter and display settings fixed. A disproportionate fall in the suspect line is evidence worth repeating. If distortion arose in the GA800 before the receiver, lowering RSP1B gain cannot reconstruct the original signal. Try rotating the loop to reduce the strong incoming source and compare again. [Fault-isolation cases](18-cases.md)
+> [!NOTE]
+> **A station made inside the receiver**
+>
+> A nonlinear stage receiving two strong carriers can produce energy at combinations of their frequencies. With hypothetical inputs at 7000 and 7100 kHz, one third-order product falls at twice 7100 minus 7000, or **7200 kHz**. That line can survive a perfectly good software filter centred on 7200 kHz because the unwanted product now occupies the listening channel. Reduce receiver RF gain one step while keeping mode, filter and display settings fixed. A disproportionate fall in the suspect line is evidence worth repeating. If distortion arose in the GA800 before the receiver, lowering RSP1B gain cannot reconstruct the original signal. Try rotating the loop to reduce the strong incoming source and compare again. [Fault-isolation cases](18-cases.md)
 
 **Key points · 1.8 Which filter acts before overload?**
 
@@ -242,7 +283,10 @@ The ADC assigns each sample an amplitude code. Faster sampling on this model tra
 
 Counting codes tells you how finely a full-scale range is divided. Analogue noise, unwanted signals and available headroom also determine whether weak speech is recoverable. A 16-bit recording can store data from an 8-bit conversion, just as a wide spreadsheet column can hold a short number. The file header cannot tell you how many useful converter bits were available. Record the receiver setup as well as the file format. [IQ storage and replay](14-recordings.md)
 
-**What reaches Debian?** Think of each delivered IQ pair as the coordinates of one rotating point. With the receiver centred on 7400 kHz, the 7375 kHz station is **25 kHz below centre**. Its two tone sidebands are at offsets of −26 and −24 kHz under the convention that increasing RF means increasing offset. The application can select that group and shift it to zero without retuning the hardware, provided all three components lie inside the usable capture. A second virtual receiver can select another station from that same capture. Retuning the physical tuner moves the common window for both. [I/Q plane](09-lab.md#iq-plane) · [SDRplay receiver overview](https://sdrplay.com/product/rsp1b/)
+> [!NOTE]
+> **What is actually on the USB lead?**
+>
+> Think of each delivered IQ pair as the coordinates of one rotating point. With the receiver centred on 7400 kHz, the 7375 kHz station is **25 kHz below centre**. Its two tone sidebands are at offsets of −26 and −24 kHz under the convention that increasing RF means increasing offset. The application can select that group and shift it to zero without retuning the hardware, provided all three components lie inside the usable capture. A second virtual receiver can select another station from that same capture. Retuning the physical tuner moves the common window for both. [I/Q plane](09-lab.md#iq-plane) · [SDRplay receiver overview](https://sdrplay.com/product/rsp1b/)
 
 **Why a wider span can cost something.** The RSP1B specification gives 14 bits at 4 MS/s but 8 bits at 10 MS/s. For the same full-scale voltage, the ideal code step at 8 bits is 64 times larger. This compares quantisation intervals. It does not predict a 64-fold change in audible noise: analogue noise, headroom, gain distribution and digital filtering also enter the result. Try a narrower span on one weak station and retain the same demodulator width and audio level. [Compare the ADC operating ranges on datasheet page 2](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2)
 
@@ -265,6 +309,11 @@ Counting codes tells you how finely a full-scale range is divided. Analogue nois
 These values come from the [manufacturer’s RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2). To practise estimating frequency error, use the [receiver measurement bench](09-lab.md#section-10).
 
 **Three controls, one listening test.** Tune a scheduled analogue broadcast and log its UTC, frequency, mode and bandwidth. First rotate the loop, listen to a complete phrase, and return to the mark. Next change RF gain by one step and restore it. Finally narrow only the AM channel filter and restore it. Record a separate observation for each step: change in local buzz, change in unwanted spectral lines, and change in speech brightness. Each adjustment acts at a different point in the drawing. That record gives you a much better starting point for tomorrow’s reception than a single “best gain” setting. [Open the operator log](operator-log.html)
+
+> [!NOTE]
+> **Where a specification stops being a prediction**
+>
+> A quoted tuning range says where a receiver can be set. It cannot predict readability at the far end of a particular path. At the same frequency, a quiet rural loop and a loop beside a noisy charger may feed very different ratios of wanted signal to interference into identical receivers. Keep site conditions beside any comparison of receiver specifications. [SDRplay RSP1B documentation](https://sdrplay.com/product/rsp1b/)
 
 **Key points · 1.10 Read specifications as operating limits**
 
