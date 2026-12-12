@@ -14,7 +14,9 @@ from urllib.parse import urljoin, urlsplit
 
 from lxml import html
 from playwright.sync_api import sync_playwright
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import RectangleObject
+from pdf_export import build_export_model
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
 SITE = 'https://kingbonj.github.io/shortwave-intelligence-handbook/'
@@ -159,6 +161,7 @@ def document(entries, content, numbers):
 
 def build():
     entries, content = assemble()
+    build_export_model(DOCS, entries, document(entries, content, {}))
     target = DOCS / 'shortwave-handbook.pdf'
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=os.environ.get('HANDBOOK_BROWSER_CHANNEL','chrome'))
@@ -175,7 +178,14 @@ def build():
             if any(anchor not in actual for anchor,_ in entries):
                 raise RuntimeError('A contents entry is missing its destination')
             if numbers == actual:
-                target.write_bytes(pdf)
+                writer = PdfWriter(clone_from=reader)
+                mm = 72 / 25.4
+                for sheet in writer.pages:
+                    sheet.mediabox = RectangleObject((0, 0, 216 * mm, 303 * mm))
+                    sheet.cropbox = sheet.bleedbox = sheet.mediabox
+                    sheet.trimbox = RectangleObject((3 * mm, 3 * mm, 213 * mm, 300 * mm))
+                with target.open('wb') as output:
+                    writer.write(output)
                 print(f'{len(reader.pages)} pages written to {target}')
                 break
             numbers = actual

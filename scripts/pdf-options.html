@@ -1,0 +1,18 @@
+<section class="pdf-options"><h1>Print the handbook</h1>
+<p>The complete manual trims to A4. The text has equal 26 mm margins. Running headers and page numbers stay at least 20 mm from the trimmed edges for spiral binding. The file measures 216 × 303 mm with 3 mm bleed on every side. Supply it to your printer at actual size.</p>
+<p><a href="shortwave-handbook.pdf" download>Download the standard print PDF</a></p>
+<form id="pdf-options" hidden>
+<h2>Custom PDF</h2>
+<div class="pdf-choices">
+<label>Theme<select id="pdf-theme"><option value="reader">Current reading theme</option><option value="paper">Print edition</option></select></label>
+<label>Appearance<select id="pdf-mode"><option value="reader">Current reading mode</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Typeface<select id="pdf-font"><option value="reader">Current reading font</option><option value="default">Print serif</option></select></label>
+</div>
+<div class="pdf-local"><button type="button" id="pdf-installed" hidden>Show installed fonts</button>
+<label>Use a font file <input id="pdf-file" type="file" accept=".ttf,.otf"></label></div>
+<p class="device-note">Device fonts stay in this browser. You can also choose a TrueType or OpenType file. Commands retain a monospaced face.</p>
+<div id="pdf-sample"><small>Print preview</small><strong>The listening desk</strong><span>7.375 MHz · AM · 21:00 UTC</span></div>
+<button id="pdf-create" type="submit">Generate complete PDF</button>
+<p id="pdf-status" role="status" aria-live="polite"></p>
+<a id="pdf-result" hidden download>Save your PDF</a>
+</form></section><script src="assets/pdf-options.js" defer></script>

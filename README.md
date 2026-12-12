@@ -47,7 +47,13 @@ Start with [the mobile and desktop web edition](https://kingbonj.github.io/short
 
 ## Reading on a phone
 
-Open **Bookmarks & theme** to save a section or change the reading font and text size. On a phone, **Compare columns** switches a table from labelled records to a scrollable grid. Tap a diagram to enlarge it. **Download PDF** saves the complete print edition, including the contents, all chapters, diagram index and a blank operator log sheet. Once the handbook finishes caching over HTTPS, the PDF and web chapters are available offline. External references and recordings need their original websites.
+Open **Bookmarks & theme** to save a section or change the reading font and text size. On a phone, **Compare columns** switches a table from labelled records to a scrollable grid. Tap a diagram to enlarge it.
+
+## Print and bind the manual
+
+Open **Download PDF** for the standard file or a custom edition. To carry the site's colours and typeface into the manual, leave the two reading preferences selected and choose **Generate complete PDF**, then **Save your PDF**. You can also pick a different palette, light or dark appearance, and typeface just for the book. **Show installed fonts** is available in browsers that support local font access. On other devices, choose a handbook font or supply a local TTF or OTF file. Fonts and generation stay on the device. The contents and cross-references follow the chosen font's pagination. Once the site has finished caching, both export routes work offline.
+
+Supply the print file at **100% scale**. Each sheet measures **216 × 303 mm** including **3 mm bleed** around an **A4 trim of 210 × 297 mm**. The main text has **equal 26 mm margins** inside trim. Running headers and page numbers stay at least **20 mm from every trimmed edge**. Single pages are in reading order for double-sided, long-edge binding.
 
 ## Publication
 
@@ -70,6 +76,8 @@ python -m http.server 8000 --directory docs
 ```
 
 The second site build includes the new PDF in the offline cache revision. Open `http://localhost:8000`.
+
+The PDF build also generates the custom export manuscript from those same chapters and worksheets. Custom export uses locally bundled pdfmake 0.3.16 and pdf-lib 1.17.1; their licences accompany the bundles. DejaVu supplies the print serif and monospaced faces. The five reader families use static instances of the bundled OFL fonts. When replacing those WOFF2 sources, install `fonttools[woff]` and run `python scripts/prepare_pdf_fonts.py` before rebuilding.
 
 ## Editorial policy
 

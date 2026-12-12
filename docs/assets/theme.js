@@ -31,17 +31,14 @@
   }
 
   let prefs = read();
-  function apply() {
-    const mode = resolveMode(prefs.mode);
-    const theme = themes.get(prefs.family);
+  function palette(family, setting) {
+    const mode = resolveMode(setting);
+    const theme = themes.get(family);
     const adapted = !theme[mode];
     const original = theme[mode] || theme.dark;
     const p = adapted ? {...original, id: theme.id + '/handbook-light',
       background: original.foreground, foreground: original.background,
       'cursor-color': original.background} : original;
-    root.dataset.mode = mode;
-    root.dataset.palette = p.id;
-    root.style.colorScheme = mode;
     const inkCandidates = [p.foreground, p.ansi[0], p.ansi[15], ...p.ansi];
     const readable = (color, background) => contrast(color, background) >= 4.5;
     const ink = inkCandidates.find(color => readable(color, p.background));
@@ -79,6 +76,15 @@
       ? p['cursor-color'] : ink;
     const colors = {base: p.background, fg: ink, surface, muted, link: accent, divider: rule, control,
       title, label, action, trace, 'tab-mark': p.preview.active, selection, selected, cursor};
+    return {theme, mode, original, adapted, p, colors};
+  }
+
+  window.handbookAppearance = {palette, settings: () => ({...prefs})};
+  function apply() {
+    const {theme, mode, original, adapted, p, colors} = palette(prefs.family, prefs.mode);
+    root.dataset.mode = mode;
+    root.dataset.palette = p.id;
+    root.style.colorScheme = mode;
     for (const [name, value] of Object.entries(colors)) root.style.setProperty('--terminal-' + name, value);
     document.querySelector('meta[name="theme-color"]').content = p.background;
     if (document.getElementById('theme-settings')) renderControls(theme, original, adapted);
