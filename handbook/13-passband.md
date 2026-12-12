@@ -43,7 +43,7 @@ Put a 1 kHz test tone on an imaginary AM transmitter at 6000 kHz. It produces si
 - A 6 kHz symmetrical passband extends 3 kHz on each side.
 - Compare the calculated edges with the neighbouring signal before widening.
 
-## 13.2 Keep the useful half of an AM broadcast
+## 13.2 Select the less affected AM sideband
 
 **Section summary.** Use redundant AM sidebands to avoid interference on one side of the carrier.
 
@@ -73,7 +73,7 @@ The frequency sketch earlier in this chapter spread the signal out along the dia
 - Envelope peaks recur at the modulation rate.
 - A pure modulating tone produces one ideal sideband on each side of the carrier.
 
-**Key points · 13.2 Keep the useful half of an AM broadcast**
+**Key points · 13.2 Select the less affected AM sideband**
 
 - Keep the carrier reference stable when comparing sides.
 - Retain the clearer side only if speech actually improves.

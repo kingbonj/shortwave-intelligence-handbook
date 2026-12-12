@@ -8,7 +8,7 @@ Before the kit arrives you can [tune the offline practice broadcast](practice.ht
 
 Clear a dry patch of desk and lay out the GA800, RSP1B and loose leads with **both USB cables unplugged**. Keep the loop and controller together for the first test. Once you hear a programme, you can move the loop and judge whether the new position improves reception. You need the internet for the installer and timetable. The broadcast itself comes through the loop.
 
-## 1. Trace the two cables before applying power
+## 1. Identify the RF, USB and charging connections
 
 **Section summary.** Before you plug anything in, follow the two separate paths for radio signals and power.
 
@@ -47,7 +47,7 @@ Compare your parts with the [manufacturer’s photograph of the controller and l
 
 **Bench check.** Trace the RF path from the loop to the RSP1B, then the USB data path from the RSP1B to the computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md) · [What happens to the signal inside each box](01-hardware.md#section-7)
 
-A short metal adaptor feels almost weightless in your hand. Add a hanging length of coax and an accidental movement at the far end can twist the small receiver connector. Lay the cable on the desk with a relaxed curve near the RSP1B. Moving the computer slightly should take up slack before it pulls on that fitting.
+A hanging length of coax can put sideways pressure on the SMA socket. Lay the cable on the desk with a relaxed curve near the RSP1B. Moving the computer slightly should take up slack before it pulls on that fitting.
 
 **Key points · Assemble up to the receiver end of the coax**
 
@@ -69,7 +69,7 @@ Trace the drawing with a finger and stop at the first place you can verify a cha
 - USB enumeration tests the computer-facing connection.
 - Programme audio also requires RF, demodulation and playback.
 
-**Key points · 1. Trace the two cables before applying power**
+**Key points · 1. Identify the RF, USB and charging connections**
 
 - The battery supplies the loop electronics. USB powers the RSP1B and carries samples back.
 - A bayonet collar locks with a short turn. Support the small SMA socket while mating the adaptor.
@@ -90,7 +90,7 @@ If you already see a live waterfall in SDRconnect, go straight to the bias-T and
 - Record the CPU architecture before choosing the installer.
 - Test the sound output with familiar audio before trying to diagnose silent radio.
 
-## 3. Start the receiver and prove samples are arriving
+## 3. Start the local RSP1B and check for new waterfall rows
 
 **Section summary.** A receiver can enumerate successfully and still fail to deliver samples. Test these two events separately.
 
@@ -98,7 +98,7 @@ If you already see a live waterfall in SDRconnect, go straight to the bias-T and
 2. Open SDRconnect as your desktop user. Select the local RSP1B in the device selector at the top left and press **Play**. Watch the waterfall for fresh lines. If the receiver appears in Debian but acquisition fails, close any other programme using the receiver. [SDRplay startup instructions](https://sdrplay.com/product/rsp1b/)
 3. With the antenna still disconnected, open the selected RSP1B’s device controls in SDRconnect. Find **Bias-T** and confirm it is **off**. If its state is unclear, leave the coax aside while you check the [SDRconnect documentation](https://sdrplay.com/sdrconnect/). Fresh waterfall lines at this stage already establish that the receiver and computer are exchanging samples.
 4. **Stop acquisition and unplug the receiver’s USB lead** to remove its power. Support the RSP1B and bring the SMA plug straight to its antenna socket. Start the nut gently with your fingers. It should turn freely for the first few turns. If it catches immediately, back it off and realign it. Finish finger-tight and rest the cable on the desk with a little slack so its weight cannot pull sideways on the socket.
-5. Switch on the charged GA800 using its marked power control. Reconnect the RSP1B’s USB cable, select the same receiver, resume acquisition and confirm Bias-T is still off. The controller’s operating indication checks antenna power. Fresh waterfall lines check the sample stream. Intelligible speech or music in section 5 checks the whole path.
+5. Switch on the charged GA800 using its marked power control. Reconnect the RSP1B’s USB cable, select the same receiver, resume acquisition and confirm Bias-T is still off. The controller’s operating indication checks antenna power. Fresh waterfall lines check the sample stream. Tuning an AM programme in section 5 tests demodulation and playback. Use the fixed-gain loop-position test in chapter 04 to assess the antenna.
 6. Turn the listening volume down, unmute the receiver and disable squelch for this exercise. Bring the volume up gradually. With acquisition running, an empty AM channel normally produces hiss. A moving waterfall and silent headphones point first to audio routing, mute or squelch.
 
 > [!NOTE]
@@ -106,7 +106,7 @@ If you already see a live waterfall in SDRconnect, go straight to the bias-T and
 >
 > The waterfall can retain the last spectrum rows after acquisition stops. Watch the edge where new rows appear, then stop acquisition. On restarting, check that fresh rows scroll into view before using the display to assess reception.
 
-**Key points · 3. Start the receiver and prove samples are arriving**
+**Key points · 3. Start the local RSP1B and check for new waterfall rows**
 
 - Look for the new USB entry first, then for fresh waterfall rows.
 - Confirm bias-T off before attaching the battery-powered controller.
@@ -166,7 +166,7 @@ Start with the [regional first-broadcast finder](21-timetable.md#section-1). Cho
 | Carrier, poor or distorted speech | Centre the AM filter, compare a narrower width, rotate the loop, then test reduced RF gain. |
 | Programme heard, identity uncertain | Save time, frequency, language and what you could identify. Leave the station name tentative. |
 
-**At the end of the first ten minutes.** If you heard speech but missed the station name, you have already proved the aerial, sample stream and audio path work together. Leave the controls alone and listen through the next programme boundary. If two scheduled channels produced only hiss, keep the last working checkpoint and start next time with a different band or UTC window. There is no need to repeat installation to investigate an unidentified programme.
+**If speech is audible but the station is unidentified.** With the local RSP1B selected, briefly mute SDRconnect. If the speech stops and returns when you unmute, you have confirmed the playback source. Keep the frequency and mode fixed until you hear a station identification. If two scheduled channels produced only hiss, keep the last working checkpoint and start next time with a different band or UTC window. There is no need to repeat installation to investigate an unidentified programme.
 
 For a first log, write one line with UTC date and time, frequency, AM filter width, antenna position, power state, what you heard and how you identified it. Save the frequency as a bookmark. On the next session, try the same broadcast and change just one setting. [Receiver controls](03-operation.md) · [Station log](06-logging.md) · [Troubleshooting](07-troubleshooting.md)
 

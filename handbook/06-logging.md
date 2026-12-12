@@ -139,7 +139,7 @@ Use a consistent orientation description such as “plane of loop parallel to wi
 - Use UTC dates across midnight.
 - Store mode and filter width next to the frequency.
 
-## 6.5 Follow one recording from the receiver to the archive
+## 6.5 Record, label and verify a capture
 
 **Section summary.** Preserve a chain from the original capture to the excerpt you share.
 
@@ -164,7 +164,7 @@ For storage budgets and sample-format checks, see [Preserve and replay a recordi
 >
 > Copy a recording and its checksum to a second drive. If the digest of the copy matches, you have tested byte-for-byte preservation with a strong hash. Convert the recording to another format and the digest normally changes even if the programme sounds identical. Keep the conversion as a related file with its own note and digest.
 
-**Key points · 6.5 Follow one recording from the receiver to the archive**
+**Key points · 6.5 Record, label and verify a capture**
 
 - Keep the original file and log the edits made to a copy.
 - A checksum detects byte changes but does not identify a station.

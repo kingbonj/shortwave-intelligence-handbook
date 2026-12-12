@@ -204,7 +204,7 @@ for i,(slug,title,_) in enumerate(CHAPTERS + desk_pages):
                                   f'<{heading} id="{anchor}">{label}</{heading}>', 1)
         links.append(f'<li><a href="#{anchor}">{label}</a></li>')
     if slug == '26-frequency':
-        content=content.replace('<h3>What changed since the previous edition?</h3>', '<h3 id="edition-changes">What changed since the previous edition?</h3>')
+        content=content.replace('<h3>Changes to published listings</h3>', '<h3 id="edition-changes">Changes to published listings</h3>')
     if slug == 'practice':
         content = content.replace('<p>PRACTICE-RECEIVER</p>', (ROOT/'scripts/practice-player.html').read_text(encoding='utf-8'))
     if slug == '13-passband':

@@ -1,5 +1,15 @@
 # Editorial review · Edition 0.9
 
+## Instructional and technical review, 12 December 2026
+
+Scope included the 197 major sections and 60 subsections in chapters 00–26, the desk card, subject index and practice page. Checks also covered the home-page figure, printed covers, worksheet headings and the text supplied to the custom PDF exporter.
+
+- **Commissioning.** The setup now separates USB enumeration, live streaming, demodulation and playback. Turning off squelch is explicit. The receiver input specification was checked against SDRplay’s RSP1B datasheet. The hardware chapter attributes the different GA800 frequency ranges in Chelegance’s product record and the Passion Radio assembly leaflet.
+- **Operating procedures.** The position comparison keeps loop orientation fixed and calls for a return to the original position. The IQ setup gives separate checks for module installation, factory loading, probing and live streaming. Both sid architectures were checked against Debian’s main and non-free package indexes.
+- **Worked measurements.** Running the printed Python produced peaks of 984.38 Hz with the short FFT and 1,001.95 and 1,037.11 Hz with the longer FFT. The audio-gap test produced 2,001 contiguous zero samples. The portable IQ conversion retained both generated frequencies and their 1:2 amplitude ratio.
+- **Schedules and historical material.** The WWV/WWVH pitch-reference minutes and UTC exception were checked against NIST’s broadcast format. The French analogue and DRM examples were compared with Radio Romania International’s B26 schedule. Priyom predictions, monitor observations and catalogue records have distinct labels. Historical attribution was checked against sources including the Radio Venceremos finding aid.
+- **Limits.** The file exercises are reproducible offline. Local reception, battery behaviour on a particular GA800 revision and operation of a physical RSP1B on sid require equipment measurements.
+
 ## Operator and print checks, 12 December 2026
 
 The first-reception route now offers a local recording for a quiet band or an unopened receiver. In a browser, replaying its IQ at the file centre produced near silence. Tuning 8 kHz higher recovered the AM programme. A second browser profile restored the exported log, including a multiline note and independent programme and site identifications. Reimporting the same file left the entry count unchanged.

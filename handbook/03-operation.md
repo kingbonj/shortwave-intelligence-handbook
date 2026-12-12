@@ -37,6 +37,8 @@ Lay a straight edge vertically along the carrier in this schematic. Its frequenc
 
 ### Find the controls on a first tune
 
+**Section summary.** Locate the hardware selector, tuning dial, AM filter and audio output. Use the 7.375 MHz example to match the dial and filter position to the drawing.
+
 ![Annotated receiver map with play and audio controls across the top, the tuned dial above the main spectrum and waterfall, and the filter controls and Aux SP to the right.](../docs/assets/sdrconnect-map.svg)
 
 **Figure reading.** Follow the numbers on this schematic of the desktop workspace. The peak is a hypothetical AM carrier at 7.375 MHz. The shaded band extends 3 kHz to either side. The right-hand close view enlarges that same channel. SDRconnect remembers layouts, so find a panel by its label if yours is docked elsewhere.
@@ -46,8 +48,8 @@ This map uses **SDRconnect 1.0.12, build 136f71c1e**. Check the version in your 
 1. Beside **Play**, select the local **RSP1B**. If this is the first connection, follow the [bias-T check with the coax disconnected](00-first.md#section-3). For an assembled station, confirm bias-T is off and start acquisition. Watch the leading edge of the waterfall for new rows.
 2. Find the **frequency digits** on the primary display. Roll the wheel over a digit or use the keypad to set your chosen carrier. For the example, the digits must read **7,375,000 Hz**. Compare the highlighted tuning cursor with the peak.
 3. Find the **shaded filter** on the primary spectrum. Its centre line should run through the peak of the carrier. If the peak sits near one edge, check the dial before changing the width.
-4. In the **receiver controls**, choose **AM**, set the demodulator filter close to **6 kHz** and open squelch. Watch the filter edges on the spectrum. Zoom changes how large they look on screen. The filter setting changes what gets through to the detector.
-5. Find the **speaker** control on the toolbar. Unmute and raise the volume gently. If the waterfall moves but there is silence, check the selected desktop output. RF gain in device settings changes the signal entering the receiver. Headphone volume changes the listening level.
+4. In the **receiver controls**, choose **AM**, set the demodulator filter close to **6 kHz** and disable squelch. Watch the filter edges on the spectrum. Zoom changes how large they look on screen. The filter setting changes what gets through to the detector.
+5. Find the **speaker** control on the toolbar. Unmute and raise the volume gently. If the waterfall moves but there is silence, check the selected desktop output. RF gain changes the amplification inside the receiver. Headphone volume changes the listening level.
 6. Open **Aux SP** for a closer view. Narrow the filter one step and watch its edges move towards the carrier. Restore the original width. The station dial should still read the same frequency.
 
 **Key points · Control map**
@@ -101,14 +103,14 @@ Widths are approximate starting points. Display conventions can differ between a
 
 **Section summary.** More gain helps only while the receiver still handles the strongest signals linearly.
 
-The GA800 is active, so the receiver is already being fed an amplified signal. Maximum gain is not always best. **Reduce gain** if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.
+The GA800 supplies an amplified RF signal. If your frontend labels a setting **gain reduction (dB)**, increasing that number reduces gain. Record the control label and starting value before adjusting it. **Reduce gain** if the spectrum fills with strong spurious signals, if the noise floor rises markedly, or if apparent copies of a broadcast appear at unrelated frequencies. An appropriate notch filter may help if nearby medium-wave or FM broadcast energy is causing overload. Compare settings using the same signal and similar time conditions.
 
 For a repeatable gain comparison, sideband selection during fading and FFT interpretation, follow the [advanced receiving exercises](09-lab.md).
 
 > [!NOTE]
 > **Reducing gain to check for overload** <!-- note-when-less-gain-reveals-more -->
 >
-> A receiver stage driven beyond its linear range can create energy at frequencies absent from its input. A strong local signal can therefore damage reception some distance away on the dial. Reduce gain before the affected stage if the controls allow it. If several apparent stations collapse together while one wanted voice becomes clearer, note that pattern.
+> A receiver stage driven beyond its linear range can create energy at frequencies absent from its input. A strong local signal can therefore cause interference on a different frequency. Reduce gain before the affected stage if the controls allow it. If several apparent stations collapse together while one wanted voice becomes clearer, note that pattern.
 
 **Key points · 3.4 Gain and overload**
 
@@ -121,7 +123,7 @@ For a repeatable gain comparison, sideband selection during fading and FFT inter
 
 Start with the [first-broadcast walkthrough](00-first.md) if this station has never produced intelligible audio. On later sessions, choose two public programmes from a current schedule, preferably on different bands. Write their UTC windows and frequencies before touching the dial. A second target gives you somewhere sensible to go if the first path is closed.
 
-1. Bring up the local receiver, confirm the saved bias-T state, select AM and open squelch. Recall a known broadcast bookmark and verify the units. A bookmark can outlive a seasonal schedule.
+1. Bring up the local receiver, confirm the saved bias-T state, select AM and disable squelch. Recall a known broadcast bookmark and verify the units. A bookmark can outlive a seasonal schedule.
 2. Set the displayed span wide enough to include nearby channels. Look for the carrier and activity on both sides during speech. Centre the **listening filter** on the carrier. Verify the VFO readout after moving the display.
 3. Narrow the display for closer inspection. Listen with a modest filter width, then widen by one step. If a neighbour breaks through, return one step and note which side of the wanted signal it occupies.
 4. Give a weak programme time to fade up. Write down a phrase, language or time announcement that supports an identification. If all you hear is a carrier, log that observation and try the second target.
@@ -137,7 +139,7 @@ Start with the [first-broadcast walkthrough](00-first.md) if this station has ne
 - Start with the UTC schedule and the target area.
 - Log the observed signal before assigning a station name.
 
-## 3.6 Which control should I turn?
+## 3.6 Select a control by symptom
 
 **Section summary.** Choose a control by the symptom it can physically change.
 
@@ -156,7 +158,7 @@ Start with the [first-broadcast walkthrough](00-first.md) if this station has ne
 >
 > Lowering speaker volume can make a distorted programme comfortable without removing any distortion introduced earlier. Listen for harsh syllables at two volume settings, then try a receiver gain change while returning headphone loudness to roughly the same level. Recovery tied to the second adjustment locates the effect earlier in the chain.
 
-**Key points · 3.6 Which control should I turn?**
+**Key points · 3.6 Select a control by symptom**
 
 - Filter width changes the admitted channel. Volume changes playback level.
 - Return the last control to its previous value if the symptom persists.
@@ -179,7 +181,7 @@ The receiver can mix the selected channel down to baseband, filter it and recove
 - Two signals can share a filter even when one carrier dominates the display.
 - A short interference burst can survive in the waterfall after it has ended by ear.
 
-## 3.8 Listen for the identity, then return another day
+## 3.8 Identify the service and verify its next scheduled slot
 
 **Section summary.** Make identification repeatable by recording the words, timing and conditions behind it.
 
@@ -192,7 +194,7 @@ For a short evening session, keep one bookmark for a dependable public service a
 >
 > A presenter might name another broadcaster when quoting it. Keep the words immediately before and after the name. A phrase introducing the next programme or giving the station’s own contact details can make the identification much stronger. A second visit at the same announcement point lets you test what you thought you heard.
 
-**Key points · 3.8 Listen for the identity, then return another day**
+**Key points · 3.8 Identify the service and verify its next scheduled slot**
 
 - A language match narrows the candidates.
 - An explicit announcement is stronger evidence for the programme identity.
@@ -219,7 +221,7 @@ To calculate the filter edges for any tuned channel and compare detector choices
 - Move one filter edge and listen for a change in just one voice.
 - If both signals overlap spectrally, narrowing alone may not separate them.
 
-## 3.10 Listening atlas for a busy dial
+## 3.10 Recognise common signals by sound and spectrum
 
 **Section summary.** Listen for one feature you could describe to another operator. All five clips use an original four-second, three-note interval signal. They model what reaches the audio output. You can hear them on ordinary speakers with the receiver packed away.
 
@@ -227,9 +229,11 @@ LISTENING-PLAYERS
 
 On paper, the sound companion is at **kingbonj.github.io/shortwave-intelligence-handbook/practice.html**. Its listening-atlas link opens all five clips. It also carries a complete [offline practice broadcast and worked log](practice.html).
 
-Start at a comfortable volume with A. Pick any other letter and listen once before reading its row. Can you still follow the tune? Is there energy in the gaps? The timing of the change matters as much as its sound.
+Start at a comfortable volume with A. Pick any other letter and listen once before reading its row. Note which pitches change and whether a tone continues during the rests. Match its timing to the strip for that clip.
 
 ### Five views of the same interval tune
+
+**Section summary.** Compare each four-second clip with the reference. Use the spectrogram to locate the change in time and audio frequency.
 
 ![Five aligned spectrograms of the audio clips showing a reference tune, fading, a steady interfering tone, a harmonic comb and an upward frequency shift.](../docs/assets/listening-strips.svg)
 

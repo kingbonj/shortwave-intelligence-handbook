@@ -8,7 +8,7 @@ Use the **UTC date** as well as the time. The fixed examples were checked on **1
 
 **Section summary.** Choose a current UTC slot before entering its frequency into the receiver.
 
-**What can I hear tonight?** In the web finder, select the broadcast target that includes your location and enter your UTC date and time. It lists a broadcast scheduled now or the next one due. On paper, use the “Daily AM picks by target” table. Read across your region’s row for a time window and dial in kHz. Try the alternative dial if the first is quiet. The finder covers selected international AM broadcasters with daily schedules and no individual date restrictions. The CSV includes all the finder’s entries for offline use. Check the season dates before tuning. [EiBi’s current schedules](http://www.eibispace.de/) · [Schedule directory](#section-4).
+**Find a broadcast by UTC.** In the web finder, select the broadcast target that includes your location and enter your UTC date and time. It lists a broadcast scheduled now or the next one due. On paper, use the “Daily AM picks by target” table. Read across your region’s row for a time window and dial in kHz. Try the alternative dial if the first is quiet. The finder covers selected international AM broadcasters with daily schedules and no individual date restrictions. The CSV includes all the finder’s entries for offline use. Check the season dates before tuning. [EiBi’s current schedules](http://www.eibispace.de/) · [Schedule directory](#section-4).
 
 BROADCAST-PLANNER
 
@@ -59,11 +59,12 @@ For the evening European service, enter **7.375 MHz**, select AM and listen acro
 
 | Within each UTC hour | Service | Recognition opportunity |
 | --- | --- | --- |
+| Minute 01 on WWVH, minute 02 on WWV | WWVH or WWV | Listen for the 440 Hz reference tone. Both stations omit it during the 00 UTC hour. |
 | Minute 08 | WWV | Listen for the propagation research test signal. |
 | Minute 48 | WWVH | Listen for the corresponding test on the Hawaii path. |
 | Approaching a minute boundary | Both | Listen through the voice announcement into the long marker. Note which voice you heard on shared channels. |
 
-NIST’s station record, updated 3 December 2026, includes WWV on 25 MHz at 2.5 kW. This is a Colorado channel. A check of the shared 10 MHz channel exercises a different path and may reveal both stations. Check the [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) and [station test-signal notes](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv). Compare two frequencies within a few minutes with the same antenna setting. Log “ticks only” if you cannot distinguish the two services.
+NIST’s station record, updated 3 December 2026, includes WWV on 25 MHz at 2.5 kW. This is a Colorado channel. A check of the shared 10 MHz channel exercises a different path and may reveal both stations. Check the [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) and [NIST scientific modulation schedule](https://www.nist.gov/pml/time-and-frequency-division/time-services/wwvwwvh-scientific-modulation-working-group). Compare two frequencies within a few minutes with the same antenna setting. Log “ticks only” if you cannot distinguish the two services.
 
 > [!NOTE]
 > **Distinguishing WWV from WWVB** <!-- note-one-letter-separates-two-very-different-time-services -->
@@ -104,7 +105,7 @@ These are selected December E11 predictions from the community timetable. Use it
 
 | When you need… | Open this list | Read these fields first |
 | --- | --- | --- |
-| Broadcasts listed for the next hour | [Shortwave DB](https://www.shortwavedb.org/) | Compare UTC, language, target region and underlying EiBi, Aoki or HFCC dataset. |
+| A broadcaster’s B26 transmission schedule | [HFCC winter 2026/27 public data](https://new.hfcc.org/data/b26/) | Select the broadcaster’s TX table. Match UTC, days, frequency and target area. A registered transmission may be off air. |
 | Pacific broadcasts and transmitter maintenance | [RNZ Pacific shortwave service](https://www.rnz.co.nz/international/listen) | Check the UTC interval, target islands, analogue or DRM mode and maintenance notices. |
 | Seasonal frequency registrations | [HFCC public data](https://new.hfcc.org/data/guidepost.phtml) | Select the applicable season. Cross-check a registration with a broadcaster notice. |
 | Numbers-station predictions across families | [Priyom station calendar](https://priyom.org/number-stations/station-schedule/) | Check the displayed time zone, weekday, station code and month. |

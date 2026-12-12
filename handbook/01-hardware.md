@@ -7,7 +7,7 @@
 
 **Section summary.** Start with the job of each box and the interfaces between them. This makes the later specifications easier to interpret.
 
-The RSP1B is a USB-powered, receive-only radio with a single SMA antenna input. SDRplay specifies continuous tuning from 1 kHz to 2 GHz and a maximum displayed *reception span* of up to 10 MHz. The GA800 is a compact amplified receiving loop whose advertised coverage is 10 kHz to 159 MHz. The overlap includes the HF band (3–30 MHz); coverage alone does not establish sensitivity or noise performance.
+The RSP1B is a USB-powered, receive-only radio with a single SMA antenna input. SDRplay specifies continuous tuning from 1 kHz to 2 GHz and a maximum displayed *reception span* of up to 10 MHz. Chelegance advertises 10 kHz to 159 MHz for the GA800. The Passion Radio assembly leaflet specifies 2 to 30 MHz. Both include the HF band (3–30 MHz) used here. Check the leaflet supplied with your controller before planning reception outside that band. Neither range specifies sensitivity at your operating frequency. [Chelegance product specifications](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) · [Passion Radio GA800 leaflet](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608)
 
 | Item | Function |
 | --- | --- |
@@ -51,7 +51,7 @@ Keep the RSP1B's **bias-T disabled** for this configuration. The GA800 has its o
 > [!NOTE]
 > **What the coax shield carries**
 >
-> Coax has a centre conductor and a surrounding shield. The intended RF circuit uses both. Currents can also flow on the outside of the shield, where the lead can couple to wiring near the desk. This helps explain why two otherwise identical assemblies can sound different after someone tidies the cables.
+> Coax has a centre conductor and a surrounding shield. The intended RF circuit uses both. Currents can also flow on the outside of the shield, where the lead can couple to wiring near the desk. Moving the coax can therefore change the noise picked up from a nearby power lead.
 
 ### Two power paths at the desk
 
@@ -144,7 +144,7 @@ Leave some slack between the desk and the loop. Turning the loop should not twis
 
 ### What to keep with the station
 
-**Section summary.** Leave instructions that survive putting the kit back in its box.
+**Section summary.** Record the connections and settings needed to reassemble the station.
 
 Keep a one-page record of the RF connector chain, host USB port, audio output, Debian version, SDRconnect build and the date of the last successful stream. Add a sketch of the loop showing its plane relative to the window. If the equipment moves, take the record with it. A useful commissioning result is specific enough for a second person to reproduce.
 
@@ -160,7 +160,7 @@ At the end of a session, stop any recording and **verify that the file opens**. 
 - USB detection, sample acquisition and intelligible audio are separate milestones.
 - Save enough settings to reproduce reception after dismantling the desk.
 
-## 1.5 When touching the cable changes the station
+## 1.5 Diagnose noise or signal loss when the coax moves
 
 **Section summary.** A hand near the feeder can change both electrical coupling and mechanical contact. Separate those effects.
 
@@ -179,7 +179,7 @@ For a controlled comparison between rooms, follow the [portable station field pr
 >
 > A hand brought near a lead changes capacitive coupling to the room. Pressing on a poor connection can change contact at the same time. Approach without touching, withdraw, then repeat with the lead supported. A change before contact directs attention to coupling. A change only under mechanical pressure gives you a different fault to investigate.
 
-**Key points · 1.5 When touching the cable changes the station**
+**Key points · 1.5 Diagnose noise or signal loss when the coax moves**
 
 - First approach without touching, then move a slack length of cable.
 - Check an intermittent joint with power removed and substitute just one part.
@@ -308,7 +308,7 @@ Counting codes tells you how finely a full-scale range is divided. Analogue nois
 
 These values come from the [manufacturer’s RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf#page=2). To practise estimating frequency error, use the [receiver measurement bench](09-lab.md#section-10).
 
-**Three controls, one listening test.** Tune a scheduled analogue broadcast and log its UTC, frequency, mode and bandwidth. First rotate the loop, listen to a complete phrase, and return to the mark. Next change RF gain by one step and restore it. Finally narrow only the AM channel filter and restore it. Record a separate observation for each step: change in local buzz, change in unwanted spectral lines, and change in speech brightness. Each adjustment acts at a different point in the drawing. That record gives you a much better starting point for tomorrow’s reception than a single “best gain” setting. [Open the operator log](operator-log.html)
+**Three controls, one listening test.** Tune a scheduled analogue broadcast and log its UTC, frequency, mode and bandwidth. First rotate the loop, listen to a complete phrase, and return to the mark. Next change RF gain by one step and restore it. Finally narrow only the AM channel filter and restore it. Record a separate observation for each step: change in local buzz, change in unwanted spectral lines, and change in speech brightness. Each adjustment acts at a different point in the drawing. Use the recorded settings to repeat the comparison on the same frequency. [Open the operator log](operator-log.html)
 
 > [!NOTE]
 > **Tuning range and reception conditions** <!-- note-where-a-specification-stops-being-a-prediction -->

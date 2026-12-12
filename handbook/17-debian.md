@@ -131,7 +131,7 @@ Use `diff -u` on the two saved baseline files, quoting their actual paths. Expec
 - Keep old versions and the first new symptom together.
 - Record the rollback or alternative configuration that restored service.
 
-## 17.6 Close the fault with the original workload
+## 17.6 Retest the repair with the original workload
 
 **Section summary.** Close a fault using the workload that originally triggered it.
 
@@ -144,7 +144,7 @@ Record the result as “zero failures in three 20-minute trials after changing t
 >
 > A playback check samples seconds of audio. A scheduled capture may run for an hour and exercise storage, power management and buffering throughout. After a repair, repeat the duration and destination associated with the fault. Record how long the capture ran after the repair and whether it passed the point where it used to stop.
 
-**Key points · 17.6 Close the fault with the original workload**
+**Key points · 17.6 Retest the repair with the original workload**
 
 - Repeat the same duration, rate, storage path and receiving setup.
 - A short successful launch cannot clear a failure that took minutes to appear.

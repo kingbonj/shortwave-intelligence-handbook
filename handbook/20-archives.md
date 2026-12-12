@@ -63,7 +63,7 @@ Two recordings of the same transmitted programme can contain identical announcer
 >
 > A click at the same syllable in two transfers may indicate that both came from an earlier recording. Check for another defect at a different point. A sequence of identical clicks at matching times is stronger evidence of a shared copy than a tune that two listeners could have recorded independently.
 
-### How two copies can share a single witness
+### Recognise two copies of the same recording
 
 **Section summary.** Trace the chain between the two copies and their common source.
 
@@ -73,7 +73,7 @@ Two recordings of the same transmitted programme can contain identical announcer
 
 Play the same ten seconds of both copies and listen for an accidental feature such as a clipped syllable followed by a click. Matching programme words can occur in independent recordings of the same broadcast. Matching cuts and defects at several identical offsets give a stronger reason to suspect a shared source. Another transcode can alter the bytes without altering those events. Draw the two branches on your evidence card and leave the identity of the original recordist open unless documented. The [E03 format exercise](05-signals.md#field-diagram) gives you a known example for distinguishing programme structure from recording defects.
 
-**Key points · How two copies can share a single witness**
+**Key points · Recognise two copies of the same recording**
 
 - Note identical clipping or edits as evidence of shared origin.
 - Independent catalogues need not represent independent recordings.
@@ -132,7 +132,7 @@ Leave unknown fields empty or mark them unknown. A date attached to a webpage ma
 - Preserve catalogue identifier, access date and item description.
 - Distinguish your interpretation from quoted catalogue information.
 
-## 20.6 Design a listening evening that links past and present
+## 20.6 Compare identification in an archive clip and a live broadcast
 
 **Section summary.** Pair an archived example with a contemporary listening question.
 
@@ -145,7 +145,7 @@ Keep separate entries for the archival and live recordings. The archive copy may
 >
 > In 2010 the Museo de la Palabra y la Imagen and the University of Texas Libraries began a partnership to digitise Radio Venceremos holdings and make them accessible online. Use 2010 when citing the partnership. For an individual programme, record its broadcast date and the date of the digital copy separately where known. [Radio Venceremos collection guide](https://archives.lib.utexas.edu/repositories/5/resources/263)
 
-**Key points · 20.6 Design a listening evening that links past and present**
+**Key points · 20.6 Compare identification in an archive clip and a live broadcast**
 
 - Choose a feature that can be compared without assuming continuity of station identity.
 - End the session with a new search term, source or testable question.

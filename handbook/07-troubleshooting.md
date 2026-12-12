@@ -60,7 +60,7 @@ Include distribution and version, architecture, kernel, SDRconnect version, RSP1
 - Return to the previous configuration.
 - Try a known recording when the live path cannot be controlled.
 
-## 7.4 Follow silence through the receive chain
+## 7.4 Locate loss of audio in the receive chain
 
 **Section summary.** Follow silence from the output back towards the antenna.
 
@@ -73,13 +73,13 @@ Start at the **first checkpoint whose result you do not know**. Use the same pub
 | Device ownership | The desktop application can select the RSP1B and start acquisition. | Close other local receiver clients, including a server instance if one is running. Capture the exact error. |
 | Sample stream | The waterfall adds fresh lines. A tuning change reveals a different part of the spectrum. | Check the selected source and acquisition state. A paused display or file playback can resemble a live receiver. |
 | RF path | A scheduled strong public channel has a carrier and sidebands. | Trace loop, controller power, output lead and adaptor. Check UTC and try a second scheduled band. |
-| Demodulation | Speech or music varies with the sidebands. | Centre the VFO, select AM, open squelch and check demodulator bandwidth. |
+| Demodulation | Speech or music varies with the sidebands. | Centre the VFO, select AM, disable squelch and check demodulator bandwidth. |
 | Application audio | With the stream running, receiver audio reaches the known working desktop output. | Inspect per-application routing and mute. Reconnect Bluetooth or HDMI outputs only after noting the previously selected device. |
 
 > [!NOTE]
 > **Checking squelch and audio mute** <!-- note-silence-at-the-wrong-side-of-the-detector -->
 >
-> Squelch can suppress audio while fresh samples continue to reach the waterfall. Open squelch on a clear frequency between stations. If you hear background noise, toggle mute and check that the noise stops and returns. This tests the path from the detector to the selected audio output.
+> Squelch can suppress audio while fresh samples continue to reach the waterfall. Disable squelch on a clear frequency between stations. If you hear background noise, toggle mute and check that the noise stops and returns. This tests the path from the detector to the selected audio output.
 
 ### Locate silence with two observations
 
@@ -87,16 +87,16 @@ Start at the **first checkpoint whose result you do not know**. Use the same pub
 
 ![No fresh waterfall points towards acquisition. Fresh rows plus silence point towards the audio path. Fresh rows plus hiss move the investigation towards tuning and RF.](../docs/assets/07-troubleshooting.svg)
 
-**Figure reading.** Pick the row that matches the desk right now. Fresh waterfall rows plus complete silence lead to the audio checks. If opening squelch produces hiss, move to the RF and tuning row and try a known broadcast.
+**Figure reading.** Pick the row that matches the desk right now. Fresh waterfall rows plus complete silence lead to the audio checks. If disabling squelch produces hiss, move to the RF and tuning row and try a known broadcast.
 
-Begin with a known local audio file. If it is silent too, check the desktop output and headphones. If it plays, start the receiver and observe the newest waterfall edge for several seconds. Hiss that appears when you open squelch is evidence that audio is getting through. It does not show whether the loop is powered or the intended broadcast is on air. Reuse the [first-broadcast checklist](00-first.md#section-5) for that test. If the waterfall freezes just as a USB event appears, save the event time and use the [Debian reconnect procedure](17-debian.md#section-2).
+Begin with a known local audio file. If it is silent too, check the desktop output and headphones. If it plays, start the receiver and observe the newest waterfall edge for several seconds. Hiss that appears when you disable squelch is evidence that audio is getting through. It does not show whether the loop is powered or the intended broadcast is on air. Reuse the [first-broadcast checklist](00-first.md#section-5) for that test. If the waterfall freezes just as a USB event appears, save the event time and use the [Debian reconnect procedure](17-debian.md#section-2).
 
 **Key points · Locate silence with two observations**
 
 - Fresh waterfall rows indicate an active stream.
 - Known desktop audio tests the downstream sound path.
 
-**Key points · 7.4 Follow silence through the receive chain**
+**Key points · 7.4 Locate loss of audio in the receive chain**
 
 - A successful file replay tests the application and audio path independently of USB.
 - A moving waterfall leaves antenna power, tuning and demodulation still to check.
@@ -136,7 +136,7 @@ A system load spike near one audible click is a lead. To test causality, repeat 
 - Check whether the USB device remains present at the first dropout.
 - Compare recording to disk with monitoring the same stream without writing it.
 
-## 7.6 Identify an unwanted line without chasing it around the band
+## 7.6 Test an unwanted spectral line by retuning the receiver centre
 
 **Section summary.** Test a suspicious line in both RF and receiver-relative coordinates.
 
@@ -154,7 +154,7 @@ For raw IQ playback, first verify the complex sample rate, signedness, width, by
 >
 > Record the hardware centre, the line’s absolute frequency and its offset from centre. Moving the centre by 5 kHz shifts a zero-offset artefact by 5 kHz on the dial. A fixed broadcast stays at the same absolute frequency while its offset changes.
 
-**Key points · 7.6 Identify an unwanted line without chasing it around the band**
+**Key points · 7.6 Test an unwanted spectral line by retuning the receiver centre**
 
 - Change the hardware centre while holding the suspect RF frequency in view.
 - A line tied to centre is evidence of a receiver-relative artefact.

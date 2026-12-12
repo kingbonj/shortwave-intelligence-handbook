@@ -54,9 +54,9 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 3. Open SDRconnect from the desktop menu. In the device selector at the top left choose the local RSP1B, then press **Play**. In **Device Settings**, locate **Bias-T** and check it is off. Watch for new waterfall lines.
 4. Stop acquisition and unplug the receiver’s USB cable. Screw the SMA adaptor from exercise 01 onto the RSP1B finger-tight, supporting the adaptor body. Reconnect USB, select the receiver, start acquisition again and verify bias-T remains off. Switch on the GA800 on battery power.
 
-**Checkpoint.** A new USB line proves enumeration; a moving waterfall proves the application is streaming. If the first is missing, try a different cable. If only the second is missing, close other receiver applications and reselect the local device. [SDRplay startup sequence](https://sdrplay.com/product/rsp1b/)
+**Checkpoint.** A new RSP1B entry confirms USB detection. With the local RSP1B selected, check that starting acquisition adds waterfall rows and stopping it stops the updates. If the first is missing, try a different cable. If only the second is missing, close other receiver applications and reselect the local device. [SDRplay startup sequence](https://sdrplay.com/product/rsp1b/)
 
-**Desk diagram.** [What each Debian check proves](02-linux.md#field-diagram)
+**Desk diagram.** [USB, sample-stream and audio checks](02-linux.md#field-diagram)
 
 **Key points · 02. Find the receiver in Debian**
 
@@ -125,13 +125,13 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Key points · Station setup and first reception**
 
 - A correct cable sketch should show two power sources.
-- A saved place earns its keep when it still works after restarting the application.
+- After restarting the application, recall the bookmark and compare its frequency, mode and filter width with your log.
 
 ## Band monitoring and signal identification
 
-**Section summary.** Use short, recoverable experiments to connect what you hear with what you can independently check.
+**Section summary.** Compare what you hear with a waterfall sketch, a seasonal schedule, a time-station announcement or an archive recording.
 
-### 06. Make a portrait of a minute of radio
+### 06. Sketch one minute of an AM waterfall
 
 **Section summary.** Describe a minute in time order so another listener can recognise it.
 
@@ -144,12 +144,12 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [One AM station on a waterfall](03-operation.md#field-diagram)
 
-**Key points · 06. Make a portrait of a minute of radio**
+**Key points · 06. Sketch one minute of an AM waterfall**
 
 - Separate a steady carrier from programme pauses.
 - Note when interference starts relative to an audible event.
 
-### 07. Find the clearest voice in the room
+### 07. Compare speech reception at two loop positions
 
 **Section summary.** Compare loop positions by how many words survive the noise.
 
@@ -162,12 +162,12 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [Turn the loop through a noise null](04-reception.md#field-diagram)
 
-**Key points · 07. Find the clearest voice in the room**
+**Key points · 07. Compare speech reception at two loop positions**
 
 - Keep volume and RF gain steady.
-- Return to the original angle before selecting a position.
+- Keep the loop angle fixed and return to position A before comparing the three observations.
 
-### 08. Hear what a season change does to a bookmark
+### 08. Check a broadcast bookmark against two seasonal schedules
 
 **Section summary.** Treat an old bookmark as a test of the schedule date.
 
@@ -180,7 +180,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [A one-hop HF path through the ionosphere](12-paths.md#field-diagram)
 
-**Key points · 08. Hear what a season change does to a bookmark**
+**Key points · 08. Check a broadcast bookmark against two seasonal schedules**
 
 - Check whether the frequency or target changed with the season.
 - Record both the archived value and its replacement.
@@ -190,7 +190,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Section summary.** Use the published minute pattern to look for a recognisable public time service.
 
 1. Choose a public time service that can plausibly reach you. For WWV, two candidate frequencies are **5.000 MHz** and **10.000 MHz**. Check the service’s own identification information; propagation to the UK can be poor. [NIST broadcast FAQ](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/nist-radio-broadcasts-frequently)
-2. Start the local RSP1B with the GA800 on battery. Select AM, open squelch and choose about 6 kHz total bandwidth. Set the VFO digits to **5,000,000 Hz** for the first WWV candidate, or use your selected service’s first published frequency.
+2. Start the local RSP1B with the GA800 on battery. Select AM, disable squelch and choose about 6 kHz total bandwidth. Set the VFO digits to **5,000,000 Hz** for the first WWV candidate, or use your selected service’s first published frequency.
 3. Listen across a minute boundary. Record ticks, tone changes and any voice ID separately. Read the UTC clock and retune to **10,000,000 Hz** or your service’s alternative. Keep the loop and gain fixed.
 4. Return to the first frequency. Compare all three intervals. If both channels are empty, retune a known public broadcaster to check the receiver and save the time-service attempt as “not heard”.
 
@@ -235,7 +235,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Section summary.** Control one variable at a time before comparing antennas, modes or recordings.
 
-### 11. Discover what powers a comb of noise
+### 11. Test a local source of evenly spaced interference
 
 **Section summary.** Find a piece of local equipment that changes a family of unwanted lines.
 
@@ -253,12 +253,12 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 >
 > Equally spaced spectral teeth 20 kHz apart are consistent with a waveform repeating every 50 microseconds. That arithmetic gives a candidate repetition rate, not an identification of the appliance. Watch whether the teeth vanish together when you change one known source, and whether the spacing returns when it is restored.
 
-**Key points · 11. Discover what powers a comb of noise**
+**Key points · 11. Test a local source of evenly spaced interference**
 
 - Switch or move one permitted device at a time.
 - Restore its original state and look for the pattern to return.
 
-### 12. Rescue one sideband
+### 12. Compare sidebands when an adjacent station interferes
 
 **Section summary.** Compare the two halves of one AM channel during the same programme.
 
@@ -271,7 +271,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 **Desk diagram.** [Read a 6 kHz AM passband](13-passband.md#field-diagram)
 
-**Key points · 12. Rescue one sideband**
+**Key points · 12. Compare sidebands when an adjacent station interferes**
 
 - Note which side faces the adjacent signal.
 - Judge improvement by the intelligibility of the words.
@@ -383,7 +383,7 @@ If a candidate line is a mirror image of a fixed carrier, their midpoint lies at
 - Keep the same span while comparing both displays.
 - A centre-locked line follows the tuning change.
 
-### 18. Put an uncertainty on a frequency reading
+### 18. Estimate uncertainty in a frequency reading
 
 **Section summary.** Separate display precision from the uncertainty of the observation.
 
@@ -398,30 +398,30 @@ If a candidate line is a mirror image of a fixed carrier, their midpoint lies at
 
 A stable-looking peak can inherit an offset from the receiver clock. Its movement during a short observation tells you about short-term stability. Comparison with a suitable reference addresses accuracy. Give the spread and the reference separately so the next reader can see which uncertainty you actually tested.
 
-**Key points · 18. Put an uncertainty on a frequency reading**
+**Key points · 18. Estimate uncertainty in a frequency reading**
 
 - State the reference frequency and measurement interval.
 - Include the effect of bin spacing or observed drift.
 
-### 19. Decide whether a small improvement is real
+### 19. Compare a level change with the variation between trials
 
-**Section summary.** Challenge a small change with repeated returns to the starting state.
+**Section summary.** Compare a reading at B with two readings at A, taken before and after B.
 
 1. Place tape marks for two reproducible GA800 positions, A and B. Use a stable public carrier. Set one RF gain, capture span, FFT size, window and averaging. Write them down and keep the receiver, cable and loop orientation fixed while changing positions.
 2. With the VFO on the carrier, use the spectrum’s vertical scale to read its peak and the floor in one nearby clear patch. Use the same patch throughout. Subtract floor from peak, e.g. −65 minus −90 gives 25 dB of displayed separation. Keep both raw readings.
 3. Try **A → B → A** once, pausing just long enough to read the same peak and noise patch each time. Check whether moving back restores the original reading. The return gives you a measure of how much the signal changed while you were moving.
 4. **Worked decision.** Suppose A reads 18 dB, B reads 21 dB, then A reads 22 dB. The return to A changed by 4 dB while the apparent advantage of B was only 3 dB. Write “position advantage unresolved” and keep the more convenient position. You can work this example on paper if the band is quiet.
 
-**Keep** three values and one decision. A marginal reading is a good reason to leave a comfortable station alone. [Power and uncertainty](09-lab.md)
+**Keep** three values and one decision. If the change at B is comparable to the difference between the two readings at A, record the result as inconclusive. [Power and uncertainty](09-lab.md)
 
 **Desk diagram.** [The A–B–A test at the listening desk](10-workbook.md#field-diagram)
 
-**Key points · 19. Decide whether a small improvement is real**
+**Key points · 19. Compare a level change with the variation between trials**
 
-- Keep the negative trials in the log.
+- Record all three readings, including trials in which changing position produced no clear difference.
 - Use the return to A to judge how much the signal changed.
 
-### 20. Leave a station card you can use tomorrow
+### 20. Write and test a receiver setup card
 
 **Section summary.** Turn a working tune into a short set of instructions you can use yourself.
 

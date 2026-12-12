@@ -4,7 +4,7 @@
 
 Give the UTC interval, dial frequency and expected service. Quote the words or describe the programme detail you actually heard. Record the basis for identifying the programme and, separately, any evidence for the transmitter site.
 
-## 16.1 Establish the identity in layers
+## 16.1 Identify the programme, broadcaster and transmitter site
 
 **Section summary.** Identify programme, service and transmitter in layers rather than assigning a single confidence score.
 
@@ -25,12 +25,12 @@ A single cold-start reception is often enough to confirm the *programme*. It rar
 >
 > A presenter can identify the programme service directly. The path to your antenna may still pass through a relay whose site name is never spoken. Keep the service identification and proposed transmitting site in separate fields. Then new schedule evidence can change the site attribution without changing the words you actually heard.
 
-**Key points · 16.1 Establish the identity in layers**
+**Key points · 16.1 Identify the programme, broadcaster and transmitter site**
 
 - Quote an announcement at an exact UTC time.
 - A programme ID can establish the producer while leaving the relay site uncertain.
 
-## 16.2 Score readability without discarding the sound
+## 16.2 Assign a SINPO rating and describe the audio
 
 **Section summary.** Break readability into observable impairments before assigning a score.
 
@@ -62,7 +62,7 @@ Read the third digit aloud as “noise, two”. In the [ITU SINPO system](https:
 
 **Describe what the overall rating represents.** Two listeners may both report a 3. One could follow each sentence through steady noise. The other lost whole phrases during deep fades but heard clear speech in between. State which parts you missed and whether the loss was continuous or intermittent.
 
-**Key points · 16.2 Score readability without discarding the sound**
+**Key points · 16.2 Assign a SINPO rating and describe the audio**
 
 - Record interference, noise and fading separately.
 - A short description makes a SINPO string much easier to interpret.

@@ -19,7 +19,7 @@ Choose the feature before choosing the instrument. The dial and FFT are useful f
 > [!NOTE]
 > **The 440 Hz tone in the WWV schedule** <!-- note-a-pitch-reference-hiding-in-the-time-service -->
 >
-> NIST’s published format includes a 440 Hz audio tone, the familiar musical A, during a designated minute. That is a separate reference from both the RF carrier frequency and the instant marked by a tick. A recording can establish that you heard the pitch while saying very little about the absolute accuracy of your computer clock. [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
+> For a pitch reference, listen for 440 Hz during minute 02 on WWV or minute 01 on WWVH. Both omit the tone during the 00 UTC hour. Log the tone separately from the RF carrier reading and the arrival time of a tick. Timing the tick also includes propagation and receiver delay. [NIST broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
 **Key points · 15.1 Carrier frequency, time announcements and playback timing**
 
@@ -34,7 +34,7 @@ NIST publishes the schedule and signal format for WWV and WWVH. Check their publ
 
 Draw a rectangle divided into sixty seconds. Leave room below it for observations. Mark where you expect a minute boundary, a voice announcement and any distinctive event described in the current format. Align the notebook clock to UTC and record its synchronisation status. Do not reset the computer clock to a perceived tick. A delayed output can make a correct clock look wrong.
 
-With the GA800 on battery, select AM in SDRconnect and open squelch. Start with enough demodulator width to hear speech and ticks clearly. On a candidate channel, **listen through several minute boundaries** before making an identification. A handful of evenly spaced clicks is only a candidate. Copy the feature that established the station, its frequency and UTC interval. [NIST time-code and broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
+With the GA800 on battery, select AM in SDRconnect and disable squelch. Start with enough demodulator width to hear speech and ticks clearly. On a candidate channel, **listen through several minute boundaries** before making an identification. A handful of evenly spaced clicks is only a candidate. Copy the feature that established the station, its frequency and UTC interval. [NIST time-code and broadcast format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
 
 > [!NOTE]
 > **Timing the WWV minute announcement** <!-- note-the-spoken-minute-is-still-in-the-future -->
@@ -46,7 +46,7 @@ With the GA800 on battery, select AM in SDRconnect and open squelch. Start with 
 - Record the voice and its position relative to the minute boundary.
 - A click every second alone is insufficient to distinguish services.
 
-## 15.3 Compare two frequencies like a propagation experiment
+## 15.3 Compare reception on two standard frequencies
 
 **Section summary.** Compare the same service on two published frequencies. Note which one carries an intelligible announcement at your location and UTC time.
 
@@ -66,7 +66,7 @@ If the higher-frequency voice is clearer, inspect whether the carrier-to-floor s
 >
 > Two frequencies broadcasting the same timing service need not arrive with equally sharp ticks. Different propagation modes can add delayed copies or deep fading to one band. Listen to the same part of the minute on both frequencies and describe the shape of the tick. “Strong but doubled” is a different result from “weak but distinct”.
 
-**Key points · 15.3 Compare two frequencies like a propagation experiment**
+**Key points · 15.3 Compare reception on two standard frequencies**
 
 - Keep mode, gain and antenna orientation fixed.
 - Alternate the channels during the same short interval.

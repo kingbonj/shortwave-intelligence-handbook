@@ -212,7 +212,7 @@ Time ticks pose a different question. Their arrival includes path delay and rece
 - Divide frequency offset by reference frequency before multiplying by one million for ppm.
 - A propagation shift and receiver error can contribute to the same reading.
 
-## 9.11 Design a comparison another operator can challenge
+## 9.11 Document a repeatable comparison
 
 **Section summary.** Design the comparison before looking at the result.
 
@@ -225,7 +225,7 @@ Repeat the A/B comparison in reverse order. Record exceptions and preserve one b
 >
 > Export two labelled recordings for safekeeping and audition temporary copies with neutral names in an unknown order. If you consistently recover a difficult phrase from one copy, reveal which setting produced it afterwards. This helps separate audible detail from the expectation created by seeing a favourite filter preset.
 
-**Key points · 9.11 Design a comparison another operator can challenge**
+**Key points · 9.11 Document a repeatable comparison**
 
 - Record a prediction and one observation that would count against it.
 - Report repeatability and resolution beside the measured change.

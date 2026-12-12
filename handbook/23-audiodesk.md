@@ -12,7 +12,7 @@ If you have yet to hear a programme, begin with the [first broadcast desk card](
 | Inspect samples or decode DRM | GNU Radio, SigMF, Dream, alternative SDR frontends | Complex samples retaining I and Q | Two test carriers on the expected side of centre |
 | Keep a log | Browser, optionally Calc | Reception details → local entry → CSV | Reopened entry preserves UTC and frequency |
 
-## Pick up from a working receiver
+## Check the receiver before configuring audio
 
 **Section summary.** Establish which source you can already hear before choosing a recorder or decoder.
 
@@ -74,7 +74,7 @@ pactl list short sources
 5. For an independent file check with SDRconnect playing, run `parecord --device=RadioFeed.monitor --file-format=wav --rate=48000 --channels=1 ~/shortwave-lab/recordings/monitor.wav`. Stop with Ctrl+C after a phrase and play the file **through the physical output**. Silence here places the fault upstream of the decoder.
 6. At the end move SDRconnect playback back to the headphones, then run `pactl unload-module "$radio_module"` in the original terminal. If you closed it, identify the matching RadioFeed module using `pactl list short modules` before unloading its numeric ID. [Pulse-compatible virtual sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
 
-**Prove separation as well as signal.** While the decoder input meter follows SDRconnect, briefly mute the receiver’s playback stream. The decoder meter should fall with it. Play an unrelated desktop sound on the normal speakers. If that sound appears at the decoder too, inspect the selected monitor and application routing before interpreting a decode. Restore the receiver stream, then repeat with a known test signal. [PipeWire Pulse-compatible null sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
+**Check which audio reaches the decoder.** While the decoder input meter follows SDRconnect, briefly mute the receiver’s playback stream. The decoder meter should fall with it. Play an unrelated desktop sound on the normal speakers. If that sound appears at the decoder too, inspect the selected monitor and application routing before interpreting a decode. Restore the receiver stream, then repeat with a known test signal. [PipeWire Pulse-compatible null sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
 
 > [!NOTE]
 > **Speaker output after routing audio to a null sink** <!-- note-a-private-sink-with-an-audible-consequence -->
@@ -99,7 +99,7 @@ pactl list short sources
 - Route SDRconnect playback into the chosen sink.
 - Select that sink’s monitor on the decoder recording stream and confirm activity.
 
-## Audacity, VLC and Python: prove the saved audio
+## Check a saved audio recording with Audacity, VLC and Python
 
 **Section summary.** Use several readers to check a file’s structure and audible content.
 
@@ -124,7 +124,7 @@ PY
 >
 > Choose a clip containing a short distinctive word near the end. In the player, note the elapsed time. In the editor, locate the waveform at the same point. In Python, compare the file duration calculated from frames and rate. Agreement joins a listening observation, a visual position and a numerical check on one unchanged file.
 
-**Key points · Audacity, VLC and Python: prove the saved audio**
+**Key points · Check a saved audio recording with Audacity, VLC and Python**
 
 - Verify duration against the known recording interval.
 - Confirm speech or a recognisable tone as well as a moving playback cursor.
@@ -136,7 +136,7 @@ PY
 1. Install `sudo apt install fldigi pulseaudio-utils pavucontrol`. Start `fldigi` as your user, complete its first-run wizard for receive-only use, and choose a PulseAudio-compatible capture path in the sound-card settings. Leave rig control and PTT unused.
 2. Select RTTY **45.45 baud**, **170 Hz shift**, five-bit Baudot. Save the handbook’s [generated RTTY test audio](../docs/assets/test-rtty-audio.wav) to Downloads. This is a mono audio file with a 2125 Hz mark and 1955 Hz space. It contains six repetitions of **TEST**.
 3. If RadioFeed is missing, [create the virtual audio output](#section-3). Start fldigi receiving and select **Monitor of RadioFeed** for it. From a terminal run `paplay --device=RadioFeed "$HOME/Downloads/test-rtty-audio.wav"` (adjust the path if your browser saved it elsewhere). Click the pair of traces in fldigi’s waterfall so the two tuning markers straddle both tones, centred around **2040 Hz**. Replay the file to give the decoder a fresh start. Read **TEST** repeatedly. If the traces line up but only gibberish appears, check baud, shift and the reverse setting; change one at a time.
-4. For live reception, stop the test player. Choose a public amateur RTTY transmission, select upper sideband (USB) in SDRconnect, route its playback to RadioFeed, and line up fldigi’s two markers on the received tones. The test file proves the decoder path even on an empty band. A live two-tone signal alone cannot establish that the transmission uses this RTTY format. [fldigi project and operating guides](https://w1hkj.org/)
+4. For live reception, stop the test player. Choose a public amateur RTTY transmission, select upper sideband (USB) in SDRconnect, route its playback to RadioFeed, and line up fldigi’s two markers on the received tones. Recovering the expected text from the file checks the selected audio route and decoder settings. A live two-tone signal alone cannot establish that the transmission uses this RTTY format. [fldigi project and operating guides](https://w1hkj.org/)
 
 > [!NOTE]
 > **RTTY tone spacing and symbol timing** <!-- note-two-tones-are-only-the-start-of-a-teleprinter-message -->

@@ -34,7 +34,7 @@ Keep the equipment dry. A feeder long enough to place the loop elsewhere does no
 
 **Section summary.** The home reference fixes what will count as an improvement away from the desk.
 
-Run the laptop and GA800 on their batteries for the first comparison if charge allows. Record whether any charger remains connected to the computer, including a powered dock. Select AM, open squelch and tune a known broadcast. Listen hands-off. Note one occupied frequency and one nearby clear patch. Fix the spectrum scale and averaging so a later screenshot means the same thing.
+Run the laptop and GA800 on their batteries for the first comparison if charge allows. Record whether any charger remains connected to the computer, including a powered dock. Select AM, disable squelch and tune a known broadcast. Listen hands-off. Note one occupied frequency and one nearby clear patch. Fix the spectrum scale and averaging so a later screenshot means the same thing.
 
 Observe for a minute. Every twenty seconds record whether a whole sentence was intelligible, whether the floor changed and whether the carrier faded. Draw the loop plane relative to the window. An entry reading “parallel to glass, controller on sill, coax drops straight down” is reproducible. “Facing the station” leaves the loop plane and cable position unspecified.
 
@@ -101,7 +101,7 @@ Here the power column refers to the *laptop*; the GA800 stays on its own battery
 | Strongest site alternates on successive passes | Repeat on a second broadcast or shorter move interval | Treat propagation or changing room activity as a confounder. |
 | Band disappears when a connector is nudged | Power down and substitute one lead or adaptor at a time | Resolve the mechanical fault before comparing antenna sites. |
 
-A useful result can be modest. A spot that removes one lighting comb from the 49 m band during evening listening may be valuable even if it changes little elsewhere. Retain the frequency range, room state and observation date with the conclusion.
+If one position reduces a lighting-related interference comb on the 49 m band, record the position and whether the lighting was on. Check other bands separately. Retain the frequency range, room state and observation date with the conclusion.
 
 > [!NOTE]
 > **Testing a permanent feeder route** <!-- note-move-the-smallest-part-that-reproduced-the-benefit -->

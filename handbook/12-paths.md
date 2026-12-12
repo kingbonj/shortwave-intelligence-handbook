@@ -65,7 +65,7 @@ At the midpoint between the two sites, the illustrated ray passes overhead. The 
 - Record the predicted better band before tuning.
 - Listen close enough in time that changing conditions do not dominate the comparison.
 
-## 12.3 A path diary that can disprove a prediction
+## 12.3 Compare a propagation prediction with logged reception
 
 **Section summary.** A path diary is most valuable when it includes missed predictions.
 
@@ -84,7 +84,7 @@ Repeat at the same UTC on another day. Consider programme power, antenna beam, l
 >
 > Make a dated prediction such as “the higher frequency will carry recognisable speech for longer after 18:00 UTC”. Define the same listening interval for both bands and allow the outcome “neither heard”. Writing down what would count against the prediction keeps a surprise from disappearing into a much vaguer retrospective explanation.
 
-**Key points · 12.3 A path diary that can disprove a prediction**
+**Key points · 12.3 Compare a propagation prediction with logged reception**
 
 - Write a reason for the original choice and the observed outcome.
 - A non-reception without a second reference gives little evidence about the path.
@@ -93,7 +93,7 @@ Repeat at the same UTC on another day. Consider programme power, antenna beam, l
 
 **Section summary.** A disturbance report describes a wider region than a single receiving desk.
 
-NOAA’s D-RAP product gives modelled HF absorption associated with enhanced solar X-rays and energetic protons. Start with the map timestamp and legend. Compare the affected region with your proposed path; a coloured region on the other side of Earth may have little bearing on your listening session. A path crossing the polar regions deserves a different interpretation from a short mid-latitude path. [NOAA D-region absorption predictions](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)
+NOAA’s D-RAP product gives modelled HF absorption associated with enhanced solar X-rays and energetic protons. Start with the map timestamp and legend. Compare the affected region with your proposed path; a coloured region on the other side of Earth may have little bearing on your listening session. For a polar path, check whether the mapped region of proton-related absorption overlaps the route. [NOAA D-region absorption predictions](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap)
 
 If several normally readable public signals fade together, try a broadcast on a different path and check whether the local floor changed. Open the desktop clock and verify UTC. Save a reference to the map valid at the time of the observation. A map viewed two hours later might depict a different event. Write “consistent with absorption along the path” until other explanations have been examined.
 
@@ -125,7 +125,7 @@ If two voices persist only on-air, note whether they speak identical words at a 
 - Compare whether the delay follows a recording or only a live output.
 - Preserve the delay estimate and any competing explanation.
 
-## 12.6 Turn a missed slot into tomorrow’s plan
+## 12.6 Check a missed transmission and select a second slot
 
 **Section summary.** Plan the next session from the part of today’s observation that was least certain.
 
@@ -138,7 +138,7 @@ Close the log with the next discriminating observation: another UTC slot on the 
 >
 > Return to the same UTC on a different day but add a second scheduled frequency carrying the programme. If the parallel is identifiable, the programme was available on at least one route. This is a more informative next observation than spending twice as long on the original empty channel.
 
-**Key points · 12.6 Turn a missed slot into tomorrow’s plan**
+**Key points · 12.6 Check a missed transmission and select a second slot**
 
 - Recheck the broadcaster’s current notice before returning.
 - Choose a second frequency or time that distinguishes two explanations.

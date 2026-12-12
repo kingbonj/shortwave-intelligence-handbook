@@ -8,7 +8,7 @@
 
 | At the desk | First decisive check | Procedure |
 | --- | --- | --- |
-| Audio is silent but the waterfall moves | Open squelch, then play known desktop audio through the same output. | [Trace silence](07-troubleshooting.md#section-4) |
+| Audio is silent but the waterfall moves | Disable squelch, then play known desktop audio through the same output. | [Trace silence](07-troubleshooting.md#section-4) |
 | Carrier is visible but speech is thin or distorted | Centre the AM passband and compare the two sides of the carrier. | [Sideband selection](13-passband.md#section-2) |
 | Capture stops after a few minutes | Compare the moment of failure with USB events and a short recording to local storage. | [Stream dropouts](07-troubleshooting.md#section-5) |
 | Decoder hears the whole desktop | Mute SDRconnect. Its dedicated monitor meter should fall quiet while other audio plays. | [Audio routing](23-audiodesk.md#section-3) |
@@ -92,7 +92,7 @@
 | PipeWire, monitor source | [Connect the audio stream](23-audiodesk.md#section-3) |
 | Practice station, offline | [Tune the synthetic broadcast](practice.html#section-1) |
 | Propagation, missed slot | [Plan the next listening window](12-paths.md#section-6) |
-| Receiver sample stream | [Prove samples are arriving](00-first.md#section-3) |
+| Receiver sample stream | [Check the local RSP1B sample stream](00-first.md#section-3) |
 | Recording, storage budget | [Estimate IQ file size](14-recordings.md#section-2) |
 | Replay, pitch error | [Check format and rate](14-recordings.md#section-5) |
 | RF gain | [Compare gain settings](09-lab.md#section-1) |

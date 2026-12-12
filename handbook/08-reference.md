@@ -11,7 +11,7 @@ For a package-by-package lookup, open the [software directory and official proje
 | When you need to… | Open this source | What to check |
 | --- | --- | --- |
 | Identify the loop, controller and leads | [Chelegance DESHIBO GA800 product record](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) | Compare the model, product photographs, advertised coverage and packing list with your own unit. |
-| Assemble the loop and controller | [Passion Radio illustrated GA800 guide (PDF)](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608) | Compare your loop base and control box with the assembly drawing. Use your unit’s leaflet for its charge indicator. |
+| Assemble the loop and controller | [Passion Radio illustrated GA800 guide (PDF)](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608) | This leaflet specifies 2–30 MHz. Chelegance advertises 10 kHz–159 MHz. Match the controller and battery instructions to the leaflet supplied with your unit. |
 | Identify the coax leads before connecting | [Chelegance controller and cable photograph](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-controller-and-cables.webp) | Look for the bayonet collar on the BNC lead and distinguish it from the 3.5 mm plug. Check the adaptor in your own kit. |
 | Check controller power and impedance | [Chelegance controller specification photograph](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-controller-interface-e1793159944835.webp) | The pictured version specifies a 50 Ω interface, internal rechargeable cell and USB-C charging. Its maximum gain figure is a supplier specification. |
 | Set the loop away from the desk | [Chelegance remote-placement illustration](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-remote-placement.webp) | Compare the separated loop and controller arrangement with the direct-mount option. |
@@ -198,7 +198,7 @@ Read the unit printed *beside* the digits before moving the dial. In a schedule 
 - Divide kHz by 1000 to get MHz.
 - A filter specified as total width extends half that distance either side when centred.
 
-## 8.8 Follow a question into the literature
+## 8.8 Choose a reference for a receiver or propagation question
 
 **Section summary.** Pick a question you can test at the desk. Each reading below gives you a particular page, observation or catalogue entry to bring back to the receiver.
 
@@ -215,7 +215,7 @@ Read the unit printed *beside* the digits before moving the dial. In a schedule 
 >
 > The Greenwich six-pip broadcast began in February 1924. The Observatory’s contemporary account distinguishes the equipment that established time from the circuits that distributed it to the BBC. Read that distinction into a present-day timing diagram. A station can keep excellent time while a particular route to a listener adds delay. Record the timing standard and the delays along the distribution path separately. [Greenwich Time Department account](https://www.royalobservatorygreenwich.org/articles.php?article=1286)
 
-**Key points · Follow a question into the literature**
+**Key points · Choose a reference for a receiver or propagation question**
 
 - Use a model specification for electrical limits, a dated schedule for plans and an observation log for reception.
 - Keep the document version or archive identifier with the observation so another reader can retrace it.

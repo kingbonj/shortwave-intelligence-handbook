@@ -21,7 +21,7 @@ PRACTICE-RECEIVER
 **Key points · File replay**
 
 - The centre and the tuned frequency differ by 8 kHz.
-- The same spoken identification should survive the browser and desktop replay routes.
+- Listen for the same station name in the browser and in the downloaded recording.
 
 ## Compare your log
 

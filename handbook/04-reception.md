@@ -33,7 +33,7 @@ Common interference sources include LED lighting, chargers, computers, displays 
 > [!NOTE]
 > **Loop orientation and speech intelligibility** <!-- note-the-loudest-position-can-lose-the-most-words -->
 >
-> Suppose turning the loop reduces the carrier by 3 dB and the interfering noise by 9 dB, with gain and bandwidth fixed. The carrier-to-noise ratio improves by 6 dB. Compare speech at both angles. The lower carrier reading can coincide with clearer speech.
+> Suppose turning the loop reduces the carrier by 3 dB and the interfering noise by 9 dB, with gain and bandwidth fixed. The displayed separation between the carrier and that noise reading increases by 6 dB. Keep the FFT length, window and display averaging fixed as well. Compare speech at both angles. The lower carrier reading can coincide with clearer speech.
 
 ### Turn the loop through a noise null
 
@@ -124,7 +124,7 @@ Switch one nearby light or charger you control **off and back on**. A comb of ev
 - Mark the original loop position and cable route.
 - Repeat a suspected improvement after returning to the starting point.
 
-## 4.6 Why an overseas broadcaster can beat a nearer one
+## 4.6 Compare HF paths at different distances
 
 **Section summary.** Think of the path as a circuit through a changing ionosphere, rather than ranking stations by distance alone.
 
@@ -139,7 +139,7 @@ Two paths from the same transmitter can arrive with slightly different delays. T
 >
 > A skywave can return to Earth beyond a nearby listener and give a stronger signal at a more distant site. The launch angle and ionospheric conditions affect where that return occurs. Ground distance alone is insufficient to predict which site will receive the stronger signal.
 
-**Key points · 4.6 Why an overseas broadcaster can beat a nearer one**
+**Key points · 4.6 Compare HF paths at different distances**
 
 - A higher band can reach a distant target while skipping a nearer one.
 - A local noise source can mask either path.

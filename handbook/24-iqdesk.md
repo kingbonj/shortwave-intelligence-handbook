@@ -50,7 +50,7 @@ fi
 
 **Key points · Install the SDRplay runtime and SoapySDRPlay3 bridge**
 
-- Finding a module proves library discovery.
+- Finding the `.so` file confirms installation at that path. Check that `SoapySDRUtil --info` lists the `sdrplay` factory to verify loading.
 - A successful probe adds evidence that the hardware opens and reports receive capabilities.
 
 ## Gqrx: tune the same AM broadcast through a different frontend
@@ -59,7 +59,7 @@ fi
 
 1. From the terminal containing the Soapy environment, install `sudo apt install gqrx-sdr gr-osmosdr` and start `gqrx`. Open device configuration. Select the discovered SDRplay/Soapy source, or use the gr-osmosdr device string `soapy=0,driver=sdrplay` for a single matching receiver. With multiple receivers select your own serial. Choose a sample rate reported by the probe, for example **2,400,000 samples/s** if offered.
 2. Confirm the source opens and **bias-T is disabled**. Start DSP, set the RF frequency to the same public AM service you verified in SDRconnect and choose AM. Centre the channel filter on the carrier at about 6 kHz total width. Select the normal desktop audio output.
-3. Tune across the carrier and return. The waterfall should move continuously and the programme should regain clarity. Compare both receivers sequentially at the same UTC and filter width. If Gqrx reports no source but the probe works, inspect the backend selection and ensure Gqrx inherited the module path. [Gqrx project](https://gqrx.dk/) · [Debian package](https://packages.debian.org/trixie/gqrx-sdr)
+3. Tune across the carrier and return. The waterfall should move continuously and the programme should regain clarity. Use the same receiver in each application in turn. Keep the frequency and filter width fixed and record the UTC of each trial. If Gqrx reports no source but the probe works, inspect the backend selection and ensure Gqrx inherited the module path. [Gqrx project](https://gqrx.dk/) · [Debian package](https://packages.debian.org/trixie/gqrx-sdr)
 
 > [!NOTE]
 > **Tuning centre and demodulated channel frequency** <!-- note-two-frontends-can-disagree-while-both-are-right -->
@@ -81,7 +81,7 @@ This graph makes a **48 ksample/s complex baseband file** centred on one station
 2. Add **Osmocom Source**. Enter device arguments `soapy=0,driver=sdrplay`, output complex, sample rate `samp_rate`. For a 7.375 MHz broadcast set channel 0 centre frequency to **7350000 Hz**. The station is now **+25000 Hz** within the acquired band. Choose a conservative supported gain and confirm bias-T off. For a different station set hardware centre to its frequency minus 25000 Hz.
 3. Connect the source to a **Frequency Xlating FIR Filter** set to complex input, complex output, real taps. Set centre frequency to `25000`, sampling frequency to `samp_rate`, decimation to `50` and taps to `firdes.low_pass(1.0, samp_rate, 8000, 4000)`. Add an **Import** block containing `from gnuradio.filter import firdes` if the expression is unresolved. This shifts the station to zero, limits its band and produces 48,000 pairs/s.
 4. Connect filter → **Head** (complex, **2880000** items) → **File Sink** (complex, append off). In a terminal run `realpath ~/shortwave-lab/recordings`. In File Sink, select that directory and enter `channel.cf32` as the filename. If it already exists, use a new directory to preserve the earlier capture. Save the graph, generate and execute. After about 60 seconds of acquired data the Head block finishes. The hardware clocks the graph; there is no Throttle block in this live path.
-5. In the recording directory run `stat -c '%s bytes' channel.cf32`. Expect **23,040,000 bytes**: 60 × 48000 × 8. Check the console for overflows and save the actual UTC, station centre, channel rate and gain. Exact length proves the number of pairs written. An overflow can still leave a gap in represented time. For a spectrum check, branch the filter output to a **QT GUI Frequency Sink** (complex, bandwidth 48000, centre displayed as zero) and switch Generate Options to **QT GUI**. A tuned AM carrier should be near zero with modulation on either side. [Frequency-translating FIR filter](https://wiki.gnuradio.org/index.php/Frequency_Xlating_FIR_Filter) · [GNU Radio Companion](https://wiki.gnuradio.org/index.php/GNURadioCompanion)
+5. In the recording directory run `stat -c '%s bytes' channel.cf32`. Expect **23,040,000 bytes**: 60 × 48000 × 8. Check the console for overflows and save the actual UTC, station centre, channel rate and gain. For this headerless complex float32 output, the expected length corresponds to 2,880,000 I/Q pairs. An overflow can still leave a gap in represented time. For a spectrum check, branch the filter output to a **QT GUI Frequency Sink** (complex, bandwidth 48000, centre displayed as zero) and switch Generate Options to **QT GUI**. A tuned AM carrier should be near zero with modulation on either side. [Frequency-translating FIR filter](https://wiki.gnuradio.org/index.php/Frequency_Xlating_FIR_Filter) · [GNU Radio Companion](https://wiki.gnuradio.org/index.php/GNURadioCompanion)
 
 **Rehearse without the radio.** For this file-only test, install `python3-numpy` with APT if it is missing. In an empty directory, save the [two-carrier recording](../docs/assets/two-carriers-iq.wav) as `two-carriers-iq.wav`. Open a terminal in that directory and run the block below. It writes `practice.cf32`, one second of generated samples with tones at +1000 and +1040 Hz. The receiver capture uses a different name, `channel.cf32`.
 
@@ -166,7 +166,7 @@ flatpak install --user flathub org.sdrangel.SDRangel
 flatpak run org.sdrangel.SDRangel
 ```
 
-2. Add a receive device set if one is not open. In its sampling-device selector choose **File Input**. While playback is stopped, use the file chooser to open the [two-carrier IQ WAV](../docs/assets/two-carriers-iq.wav). Start the receive device and replay or loop the file. The file-input panel should report **48 kS/s**. The two positive offsets are close enough to merge at coarse FFT resolution.
+2. Add a receive device set if one is not open. In its sampling-device selector choose **File Input**. While playback is stopped, use the file chooser to open the [two-carrier IQ WAV](../docs/assets/two-carriers-iq.wav). Start the receive device and replay or loop the file. The supplied WAV contains signed 16-bit PCM, with I in the left channel and Q in the right. The file-input panel should report **48 kS/s**. The two positive offsets are close enough to merge at coarse FFT resolution.
 3. Stop playback, open the RSP-derived `channel-iq.wav` from the previous exercise, add an **AM Demodulator** receive channel and place its marker on the captured carrier (zero offset in this file). Set about 6 kHz bandwidth and start playback. Hearing the same programme and seeing the playback position advance checks both the sample path and detector. A plain WAV has no reliable RF-centre tag, so use **offset from centre** and your note.
 4. For a native Linux build that exposes a compatible SDRplay source, stop other receiver software, select the v3 or Soapy input that identifies your device, set centre/rate, then reuse the AM channel check. The file recipe also works on the upstream Flatpak without exposing the host’s vendor service to it. [Upstream install and Flatpak hardware limitations](https://github.com/f4exb/sdrangel/wiki/Quick-start) · [Supported File Input formats](https://github.com/f4exb/sdrangel/blob/master/plugins/samplesource/fileinput/readme.md)
 
@@ -178,7 +178,7 @@ flatpak run org.sdrangel.SDRangel
 **Key points · SDRangel: install a desktop build and play the RSP1B recording**
 
 - Confirm the indicated file sample rate before reading peak offsets.
-- Only a live source selection proves the installed build supports the RSP1B.
+- Select the local RSP1B, start acquisition and retune a known carrier to check that this build receives live samples.
 
 ## SDR++: install and compare file and live sources
 

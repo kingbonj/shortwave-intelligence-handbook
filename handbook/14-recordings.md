@@ -95,7 +95,7 @@ For a raw interchange file, *byte order, sample type and component order* are es
 - Record the sample encoding, rate and RF centre.
 - Keep the UTC start and reception circumstances with the samples.
 
-## 14.4 Verify three different things
+## 14.4 Check recording completeness, playback and file integrity
 
 **Section summary.** Verify integrity, interpretability and content as three separate checks.
 
@@ -110,9 +110,9 @@ Listen once near a quiet interval as well as near the loudest passage. Clipping 
 >
 > Suppose a raw capture is 3,840,000 bytes. With cf32 samples, each complex pair occupies eight bytes, giving 480,000 pairs. At 48 kS/s that is ten seconds. If replay runs for twenty seconds, inspect the assumed rate and datatype first. For a WAV file, use the frame count from the header instead of dividing its entire on-disk size. Preserve byte order for raw multibyte samples. [SigMF datatype conventions](https://sigmf.org/)
 
-**Key points · 14.4 Verify three different things**
+**Key points · 14.4 Check recording completeness, playback and file integrity**
 
-- A matching checksum proves the bytes were preserved.
+- Compare the SHA-256 digest of the copy with the digest of the original.
 - A replayed station ID checks that the intended programme was captured.
 
 ## 14.5 Diagnose sample-rate and I/Q playback errors

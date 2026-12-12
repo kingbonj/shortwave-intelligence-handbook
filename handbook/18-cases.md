@@ -4,11 +4,11 @@
 
 The cases are worked examples. Read the symptoms, choose what you would check at the receiver, then compare your choice with the explanation. The final whistle example includes the audio file used for its measurements.
 
-## 18.1 The strongest setting loses the programme
+## 18.1 Distortion and extra signals at high RF gain
 
 **Section summary.** Treat rising meter level and falling intelligibility as a possible overload experiment.
 
-**At the desk.** The loop is on battery. A public broadcast sounds reasonably clear at moderate gain. Moving RF gain higher raises the carrier on the display. Several weaker copies of speech also appear elsewhere, and the wanted programme is harder to follow. Turning down the headphone volume makes the sound comfortable but leaves the copies.
+**Example.** The loop is on battery. A public broadcast sounds reasonably clear at moderate gain. Moving RF gain higher raises the carrier on the display. Several weaker copies of speech also appear elsewhere, and the wanted programme is harder to follow. Turning down the headphone volume makes the sound comfortable but leaves the copies.
 
 **Try one change.** **Return the RF gain to its previous value** without touching the loop, filter or audio volume. Watch the wide spectrum as well as the wanted carrier. Write down whether the apparent copies collapse and whether speech becomes easier. Repeat the original setting once during a steady interval.
 
@@ -21,16 +21,16 @@ The cases are worked examples. Read the symptoms, choose what you would check at
 >
 > Two large inputs can mix in a nonlinear stage and generate several products. Reduce the drive to that stage and a group of apparent stations may weaken much faster than the wanted broadcaster. Their coordinated change is more informative than their individual frequencies. Verify it with the same gain step on the return trial.
 
-**Key points · 18.1 The strongest setting loses the programme**
+**Key points · 18.1 Distortion and extra signals at high RF gain**
 
 - Reduce gain while keeping audio volume comparable.
 - Unrelated lines disappearing together support a front-end explanation.
 
-## 18.2 A clear voice with the wrong name
+## 18.2 A spoken identification disagrees with the schedule
 
 **Section summary.** Use a conflicting announcement to reopen the identification, even with a strong signal.
 
-**At the desk.** A schedule lists a French service at the right time. You hear French speech, then an announcement naming a different organisation. A saved bookmark carries the name of the scheduled station from last winter.
+**Example.** A schedule lists a French service at the right time. You hear French speech, then an announcement naming a different organisation. A saved bookmark carries the name of the scheduled station from last winter.
 
 **Try one change.** Leave the receiver tuned and record the **actual wording and UTC** of a public ID in your notebook. Check the season and weekday of the schedule. Look for a co-channel service, relay or a programme supplied by another organisation. Re-read whether an alternative frequency was a reserve or a simultaneous transmission.
 
@@ -43,16 +43,16 @@ The cases are worked examples. Read the symptoms, choose what you would check at
 >
 > Two services can share a language and carry the same news item, especially near an hourly bulletin. Even an exact frequency and time may leave the identity uncertain. Listen beyond the shared item for a local continuity announcement. Preserve the earlier observation if later evidence changes the name you assign to it.
 
-**Key points · 18.2 A clear voice with the wrong name**
+**Key points · 18.2 A spoken identification disagrees with the schedule**
 
 - Check schedule season and competing services.
 - Report a confirmed programme separately from an unresolved transmitter.
 
-## 18.3 An apparent improvement of six decibels
+## 18.3 A 6 dB change after increasing the FFT length
 
 **Section summary.** Six decibels can describe a change in voltage, power or the measurement itself.
 
-**At the desk.** A listener doubles the FFT length twice. A narrow carrier now stands further above the displayed noise. Audio intelligibility is unchanged. A note says “new FFT improved the antenna by 6 dB”.
+**Example.** A listener doubles the FFT length twice. A narrow carrier now stands further above the displayed noise. Audio intelligibility is unchanged. A note says “new FFT improved the antenna by 6 dB”.
 
 **Try one change.** Replay the same IQ interval twice, keeping sample rate, gain, window and display units constant while varying only FFT length by a factor of four. Record the bin spacing and whether the display reports *power per bin* or *spectral density*. If units are unspecified, report only the observed display behaviour.
 
@@ -65,16 +65,16 @@ The cases are worked examples. Read the symptoms, choose what you would check at
 >
 > When a strong station leaves the displayed band, automatic scaling may change the vertical range. Check the labelled scale and a nearby reference line before comparing peak heights. If the carrier and local noise rose by the same number of decibels, their ratio stayed the same.
 
-**Key points · 18.3 An apparent improvement of six decibels**
+**Key points · 18.3 A 6 dB change after increasing the FFT length**
 
 - Record the reference and bandwidth of both readings.
 - Compare the same receiver setting and bin before attributing the change to the antenna.
 
-## 18.4 A signal that moves twice as far as the dial
+## 18.4 Identify a possible I/Q image by changing centre frequency
 
 **Section summary.** Read the same feature in absolute RF and offset from receiver centre.
 
-**At the desk.** A strong public carrier is seen at R. A second, weaker line appears at the reflected position on the opposite side of hardware centre C. The second line seems to move on the RF scale as C is moved.
+**Example.** A strong public carrier is seen at R. A second, weaker line appears at the reflected position on the opposite side of hardware centre C. The second line seems to move on the RF scale as C is moved.
 
 **Try it on paper.** Let R be 7005 kHz and C be 7000 kHz. Reflection about C places the candidate at 2C − R = 6995 kHz. Move the hardware centre up 2 kHz while keeping the original RF carrier inside the capture. The reflected position becomes 6999 kHz, a movement of 4 kHz. The true carrier remains at 7005 kHz.
 
@@ -117,38 +117,38 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 >
 > With hardware centre 10.000 MHz a genuine 10.012 MHz carrier appears at +12 kHz. Move the centre to 10.005 MHz and it should appear at +7 kHz, provided the signal remains in the sampled passband. A fixed +12 kHz receiver artefact instead appears at 10.017 MHz on the absolute scale. Write both coordinates for both trials. That four-number record is more informative than “the spike moved.”
 
-**Key points · 18.4 A signal that moves twice as far as the dial**
+**Key points · 18.4 Identify a possible I/Q image by changing centre frequency**
 
 - Log the tuning change and the measured displacement separately.
 - Repeat in the opposite direction to rule out an accidental match.
 
-## 18.5 A recorder that succeeds with the wrong programme
+## 18.5 Check which programme the recorder captured
 
 **Section summary.** A valid file can contain a different programme from the one intended.
 
-**At the desk.** The scheduled file exists and is exactly ten minutes long. Playback contains a continuous public broadcast but in the wrong language. The desktop clock was correct.
+**Example.** The scheduled file exists and is exactly ten minutes long. Playback contains a continuous public broadcast but in the wrong language. The desktop clock was correct.
 
 **Try one change.** Compare the file’s centre frequency, start UTC and **listening frequency** with the saved schedule. Check whether the job selected the local USB receiver or an earlier IQ file. Inspect whether an old bookmark restored another VFO or mode after the intended tuning step. On a broad IQ recording the wanted broadcast might still lie inside the captured span.
 
 **Interpretation.** Recorder start and stop succeeded. That proves little about source selection. Replay beginning and end, retune within the saved IQ if applicable and identify what is recoverable. For future sessions read back source, VFO and mode immediately before record, and listen for a programme detail when practical.
 
-**What to retain.** Keep the file labelled with what it actually contains. Preserve the intended target as a separate field. A well-named wrong file can otherwise become false evidence of a future reception.
+**What to retain.** Keep the file labelled with what it actually contains. Preserve the intended target as a separate field. Keep the intended and received programmes in separate log fields so that searches return the correct recording.
 
 > [!NOTE]
 > **Checking which audio stream was recorded** <!-- note-the-wrong-source-can-make-a-flawless-file -->
 >
 > A recorder connected to the desktop mix can capture a news stream from a browser while the SDR application is silent. The WAV header, duration and checksum can all be correct. Briefly mute only the receiver stream during a rehearsal. The presence or absence of the matching gap separates source selection from file integrity.
 
-**Key points · 18.5 A recorder that succeeds with the wrong programme**
+**Key points · 18.5 Check which programme the recorder captured**
 
 - Reopen it and check tuning, start time and actual content.
 - Add a short preflight recording before the next unattended session.
 
-## 18.6 The band shuts down when the sun sets
+## 18.6 Distinguish evening propagation changes from local interference
 
 **Section summary.** Sunset changes several parts of a radio path at different times.
 
-**At the desk.** At roughly the same local time each evening the useful floor rises on several channels. A path explanation seems natural. The station is beside a window overlooking a row of houses.
+**Example.** At about the same local time each evening, the displayed noise floor rises on several channels. The wanted speech becomes harder to understand. Compare the noise and carrier levels separately.
 
 **Try one change.** Record whether wanted carrier levels fall or the floor rises. Look for evenly spaced lines and a repeatable onset. Repeat on another band and on battery. Switch only a nearby device you control, restoring it after each trial. A neighbour’s equipment remains outside the experiment.
 
@@ -161,7 +161,7 @@ In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mi
 >
 > A lamp or charger switched on every evening can make the loss of a broadcaster look solar. Watch a clear nearby frequency during the change as well as the wanted channel. An abrupt new noise pattern that recurs with an appliance provides a different lead from a gradual fall of distant carriers across a band.
 
-**Key points · 18.6 The band shuts down when the sun sets**
+**Key points · 18.6 Distinguish evening propagation changes from local interference**
 
 - Check path illumination and a second scheduled band.
 - Avoid assigning a whole-band outage from one missed programme.

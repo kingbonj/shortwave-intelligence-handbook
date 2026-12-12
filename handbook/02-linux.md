@@ -68,7 +68,7 @@ bash install.sh
 - Keep the downloaded script and note the release it installed.
 - Skipping a check cannot supply a missing shared library.
 
-## 2.3 Prove that each layer works
+## 2.3 Check USB detection, acquisition and playback
 
 **Section summary.** Move from the kernel’s device list to the application and finally to the speaker.
 
@@ -77,7 +77,7 @@ bash install.sh
 3. Select the local RSP1B and press **Play**. Fresh waterfall lines show that samples are arriving. Stop and start once more to check that the application can release and reopen the receiver.
 4. Record Debian release, architecture, kernel, software build, hardware revision, date and the result of each check. Continue with the [first-broadcast walkthrough](00-first.md).
 
-### What each Debian check proves
+### USB, sample-stream and audio checks
 
 **Section summary.** Distinguish four layers of discovery before interpreting an error.
 
@@ -92,12 +92,12 @@ Run the USB comparison with the same terminal open so both lists remain visible.
 >
 > The bus and device numbers printed by lsusb describe the current enumeration. Unplugging and reconnecting can give the same physical receiver a new device number. A comparison that relies on that last number alone can appear to find a different radio. Compare the device description and vendor/product identifiers as well as the before-and-after lists.
 
-**Key points · What each Debian check proves**
+**Key points · USB, sample-stream and audio checks**
 
 - The kernel can list a device that a client cannot open.
 - Audio routing is downstream of successful sample acquisition.
 
-**Key points · 2.3 Prove that each layer works**
+**Key points · 2.3 Check USB detection, acquisition and playback**
 
 - A USB entry does not grant an application exclusive access.
 - A moving waterfall with quiet speakers shifts attention towards the audio path.

@@ -13,7 +13,7 @@ MONITORING-SNAPSHOT
 1. Find today's **UTC date** and time. On Debian run `date -u '+%F %R UTC'`. Open the calendar below, filter by that date, and choose a start a few minutes ahead with a numerical dial and an explicit mode. Keep the station code, time and frequency together. A row marked **Search** has no predicted dial.
 2. Start the RSP1B stream in SDRconnect and check that new lines appear on the waterfall. With the GA800 controller powered and receiver bias-T off, check a familiar broadcast first. Return to the scheduled frequency. If the application displays MHz, divide the table value in kHz by 1,000. For example **7,842 kHz = 7.842 MHz**. [First reception and receiver controls](03-operation.md)
 3. For USB speech, select USB and begin with a roughly 2.4–3 kHz speech passband. For AM speech, centre the filter on the carrier and try a total width of about 6 kHz. For CW, select the CW detector and adjust the pitch until the keying is clear. For digital modes, consult the station profile for tone spacing, occupied width and reference convention before changing the dial. [Read the passband](13-passband.md)
-4. Arrive two minutes early. Listen through the beginning for repeated calls, syllable cadence, Morse spacing or a change from voice to data. Compare the *sequence* with a recording in the linked station profile. If you missed the opening, record which part you actually heard and compare the ending. A tone or a carrier by itself leaves the identification open.
+4. Tune to the channel two minutes before the listed UTC start. Listen through the beginning for repeated calls, syllable cadence, Morse spacing or a change from voice to data. Compare the *sequence* with a recording in the linked station profile. If you missed the opening, record which part you actually heard and compare the ending. If you hear only a tone or see only a carrier, record the UTC, frequency and mode and mark the station unidentified.
 5. In the [operator log](operator-log.html), enter the UTC date, time, dial, detector, filter width and recognition cues. “Scheduled, carrier only” and “heard spoken ID” are different results. If the channel is quiet, **check the UTC date, sideband and another known station** on a nearby band before changing antenna settings.
 
 > [!NOTE]
@@ -106,7 +106,9 @@ For designations or activity reported since this edition, open the [current ENIG
 
 MONITORING-SOURCES
 
-### What changed since the previous edition?
+### Changes to published listings
+
+**Section summary.** Compare the source dates and the added, removed or amended rows before updating a saved listening plan.
 
 MONITORING-CHANGES
 

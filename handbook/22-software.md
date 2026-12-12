@@ -42,7 +42,7 @@ The RSP1B produces radio samples. Some programmes need those samples; others nee
 
 ## The reference receiver and vendor software
 
-**Section summary.** Prove reception with the reference application before adding alternative interfaces.
+**Section summary.** Tune a known broadcast in SDRconnect and record the frequency and mode before trying another application.
 
 | Software and maintainer | Role | When you need it |
 | --- | --- | --- |

@@ -123,7 +123,7 @@ At full-file scale the 500 Hz cycles are too close together to count. The drawin
 - A tone can cross exactly through zero at the boundary of a forced gap.
 - Record both the measured run length and the threshold rule.
 
-## 19.4 Interpret three kinds of quiet
+## 19.4 Distinguish low audio level, digital zeros and playback faults
 
 **Section summary.** Several mechanisms produce quiet audio with different sample patterns.
 
@@ -140,7 +140,7 @@ Exact zeros alone do not prove USB sample loss. A receiver can mute deliberately
 >
 > A microphone or radio output usually carries some noise during a pause in speech. A long run of exactly zero digital samples is therefore a different observation from a low RMS level. A mute, an editor or a signal-processing stage can produce exact zeros. The pattern is a useful clue, but the samples alone cannot identify which stage made it.
 
-**Key points · 19.4 Interpret three kinds of quiet**
+**Key points · 19.4 Distinguish low audio level, digital zeros and playback faults**
 
 - Exact repeated zeros and low-level noise require different explanations.
 - Use the capture and routing history to narrow the possibilities.
