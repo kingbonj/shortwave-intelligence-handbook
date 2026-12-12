@@ -168,12 +168,17 @@ def assemble(volume):
                 link.set('href', '#' + other + ('--' + url.fragment if url.fragment else ''))
             elif not url.scheme and not url.netloc and url.path.startswith('assets/') and url.path.endswith('.wav') and slug != 'practice' and 'practice' in slugs:
                 link.set('href', '#practice--section-3')
+            elif url.path == 'operator-log.html' and slug in {'01-hardware', '06-logging', '21-timetable', '26-frequency'}:
+                link.set('href', '#log-sheet')
+                if link.text == 'Open the operator log':
+                    link.text = 'Use the operator log sheet'
             else:
                 # Preserve the cited title and any emphasis in the print text.
                 link.drop_tag()
         if slug == '06-logging':
-            log_intro.append(html.fragment_fromstring(
-                '<span> For a paper entry, use the <a href="#log-sheet">operator log sheet</a> at the back.</span>'))
+            log_intro.getparent().replace(log_intro, html.fragment_fromstring(
+                '<p>For a paper entry, use the <a href="#log-sheet">operator log sheet</a> at the back. '
+                'In the web handbook, choose <strong>Operator log</strong> to save, edit or export entries as a CSV file.</p>'))
         for tool in article.xpath('.//section[contains(@class,"instrument")]'):
             tool.getparent().replace(tool, html.fragment_fromstring(
                 f'<aside id="{tool.get("id")}"><strong>Passband calculator</strong><p>For a 7375 kHz carrier and a 6 kHz passband, subtract and add half the width. The lower edge is 7372 kHz and the upper edge is 7378 kHz.</p>'
@@ -181,7 +186,7 @@ def assemble(volume):
         # A numbered step can cite a chapter on paper as precisely as on screen.
         for link in article.xpath('.//a[starts-with(@href,"#")]'):
             dest = link.get('href')[1:]
-            if dest.split('--')[0] != slug or link.xpath('ancestor::p[@class="chapter-route"]'):
+            if dest.split('--')[0] != slug or dest.endswith('--edition-changes') or link.xpath('ancestor::p[@class="chapter-route"]'):
                 link.set('data-page-ref', dest)
         rendered = markup(article)
         if slug == '26-frequency':

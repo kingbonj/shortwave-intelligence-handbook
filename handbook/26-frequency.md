@@ -2,7 +2,7 @@
 
 **Start here.** If you already hear a signal, [look up the dial in kHz](#section-4) and compare the candidates. To plan a session, [choose a predicted UTC slot](#section-3). For a public programme, [look up its broadcast time, language and target area](#section-5).
 
-[See changes since the previous edition](26-frequency.md#edition-changes). Each change links to the original listing.
+Before reusing a listening plan, [look up changes since the previous edition](26-frequency.md#edition-changes) and compare the UTC time and dial with the current listing.
 
 MONITORING-SNAPSHOT
 
