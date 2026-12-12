@@ -151,6 +151,8 @@ For dated monitoring reports, archives and current signal schedules, use the [nu
 
 ![The same frequency reads 7.375 MHz, 7 375 kHz or 7 375 000 Hz.](../docs/assets/08-reference.svg)
 
+**Figure reading.** Read down from 7.375 MHz to 7,375 kHz to 7,375,000 Hz. All three entries name the same dial setting. Before entering a schedule frequency, match its unit to the unit beside the receiver control.
+
 Read the unit printed **beside** the digits before moving the dial. In a schedule expressed in kHz, the entry 7375 calls for 7.375 MHz on a MHz display. A 5 kHz step from there goes to 7.380 MHz. If you moved to 7.425 MHz instead, you changed by 50 kHz and may have crossed several channels. This is a convenient scale check on an unfamiliar tuning control. Keep the source’s original unit in your log and enter the [detector width separately](13-passband.md#field-diagram). Both fields can be written in kHz but describe different quantities.
 
 **Key points · One dial reading in three units**

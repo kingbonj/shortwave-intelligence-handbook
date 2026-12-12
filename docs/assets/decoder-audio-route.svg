@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" width="420" height="262" role="img" aria-labelledby="title desc">
+<title id="title">Selecting the two ends of RadioFeed in pavucontrol</title>
+<desc id="desc">SDRconnect sends programme audio to the RadioFeed sink. Its monitor source supplies fldigi. Desktop alerts use the separate physical speaker output.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e;font-size:16px}.head{font-size:17px;font-weight:bold}.small{font-size:14px}</style>
+<rect width="420" height="262" rx="5" fill="#f6f7ef"/>
+<text x="16" y="25" class="head">Follow the programme audio</text>
+<rect x="16" y="38" width="388" height="62" rx="5" fill="#dbe9e4"/>
+<text x="29" y="61" class="head">Playback tab · SDRconnect</text>
+<text x="29" y="85">Choose RadioFeed as the output</text>
+<path d="M45 101v37m-6 -7 6 7 6 -7" stroke="#08734e" stroke-width="2.6" fill="none"/>
+<text x="61" y="126" class="small">The sink exposes a monitor source.</text>
+<rect x="16" y="143" width="388" height="62" rx="5" fill="#dbe9e4"/>
+<text x="29" y="166" class="head">Recording tab · fldigi</text>
+<text x="29" y="190">Choose Monitor of RadioFeed as the input</text>
+<path d="M16 219h388" stroke="#62796f" stroke-dasharray="4 3"/>
+<text x="20" y="244" class="small">Desktop alerts follow a separate route to the speakers</text>
+</svg>

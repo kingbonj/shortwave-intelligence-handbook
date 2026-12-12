@@ -29,7 +29,7 @@ def chapter_groups(chapters, active='', cards=False):
     return ''.join(blocks)
 
 
-def home(title, subtitle, chapters):
+def home(title, subtitle, chapters, cover_plot):
     jumps = ''.join(f'<a href="#chapters-{numbers[0]:02}">{numbers[0]:02}–{numbers[-1]:02} · {escape(name)}</a>'
                     for name, numbers in ROUTES.items())
     return f'''<section class="cover">
@@ -37,16 +37,10 @@ def home(title, subtitle, chapters):
 <h1>{escape(title)}</h1><p>{escape(subtitle)}</p>
 <div class="cover-actions"><a href="00-first.html">Hear your first broadcast <span aria-hidden="true">→</span></a>
 <a href="#library">Explore the chapters</a></div></div>
-<figure><svg class="cover-spectrum" viewBox="0 0 480 222" role="img" aria-labelledby="spectrum-title">
-<title id="spectrum-title">Spectrum of the handbook IQ sample with peaks near 1000 and 1040 Hz</title>
-<g class="plot-grid" fill="none"><path d="M52 24h400 M52 74h400 M52 124h400 M52 174h400 M52 24v150 M212 24v150 M292 24v150 M452 24v150"/></g>
-<polyline class="plot-trace" fill="none" stroke-width="2.5" points="63.6,174.0 75.3,174.0 87.0,174.0 98.7,174.0 110.4,174.0 122.2,174.0 133.9,172.3 145.6,161.8 157.3,149.1 169.0,133.0 180.8,110.8 192.5,74.0 204.2,28.9 215.9,24.0 227.6,51.3 239.3,102.5 251.1,136.8 262.8,123.9 274.5,76.0 286.2,40.9 297.9,41.2 309.7,76.3 321.4,117.9 333.1,141.1 344.8,157.5 356.5,170.1 368.2,174.0 380.0,174.0 391.7,174.0 403.4,174.0 415.1,174.0 426.8,174.0 438.6,174.0 450.3,174.0"/>
-<g fill="currentColor" font-family="monospace" font-size="11"><text x="52" y="15">Relative level / dB</text>
-<g text-anchor="end"><text x="43" y="28">0</text><text x="43" y="78">−20</text><text x="43" y="128">−40</text><text x="43" y="178">−60</text></g>
-<g text-anchor="middle"><text x="52" y="193">920</text><text x="212" y="193">1000</text><text x="292" y="193">1040</text><text x="452" y="193">1120</text></g>
-<text x="52" y="215">Baseband frequency / Hz</text></g></svg>
-<figcaption><span>Inside the measurement bench</span><a href="09-lab.html#section-12">Resolve two carriers 40 Hz apart →</a></figcaption></figure></section>
-<nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse 25 diagrams</a>
+<figure class="bench-preview"><h2>Can you see both carriers?</h2>{cover_plot}
+<figcaption><p>The test file contains two tones at +1,000 and +1,040 Hz, marked by the dashed lines. Each dot is one measured frequency bin. With 21 ms of samples you see one peak. With 171 ms you can pick out the weaker tone on the right, 6.76 dB below the stronger one.</p>
+<a href="09-lab.html#two-carrier-spectrum">Read the plot and repeat the experiment →</a></figcaption></figure></section>
+<nav aria-label="Quick reference" class="quick-links"><a href="07-troubleshooting.html#section-4">Trace a silent receiver</a><a href="22-software.html">Software directory</a><a href="#diagrams">Browse the diagrams</a>
 <a href="13-passband.html#passband-tool">Calculate filter edges</a><a href="10-workbook.html">Try the 20 exercises</a></nav>
 <section id="library" class="library"><h2>Chapter library</h2>
 <details class="library-jump"><summary>Jump to a chapter group</summary><nav aria-label="Chapter groups">{jumps}</nav></details>

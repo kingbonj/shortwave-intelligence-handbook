@@ -36,6 +36,8 @@ Only record material you are authorised to receive and retain. Check disk space,
 
 ![An IQ recorder branches before demodulation. An audio recorder saves the programme after demodulation.](../docs/assets/06-logging.svg)
 
+**Figure reading.** At the fork, follow the file you need later. The IQ branch retains a band you can retune within on replay. The programme-audio branch keeps the sound of the detector and filter you selected while listening.
+
 Suppose the last word of a station name is buried under a whistle. A programme-audio file preserves what your chosen detector and filter produced. You can replay that word slowly, but the frequencies rejected by the filter are gone. If a suitably wide IQ recording retained both sidebands, you can instead retune or select the cleaner one on replay. Before leaving the desk, open the **saved file**, change a tuning control and check what actually changes. Use [the recording budget](14-recordings.md#field-diagram) to choose a sustainable rate. The [SigMF specification](https://sigmf.org/) explains how a dataset and its description can travel together.
 
 **Key points · Where audio and IQ recordings branch**

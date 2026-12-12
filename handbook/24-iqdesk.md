@@ -119,6 +119,21 @@ Use a new filename for each capture. The conversion applies one gain to both com
 
 **Write the frequency ledger beside the graph.** A hardware centre of 7.350 MHz and a wanted channel at 7.375 MHz put the channel at +25 kHz in the input samples. Select that offset in the translating filter, then describe the output near zero as centred on 7.375 MHz. Recording 7.350 MHz as the output metadata would introduce a 25 kHz error even if every stored sample were perfect. [SigMF capture metadata](https://sigmf.org/)
 
+### Follow the 7.375 MHz station into the IQ file
+
+**Section summary.** Keep track of RF centre, channel offset and sample rate at the three places you can verify them.
+
+![The example GNU Radio graph shifts a station from +25 kHz to zero, reduces the complex sample rate from 2.4 million to 48,000 pairs per second, and writes a bounded file.](../docs/assets/channel-iq-route.svg)
+
+**Figure reading.** At the top, subtract the hardware centre from the station frequency to get +25 kHz. After translation, a frequency display connected to the filter should put the carrier near zero. At the file sink, 60 seconds of complex float32 at the reduced rate should occupy 23,040,000 bytes.
+
+If the carrier is near zero but playback runs at the wrong speed, check the replay sample rate against the **output** of the filter. The file contains 48,000 pairs per second. Preserve 7.375 MHz as the RF centre of that narrow recording in the accompanying note.
+
+**Key points · Follow the 7.375 MHz station into the IQ file**
+
+- Verify the shift on the frequency display and the decimation from the pair rate.
+- Check the byte count and review overflow messages separately when assessing continuity.
+
 **Key points · GNU Radio Companion: capture a channel as portable IQ**
 
 - Confirm the resulting sample rate from the decimation ratio.

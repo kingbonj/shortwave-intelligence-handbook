@@ -6,6 +6,7 @@ import json
 import re
 import mistune
 import hashlib
+from spectrum_figure import write_spectrum
 from reader_templates import chapter_groups, home, PASSBAND, TOOLS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,16 +92,16 @@ def render_markdown(text):
     html = re.sub(r'<table>.*?</table>', responsive_table, html, flags=re.S)
     def figure(match, primary=False):
         if primary:
-            title, summary, asset, description = match.groups()
+            title, summary, asset, description, caption = match.groups()
         else:
-            title, asset, description = match.groups()
+            title, asset, description, caption = match.groups()
             summary = ''
         stem = Path(asset).stem
         anchor = 'field-diagram' if re.match(r'^\d\d-', stem) else stem
         viewer = 'view-' + stem
         drawing = themed_drawing(asset, description)
         return (f'<h3 id="{anchor}">{title}</h3>\n{summary or ""}<figure class="field-diagram">'
-                f'{drawing}<figcaption><p class="figure-description">{description}</p>'
+                f'{drawing}<figcaption><p class="figure-description">{caption}</p>'
                 f'<button class="enlarge" type="button" popovertarget="{viewer}">Enlarge diagram</button>'
                 f'<a href="{asset}">Open full-size diagram</a></figcaption></figure>'
                 f'<div class="figure-viewer" id="{viewer}" popover role="dialog" aria-label="{title}">'
@@ -108,12 +109,16 @@ def render_markdown(text):
                 f'popovertargetaction="hide">Close</button></header>'
                 f'<label class="zoom-option"><input type="checkbox"> Magnify drawing</label>'
                 f'<div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing">'
-                f'{drawing}</div>'
+                f'{drawing}</div><p class="figure-description">{caption}</p>'
                 f'<a href="{asset}">Open original drawing</a></div>')
-    image = r'<p><img src="(assets/[^"]+\.svg)" alt="([^"]+)"\s*/?></p>'
+    image = r'<p><img src="(assets/[^"]+\.svg)" alt="([^"]+)"\s*/?></p>\s*' \
+            r'<p><strong>Figure reading\.</strong> ([\s\S]*?)</p>'
     html = re.sub(r'<h3>([^<]+)</h3>\s*(<p class="section-summary">[^\n]*?</p>\s*)?' + image,
                   lambda m: figure(m, primary=True), html)
-    return re.sub(r'<p><strong>([^<]+)\.</strong></p>\s*' + image, figure, html)
+    html = re.sub(r'<p><strong>([^<]+)\.</strong></p>\s*' + image, figure, html)
+    if re.search(r'<p><img src="assets/[^"]+\.svg"', html):
+        raise ValueError('Give each field diagram a heading and Figure reading paragraph')
+    return html
 
 def nav(active):
     current = ' aria-current="page"' if active == 'index' else ''
@@ -129,6 +134,7 @@ def search_entries(slug, chapter, content):
     parts = re.split(r'<h[23] id="([^"]+)">([^<]+)</h[23]>', content)
     entries = []
     for anchor, title, fragment in [('', chapter, parts[0]), *zip(parts[1::3], parts[2::3], parts[3::3])]:
+        fragment = re.sub(r'<div class="figure-viewer".*?Open original drawing</a></div>', '', fragment, flags=re.S)
         fragment = re.sub(r'<template\b.*?</template>', '', fragment, flags=re.S)
         plain = unescape(re.sub(r'<[^>]+>', ' ', fragment))
         body = ' '.join(plain.split())
@@ -148,6 +154,7 @@ def page(active, heading, body, footer=''):
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" href="assets/loop-round-192.png"><link rel="stylesheet" href="assets/fonts/faces.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/palettes.js"></script><script src="assets/theme.js"></script><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/loop-round-192.png" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance.</footer></main></div></body></html>'''
 
+write_spectrum(OUT / 'assets')
 search_index = []
 diagram_links = []
 for i,(slug,title,_) in enumerate(CHAPTERS):
@@ -195,7 +202,10 @@ for i,(slug,title,_) in enumerate(CHAPTERS):
 atlas = ('<section class="diagram-directory" id="diagrams"><h2>Diagram index</h2>'
          '<p>Choose a drawing to read its worked explanation alongside the operating procedure.</p>'
          '<ul>' + ''.join(diagram_links) + '</ul></section>')
-body = home(TITLE, SUBTITLE, CHAPTERS).replace('<p class="validation-note"', atlas + '<p class="validation-note"')
+cover_plot = themed_drawing('assets/two-carrier-spectrum.svg',
+                            'Two spectra of the same synthetic IQ file. The 21 ms view has one peak. '
+                            'The 171 ms view separates the two tones.')
+body = home(TITLE, SUBTITLE, CHAPTERS, cover_plot).replace('<p class="validation-note"', atlas + '<p class="validation-note"')
 (OUT/'index.html').write_text(page('index','Overview',body), encoding='utf-8')
 log_body = (ROOT/'scripts'/'operator-log.html').read_text(encoding='utf-8')
 (OUT/'operator-log.html').write_text(page('operator-log','Operator log',log_body), encoding='utf-8')

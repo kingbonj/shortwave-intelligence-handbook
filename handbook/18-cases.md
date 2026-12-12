@@ -73,6 +73,8 @@ These cases are constructed from ordinary receiver behaviour. Each gives you the
 
 ![On a shared RF scale a station stays put across two centre settings, while a centre-related spur follows the new centre.](../docs/assets/18-cases.svg)
 
+**Figure reading.** Read the two rows on the same absolute dial. The station stays at 6,000 kHz when the centre rises from 6,010 to 6,020 kHz. A line sitting at zero offset follows the centre by the full 10 kHz.
+
 Copy down two **absolute RF** readings before and after a centre change. If the centre moves up 10 kHz and a line moves up exactly 10 kHz with it, repeat with a different step. A line that follows the centre is consistent with a zero-offset artefact. By contrast, a real station at a fixed RF frequency appears at a different offset from each new centre. Keep it within the usable span both times. This sketch tests a centre spur. The mirror case in the chapter has a different movement ratio. Use [the unwanted-line procedure](07-troubleshooting.md#section-6) to record enough readings to distinguish them.
 
 ### A mirror about a moving centre frequency
@@ -80,6 +82,8 @@ Copy down two **absolute RF** readings before and after a centre change. If the 
 **Section summary.** Mark the original and reflected lines on the same absolute dial before moving the tuning centre.
 
 ![A real carrier stays fixed while its reflection moves twice the change in the tuning centre.](../docs/assets/mirror-offset.svg)
+
+**Figure reading.** Start with the 6,000 kHz carrier and count 5 kHz either side of the first centre. Raising the centre by 2 kHz puts the reflection at 6,014 kHz. On the absolute dial the reflection moved twice the centre step.
 
 In a worked example put a carrier at 6000 kHz and the centre at 6005 kHz. Its mirror would be 5 kHz above centre, at 6010 kHz. Move the centre to 6007 kHz. The real carrier is now 7 kHz below centre and its mirror is 7 kHz above, at 6014 kHz. The centre moved 2 kHz while the suspected mirror moved 4 kHz. Keep both in view and write down the absolute readings. Contrast these observations with the [centre spur in the same case](18-cases.md#field-diagram), which moves only as far as the centre.
 

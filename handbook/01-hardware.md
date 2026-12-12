@@ -49,6 +49,8 @@ Keep the RSP1B's bias-T disabled for this configuration. The GA800 has its own b
 
 ![The GA800 controller runs from its battery. USB powers the RSP1B. The coax carries RF towards the RSP1B with receiver bias-T disabled.](../docs/assets/01-hardware.svg)
 
+**Figure reading.** Read the two downward arrows as power feeds. The GA800 controller uses its battery and the RSP1B draws power from USB. The horizontal arrow is the coax connection. Leave the RSP1B bias-T off for this setup.
+
 A bias-T can put DC on the same conductor that carries the incoming radio signal. That is why the power check belongs **before** mating the SMA plug. With the kit unpowered, trace your actual coax from the marked controller output to the receiver end. Compare the controller with the [hardware photographs and manual links](08-reference.md#section-1) if its sockets look alike. Keep the charging lead out of the first listening trial. Reintroducing it later gives you a controlled way to investigate [noise that follows a power supply](11-portable.md#field-diagram).
 
 **Key points · Two power paths at the desk**
@@ -163,6 +165,8 @@ Imagine a broadcaster on **7375 kHz** transmitting a steady **1 kHz** audio tone
 **Section summary.** Follow one tone through the drawing. At each handoff, ask what you could plug in or display to observe it.
 
 ![The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio.](../docs/assets/hardware-signal-path.svg)
+
+**Figure reading.** Imagine the 7,375 kHz station sending a steady 1 kHz tone. At the antenna the tone appears as sidebands at 7,374 and 7,376 kHz. Follow them through selection and sampling to the AM detector, where they contribute to one audible pitch.
 
 | Where to follow the signal | What physically or numerically changes | Where the 1 kHz tone is hiding |
 | --- | --- | --- |

@@ -115,6 +115,8 @@ For complex samples at a rate of 2 million pairs/s, the ideal unaliased baseband
 
 ![The horizontal I and vertical Q coordinates locate the tip of a sample vector.](../docs/assets/iq-plane.svg)
 
+**Figure reading.** Read across to I = 3 and up to Q = 4. The arrow has length 5 on the same scale and points about 53° counterclockwise from positive I. This shows one sample. A second sample is needed to see a change of phase.
+
 Take I = 3 and Q = 4 in arbitrary units. Together they describe a point whose distance from zero is 5. Another sample with I = −3 and Q = 4 has the same magnitude but a different phase. Keeping only magnitude would lose which side of the vertical axis the sample occupied. A sequence of these points can rotate, and its direction distinguishes the two sides of the tuning centre under a stated sign convention. This is the reason the [recording byte budget](14-recordings.md#field-diagram) includes both components.
 
 **Key points · One complex sample in the I/Q plane**
@@ -249,7 +251,9 @@ Repeat with a different window length or a smaller gap between the generated ton
 
 ![At a fixed input rate the longer FFT fits eight intervals into the frequency space of one short-FFT interval.](../docs/assets/09-lab.svg)
 
-The marks are possible bin centres. A tone can lie between marks. At 48,000 samples/s, 1,024 samples span about 21 ms and give 46.875 Hz spacing. Using 8,192 samples extends the observation to about 171 ms and gives 5.86 Hz spacing. Two tones 40 Hz apart therefore challenge the short observation. Before running the example, predict how many peaks you will see, then compare with the printed maxima below. A window spreads energy around each tone, so counting bins alone cannot guarantee separation. [PySDR’s windowing examples](https://pysdr.org/content/frequency_domain) show why the observation length and window both belong in a measurement note.
+**Figure reading.** Pick any neighbouring pair of ticks on the upper ruler. The same gap covers eight lower-ruler intervals. A 40 Hz separation fits inside one 46.875 Hz interval above and spans about 6.8 intervals below.
+
+The marks are possible bin centres. A tone can lie between marks. At 48,000 samples/s, 1,024 samples span about 21 ms and give 46.875 Hz spacing. Using 8,192 samples extends the observation to about 171 ms and gives 5.86 Hz spacing. Two tones 40 Hz apart therefore challenge the short observation. Before running the example, predict how many peaks you will see, then compare with the reference run above. A window spreads energy around each tone, so counting bins alone cannot guarantee separation. [PySDR’s windowing examples](https://pysdr.org/content/frequency_domain) show why the observation length and window both belong in a measurement note.
 
 **Key points · How FFT bin spacing changes**
 
@@ -264,6 +268,23 @@ The marks are possible bin centres. A tone can lie between marks. At 48,000 samp
 ## 9.13 What the two-peak experiment actually measures
 
 **Section summary.** Translate bin spacing into a statement about the measurement’s limits.
+
+### Read the two-carrier spectrum
+
+**Section summary.** Compare two observations that start at the first sample in the same file. Only the observation length changes.
+
+![Two spectra share a frequency scale. One peak in the short observation becomes two in the long observation. Dashed lines mark the two generated tones.](../docs/assets/two-carrier-spectrum.svg)
+
+**Figure reading.** Start at the two dashed lines. They mark the frequencies built into the file, +1,000 and +1,040 Hz above baseband zero. The dots are frequencies the analysis actually sampled. In the upper panel both tones feed one broad peak. In the lower panel the dip between two peaks lets you distinguish them.
+
+**Read the height.** In each panel the tallest dot sets 0 dB. The lower panel’s right peak reads −6.76 dB relative to its left peak. The generator used half the amplitude for the second tone (−6.02 dB). Each tone falls a different distance from its nearest bin, which changes the height sampled on its peak. Values below −60 dB are drawn at the bottom edge. That straight edge is a plotting limit.
+
+**Repeat the picture on Debian.** Download the [exact stereo IQ WAV used for the figure](../docs/assets/two-carriers-iq.wav) into an empty directory as `two-carriers.wav`, or generate it with the first block in [the two-carrier experiment](09-lab.md#section-12). Run the analysis block there. Use the first 1,024 and then 8,192 I/Q pairs at 48,000 pairs/s with the periodic Hann window specified in the code. Look for one printed maximum at 984.38 Hz, then two at 1,001.95 and 1,037.11 Hz. To reproduce the ordinate, take 20 × log10 of each bin magnitude divided by the largest magnitude in that panel.
+
+**Key points · Read the two-carrier spectrum**
+
+- Follow a dashed line vertically to keep track of the same input tone in both views.
+- Compare peak heights within a panel. Each observation has its own reference level.
 
 Begin with the true tones written in the generator: 1000 and 1040 Hz. Their separation is exactly 40 Hz by construction. The long-window peak readouts above give 1037.11 − 1001.95 = **35.16 Hz**. A reader reporting “the tones are 35.16 Hz apart” would be recording the bin centres to a hundredth of a hertz, even though the bins are about 5.86 Hz apart.
 

@@ -94,6 +94,8 @@ Expect a peak of 9000 counts and a longest zero run of about 2000 samples. A nei
 
 ![A 2-second tone envelope drops to zero from 0.80 to 1.05 seconds. The upper and lower lines bound many individual cycles.](../docs/assets/19-waveform.svg)
 
+**Figure reading.** Read the times at the left and right edges of the flat interval. The generator forced 0.25 s of silence, or 2,000 frames at 8 kHz. Zoom into the right edge to see why a zero-counting program can report one extra frame.
+
 At full-file scale the 500 Hz cycles are too close together to count. The drawing traces their peak envelope so the gap remains visible. Multiply the intended gap of 0.25 s by 8,000 frames/s to predict 2,000 forced-zero frames. The first tone sample after the gap happens to land on a sine-wave zero, extending the contiguous zero run by one frame in this example. That one-frame difference is a useful check on the code and on what “gap” means. The [Python wave interface](https://docs.python.org/3/library/wave.html) returns frames; for multichannel PCM a frame includes a sample from each channel.
 
 **Key points · Locate the silent interval in the test file**

@@ -90,30 +90,36 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
 <style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
 <rect x="0" y="0" width="420" height="214" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
-<path class="ink" d="M48 32 L48 164" />
-<path class="ink" d="M48 164 L391 164" />
-<path class="thin" d="M48 49 L387 49" stroke-dasharray="5 5"/>
-<text x="383" y="38" class="small" text-anchor="end">Buffer capacity</text>
-<path class="green" d="M49 145 H100 L205 68 L285 128 H382"/>
-<text x="107" y="190" class="small" text-anchor="middle">Write slows</text>
-<text x="284" y="190" class="small" text-anchor="middle">Writer catches up</text>
-<text x="59" y="23" class="head" text-anchor="start">Queued data</text>
+<text x="14" y="25" class="head">Queued samples (decimal MB)</text>
+<path class="ink" d="M54 43V148H384"/>
+<path class="thin" d="M54 48H384" stroke-dasharray="5 4"/>
+<path class="thin" d="M54 98H384" stroke-dasharray="2 5"/>
+<g class="small" text-anchor="end"><text x="44" y="53">2</text><text x="44" y="103">1</text><text x="44" y="153">0</text></g>
+<text x="380" y="42" class="small" text-anchor="end">Capacity</text>
+<path class="green" d="M54 148L214 98L374 148"/>
+<circle cx="214" cy="98" r="4" fill="var(--terminal-trace,#08734e)"/>
+<text x="214" y="82" class="small" text-anchor="middle">Writer restarts</text>
+<g class="label" text-anchor="middle"><text x="54" y="169">0</text><text x="214" y="169">0.25</text><text x="374" y="169">0.50</text></g>
+<text x="214" y="198" class="label" text-anchor="middle">Seconds since writes stopped</text>
 </svg>
-</template><img src="assets/17-debian.svg" alt="Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up."></div><figcaption><p class="figure-description">Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up.</p><button class="enlarge" type="button" popovertarget="view-17-debian">Enlarge diagram</button><a href="assets/17-debian.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-17-debian" popover role="dialog" aria-label="What a recording buffer does during a stall"><header><strong>What a recording buffer does during a stall</strong><button type="button" popovertarget="view-17-debian" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><div class="themed-drawing" role="img" aria-label="Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" width="420" height="214" role="img" aria-label="What a recording buffer does during a stall">
+</template><img src="assets/17-debian.svg" alt="Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up."></div><figcaption><p class="figure-description">The example starts with an empty 2 MB buffer. At 4 MB/s input, a 0.25 s write stall queues 1 MB. Once the writer reaches 8 MB/s it drains the backlog in another 0.25 s while samples keep arriving.</p><button class="enlarge" type="button" popovertarget="view-17-debian">Enlarge diagram</button><a href="assets/17-debian.svg">Open full-size diagram</a></figcaption></figure><div class="figure-viewer" id="view-17-debian" popover role="dialog" aria-label="What a recording buffer does during a stall"><header><strong>What a recording buffer does during a stall</strong><button type="button" popovertarget="view-17-debian" popovertargetaction="hide">Close</button></header><label class="zoom-option"><input type="checkbox"> Magnify drawing</label><div class="drawing-viewport" tabindex="0" role="region" aria-label="Scrollable drawing"><div class="themed-drawing" role="img" aria-label="Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up."><template shadowrootmode="open"><style>svg{display:block;width:100%;height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" width="420" height="214" role="img" aria-label="What a recording buffer does during a stall">
 <title>What a recording buffer does during a stall</title>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--terminal-fg,#254b40)"/></marker></defs>
 <style>text{font-family:system-ui,sans-serif;fill:var(--terminal-fg,#17392e)}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:var(--terminal-fg,#254b40);stroke-width:2}.thin{stroke:var(--terminal-control,#62796f);stroke-width:1}.green{stroke:var(--terminal-trace,#08734e);stroke-width:2.6}.rust{stroke:var(--terminal-label,#b14c22);stroke-width:2.6}</style>
 <rect x="0" y="0" width="420" height="214" rx="5" fill="var(--terminal-base,#f6f7ef)"/>
-<path class="ink" d="M48 32 L48 164" />
-<path class="ink" d="M48 164 L391 164" />
-<path class="thin" d="M48 49 L387 49" stroke-dasharray="5 5"/>
-<text x="383" y="38" class="small" text-anchor="end">Buffer capacity</text>
-<path class="green" d="M49 145 H100 L205 68 L285 128 H382"/>
-<text x="107" y="190" class="small" text-anchor="middle">Write slows</text>
-<text x="284" y="190" class="small" text-anchor="middle">Writer catches up</text>
-<text x="59" y="23" class="head" text-anchor="start">Queued data</text>
+<text x="14" y="25" class="head">Queued samples (decimal MB)</text>
+<path class="ink" d="M54 43V148H384"/>
+<path class="thin" d="M54 48H384" stroke-dasharray="5 4"/>
+<path class="thin" d="M54 98H384" stroke-dasharray="2 5"/>
+<g class="small" text-anchor="end"><text x="44" y="53">2</text><text x="44" y="103">1</text><text x="44" y="153">0</text></g>
+<text x="380" y="42" class="small" text-anchor="end">Capacity</text>
+<path class="green" d="M54 148L214 98L374 148"/>
+<circle cx="214" cy="98" r="4" fill="var(--terminal-trace,#08734e)"/>
+<text x="214" y="82" class="small" text-anchor="middle">Writer restarts</text>
+<g class="label" text-anchor="middle"><text x="54" y="169">0</text><text x="214" y="169">0.25</text><text x="374" y="169">0.50</text></g>
+<text x="214" y="198" class="label" text-anchor="middle">Seconds since writes stopped</text>
 </svg>
-</template><img src="assets/17-debian.svg" alt="Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up."></div></div><a href="assets/17-debian.svg">Open original drawing</a></div>
+</template><img src="assets/17-debian.svg" alt="Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up."></div></div><p class="figure-description">The example starts with an empty 2 MB buffer. At 4 MB/s input, a 0.25 s write stall queues 1 MB. Once the writer reaches 8 MB/s it drains the backlog in another 0.25 s while samples keep arriving.</p><a href="assets/17-debian.svg">Open original drawing</a></div>
 <p>Read time from left to right. The climb means new samples are arriving faster than the recorder can finish writing them. The later decline means the backlog is draining. If it hits capacity first, the recording chain may lose samples or stop. A later directory listing can still show plenty of free space. Rehearse the same capture length and destination and note the UTC of any fault. Compare the saved audio at that instant with the live observation. Use the <a href="19-waveform.html#field-diagram">known-gap audio exercise</a> to practise locating a repeatable discontinuity before attributing one to disk performance.</p>
 <div class="section-points"><strong>Key points · What a recording buffer does during a stall</strong><ul>
 <li>A brief stall can be absorbed while there is spare buffer capacity.</li>

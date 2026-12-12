@@ -7,7 +7,7 @@
 <rect width="428" height="87" rx="7" fill="#e0ece1"/>
 <text x="14" y="23" class="stage">GA800 · ANTENNA</text>
 <text x="14" y="50" class="title">Magnetic pickup and RF gain</text>
-<text x="14" y="74" class="body">The ring and amplifier feed the coax.</text>
+<text x="14" y="74" class="body">Coax carries 7374, 7375 and 7376 kHz.</text>
 <path d="M22 91v24m-5-5 5 6 5-6" stroke="#23684f" stroke-width="2" fill="none"/>
 <text x="40" y="111" class="flow">Coax carries wanted and unwanted RF</text>
 </g>
@@ -17,13 +17,13 @@
 <text x="14" y="50" class="title">Select and translate a band</text>
 <text x="14" y="74" class="body">Preselection, gain, tuning and IF filtering.</text>
 <path d="M22 91v24m-5-5 5 6 5-6" stroke="#23684f" stroke-width="2" fill="none"/>
-<text x="40" y="111" class="flow">Translated band can contain many stations</text>
+<text x="40" y="111" class="flow">Sidebands stay 1 kHz from the carrier</text>
 </g>
 <g transform="translate(16 266)">
 <rect width="428" height="87" rx="7" fill="#dbe9e4"/>
 <text x="14" y="23" class="stage">RSP1B · CONVERSION</text>
 <text x="14" y="50" class="title">Digitise the changing voltage</text>
-<text x="14" y="74" class="body">ADC sample rate sets native bit depth.</text>
+<text x="14" y="74" class="body">The samples retain the amplitude changes.</text>
 <path d="M22 91v24m-5-5 5 6 5-6" stroke="#23684f" stroke-width="2" fill="none"/>
 <text x="40" y="111" class="flow">USB samples reach the host processing chain</text>
 </g>

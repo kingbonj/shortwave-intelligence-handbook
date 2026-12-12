@@ -16,6 +16,8 @@ The centre frequency locates the span of captured spectrum. The selected receive
 
 ![A steady centre line continues through successive rows. Variable-width bands on either side represent changing programme modulation. Time runs down in this sketch.](../docs/assets/03-operation.svg)
 
+**Figure reading.** Read across one row for frequency, then follow the thin centre line down through time. A row that narrows around the carrier can mark a pause in speech. Listen at the same instant to test that interpretation on a live broadcast.
+
 Lay a straight edge vertically along the carrier in this schematic. Its frequency stays put while the surrounding occupied bandwidth varies. Now read across just one strip. You are looking at many frequencies at one instant. On the live display, find the edge where new rows arrive before describing which event happened first. A pause in speech can leave the carrier standing. A carrier alone therefore cannot tell you the language, or even that a programme is audible. [PySDR’s spectrogram explanation](https://pysdr.org/content/frequency_domain) shows how successive spectra become an image. Use the [filter-edge diagram](13-passband.md#field-diagram) to relate it to what reaches the speaker.
 
 **Key points · One AM station on a waterfall**

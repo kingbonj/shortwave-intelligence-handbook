@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 292" width="420" height="292" role="img" aria-labelledby="title desc">
+<title id="title">The 7.375 MHz channel through a GNU Radio recording graph</title>
+<desc id="desc">A carrier starts 25 kilohertz above the hardware centre. A translating filter moves it to zero offset and reduces the rate by 50. A Head block limits the file to sixty seconds of complex samples.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#17392e;font-size:16px}.head{font-size:17px;font-weight:bold}.small{font-size:14px}</style>
+<rect width="420" height="292" rx="5" fill="#f6f7ef"/>
+<text x="14" y="24" class="head">Osmocom Source · 2.4 M pairs/s</text>
+<path d="M24 82h368" stroke="#62796f"/>
+<path d="M126 57v26" stroke="#62796f" stroke-dasharray="3 2"/>
+<path d="M260 48v35" stroke="#08734e" stroke-width="3"/>
+<g text-anchor="middle" class="small"><text x="126" y="104">7.350 MHz · centre</text><text x="292" y="104">7.375 MHz · station</text></g>
+<text x="191" y="67" text-anchor="middle" class="small">+25 kHz</text>
+<rect x="14" y="121" width="392" height="65" rx="5" fill="#dbe9e4"/>
+<text x="26" y="146" class="head">Frequency Xlating FIR Filter</text>
+<text x="26" y="172">Shift +25 kHz to DC · decimate by 50</text>
+<path d="M36 186v34m-5 -6 5 6 5 -6" stroke="#08734e" stroke-width="2.6" fill="none"/>
+<text x="54" y="210" class="small">Station now at 0 Hz · 48,000 pairs/s</text>
+<rect x="14" y="226" width="392" height="55" rx="5" fill="#eef0e7"/>
+<text x="26" y="249" class="head">Head → File Sink · complex float32</text>
+<text x="26" y="271" class="small">2,880,000 pairs × 8 B = 23,040,000 B</text>
+</svg>

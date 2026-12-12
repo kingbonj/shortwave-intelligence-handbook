@@ -72,6 +72,8 @@ For a frequency comparison, measure the carrier itself and the effective FFT bin
 
 ![A time marker passes through propagation, receiver buffering and audio playback before reaching the listener.](../docs/assets/15-time.svg)
 
+**Figure reading.** Follow one tick from emission to the speaker. A larger audio buffer can move the heard tick later even if the RF path is steady. Record the receiver and playback settings when comparing apparent arrival times.
+
 Suppose a recorded tick appears 0.2 seconds later than a computer clock display. That single result combines at least the path and processing stages drawn here, plus the uncertainty of the clock and your comparison method. Closing other audio applications or changing a buffer can alter the observed delay while leaving the radio path untouched. For a listening exercise, identify the announced minute and note whether successive ticks are regularly spaced. Keep absolute timing as a separate measurement. Compare the [NIST time-code description](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code) with the part of the waveform you actually measured.
 
 **Key points · Where a received time tick can be delayed**

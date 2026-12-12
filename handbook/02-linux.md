@@ -73,6 +73,8 @@ bash install.sh
 
 ![USB enumeration, a moving waterfall and known-file audio playback test three different layers.](../docs/assets/02-linux.svg)
 
+**Figure reading.** Work down the three rows. A new lsusb entry checks enumeration, fresh waterfall rows after Play check acquisition, and a familiar WAV through the headphones checks desktop playback. A frozen waterfall can still have a convincing picture.
+
 Run the USB comparison with the same terminal open so both lists remain visible. An added entry means the kernel could read a device descriptor. It still leaves open whether your desktop user can start a sample stream. Press Play and watch for **new** waterfall rows. A stationary trace can be the last frame from an earlier run. Finally, play a familiar local audio file through the intended output. If that succeeds while the receiver display moves silently, move on to SDRconnect’s mute, squelch and demodulation settings. The [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/) covers the host, and the [fault-bench procedure](17-debian.md#section-2) follows a reconnect.
 
 **Key points · What each Debian check proves**

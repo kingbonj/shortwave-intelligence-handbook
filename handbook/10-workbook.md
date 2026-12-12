@@ -18,6 +18,8 @@ Start with a charged GA800, a Debian desktop with working sound, the RSP1B and a
 
 ![Measure the starting condition, change one setting, and restore the starting condition before deciding whether the change helped.](../docs/assets/10-workbook.svg)
 
+**Figure reading.** Use a mark on the desk as 0°. Listen at the mark, turn the loop a quarter turn, then return to the mark. Hold frequency and gain steady. The second visit to 0° helps you spot fading during the comparison.
+
 Use the loop’s foot as a pointer and make a removable mark. For each position, listen long enough to transcribe a short phrase. If B sounds clearer but the second A is just as clear, the programme or propagation may have improved during the trial. Repeat on the same channel before keeping the new position. If the result repeats, write the three observations beside the one setting you changed. The same sequence works with a filter preset or RF gain. For a direct application during the workbook, jump to [exercise 12 on the two sidebands](10-workbook.md#exercise-12) or [exercise 19 on small differences](10-workbook.md#exercise-19).
 
 **Key points · The A–B–A test at the listening desk**

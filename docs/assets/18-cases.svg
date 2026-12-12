@@ -3,18 +3,18 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#254b40"/></marker></defs>
 <style>text{font-family:system-ui,sans-serif;fill:#17392e}.label{font-size:16px}.head{font-size:17px;font-weight:700}.small{font-size:14px}.ink,.thin,.green,.rust{fill:none;stroke-linecap:round;stroke-linejoin:round}.ink{stroke:#254b40;stroke-width:2}.thin{stroke:#62796f;stroke-width:1}.green{stroke:#08734e;stroke-width:2.6}.rust{stroke:#b14c22;stroke-width:2.6}</style>
 <rect x="0" y="0" width="420" height="200" rx="5" fill="#f6f7ef"/>
-<text x="18" y="24" class="head" text-anchor="start">Two views on the same absolute RF scale</text>
+<text x="18" y="24" class="head" text-anchor="start">Absolute dial frequency (kHz)</text>
 <text x="18" y="71" class="label" text-anchor="start">View A</text>
 <path class="thin" d="M92 67 L393 67" />
 <path class="green" d="M158 45 L158 67" />
-<path class="rust" d="M245 45 L245 67" />
-<text x="158" y="88" class="small" text-anchor="middle">Station</text>
-<text x="245" y="88" class="small" text-anchor="middle">Centre</text>
+<path class="rust" d="M238 45 L238 67" />
+<text x="158" y="88" class="small" text-anchor="middle">6 000</text>
+<text x="238" y="88" class="small" text-anchor="middle">6 010</text>
 <text x="18" y="137" class="label" text-anchor="start">View B</text>
 <path class="thin" d="M92 133 L393 133" />
 <path class="green" d="M158 111 L158 133" />
-<path class="rust" d="M315 111 L315 133" />
-<text x="158" y="154" class="small" text-anchor="middle">Station</text>
-<text x="315" y="154" class="small" text-anchor="middle">Centre</text>
-<text x="210" y="185" class="small" text-anchor="middle">Change the centre frequency between views.</text>
+<path class="rust" d="M318 111 L318 133" />
+<text x="158" y="154" class="small" text-anchor="middle">6 000</text>
+<text x="318" y="154" class="small" text-anchor="middle">6 020</text>
+<text x="210" y="185" class="small" text-anchor="middle">Left mark = station · right mark = centre spur</text>
 </svg>

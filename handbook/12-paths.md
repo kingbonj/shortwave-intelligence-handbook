@@ -41,6 +41,8 @@ Take a sheet of paper and sketch transmitter, receiver and a rough midpoint. Not
 
 ![A schematic HF ray curves through an ionised region and returns to Earth some distance from the transmitter.](../docs/assets/12-paths.svg)
 
+**Figure reading.** Trace the curve from the transmitter to its return to Earth. The third dot, at the midpoint on the ground, marks a listener beneath the ray. The sketch illustrates how one skywave path can skip over a nearer listener.
+
 Imagine a listener halfway along the ground between the two dots. The ray drawn here passes overhead. The midpoint can receive a weaker signal than the farther endpoint even though it is nearer the transmitter. Other launch angles, additional hops and ground-wave reception can change that outcome. The curve represents gradual refraction through a varying medium. Its height and distance are illustrative. Draw the two endpoints of your own intended path before consulting [NOAA’s D-region absorption map](https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap). That product addresses losses along a path. Deciding whether the selected band returns to Earth is a separate question.
 
 **Key points · A one-hop HF path through the ionosphere**

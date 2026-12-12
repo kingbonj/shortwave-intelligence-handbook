@@ -249,10 +249,11 @@ dialog header { margin-bottom:1.1rem; }
   }
 }
 
-.cover-spectrum { display:block; width:100%; height:auto; background:var(--bg); color:var(--text); }
-.plot-grid { stroke:var(--line); }
-.plot-trace { stroke:var(--terminal-trace,var(--accent)); }
-
+.bench-preview h2 { font:inherit; font-size:var(--reader-font,1rem); font-weight:700; margin:0 0 .65em; }
+.cover .bench-preview figcaption { font-size:var(--reader-font,1rem); gap:.45em; }
+.bench-preview figcaption p { margin:0; line-height:1.5; }
+.cover .bench-preview figcaption a { font-size:inherit; }
+.figure-viewer .figure-description { max-width:68ch; color:var(--text); }
 @media screen {
   :root[data-palette] {
     --diagram-band:color-mix(in srgb,var(--terminal-label) 10%,var(--bg));

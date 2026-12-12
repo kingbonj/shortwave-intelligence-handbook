@@ -58,6 +58,8 @@ A lower floor on an automatically rescaled display can appear just as bright as 
 
 ![Four trials separate computer charger state from listening position. Compare horizontally for power and vertically for site.](../docs/assets/11-portable.svg)
 
+**Figure reading.** Read A to B across the desk row to test the laptop charger. Read A to C down the battery column to test position. If only D is noisy, repeat C to D at the window to check whether the charger effect depends on location.
+
 Here the power column refers to the laptop; the GA800 stays on its own battery throughout. Start at A and compare B at the same desk. Restore A before moving to C. A change from A directly to D alters two things, so a quieter signal there cannot distinguish distance from charger noise. Keep cable layout as similar as the move allows, and check that unplugging the charger leaves the computer awake. Record a nearby clear frequency as well as the wanted programme. The [loop response diagram](04-reception.md#field-diagram) explains why a small accidental rotation can complicate a site comparison.
 
 **Key points · Separate site and power changes**

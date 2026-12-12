@@ -31,6 +31,8 @@ Common interference sources include LED lighting, chargers, computers, displays 
 
 ![An ideal small-loop response has two opposite minima. The diagram shows relative pickup as the loop turns past one distant source.](../docs/assets/04-reception.svg)
 
+**Figure reading.** The centre of the figure-eight is the loop position. Read the distance to the curve as relative pickup from that direction. The two minima lie 180° apart. Aim one at a steady buzz and listen to what happens to the wanted voice.
+
 Imagine the source stays still while you turn the loop through half a revolution. In the sketch the distance from the centre represents the received amplitude. It falls to a minimum twice per full turn, so a minimum alone cannot distinguish opposite directions. A desk, the coax and nearby wiring can spoil this ideal shape. Mark the position where a particular buzz is weakest, then check whether speech is easier to follow there. Keep gain fixed and [return to the starting mark](10-workbook.md#field-diagram) before crediting the change to the antenna. Keep separate notes for different noise sources because they may have different minima.
 
 **Key points · Turn the loop through a noise null**

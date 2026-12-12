@@ -39,6 +39,8 @@ If the estimate and trial differ, look first for a count of one component where 
 
 ![Two 16-bit components occupy four bytes per complex pair. At two million pairs per second that produces eight million bytes each second.](../docs/assets/14-recordings.svg)
 
+**Figure reading.** Read I and Q as two halves of one time sample. Two bytes per component give four bytes per pair. At two million pairs per second, 30 seconds needs 240 MB of payload before any header or metadata.
+
 Think of one sample instant as a row with two columns labelled I and Q. Counting only the first column underestimates the space by half. In this raw-format example a 30-second trial should contain about 240 MB of sample data in decimal units. Divide the actual byte count by elapsed seconds and compare. A large disagreement warrants checking the recorded rate and datatype before starting a long capture. [SigMF’s datatype definitions](https://sigmf.org/) distinguish component size, numeric representation and byte order. The [Debian buffer diagram](17-debian.md#field-diagram) explains why ample free space alone cannot guarantee a gap-free file.
 
 **Key points · Byte budget for a complex sample**

@@ -66,6 +66,8 @@ Compare a saved file twice. If a gap reappears at exactly the same elapsed time,
 
 ![Queued data rises while samples arrive faster than storage accepts them, then falls when the writer catches up.](../docs/assets/17-debian.svg)
 
+**Figure reading.** The example starts with an empty 2 MB buffer. At 4 MB/s input, a 0.25 s write stall queues 1 MB. Once the writer reaches 8 MB/s it drains the backlog in another 0.25 s while samples keep arriving.
+
 Read time from left to right. The climb means new samples are arriving faster than the recorder can finish writing them. The later decline means the backlog is draining. If it hits capacity first, the recording chain may lose samples or stop. A later directory listing can still show plenty of free space. Rehearse the same capture length and destination and note the UTC of any fault. Compare the saved audio at that instant with the live observation. Use the [known-gap audio exercise](19-waveform.md#field-diagram) to practise locating a repeatable discontinuity before attributing one to disk performance.
 
 **Key points · What a recording buffer does during a stall**

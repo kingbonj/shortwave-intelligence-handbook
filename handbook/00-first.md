@@ -49,6 +49,8 @@ Compare your parts with the [manufacturer’s photograph of the controller and l
 
 ![The loop supplies RF to the receiver, USB takes samples to Debian, and SDRconnect turns the selected AM channel into audio.](../docs/assets/00-first.svg)
 
+**Figure reading.** Follow the signal from the controller to your headphones. If the waterfall gains new rows when you press Play, samples have reached Debian. The next checkpoint is the AM detector and its audio output.
+
 Trace the drawing with a finger and stop at the first place you can verify a change. Unplugging the RSP1B removes a USB device. Starting acquisition adds fresh waterfall rows. Unmuting a tuned AM channel can produce hiss even between programmes. Each observation checks a different part of the chain. If you hear hiss, try a scheduled station before reinstalling anything. If you see a carrier and hear no sound at all, follow the [audio branch of the silence procedure](07-troubleshooting.md#section-4). Use the [RSP1B getting-started material](https://sdrplay.com/product/rsp1b/) to identify the receiver connections.
 
 **Key points · From loop to loudspeaker**

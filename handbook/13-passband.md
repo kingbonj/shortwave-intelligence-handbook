@@ -22,6 +22,8 @@ Use the passband calculator below to put numbers on that choice. Its edges are i
 
 ![An AM receiver centred at 6000 kHz with a 6 kHz total filter has nominal edges at 5997 and 6003 kHz.](../docs/assets/13-passband.svg)
 
+**Figure reading.** Start at the tall 6,000 kHz carrier and move 3 kHz in either direction to the filter edges. Both sidebands share the 6 kHz total width. A tone 1 kHz from the carrier on either side falls inside the shaded band.
+
 Put a 1 kHz test tone on an imaginary AM transmitter at 6000 kHz. It produces sideband components at 5999 and 6001 kHz, both within the shaded region. A 4 kHz tone would put components at 5996 and 6004 kHz, beyond the nominal edges. This is why narrowing a filter can make consonants less distinct even as neighbouring interference falls. Real filter skirts roll off gradually. The sketch marks nominal limits. Use the calculator below to predict the edges at another centre, then compare with the [filter responses illustrated by PySDR](https://pysdr.org/content/filters).
 
 **Key points · Read a 6 kHz AM passband**
@@ -51,6 +53,8 @@ For synchronous AM, the detector uses a local carrier reference locked to the re
 **Section summary.** Follow the envelope over several RF cycles, then connect its repetition rate to the spacing of the sidebands.
 
 ![The carrier oscillates rapidly while its amplitude follows the slower audio tone.](../docs/assets/am-envelope.svg)
+
+**Figure reading.** Follow the upper outline for one slow cycle. The rapid oscillations inside are the RF carrier. The time between successive crests of the outline is one period of the modulating tone that an AM detector can recover.
 
 The frequency sketch earlier in this chapter spread the signal out along the dial. Here the horizontal axis is time. Follow the tops of the fast oscillations with your eye. Their outline repeats at the audio tone frequency. An envelope detector recovers that slower change. In a real broadcast many audio frequencies contribute to the outline, and selective fading can distort it. Compare the shape with the [waterfall view of a programme](03-operation.md#field-diagram).
 

@@ -5,11 +5,11 @@
 <rect x="0" y="0" width="420" height="192" rx="5" fill="#f6f7ef"/>
 <rect x="18" y="20" width="384" height="47" rx="5" fill="#dbece3"/>
 <text x="29" y="49" class="head" text-anchor="start">lsusb</text>
-<text x="150" y="49" class="label" text-anchor="start">USB device enumerated</text>
+<text x="150" y="49" class="label" text-anchor="start">Compare unplugged / plugged in</text>
 <rect x="18" y="78" width="384" height="47" rx="5" fill="#eef0e7"/>
 <text x="29" y="107" class="head" text-anchor="start">Waterfall</text>
-<text x="150" y="107" class="label" text-anchor="start">Samples reach the display</text>
+<text x="150" y="107" class="label" text-anchor="start">Press Play and watch for new rows</text>
 <rect x="18" y="136" width="384" height="47" rx="5" fill="#dbece3"/>
 <text x="29" y="165" class="head" text-anchor="start">Play a file</text>
-<text x="150" y="165" class="label" text-anchor="start">Desktop output route works</text>
+<text x="150" y="165" class="label" text-anchor="start">Hear a known WAV on headphones</text>
 </svg>

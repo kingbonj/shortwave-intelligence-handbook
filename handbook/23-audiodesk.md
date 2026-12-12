@@ -75,6 +75,19 @@ pactl list short sources
 
 **Prove separation as well as signal.** While the decoder input meter follows SDRconnect, briefly mute the receiver’s playback stream. The decoder meter should fall with it. Play an unrelated desktop sound on the normal speakers. If that sound appears at the decoder too, inspect the selected monitor and application routing before interpreting a decode. Restore the receiver stream, then repeat with a known test signal. [PipeWire Pulse-compatible null sink](https://docs.pipewire.org/page_pulse_module_null_sink.html)
 
+### Which end of RadioFeed goes in each tab?
+
+**Section summary.** Match each application to the direction in which it moves programme audio.
+
+![Two pavucontrol selections route SDRconnect playback into RadioFeed and fldigi capture from its monitor, with desktop alerts on a separate output.](../docs/assets/decoder-audio-route.svg)
+
+**Figure reading.** Start at Playback while the receiver is playing. Its output feeds the virtual sink named RadioFeed. Move down to Recording while fldigi has its input open. Select Monitor of RadioFeed there. Muting only SDRconnect should drop the decoder meter even while a desktop alert remains audible on the speakers.
+
+**Key points · Which end of RadioFeed goes in each tab?**
+
+- If the receiver row is missing, start audio playback. If the decoder row is missing, open its capture stream.
+- A meter that follows your microphone points to the wrong recording source.
+
 **Key points · Route live audio through PipeWire, WirePlumber and pavucontrol**
 
 - Route SDRconnect playback into the chosen sink.

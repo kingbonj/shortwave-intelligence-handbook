@@ -54,6 +54,8 @@ Two recordings of the same transmitted programme can contain identical announcer
 
 ![An archive excerpt and a repost may both descend from one original aircheck, giving two copies of a single observation.](../docs/assets/20-archives.svg)
 
+**Figure reading.** Trace both branches back to the same aircheck. If two copies share a clipped syllable and a dropout at the same elapsed times, record their possible common origin before counting independent reception reports.
+
 Play the same ten seconds of both copies and listen for an accidental feature such as a clipped syllable followed by a click. Matching programme words can occur in independent recordings of the same broadcast. Matching cuts and defects at several identical offsets give a stronger reason to suspect a shared source. Another transcode can alter the bytes without altering those events. Draw the two branches on your evidence card and leave the identity of the original recordist open unless documented. The [E03 format exercise](05-signals.md#field-diagram) gives you a known example for distinguishing programme structure from recording defects.
 
 **Key points · How two copies can share a single witness**
