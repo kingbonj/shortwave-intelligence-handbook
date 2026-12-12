@@ -16,7 +16,7 @@ For a package-by-package lookup, open the [software directory and official proje
 | Check controller power and impedance | [Chelegance controller specification photograph](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-controller-interface-e1793159944835.webp) | The pictured version specifies a 50 Ω interface, internal rechargeable cell and USB-C charging. Its maximum gain figure is a supplier specification. |
 | Set the loop away from the desk | [Chelegance remote-placement illustration](https://chelegance.com/wp-content/uploads/2022/06/deshibo-ga800-active-loop-antenna-remote-placement.webp) | Compare the separated loop and controller arrangement with the direct-mount option. |
 
-The official GA800 materials located for this edition are the product record and manufacturer illustrations. A separately downloadable manufacturer-issued GA800 instruction manual could not be verified. Use the **leaflet supplied with your revision** for switch markings and charging indications. The GA450 is a different model. For kit variations, [K-PO’s listing](https://www.k-po.com/product/deshibo-ga-800/) and [WiMo’s listing](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna) are distributor references.
+Chelegance provides a GA800 product page and assembly illustrations. A separate manufacturer-issued GA800 manual could not be verified. Use the **leaflet supplied with your revision** for switch markings and charging indications. The GA450 is a different model. For kit variations, [K-PO’s listing](https://www.k-po.com/product/deshibo-ga-800/) and [WiMo’s listing](https://www.wimo.com/en/ga-800-active-receiving-loop-antenna) are distributor references.
 
 > [!NOTE]
 > **Models can share a product photograph**
@@ -75,7 +75,7 @@ The official GA800 materials located for this edition are the product record and
 
 ## 8.4 Broadcast schedules and UK references
 
-**Section summary.** A broadcaster’s service page and a regulator’s guidance answer different desk questions.
+**Section summary.** Use the broadcaster’s schedule for time, frequency and mode. For UK reception and disclosure rules, consult the linked legislation and Ofcom guidance.
 
 A schedule identifies a *planned transmission*. Use the edition covering the listening date and check your UTC clock. The [Radio Romania International winter 2026–27 schedule](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) supplies the French-service example in the walkthrough. For the historical material, [Priyom](https://priyom.org/number-stations/station-schedule) is an independent research source.
 
@@ -118,7 +118,7 @@ For UK reception rules consult [Ofcom’s radio equipment guidance](https://www.
 | **VFO** | Variable frequency oscillator. In the application its tuned frequency identifies the channel you are listening to. |
 | **Waterfall** | Successive spectra arranged in time. Each new line shows that another display interval has elapsed. |
 
-**Evidence at the bench, 12 December 2026.** Check the model and revision against the item on your desk. The available GA800 illustrations and distributor leaflet leave the charge indication and supplied adaptors dependent on the kit. SDRplay documents its Linux targets. A Debian archive entry confirms that a binary exists for that architecture. To establish that a sid station works, keep the kernel, API and application versions with a receiver-open, tune, record and replay log. An off-air observation establishes reception for one place and time. The publisher’s schedule alone establishes a plan. Hardware specifications and package lists describe the linked versions. The worked exercises are operating procedures awaiting a local station log.
+**Checking the documents against your station.** Match the GA800 markings to the leaflet supplied with your kit. For the RSP1B on Debian sid, note your kernel, API and receiver application versions when you first tune, record and replay a programme. That record tells you which combination worked on your hardware. The Debian procedures in this handbook have not been tested on a physical GA800/RSP1B station.
 
 > [!NOTE]
 > **A decibel needs a reference**
@@ -223,4 +223,4 @@ Read the unit printed *beside* the digits before moving the dial. In a schedule 
 **Chapter key points**
 
 - Write down the model or build that a quoted value applies to.
-- Use the conversion card and reading guide to carry a calculation or citation back to the log.
+- Keep the unit beside each dial reading. A schedule entry of 7375 kHz is 7.375 MHz on the receiver.

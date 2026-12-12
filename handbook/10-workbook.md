@@ -36,7 +36,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 3. Attach one end of the BNC lead to the controller’s **receiver output**. Couple the other end to the adaptor. Leave the adaptor’s threaded SMA end free until you check the receiver’s bias-T in exercise 02. Support the cable so it cannot pull on the socket.
 4. Draw the connections you actually made. Use a second colour for the cable between the computer and the RSP1B’s square USB Type-B socket. Mark the separate charging port on the GA800. If your controller differs from the picture, identify its two RF connections from its leaflet before proceeding.
 
-**Checkpoint.** Trace the signal with your finger from loop to free SMA plug. You should be able to point to the controller output and explain where each device gets power. [Chelegance product photographs](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) · [Hardware guide](01-hardware.md)
+**Checkpoint.** Trace the signal with your finger from loop to free SMA plug. Point to the controller’s RF output. The controller uses its battery and the RSP1B takes power from the computer over USB. [Chelegance product photographs](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) · [Hardware guide](01-hardware.md)
 
 **Desk diagram.** [Two power paths at the desk](01-hardware.md#field-diagram)
 
@@ -65,7 +65,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 ### 03. Hear something you can identify
 
-**Section summary.** Finish a first tune with a piece of programme evidence.
+**Section summary.** Tune an AM broadcast and write down one phrase, announcement or musical cue you hear.
 
 1. Run `date -u` in Terminal. Find an analogue broadcast whose UTC interval includes that time and whose target includes your area. Copy its frequency in kHz. The [first-broadcast walkthrough](00-first.md) gives a dated western Europe example.
 2. In SDRconnect select **Control → Mode → AM**. Choose a **Filter Preset** near 6 kHz total width, turn squelch off and set the listening volume low. In **Audio → Audio Device**, choose the output that plays a local sound file.
@@ -267,7 +267,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 3. Return to the original width. Enable asymmetric filter adjustment on **Aux SP**. Move the passband edge on the interfering side inward towards the carrier, **keeping the opposite edge in place**. Watch the shaded region to verify which edge moved. [SDRplay asymmetric filter demonstration](https://www.youtube.com/watch?v=IvS3h4ZKxtc)
 4. Select **SAM** if offered in your build and give the detector time to settle. Compare the cleaner side at similar audio volume. For a fair repeat, replay the same IQ passage using exercise 14. Return to AM and restore the original filter afterwards.
 
-**Checkpoint.** You should be able to describe which side you rejected and whether speech became easier to follow. If both sides narrowed together, check the asymmetric-filter toggle before repeating.
+**Checkpoint.** Note which edge you moved and whether you could distinguish more words afterwards. If both sides narrowed together, check the asymmetric-filter toggle before repeating.
 
 **Desk diagram.** [Read a 6 kHz AM passband](13-passband.md#field-diagram)
 
@@ -296,7 +296,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 ### 14. Decide which recording to keep
 
-**Section summary.** Choose the capture that preserves the evidence the next listener needs.
+**Section summary.** Choose audio to replay the programme or IQ to retune a nearby channel afterwards.
 
 1. Open Terminal and run `mkdir -p ~/shortwave-lab/recordings`, then `cd ~/shortwave-lab/recordings`, `pwd` and `df -h .`. Copy the absolute folder path. In SDRconnect **Preferences**, select that folder as the recording destination. Start the local RSP1B on a public signal you may record.
 2. Open **Recording** in the lower tool area. In its recording settings choose **IQ**, note the sample rate and encoding if shown, and set pre-roll to zero if enabled. For 16-bit I plus 16-bit Q, multiply pairs/s by 4 and by 30 for the expected bytes. Other encodings require their own byte count.
@@ -338,7 +338,7 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 
 ## Measurement bench · show how much you know
 
-**Section summary.** Use numerical fixtures and repeat trials to put limits on conclusions about the live station.
+**Section summary.** Use two known tones to check frequency resolution. On air, compare a returned reading with the first before attributing a small change to the receiver.
 
 ### 16. Resolve two nearby carriers
 
@@ -427,7 +427,7 @@ A stable-looking peak can inherit an offset from the receiver clock. Its movemen
 
 1. Choose an existing broadcast bookmark or the two-carrier IQ file. Copy just the settings needed to reopen it. For a broadcast, include UTC, kHz, mode, width and antenna power. For a file, include the filename, sample rate and I/Q order.
 2. Put the receiver in its ordinary stopped state, or close the file. Use your card to open the saved source once. With a scheduled broadcast listen for programme audio. With the example IQ file look for peaks near +1,000 and +1,040 Hz using the longer window.
-3. Add the first detail you had to look up. If reception has faded, write the last successful checkpoint and the next check. This is enough to finish the skill on your own.
+3. Add the first detail you had to look up. If reception has faded, write the last successful checkpoint and the next check.
 
 **Example card.** Two-carrier file, 48,000 complex pairs/s, left I and right Q. Open using the chapter 09 analysis, use 8,192 samples and check the two positive offsets. If they appear on the negative side, check the channel order. [Replay and file checks](14-recordings.md#section-4)
 
@@ -443,5 +443,5 @@ A stable-looking peak can inherit an offset from the receiver clock. Its movemen
 
 **Chapter key points**
 
-- Each exercise has a checkpoint that can be shown to a second operator.
-- An inconclusive observation is reusable if its settings, evidence and next test survive.
+- On your station card, record one tune you can repeat, including UTC, dial, mode and filter width.
+- If two settings sound equally clear, record both settings and the phrase you heard.

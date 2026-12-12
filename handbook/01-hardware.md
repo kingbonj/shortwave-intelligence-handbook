@@ -125,7 +125,7 @@ The GA800 is advertised as tune-free: it does not require the physical resonant-
 
 ## 1.4 Commission the station in stages
 
-**Section summary.** Commission the station one boundary at a time, leaving a record of the first successful test at each boundary.
+**Section summary.** Check when Debian first lists the RSP1B, when the waterfall starts moving and when you first hear intelligible audio. If setup stops, the last result tells you where to resume.
 
 Leave some slack between the desk and the loop. Turning the loop should not twist the RSP1B’s SMA connector. On a shared desk, label the controller-to-receiver lead at both ends. Put the receiver where you can reach the USB plug without pulling the antenna over. Choose a position you can find again and describe it in your notebook.
 
@@ -191,7 +191,7 @@ Imagine a broadcaster on **7375 kHz** transmitting a steady **1 kHz** audio tone
 
 ### Signal path inside the receiving station
 
-**Section summary.** Follow one tone through the drawing. At each handoff, ask what you could plug in or display to observe it.
+**Section summary.** Follow a 1 kHz tone from the two sidebands visible on the spectrum to the single pitch you hear in AM.
 
 ![The GA800 converts a changing magnetic field into an RF voltage. The RSP1B selects, translates and digitises a band. On Debian, SDRconnect selects one channel and recovers audio.](../docs/assets/hardware-signal-path.svg)
 
@@ -296,7 +296,7 @@ Counting codes tells you how finely a full-scale range is divided. Analogue nois
 
 ## 1.10 Read specifications as operating limits
 
-**Section summary.** Use the datasheet to bound an operating decision, then use a listening test to judge the outcome.
+**Section summary.** Use the RSP1B datasheet to interpret oscillator stability, noise figure, bias-T power and the maximum recommended input level.
 
 | Quantity | How to interpret it at the desk |
 | --- | --- |

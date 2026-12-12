@@ -25,7 +25,7 @@ PRACTICE-RECEIVER
 
 ## Compare your log
 
-**Section summary.** Keep the evidence you heard separate from the coordinates assigned to the file. Use this example after listening.
+**Section summary.** Compare the name and reference word you heard with the log below. The dial reading comes from the file’s assigned centre frequency.
 
 | Field | Completed practice entry |
 | --- | --- |
@@ -34,7 +34,7 @@ PRACTICE-RECEIVER
 | Programme and evidence | Alder Beacon Radio. Three rising notes precede the spoken name. The reference word is **lantern**. The name is repeated at sign-off. |
 | Confidence | Programme confirmed within the exercise by the announcement. Transmitter site unknown or inapplicable. There was no over-the-air transmission. |
 
-To keep your own entry, open the [operator log with the practice dial filled in](operator-log.html?frequency=7375&mode=AM&station=Alder%20Beacon%20Radio). Mark it as synthetic replay in your notes so a later search can distinguish it from a reception.
+Record 7375 kHz and AM on your log sheet, or [open a browser log entry for Alder Beacon Radio](operator-log.html?frequency=7375&mode=AM&station=Alder%20Beacon%20Radio). Mark the source as synthetic replay so you can distinguish it from an on-air reception.
 
 > [!NOTE]
 > **Two clocks in one notebook**

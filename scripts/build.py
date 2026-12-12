@@ -42,7 +42,7 @@ CHAPTERS = [
     ('21-timetable', 'Signal timetables and frequency lists', 'UTC listening slots, station frequencies and updated schedules'),
     ('22-software', 'Software directory', 'Receiver applications, decoders, audio tools, Debian commands and official downloads'),
     ('23-audiodesk', 'Debian audio setup lab', 'Install SDRconnect and route receiver audio into players, editors and decoders'),
-    ('24-iqdesk', 'Debian IQ setup lab', 'Connect alternative receivers, capture complex samples and validate DRM and SigMF handoffs'),
+    ('24-iqdesk', 'Debian IQ setup lab', 'Connect another receiver application, decode DRM and save IQ samples with their tuning information'),
     ('25-sid', 'Run the station on Debian sid', 'Check unstable packages, build missing tools from maintainer source and recover after upgrades'),
     ('26-frequency', 'Numbers-station frequency appendix', 'Find a UTC slot, identify a signal and check public broadcast schedules'),
 ]
@@ -167,7 +167,7 @@ def page(active, heading, body, footer=''):
     desk_nav += '<a href="pdf.html"' + (' aria-current="page"' if active == 'pdf' else '') + '>Download PDF</a>'
     return f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="text-scale" content="scale"><meta name="color-scheme" content="light dark"><title>{escape(heading)} | {escape(TITLE)}</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#172b22"><link rel="icon" type="image/svg+xml" href="assets/station-badge.svg?v=2"><link rel="apple-touch-icon" href="assets/station-maskable-192.png?v=2"><link rel="stylesheet" href="assets/fonts/faces.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/palettes.js"></script><script src="assets/theme.js"></script><script defer src="assets/reader.js"></script><script defer src="assets/book-index.js"></script><script defer src="assets/search.js"></script></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/station-badge.svg" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance. <a href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">Corrections · kingbonj</a></footer></main></div></body></html>'''
+<body><a class="skip" href="#content">Skip to content</a><header class="mast"><a href="index.html" class="identity"><img src="assets/station-badge.svg" alt="" width="38" height="38"><span>Shortwave <small>Field handbook</small></span></a>{SEARCH_FORM}{TOOLS}</header><nav class="desk-nav" aria-label="Operator shortcuts">{desk_nav}</nav><div class="shell"><aside class="sidebar"><nav class="desktop-nav" aria-label="Chapters">{nav(active)}</nav><details class="mobile-nav"><summary>Chapter navigation</summary><nav aria-label="All chapters">{nav(active)}</nav></details></aside><main id="content">{body}{footer}<footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026 · <a href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">Corrections · kingbonj</a></footer></main></div></body></html>'''
 
 write_spectrum(OUT / 'assets')
 write_atlas(OUT / 'assets')
@@ -248,7 +248,7 @@ cover_plot = themed_drawing('assets/two-carrier-spectrum.svg',
                             'Two spectra of the same synthetic IQ file. The 21 ms view has one peak. '
                             'The 171 ms view separates the two tones.')
 station_mark = (OUT/'assets/station-mark.svg').read_text(encoding='utf-8')
-body = home(TITLE, SUBTITLE, CHAPTERS, station_mark, cover_plot).replace('<p class="validation-note"', atlas + '<p class="validation-note"')
+body = home(TITLE, SUBTITLE, CHAPTERS, station_mark, cover_plot, atlas)
 (OUT/'index.html').write_text(page('index','Overview',body), encoding='utf-8')
 log_body = (ROOT/'scripts'/'operator-log.html').read_text(encoding='utf-8')
 (OUT/'operator-log.html').write_text(page('operator-log','Operator log',log_body), encoding='utf-8')

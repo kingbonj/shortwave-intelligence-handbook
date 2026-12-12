@@ -6,16 +6,20 @@
 
 ## 6.1 Keep a reproducible station log
 
-**Section summary.** Make the first log entry useful even when the station is unidentified.
+**Section summary.** Log the UTC interval, dial and a phrase or sound you heard. You can add the station name later.
 
 For lawful public broadcasts and authorised reference signals, keep a UTC-based record of frequency, demodulation mode, receiver software version, antenna orientation, gain settings and reception quality. Note the source of the expected frequency and the date on which it was consulted. Use a neutral identifier rather than asserting a station identity you have not established.
 
-```csv
-utc,frequency_khz,mode,source,antenna_power,quality,notes
-2026-12-11T20:00:00Z,,AM,public broadcaster schedule,battery,,illustrative blank example
-```
+For a first entry, try the [Alder Beacon practice recording](practice.html). Use the UTC time when you played it. Fill in the remaining fields from what you heard.
 
-The example is a template, not an actual reception log. Private logs and recordings should remain outside the public project repository.
+| Field | What to enter |
+| --- | --- |
+| Frequency and mode | 7375 kHz, AM, 6 kHz filter |
+| Programme | Alder Beacon Radio, identified by the spoken name |
+| Source and site | Synthetic IQ replay. No transmitting site. |
+| Notes | Three rising notes before the announcement. Reference word “lantern”. |
+
+For an on-air entry, substitute the dial reading and sounds you actually heard. If the programme never identified itself, enter “Unidentified” and keep the name from the schedule in your notes.
 
 > [!NOTE]
 > **Why a notebook needs two clocks**

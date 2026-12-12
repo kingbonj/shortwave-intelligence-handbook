@@ -12,14 +12,14 @@
 
 **Figure reading.** Identify each fitting by its fastening and its centre. A BNC collar locks onto two lugs. The receiver end of the adaptor has a threaded nut with a pin inside it. A similar-looking end with a centre socket is the wrong mating part. Compare the actual kit with the [GA800 assembly guide](https://www.passion-radio.com/index.php?controller=attachment&id_attachment=1608).
 
-1. **Prepare the loop.** Charge the controller as its leaflet directs, disconnect its charger and switch it off. Seat the loop on the controller. Lock the BNC receiver lead to the controller’s marked radio output and fit the BNC-to-SMA adaptor to the free end. Rest the coax on the desk. Leave the SMA end loose.
+1. **Prepare the loop.** Charge the controller as its leaflet directs, disconnect its charger and switch it off. Seat the loop on the controller. Lock the BNC receiver lead to the controller’s marked radio output and fit the BNC-to-SMA adaptor to the free end. Rest the coax on the desk with the SMA plug disconnected from the RSP1B.
 2. **Prove USB first.** If SDRconnect is missing, follow the [Debian installation steps](02-linux.md#section-2). Run `lsusb`, connect the RSP1B by its USB data lead and run it again. Select the local receiver in SDRconnect and press **Play**. Look for new waterfall rows. Open the receiver controls and confirm **Bias-T off**. If its state is unclear, keep the coax disconnected.
 3. **Complete the RF path.** Stop the stream and unplug receiver USB. Support the RSP1B, align the SMA plug straight and tighten with your fingers. Switch on the battery-powered GA800, reconnect USB, resume reception and confirm Bias-T is still off. [Detailed connection sequence](00-first.md#section-3)
 
 > [!NOTE]
 > **Why the last connector waits**
 >
-> The receiver can send DC out of its antenna socket. Leaving the coax loose lets you read the Bias-T setting while the loop still has a physically separate power path.
+> The receiver can send DC out of its antenna socket. Keep the SMA plug out of the antenna socket during the USB test. The receiver then has no electrical connection to the GA800 while you check the Bias-T setting.
 
 **Key points · Connection**
 

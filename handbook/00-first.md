@@ -45,18 +45,18 @@ Compare your parts with the [manufacturer’s photograph of the controller and l
 3. **Attach the receiver lead.** Identify the controller’s separate radio output from its markings or leaflet. Lock one end of the BNC-to-BNC cable there. Fit the adaptor onto the far end of the cable the same way. Hold the metal bodies and lightly draw them apart to check each bayonet has caught. A half-locked connector can work until the cable moves.
 4. **Park the free SMA end beside the RSP1B.** **Leave it disconnected** while you install SDRconnect and check **Bias-T** in section 3. This switch can send DC power out through the receiver’s antenna socket. The GA800 already has its own supply. [RSP1B hardware and getting started](https://sdrplay.com/product/rsp1b/)
 
-**Bench check.** You should be able to trace one RF path from loop to receiver, and a separate USB data path from receiver to computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md) · [What happens to the signal inside each box](01-hardware.md#section-7)
+**Bench check.** Trace the RF path from the loop to the RSP1B, then the USB data path from the RSP1B to the computer. The computer’s headphone socket plays audio and has no place in the RF path. [Hardware and assembly](01-hardware.md) · [What happens to the signal inside each box](01-hardware.md#section-7)
 
 A short metal adaptor feels almost weightless in your hand. Add a hanging length of coax and an accidental movement at the far end can twist the small receiver connector. Lay the cable on the desk with a relaxed curve near the RSP1B. Moving the computer slightly should take up slack before it pulls on that fitting.
 
 **Key points · Assemble up to the receiver end of the coax**
 
 - Seat the loop and support the controller on a firm surface.
-- Leave the receiver-end SMA loose until the bias-T check.
+- Keep the SMA plug disconnected from the RSP1B while you check that bias-T is off.
 
 ### From loop to loudspeaker
 
-**Section summary.** Use the diagram to decide where the next observation belongs.
+**Section summary.** Follow the coax to the receiver, the USB lead to Debian and the audio path to the speakers. A moving waterfall tells you samples have reached the computer.
 
 ![The loop supplies RF to the receiver, USB takes samples to Debian, and SDRconnect turns the selected AM channel into audio.](../docs/assets/00-first.svg)
 

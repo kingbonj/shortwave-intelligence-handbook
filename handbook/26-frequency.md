@@ -100,7 +100,7 @@ MONITORING-PROGRAMMES
 
 ## Sources, coverage and updates
 
-**Section summary.** Use the downloadable tables to audit coverage, work offline or compare print editions. The update date applies to the snapshot. Each source has its own publication cycle.
+**Section summary.** Use the source dates to decide whether a printed slot still applies. To see which listings changed, compare the previous and current entries below.
 
 For designations or activity reported since this edition, open the [current ENIGMA 2000 newsletter](http://www.signalshed.com/newsletters/CEN.pdf), the [ENIGMA issue archive](https://priyom.org/enigma-2000) or [Numbers & Oddities reports and recordings](https://www.numbersoddities.nl/).
 

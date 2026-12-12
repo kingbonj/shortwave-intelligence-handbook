@@ -179,9 +179,9 @@ If the antenna and software were both changed, return one to the known baseline 
 
 ## 7.8 Three faults that all sound like silence
 
-**Section summary.** Use three quiet-station examples to connect each symptom to its first useful test.
+**Section summary.** Check what still works when sound disappears. Desktop playback, fresh waterfall rows and a recording of the intended programme each rule out a different fault.
 
-| Worked case | Fastest discriminating test | Next action and stopping point |
+| Worked case | First check | Next action and stopping point |
 | --- | --- | --- |
 | The receiver worked until headphones were unplugged. The waterfall still moves and the carrier has sidebands. | Play a local sound through the desired speakers, then inspect **Audio → Audio Device** in SDRconnect. | Select the same working output and check receiver mute. Once speech returns, preserve the RF settings. |
 | Audio cuts out only during IQ capture. The USB tree remains stable. | Replay twice across the same timestamp. Then compare a short audio capture and IQ capture on the same destination. | A gap at the same file position suggests a capture defect. A gap that moves suggests playback load. Record destination free space and the rate that first fails before testing another disk. |
@@ -189,7 +189,7 @@ If the antenna and software were both changed, return one to the known baseline 
 
 A useful repair report ends with the test that would expose the fault again. For the headphones case, disconnect and reconnect them once, restore the intended output and confirm the programme returns. For intermittent IQ loss, repeat the original duration and sample rate. A five-second success cannot close a fault first observed after twenty minutes.
 
-Practise choosing a discriminating test in [six worked fault cases](18-cases.md).
+For an example where raising gain makes speech harder to understand, [follow the overload case](18-cases.md#section-1).
 
 > [!NOTE]
 > **Three controls that can silence a healthy station**

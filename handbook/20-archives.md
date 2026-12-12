@@ -252,7 +252,7 @@ The trail changes in the May 2014 issue of *Numbers & Oddities*. On page 3, edit
 
 ## 20.12 A reader’s guide to all 14 Signalshed listings
 
-**Section summary.** Choose a source by the question you want answered. All 14 entries in the directory’s “Links – Sites of Interest” block are accounted for below, in their original order. The two period books and the legacy software download are separate entries.
+**Section summary.** Use the Signalshed directory to find period logbooks, recordings and contemporary listener reports. The table follows the directory’s original order so you can find the corresponding entry there.
 
 | Source | Where to start and what it preserves |
 | --- | --- |

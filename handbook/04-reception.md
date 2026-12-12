@@ -69,7 +69,7 @@ On the broad top of an ideal loop response, a small turn changes pickup only sli
 | Receiver | Gain, filter width, sample rate, bias-T state |
 | Observation | Relative noise floor, intelligibility and overload symptoms |
 
-Repeat on different days before treating a result as a general finding. No controlled measurements for this handbook's particular reference station have yet been supplied.
+Record how much speech you could follow at each position. A clearer voice at the window today gives you a place to try when the programme returns.
 
 > [!NOTE]
 > **A fair comparison survives a missing reading**

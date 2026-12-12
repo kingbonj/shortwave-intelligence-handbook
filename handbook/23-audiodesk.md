@@ -4,7 +4,7 @@
 
 If you have yet to hear a programme, begin with the [first broadcast desk card](desk-card.md). Debian 13 (trixie) supplies the stable package examples. Sid users can check an optional package in the [sid guide](25-sid.md#section-1).
 
-| Goal | Install or use | Handoff | Success looks like |
+| Goal | Install or use | Signal or file path | Success looks like |
 | --- | --- | --- | --- |
 | First analogue broadcast | SDRconnect and a working desktop audio output | RSP1B USB → SDRconnect → headphones | Speech, a moving waterfall and a repeatable tuning change |
 | Edit or replay speech | Audacity or VLC | Demodulated WAV, or desktop audio monitor | Same phrase at the same elapsed time |
@@ -23,7 +23,7 @@ If you have yet to hear a programme, begin with the [first broadcast desk card](
 | You hear a public programme | [Record a short WAV](23-audiodesk.md#section-2) | The same phrase plays back from disk. |
 | A decoder is open but its meter is still | [Route the receiver stream](23-audiodesk.md#section-3) | Muting just SDRconnect also quiets that meter. |
 
-If the receiver hears only hiss, you can still learn the audio handoff using the supplied [RTTY audio exercise](23-audiodesk.md#section-5). Return to a scheduled broadcast when the live path is available.
+If the receiver hears only hiss, you can still test the decoder input with the supplied [RTTY audio exercise](23-audiodesk.md#section-5). Return to a scheduled broadcast when the live path is available.
 
 > [!NOTE]
 > **A live waterfall and a silent application**
@@ -135,8 +135,8 @@ PY
 
 1. Install `sudo apt install fldigi pulseaudio-utils pavucontrol`. Start `fldigi` as your user, complete its first-run wizard for receive-only use, and choose a PulseAudio-compatible capture path in the sound-card settings. Leave rig control and PTT unused.
 2. Select RTTY **45.45 baud**, **170 Hz shift**, five-bit Baudot. Save the handbook’s [generated RTTY test audio](../docs/assets/test-rtty-audio.wav) to Downloads. This is a mono audio file with a 2125 Hz mark and 1955 Hz space. It contains six repetitions of **TEST**.
-3. Create RadioFeed as above. Start fldigi receiving and select **Monitor of RadioFeed** for it. From a terminal run `paplay --device=RadioFeed "$HOME/Downloads/test-rtty-audio.wav"` (adjust the path if your browser saved it elsewhere). Click the pair of traces in fldigi’s waterfall so the two tuning markers straddle both tones, centred around **2040 Hz**. Replay the file to give the decoder a fresh start. Read **TEST** repeatedly. If the traces line up but only gibberish appears, check baud, shift and the reverse setting; change one at a time.
-4. For live reception, stop the test player. Choose a public amateur RTTY transmission, use USB on SDRconnect, route its playback to RadioFeed, and line up fldigi’s two markers on the received tones. The test file proves the decoder path even on an empty band. A live two-tone signal alone cannot establish that the transmission uses this RTTY format. [fldigi project and operating guides](https://w1hkj.org/)
+3. If RadioFeed is missing, [create the virtual audio output](#section-3). Start fldigi receiving and select **Monitor of RadioFeed** for it. From a terminal run `paplay --device=RadioFeed "$HOME/Downloads/test-rtty-audio.wav"` (adjust the path if your browser saved it elsewhere). Click the pair of traces in fldigi’s waterfall so the two tuning markers straddle both tones, centred around **2040 Hz**. Replay the file to give the decoder a fresh start. Read **TEST** repeatedly. If the traces line up but only gibberish appears, check baud, shift and the reverse setting; change one at a time.
+4. For live reception, stop the test player. Choose a public amateur RTTY transmission, select upper sideband (USB) in SDRconnect, route its playback to RadioFeed, and line up fldigi’s two markers on the received tones. The test file proves the decoder path even on an empty band. A live two-tone signal alone cannot establish that the transmission uses this RTTY format. [fldigi project and operating guides](https://w1hkj.org/)
 
 > [!NOTE]
 > **Two tones are only the start of a teleprinter message**
@@ -145,7 +145,7 @@ PY
 
 **Key points · fldigi: decode a known RTTY message, then switch to RF**
 
-- Match the fixture’s speed, shift and polarity.
+- For the supplied file, set 45.45 baud and 170 Hz shift. Check the reverse setting if the decoder shows characters other than TEST.
 - Move to receiver audio only after the expected text appears.
 
 ## WSJT-X: compare a sample FT8 decode with the live 15-second cycle
@@ -164,24 +164,23 @@ PY
 
 **Key points · WSJT-X: compare a sample FT8 decode with the live 15-second cycle**
 
-- Confirm a sample decode before routing live USB audio.
+- Decode the WSJT-X sample file first. For live FT8, route the sound from SDRconnect’s upper-sideband detector to WSJT-X.
 - Compare the host UTC clock with the mode’s 15-second cycle.
 
-## Browser log, spreadsheet and maintenance utilities
+## Save a log entry and check the CSV
 
 **Section summary.** Check the path from a log entry to an exported file before the log grows large.
 
-1. To use the local operator log on Debian, install either `sudo apt install firefox-esr` or `sudo apt install chromium`, then [open the operator log](operator-log.html). Enter UTC, frequency, mode and a phrase from your recording, save, reload and check that the entry persists in the same browser profile. This is a **metadata handoff**; the browser does not open the USB receiver.
-2. Install `sudo apt install libreoffice-calc`. Export the log to CSV, open it in Calc and use the import preview to select comma as separator and double quote as text delimiter. Set the UTC column to text if you want to retain its exact spelling. Check that a note containing a comma stays in one cell and that the logged frequency matches the receiver dial.
+1. [Open the operator log](operator-log.html) in your browser. If you need a browser on Debian, run `sudo apt install firefox-esr` or `sudo apt install chromium`. Enter UTC, frequency, mode and a phrase from your recording, save, reload and check that the entry persists in the same browser profile. The log stores the details you enter. Record audio or IQ in SDRconnect.
+2. If Calc is missing, run `sudo apt install libreoffice-calc`. Export the log to CSV, open it in Calc and use the import preview to select comma as separator and double quote as text delimiter. Set the UTC column to text if you want to retain its exact spelling. Check that a note containing a comma stays in one cell and that the logged frequency matches the receiver dial.
 3. Most shell tools are present already. If the documented diagnostics are missing, install packages for the specific command: `usbutils` for `lsusb`, `coreutils` for `date`, `df`, `stat` and `sha256sum`, and `diffutils` for `diff`. APT and dpkg are Debian system components. On a systemd installation `journalctl -k -b --utc` reads kernel events and `timedatectl status` shows clock state. These utilities consume system records or files. Check their output against one timed USB reconnect or the size of a completed recording. [Complete command index](22-software.md#section-5)
-4. **Maintainers only:** install `sudo apt install git python3-venv`. Clone the [handbook repository](https://github.com/kingbonj/shortwave-intelligence-handbook), enter it, then run `python3 -m venv .venv`, `. .venv/bin/activate`, `python -m pip install -r requirements.txt`, `python scripts/build.py` and `python -m http.server 8000 --directory docs`. Open `http://localhost:8000/` and follow a chapter link. This checks the Mistune build and local preview. These tools take Markdown and site assets as input; they have no radio or audio configuration.
 
 > [!NOTE]
 > **A spreadsheet can quietly rewrite your evidence**
 >
 > A UTC time or an identifier beginning with zero may be reinterpreted during import. For a trial export, include an entry such as 00:05 and a group recorded as 00123. Reopen the file using explicit text columns where needed and verify both strings. Losing a leading zero can change a radio observation rather than merely its appearance.
 
-**Key points · Browser log, spreadsheet and maintenance utilities**
+**Key points · Save a log entry and check the CSV**
 
 - Reopen an export and inspect UTC, frequency and quoting.
 - Keep a separate backup of logs that matter.

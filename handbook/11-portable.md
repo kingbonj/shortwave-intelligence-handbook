@@ -6,7 +6,7 @@ A loop by the kitchen window can hear a different shortwave band from the same l
 
 ## 11.1 Pack for a question
 
-**Section summary.** Choose a receiving question before packing the station.
+**Section summary.** Choose what to compare at the second site, such as whether the same broadcast has less background buzz on battery power.
 
 Choose one question for the outing. “Can I read the evening broadcast more easily away from the desk?” is specific enough to test. “Is this a better antenna site?” leaves the time, path, band and reference signal undefined. Choose a public programme with an interval long enough to set up twice. Copy the schedule, including time zone and season, before disconnecting the computer from the network.
 

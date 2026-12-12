@@ -27,7 +27,7 @@
 
 **Key points · Faults**
 
-- Pick a check that would change your next action.
+- If a local audio file plays but the receiver stays silent, check the receiver’s mute, squelch and output selection.
 - After a fix, try the original operation once.
 
 ## Find a setting, file or listening skill

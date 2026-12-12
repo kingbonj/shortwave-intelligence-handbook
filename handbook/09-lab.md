@@ -2,7 +2,7 @@
 
 **Start here.** With a clear AM voice on the dial, [adjust gain and listen for the point where speech deteriorates](#section-1). With a quiet band, [use the supplied IQ file to resolve two carriers 40 Hz apart](#section-12).
 
-Use a public AM programme you can identify, or your own authorised reference recording. Save a baseline before changing settings. The values below are worked examples. This station has no published measurements yet.
+Use a public AM programme you can identify, or your own authorised reference recording. Save a baseline before changing settings. The numerical examples come from calculations or generated files. Record your own readings when you repeat a test with the receiver.
 
 ## 9.1 Find the gain that preserves intelligibility
 
@@ -349,7 +349,7 @@ The marks are possible bin centres. A tone can lie between marks. At 48,000 samp
 - Follow a dashed line vertically to keep track of the same input tone in both views.
 - Compare peak heights within a panel. Each observation has its own reference level.
 
-Begin with the true tones written in the generator: 1000 and 1040 Hz. Their separation is exactly 40 Hz by construction. The long-window peak readouts above give 1037.11 − 1001.95 = **35.16 Hz**. A reader reporting “the tones are 35.16 Hz apart” would be recording the bin centres to a hundredth of a hertz, even though the bins are about 5.86 Hz apart.
+Begin with the true tones written in the generator: 1000 and 1040 Hz. Their separation is exactly 40 Hz by construction. The long-window peak readouts above give 1037.11 − 1001.95 = **35.16 Hz**. The 35.16 Hz result is the distance between the two highest bins. The display can print hundredths of a hertz even though adjacent bins are about 5.86 Hz apart.
 
 | Question | Evidence in this trial | Defensible answer |
 | --- | --- | --- |

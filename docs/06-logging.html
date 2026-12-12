@@ -21,12 +21,36 @@
 <p class="chapter-route"><strong>Start here</strong> To keep a reception you just heard, <a href="#section-5">fill in a listening record</a> while the dial and filter settings are still on screen. To save a file, <a href="#section-2">choose between audio you can play and IQ you can retune</a>.</p>
 <p><a href="operator-log.html">Open your operator log</a> to save and edit receptions or export them as a CSV file.</p>
 <h2 id="section-1">6.1 Keep a reproducible station log</h2>
-<p class="section-summary"><strong>Section summary</strong> Make the first log entry useful even when the station is unidentified.</p>
+<p class="section-summary"><strong>Section summary</strong> Log the UTC interval, dial and a phrase or sound you heard. You can add the station name later.</p>
 <p>For lawful public broadcasts and authorised reference signals, keep a UTC-based record of frequency, demodulation mode, receiver software version, antenna orientation, gain settings and reception quality. Note the source of the expected frequency and the date on which it was consulted. Use a neutral identifier rather than asserting a station identity you have not established.</p>
-<pre><code class="language-csv">utc,frequency_khz,mode,source,antenna_power,quality,notes
-2026-12-11T20:00:00Z,,AM,public broadcaster schedule,battery,,illustrative blank example
-</code></pre>
-<p>The example is a template, not an actual reception log. Private logs and recordings should remain outside the public project repository.</p>
+<p>For a first entry, try the <a href="practice.html">Alder Beacon practice recording</a>. Use the UTC time when you played it. Fill in the remaining fields from what you heard.</p>
+<div class="table-block"><label class="table-mode"><input type="checkbox"> Compare columns</label><div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr>
+  <th scope="col">Field</th>
+  <th scope="col">What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td data-label="Field">Frequency and mode</td>
+  <td data-label="What to enter">7375 kHz, AM, 6 kHz filter</td>
+</tr>
+<tr>
+  <td data-label="Field">Programme</td>
+  <td data-label="What to enter">Alder Beacon Radio, identified by the spoken name</td>
+</tr>
+<tr>
+  <td data-label="Field">Source and site</td>
+  <td data-label="What to enter">Synthetic IQ replay. No transmitting site.</td>
+</tr>
+<tr>
+  <td data-label="Field">Notes</td>
+  <td data-label="What to enter">Three rising notes before the announcement. Reference word “lantern”.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>For an on-air entry, substitute the dial reading and sounds you actually heard. If the programme never identified itself, enter “Unidentified” and keep the name from the schedule in your notes.</p>
 <aside class="field-note" id="note-why-a-notebook-needs-two-clocks" aria-label="Field note. Why a notebook needs two clocks"><p class="field-note-title">Why a notebook needs two clocks</p><div class="field-note-body"><p>An absolute UTC time lets another operator compare your listening with a schedule. Elapsed time lets someone find a syllable inside your file. If recording began at 19:58:30 UTC, an announcement at file time 02:10 began around 20:00:40 UTC, subject to your clock and recording continuity. Keep both readings when an identification rests on that announcement.</p></div></aside>
 <div class="section-points"><strong>Key points · 6.1 Keep a reproducible station log</strong><ul>
 <li>Pair the UTC interval with the dial frequency and mode.</li>
@@ -174,4 +198,4 @@ One change made / result / baseline restored:
 <li>Recording speech and preserving a retunable RF band require different files.</li>
 <li>Confirm that a fresh recording contains the intended source and duration.</li>
 </ul></div>
-</article><nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#section-1">6.1 Keep a reproducible station log</a></li><li><a href="#section-2">6.2 Audio and IQ</a></li><li><a href="#field-diagram">Diagram · Where audio and IQ recordings branch</a></li><li><a href="#section-3">6.3 Rehearse a timed capture</a></li><li><a href="#section-4">Sources</a></li><li><a href="#section-5">6.4 A reusable listening record</a></li><li><a href="#section-6">6.5 Follow one recording from the receiver to the archive</a></li></ul></nav></div><nav class="pager" aria-label="Chapter navigation"><a href="05-signals.html">← Numbers stations and clandestine radio</a><a href="07-troubleshooting.html">Tracing receiver faults →</a></nav><footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance. <a href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">Corrections · kingbonj</a></footer></main></div></body></html>
+</article><nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#section-1">6.1 Keep a reproducible station log</a></li><li><a href="#section-2">6.2 Audio and IQ</a></li><li><a href="#field-diagram">Diagram · Where audio and IQ recordings branch</a></li><li><a href="#section-3">6.3 Rehearse a timed capture</a></li><li><a href="#section-4">Sources</a></li><li><a href="#section-5">6.4 A reusable listening record</a></li><li><a href="#section-6">6.5 Follow one recording from the receiver to the archive</a></li></ul></nav></div><nav class="pager" aria-label="Chapter navigation"><a href="05-signals.html">← Numbers stations and clandestine radio</a><a href="07-troubleshooting.html">Tracing receiver faults →</a></nav><footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026 · <a href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">Corrections · kingbonj</a></footer></main></div></body></html>

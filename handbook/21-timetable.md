@@ -2,15 +2,15 @@
 
 **Start here.** For a programme you can try now, [look up AM broadcasts for your region and UTC time](#section-1). To identify a time station by ear, [look up its announcement window](#section-2). For a scheduled numbers station, [look up its UTC slot and mode](#section-3).
 
-Use the **UTC date** as well as the time. The tables below were checked on **12 December 2026**. They show published transmission plans and monitoring references. To record what actually reached your antenna, open the [operator log](operator-log.html).
+Use the **UTC date** as well as the time. The fixed examples were checked on **12 December 2026**. The seasonal finder gives its own source date. They show published transmission plans and monitoring references. To record what actually reached your antenna, open the [operator log](operator-log.html).
 
 ## Daily international broadcasts
 
 **Section summary.** Choose a current UTC slot before entering its frequency into the receiver.
 
-Radio Romania International publishes these French-service slots for **25 October 2026 to 27 March 2027**. Select a primary frequency to start a log entry with the station, mode and frequency filled in. **Tune the primary first**. The reserve is for transmitter faults and may be quiet during normal service. [Original schedule and reserve frequencies](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) · [Seasonal updates and transmitter notices](https://www.rri.ro/en/useful-information-en/how-to-listen)
+Radio Romania International publishes these French-service slots for **25 October 2026 to 27 March 2027**. In the web edition, selecting a primary frequency starts a log entry with the station, mode and frequency filled in. **Tune the primary first**. The reserve is for transmitter faults and may be quiet during normal service. [Original schedule and reserve frequencies](https://www.rri.ro/fr/info-utiles/frequences/horaires-et-frequences-de-rri-pour-lhiver-2026-2027-id1073365.html) · [Seasonal updates and transmitter notices](https://www.rri.ro/en/useful-information-en/how-to-listen)
 
-**What can I hear tonight?** Choose a target and UTC time in the finder. It uses the latest published EiBi season available to the handbook and offers currently scheduled or upcoming AM broadcasts. Follow a result to prefill the log. Try the second dial if the first path is quiet. Only regular, daily entries for selected international broadcasters with recognised language and target codes and no individual date restrictions qualify. The CSV works offline and without JavaScript. Recheck the source when the cached season expires. The RRI and IRRS tables below are dated examples. [EiBi’s current schedules](http://www.eibispace.de/) · [Schedule directory](21-timetable.md#section-4).
+**What can I hear tonight?** In the web finder, select the broadcast target that includes your location and enter your UTC date and time. It lists a broadcast scheduled now or the next one due. On paper, use the “Daily AM picks by target” table. Read across your region’s row for a time window and dial in kHz. Try the alternative dial if the first is quiet. The finder covers selected international AM broadcasters with daily schedules and no individual date restrictions. The CSV includes all the finder’s entries for offline use. Check the season dates before tuning. [EiBi’s current schedules](http://www.eibispace.de/) · [Schedule directory](#section-4).
 
 BROADCAST-PLANNER
 

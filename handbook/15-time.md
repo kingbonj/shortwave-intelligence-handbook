@@ -48,7 +48,7 @@ With the GA800 on battery, select AM in SDRconnect and open squelch. Start with 
 
 ## 15.3 Compare two frequencies like a propagation experiment
 
-**Section summary.** Two frequencies from one service provide a controlled question about the path.
+**Section summary.** Compare the same service on two published frequencies. Note which one carries an intelligible announcement at your location and UTC time.
 
 Select two service frequencies appropriate to the broadcaster and time slot. For WWV/WWVH, 5 and 10 MHz are familiar shared channels. Keep the same mode, filter and antenna orientation. Listen across a minute boundary on A, then B, then A again. Write a short description at each interval. “Ticks audible, voice lost in buzz” contains more information than “weak”.
 

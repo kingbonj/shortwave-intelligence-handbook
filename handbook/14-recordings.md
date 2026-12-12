@@ -156,4 +156,4 @@ An index can start as a small table: UTC, frequency, source, identity confidence
 **Chapter key points**
 
 - Put sample representation, rate, centre frequency and time beside a raw capture.
-- Verify a copy’s integrity and prove its meaning with a short replay.
+- Compare the checksum after copying the file. Replay the segment containing the station announcement to check which programme you saved.

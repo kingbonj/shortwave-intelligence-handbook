@@ -2,7 +2,7 @@
 
 **Start here.** If turning up RF gain makes a voice harder to understand, [work through the overload case](#section-1). If the programme is clear but the station name seems wrong, [check the identification case](#section-2) before changing receiver settings.
 
-These cases are constructed from ordinary receiver behaviour. Each gives you the evidence available at a decision point. Cover the interpretation, choose one test of your own and then compare the reasoning. None is a report of a measurement made on this handbook’s physical station.
+The cases are worked examples. Read the symptoms, choose what you would check at the receiver, then compare your choice with the explanation. The final whistle example includes the audio file used for its measurements.
 
 ## 18.1 The strongest setting loses the programme
 

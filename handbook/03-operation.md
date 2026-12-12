@@ -4,7 +4,7 @@
 
 ## 3.1 What the display means
 
-**Section summary.** Learn the three coordinates of the display before touching gain or bandwidth.
+**Section summary.** Read frequency across the spectrum and signal level vertically. On the waterfall, successive rows show how the same frequencies change with time.
 
 The *spectrum* shows signal strength against frequency; the *waterfall* shows the same spectral information over successive time intervals. Brightness or colour depends on display settings. A strong-looking carrier is not necessarily an intelligible signal. Receiver bandwidth, propagation and interference all affect listening quality.
 

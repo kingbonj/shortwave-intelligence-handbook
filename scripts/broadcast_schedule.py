@@ -70,8 +70,8 @@ def render(data, folder):
         second=next((r for r in others if r[1]!=first[1]),next(iter(others),None))
         examples.append(f'<tr><td>{escape(target)}</td><td>{slot(first)}</td><td>{slot(second) if second else "One dial listed"}</td></tr>')
     return (f'<p>EiBi {escape(schedule["season"])} · daily AM listings valid {schedule["start"]} through {schedule["end"]} UTC. '
-            f'Checked {data["checked"]}. <a href="{escape(schedule["source"])}">Seasonal source</a> · '
-            '<a href="assets/monitoring/broadcasts.csv" download>Download all finder rows (CSV)</a>.</p>'
+            f'Checked {data["checked"]}. <a href="{escape(schedule["source"])}">EiBi seasonal schedule</a>.</p>'
+            '<p data-screen-only><a href="assets/monitoring/broadcasts.csv" download>Download all finder rows (CSV)</a></p>'
             '<form id="broadcast-planner" class="register-filter" data-screen-only hidden>'
             f'<label>Broadcast target<select name="region">{options}</select></label>'
             '<label>UTC date<input required type="date" name="day"></label><label>UTC time<input required type="time" name="clock"></label>'

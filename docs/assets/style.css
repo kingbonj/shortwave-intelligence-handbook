@@ -80,7 +80,6 @@ main { max-width:1260px; width:100%; padding:clamp(1.1rem,3vw,3rem); }
   .library section { display:grid; grid-template-columns:minmax(10rem,1fr) minmax(0,3fr); gap:2rem; }
   .library section h3 { padding-top:.8rem; }
 }
-.validation-note { max-width:75ch; color:var(--muted); font-size:.86rem; }
 article { margin:auto; max-width:74ch; font-size:var(--reader-font,1rem); }
 html[data-size="large"] { --reader-font:1.15rem; }
 html[data-size="larger"] { --reader-font:1.3rem; }
@@ -456,7 +455,7 @@ article .chapter-points ul { margin:.25em 0; padding-inline-start:1.35em; }
 .practice-player audio { width:100%; margin:.5em 0; }
 .practice-player button,.practice-player input { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--rule); border-radius:.35em; padding:.4em .65em; }
 .logbook #import-log { display:block; max-inline-size:100%; }
-@media print { .practice-player {display:none;} }
+@media print { [data-screen-only] {display:none !important;} }
 #broadcast-planner label { min-width:0; grid-template-columns:minmax(0,1fr); }
 #broadcast-planner select { font:inherit; min-height:44px; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:.3em; }
 #broadcast-planner output { flex-basis:100%; }

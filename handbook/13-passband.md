@@ -14,7 +14,7 @@ Take a wanted carrier at 7375 kHz. A symmetric 6 kHz receive filter spans roughl
 
 Narrow the filter to 4 kHz total and the upper edge falls at 7377 kHz. Listen for two effects: reduced interference and the loss of high-frequency detail in the wanted voice. A real filter has a *transition region*; its labelled edge is not a brick wall. Changing width by 100 Hz may have little audible effect until the interfering sideband is well into the attenuated region. [PySDR filter diagrams and frequency response](https://pysdr.org/content/filters)
 
-Use the passband calculator below to put numbers on that choice. Its edges are idealised arithmetic limits. Actual attenuation depends on the receiver’s filter shape.
+For a symmetric AM filter, subtract half its total width from the carrier to find the lower edge and add half to find the upper edge. You can try other widths in the [web calculator](#passband-tool). Its edges are idealised arithmetic limits. Actual attenuation depends on the receiver’s filter shape.
 
 > [!NOTE]
 > **How much room does one audio tone need?**

@@ -99,13 +99,6 @@ def assemble(volume):
         article = html.fromstring(file.read_text(encoding='utf-8')).xpath('//main//article')[0]
         for widget in article.xpath('.//*[@data-screen-only] | .//audio'):
             widget.drop_tree()
-        for link in article.xpath('.//a[contains(@href,".csv")]'):
-            paragraph = link.getparent()
-            if paragraph.tag == 'p' and paragraph.text_content().strip() == link.text_content().strip():
-                paragraph.drop_tree()
-            else:
-                link.tail = (link.tail or '').lstrip(' ·')
-                link.drop_tree()
         if volume == 'field' and slug == '26-frequency':
             for register_id, label in [('register-calendar', 'Predictions by UTC'), ('register-frequencies', 'Dials in ascending kHz'), ('register-programmes', 'Cross-border broadcast rows')]:
                 register = article.get_element_by_id(register_id)
@@ -209,9 +202,9 @@ def assemble(volume):
         ]),
     ]
     parts = ['<article id="sources"><p class="eyebrow">REFERENCE</p><h1>Source directory</h1>',
-             '<p>Start at the homepage and use the terms beside it to find a manual, schedule or recording. '
-             'For individual documents, see <a href="#08-reference" data-page-ref="08-reference">chapter 08</a> '
-             'or follow the citations in the web edition.</p>']
+             '<p>Use the subject beside each address to find a manual, schedule or recording. '
+             + ('For links to individual documents, open chapter 08 of the web handbook.</p>' if volume=='supplement' else
+                'For individual documents, see <a href="#08-reference" data-page-ref="08-reference">chapter 08</a>.</p>')]
     for group, sites in directory:
         parts.append(f'<h2>{escape(group)}</h2><table><tbody>')
         for name, topic, url in sites:

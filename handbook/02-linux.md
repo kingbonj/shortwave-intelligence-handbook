@@ -50,7 +50,7 @@ cd "$workdir" || exit
 curl --fail --location --show-error --output install.sh https://www.sdrplay.com/software/install.sh
 ```
 
-After a successful download, use `less install.sh` to inspect the script (press **q** to leave the viewer), then run it interactively. The vendor script inspected for this edition recognises Debian and checks package dependencies in its ordinary path. Try that path first. Read the licence prompt and any package changes. The script requests administrator access for system installation.
+After a successful download, use `less install.sh` to inspect the script (press **q** to leave the viewer), then run it interactively. The installer revision checked in December 2026 recognises Debian. Run it with its default options first so it can report missing packages. Read the licence prompt and any package changes. The script requests administrator access for system installation.
 
 ```sh
 bash install.sh
@@ -104,7 +104,7 @@ Run the USB comparison with the same terminal open so both lists remain visible.
 
 ## 2.4 Isolate a Linux problem
 
-**Section summary.** Classify the failure by the first missing observation.
+**Section summary.** Check whether Debian lists the receiver, whether SDRconnect can start it and whether audio reaches the selected output. Start troubleshooting at the first check that fails.
 
 | Observation | Diagnostic and interpretation |
 | --- | --- |

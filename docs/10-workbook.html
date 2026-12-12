@@ -78,7 +78,7 @@
 <li>Attach one end of the BNC lead to the controller’s <strong>receiver output</strong>. Couple the other end to the adaptor. Leave the adaptor’s threaded SMA end free until you check the receiver’s bias-T in exercise 02. Support the cable so it cannot pull on the socket.</li>
 <li>Draw the connections you actually made. Use a second colour for the cable between the computer and the RSP1B’s square USB Type-B socket. Mark the separate charging port on the GA800. If your controller differs from the picture, identify its two RF connections from its leaflet before proceeding.</li>
 </ol>
-<p><strong>Checkpoint.</strong> Trace the signal with your finger from loop to free SMA plug. You should be able to point to the controller output and explain where each device gets power. <a href="https://chelegance.com/products/deshibo-ga800-active-loop-antenna/">Chelegance product photographs</a> · <a href="01-hardware.html">Hardware guide</a></p>
+<p><strong>Checkpoint.</strong> Trace the signal with your finger from loop to free SMA plug. Point to the controller’s RF output. The controller uses its battery and the RSP1B takes power from the computer over USB. <a href="https://chelegance.com/products/deshibo-ga800-active-loop-antenna/">Chelegance product photographs</a> · <a href="01-hardware.html">Hardware guide</a></p>
 <p><strong>Desk diagram.</strong> <a href="01-hardware.html#field-diagram">Two power paths at the desk</a></p>
 <div class="section-points"><strong>Key points · 01. Draw the station from the cables on your desk</strong><ul>
 <li>Identify the marked controller output.</li>
@@ -99,7 +99,7 @@
 <li>Look for new waterfall rows with the local receiver selected.</li>
 </ul></div>
 <h3 id="exercise-03">03. Hear something you can identify</h3>
-<p class="section-summary"><strong>Section summary</strong> Finish a first tune with a piece of programme evidence.</p>
+<p class="section-summary"><strong>Section summary</strong> Tune an AM broadcast and write down one phrase, announcement or musical cue you hear.</p>
 <ol>
 <li>Run <code>date -u</code> in Terminal. Find an analogue broadcast whose UTC interval includes that time and whose target includes your area. Copy its frequency in kHz. The <a href="00-first.html">first-broadcast walkthrough</a> gives a dated western Europe example.</li>
 <li>In SDRconnect select <strong>Control → Mode → AM</strong>. Choose a <strong>Filter Preset</strong> near 6 kHz total width, turn squelch off and set the listening volume low. In <strong>Audio → Audio Device</strong>, choose the output that plays a local sound file.</li>
@@ -247,7 +247,7 @@
 <li>Return to the original width. Enable asymmetric filter adjustment on <strong>Aux SP</strong>. Move the passband edge on the interfering side inward towards the carrier, <strong>keeping the opposite edge in place</strong>. Watch the shaded region to verify which edge moved. <a href="https://www.youtube.com/watch?v=IvS3h4ZKxtc">SDRplay asymmetric filter demonstration</a></li>
 <li>Select <strong>SAM</strong> if offered in your build and give the detector time to settle. Compare the cleaner side at similar audio volume. For a fair repeat, replay the same IQ passage using exercise 14. Return to AM and restore the original filter afterwards.</li>
 </ol>
-<p><strong>Checkpoint.</strong> You should be able to describe which side you rejected and whether speech became easier to follow. If both sides narrowed together, check the asymmetric-filter toggle before repeating.</p>
+<p><strong>Checkpoint.</strong> Note which edge you moved and whether you could distinguish more words afterwards. If both sides narrowed together, check the asymmetric-filter toggle before repeating.</p>
 <p><strong>Desk diagram.</strong> <a href="13-passband.html#field-diagram">Read a 6 kHz AM passband</a></p>
 <div class="section-points"><strong>Key points · 12. Rescue one sideband</strong><ul>
 <li>Note which side faces the adjacent signal.</li>
@@ -268,7 +268,7 @@
 <li>Record both heard and missed slots.</li>
 </ul></div>
 <h3 id="exercise-14">14. Decide which recording to keep</h3>
-<p class="section-summary"><strong>Section summary</strong> Choose the capture that preserves the evidence the next listener needs.</p>
+<p class="section-summary"><strong>Section summary</strong> Choose audio to replay the programme or IQ to retune a nearby channel afterwards.</p>
 <ol>
 <li>Open Terminal and run <code>mkdir -p ~/shortwave-lab/recordings</code>, then <code>cd ~/shortwave-lab/recordings</code>, <code>pwd</code> and <code>df -h .</code>. Copy the absolute folder path. In SDRconnect <strong>Preferences</strong>, select that folder as the recording destination. Start the local RSP1B on a public signal you may record.</li>
 <li>Open <strong>Recording</strong> in the lower tool area. In its recording settings choose <strong>IQ</strong>, note the sample rate and encoding if shown, and set pre-roll to zero if enabled. For 16-bit I plus 16-bit Q, multiply pairs/s by 4 and by 30 for the expected bytes. Other encodings require their own byte count.</li>
@@ -301,7 +301,7 @@
 <li>Choose audio or IQ according to what a later listener needs to recover.</li>
 </ul></div>
 <h2 id="section-4">Measurement bench · show how much you know</h2>
-<p class="section-summary"><strong>Section summary</strong> Use numerical fixtures and repeat trials to put limits on conclusions about the live station.</p>
+<p class="section-summary"><strong>Section summary</strong> Use two known tones to check frequency resolution. On air, compare a returned reading with the first before attributing a small change to the receiver.</p>
 <h3 id="exercise-16">16. Resolve two nearby carriers</h3>
 <p class="section-summary"><strong>Section summary</strong> Use the generated IQ pair to predict two offsets before plotting.</p>
 <ol>
@@ -366,7 +366,7 @@
 <ol>
 <li>Choose an existing broadcast bookmark or the two-carrier IQ file. Copy just the settings needed to reopen it. For a broadcast, include UTC, kHz, mode, width and antenna power. For a file, include the filename, sample rate and I/Q order.</li>
 <li>Put the receiver in its ordinary stopped state, or close the file. Use your card to open the saved source once. With a scheduled broadcast listen for programme audio. With the example IQ file look for peaks near +1,000 and +1,040 Hz using the longer window.</li>
-<li>Add the first detail you had to look up. If reception has faded, write the last successful checkpoint and the next check. This is enough to finish the skill on your own.</li>
+<li>Add the first detail you had to look up. If reception has faded, write the last successful checkpoint and the next check.</li>
 </ol>
 <p><strong>Example card.</strong> Two-carrier file, 48,000 complex pairs/s, left I and right Q. Open using the chapter 09 analysis, use 8,192 samples and check the two positive offsets. If they appear on the negative side, check the channel order. <a href="14-recordings.html#section-4">Replay and file checks</a></p>
 <div class="section-points"><strong>Key points · 20. Leave a station card</strong><ul>
@@ -378,7 +378,7 @@
 <li>Write the handover so another operator can reproduce the result.</li>
 </ul></div>
 <div class="chapter-points"><strong>Chapter key points</strong><ul>
-<li>Each exercise has a checkpoint that can be shown to a second operator.</li>
-<li>An inconclusive observation is reusable if its settings, evidence and next test survive.</li>
+<li>On your station card, record one tune you can repeat, including UTC, dial, mode and filter width.</li>
+<li>If two settings sound equally clear, record both settings and the phrase you heard.</li>
 </ul></div>
-</article><nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#section-1">First evening · make the station repeatable</a></li><li><a href="#field-diagram">Diagram · The A–B–A test at the listening desk</a></li><li><a href="#exercise-01">01. Draw the station from the cables on your desk</a></li><li><a href="#exercise-02">02. Find the receiver in Debian</a></li><li><a href="#exercise-03">03. Hear something you can identify</a></li><li><a href="#exercise-04">04. Put names to the controls by ear</a></li><li><a href="#exercise-05">05. Make a bookmark that survives a restart</a></li><li><a href="#section-2">Explore a band · learn to ask better questions</a></li><li><a href="#exercise-06">06. Make a portrait of a minute of radio</a></li><li><a href="#exercise-07">07. Find the clearest voice in the room</a></li><li><a href="#exercise-08">08. Hear what a season change does to a bookmark</a></li><li><a href="#exercise-09">09. Search for a public time signal</a></li><li><a href="#exercise-10">10. Solve a mystery from the sound archive</a></li><li><a href="#section-3">Controlled comparisons · keep one variable in view</a></li><li><a href="#exercise-11">11. Discover what powers a comb of noise</a></li><li><a href="#exercise-12">12. Rescue one sideband</a></li><li><a href="#exercise-13">13. Map a path across sunset</a></li><li><a href="#exercise-14">14. Decide which recording to keep</a></li><li><a href="#exercise-15">15. Find the first failing link</a></li><li><a href="#section-4">Measurement bench · show how much you know</a></li><li><a href="#exercise-16">16. Resolve two nearby carriers</a></li><li><a href="#exercise-17">17. Identify a spur by moving the centre</a></li><li><a href="#exercise-18">18. Put an uncertainty on a frequency reading</a></li><li><a href="#exercise-19">19. Decide whether a small improvement is real</a></li><li><a href="#exercise-20">20. Leave a station card you can use tomorrow</a></li></ul></nav></div><nav class="pager" aria-label="Chapter navigation"><a href="09-lab.html">← The receiver measurement bench</a><a href="11-portable.html">Take the station to a quieter room →</a></nav><footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026<br>Published specifications distinguished from untested guidance. <a href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">Corrections · kingbonj</a></footer></main></div></body></html>
+</article><nav class="section-rail" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#section-1">First evening · make the station repeatable</a></li><li><a href="#field-diagram">Diagram · The A–B–A test at the listening desk</a></li><li><a href="#exercise-01">01. Draw the station from the cables on your desk</a></li><li><a href="#exercise-02">02. Find the receiver in Debian</a></li><li><a href="#exercise-03">03. Hear something you can identify</a></li><li><a href="#exercise-04">04. Put names to the controls by ear</a></li><li><a href="#exercise-05">05. Make a bookmark that survives a restart</a></li><li><a href="#section-2">Explore a band · learn to ask better questions</a></li><li><a href="#exercise-06">06. Make a portrait of a minute of radio</a></li><li><a href="#exercise-07">07. Find the clearest voice in the room</a></li><li><a href="#exercise-08">08. Hear what a season change does to a bookmark</a></li><li><a href="#exercise-09">09. Search for a public time signal</a></li><li><a href="#exercise-10">10. Solve a mystery from the sound archive</a></li><li><a href="#section-3">Controlled comparisons · keep one variable in view</a></li><li><a href="#exercise-11">11. Discover what powers a comb of noise</a></li><li><a href="#exercise-12">12. Rescue one sideband</a></li><li><a href="#exercise-13">13. Map a path across sunset</a></li><li><a href="#exercise-14">14. Decide which recording to keep</a></li><li><a href="#exercise-15">15. Find the first failing link</a></li><li><a href="#section-4">Measurement bench · show how much you know</a></li><li><a href="#exercise-16">16. Resolve two nearby carriers</a></li><li><a href="#exercise-17">17. Identify a spur by moving the centre</a></li><li><a href="#exercise-18">18. Put an uncertainty on a frequency reading</a></li><li><a href="#exercise-19">19. Decide whether a small improvement is real</a></li><li><a href="#exercise-20">20. Leave a station card you can use tomorrow</a></li></ul></nav></div><nav class="pager" aria-label="Chapter navigation"><a href="09-lab.html">← The receiver measurement bench</a><a href="11-portable.html">Take the station to a quieter room →</a></nav><footer class="foot">Independent technical handbook · Edition 0.9 · 12 December 2026 · <a href="https://github.com/kingbonj/shortwave-intelligence-handbook/issues">Corrections · kingbonj</a></footer></main></div></body></html>

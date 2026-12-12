@@ -345,4 +345,4 @@ PY
 **Chapter key points**
 
 - A discovered device, an open stream and a correctly demodulated channel are three separate checkpoints.
-- Verify byte count and sideband orientation on a known fixture before trusting a live capture.
+- Replay the supplied two-tone IQ file. Both peaks should appear above centre. For your own capture, compare its byte count with the sample rate, duration and bytes per pair.

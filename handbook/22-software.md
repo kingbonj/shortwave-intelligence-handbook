@@ -38,7 +38,7 @@ The RSP1B produces radio samples. Some programmes need those samples; others nee
 **Key points · Choose software by what goes into it**
 
 - Demodulated audio and complex IQ require different routing.
-- Start with a file fixture to test a decoder independently of antenna conditions.
+- Play a test recording with a known message through the decoder before switching to receiver audio.
 
 ## The reference receiver and vendor software
 
@@ -94,7 +94,7 @@ Download release updates from the product’s own page. Save the old and new ver
 
 | Programme or component | What to feed it and what it gives back | Operator check |
 | --- | --- | --- |
-| [Dream DRM receiver](https://github.com/Drm-tools/dream) | A compatible sampled DRM signal goes in. Synchronisation, service labels and, where the build supports the codec, programme audio come out. | Preserve the whole digital channel. AM-demodulated loudspeaker audio is the wrong handoff. Check the selected build’s input rate, format and codec support before a [scheduled DRM slot](21-timetable.md#section-1). |
+| [Dream DRM receiver](https://github.com/Drm-tools/dream) | A compatible sampled DRM signal goes in. Synchronisation, service labels and, where the build supports the codec, programme audio come out. | Preserve the whole digital channel. Dream needs the sampled DRM channel before AM demodulation. Check the selected build’s input rate, format and codec support before a [scheduled DRM slot](21-timetable.md#section-1). |
 | [fldigi](https://w1hkj.org/) | Sound-card digital modem. Feed demodulated audio for the selected supported mode to obtain decoded text. | Choose the matching mode and audio input. Use a known public sample before diagnosing weak RF. |
 | [WSJT-X and user guide](https://wsjt.sourceforge.io/wsjtx.html) | Decodes time-slotted amateur weak-signal modes from audio. | Use receive-only operation. Try a supplied example WAV, then verify UTC synchronisation and the input route before live FT8 reception. |
 | [PipeWire](https://pipewire.org/) and [WirePlumber](https://pipewire.pages.freedesktop.org/wireplumber/) | PipeWire carries desktop audio streams. WirePlumber manages devices and routing policy. [wpctl](https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html) inspects them. | On a desktop using this stack, run `wpctl status` during playback. Locate the application stream and intended output. |
@@ -141,27 +141,26 @@ These tools appear in the installation, diagnostic and recording procedures. Mos
 - Check suite and architecture before interpreting a missing candidate.
 - A package can omit an optional receiver module.
 
-## Logging, reading and maintaining the handbook
+## Keep and export a reception diary
 
-**Section summary.** Treat local notes, bookmarks and exported data as different forms of storage.
+**Section summary.** The browser keeps your entries in its local profile. Export a CSV before moving to another device or clearing browser storage.
 
 | Task | Software and source | What to keep |
 | --- | --- | --- |
 | Keep a reception diary | The [operator log](operator-log.html) runs in the browser. [Firefox](https://www.mozilla.org/firefox/) and [Chromium](https://www.chromium.org/) are browser options on Debian. | Saved entries and bookmarks belong to that browser profile. Export CSV for an independent copy. Installable-web-app controls vary by browser and platform. |
 | Compare reports and schedules | [LibreOffice Calc](https://www.libreoffice.org/discover/calc/) opens the exported log and monitoring datasets. | Choose the delimiter shown in the file preview. Preserve identifiers and UTC strings when importing. |
-| Edit or rebuild the site | [Git](https://git-scm.com/), [Python venv](https://docs.python.org/3/library/venv.html), [pip](https://pip.pypa.io/), [Mistune](https://mistune.lepture.com/), Python’s [http.server](https://docs.python.org/3/library/http.server.html) and [GitHub Pages](https://docs.github.com/en/pages) support the publishing workflow. | Maintainers use the repository’s requirements file and [build instructions](https://github.com/kingbonj/shortwave-intelligence-handbook#publication). Reading the published handbook needs only the browser. |
 
 > [!NOTE]
-> **A backup is a reading test**
+> **Check a backup with one awkward entry**
 >
-> Export one sample observation and open it outside the handbook. Check a UTC time, an accented station name and a note containing punctuation. A file can exist and still import with the wrong character encoding or split columns. A successful small round trip is a more useful maintenance check than a large backup nobody has tried to read.
+> Export one sample observation and open it outside the handbook. Check a UTC time, an accented station name and a note containing punctuation. A file can exist and still import with the wrong character encoding or split columns. After restoring the export, check that the time, spelling and punctuation survive in the same fields.
 
-**Key points · Logging, reading and maintaining the handbook**
+**Key points · Keep and export a reception diary**
 
 - Export the operator log before clearing browser storage.
 - Keep original recordings and metadata together outside the browser.
 
 **Chapter key points**
 
-- Confirm that the chosen input accepts demodulated audio or complex samples as appropriate.
+- For fldigi, send demodulated audio. To retune a recorded band in SDR++, open its IQ samples.
 - Test an offline file first when the application offers a file input.

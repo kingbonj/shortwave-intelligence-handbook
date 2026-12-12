@@ -142,7 +142,7 @@ Record the result as “zero failures in three 20-minute trials after changing t
 > [!NOTE]
 > **A short pass and a long failure can coexist**
 >
-> A playback check samples seconds of audio. A scheduled capture may run for an hour and exercise storage, power management and buffering throughout. After a repair, repeat the duration and destination associated with the fault. Report the observation window explicitly so the reader knows how much continuous running the successful result covered.
+> A playback check samples seconds of audio. A scheduled capture may run for an hour and exercise storage, power management and buffering throughout. After a repair, repeat the duration and destination associated with the fault. Record how long the capture ran after the repair and whether it passed the point where it used to stop.
 
 **Key points · 17.6 Close the fault with the original workload**
 

@@ -73,7 +73,7 @@ def csv_file(folder, name, headings, rows, checked, source=''):
 
 
 def download(name, label):
-    return a(f'assets/monitoring/{name}.csv', label)
+    return f'<p data-screen-only>{a(f"assets/monitoring/{name}.csv", label)}</p>'
 
 
 def table(title, columns, rows):
@@ -125,13 +125,18 @@ def render(content, output, search_index, chapter):
              changes_rows,data['checked'])
     overlap=(f'Calendar comparisons cover {changes["start"]} through {changes["end"]} UTC.'
              if changes['start']<=changes['end'] else 'The two calendar windows have no dates in common.')
-    intro=(f'<p>Compared the {escape(changes["origin"])} of {changes["previous"]} with {changes["current"]}. '
-           f'{overlap} Dates entering or leaving the rolling window do not count as schedule changes.</p>')
+    previous = 'previous published edition' if changes['origin']=='last published edition' else 'first saved set of listings'
+    intro=(f'<p>This comparison uses the {previous} ({changes["previous"]}) and the listings checked on {changes["current"]}. '
+           f'{overlap} Only dates present in both calendars are compared.</p>')
     display=[[escape(name)+'<br>'+escape(kind),escape(slot) or '—',escape(action),escape(before) or '—',
               escape(after) or '—',a(url,'Original listing')] for kind,name,slot,action,before,after,url in changes_rows[:40]]
-    pieces['CHANGES']=intro+(table('Changed source listings',['Station / evidence','UTC','Change','Previous','Current','Source'],display)
-        if display else '<p>No changed listings in the compared records.</p>')+f'<p>{len(changes_rows):,} differences. '+(
-        'The table shows the first 40. ' if len(changes_rows)>40 else '')+download('changes','Download all changes (CSV)')+'.</p>'
+    if display:
+        limit = ' The table shows the first 40.' if len(changes_rows)>40 else ''
+        comparison = f'<p>Changes found: {len(changes_rows):,}.{limit}</p>' + table(
+            'Changed source listings',['Station / evidence','UTC','Change','Previous','Current','Source'],display)
+    else:
+        comparison = '<p>The sources showed no changes to the listings compared.</p>'
+    pieces['CHANGES'] = intro + comparison + download('changes','Download the comparison (CSV)')
     evidence = defaultdict(lambda: defaultdict(set))
     directory = []
     directory_csv = []
@@ -166,7 +171,7 @@ def render(content, output, search_index, chapter):
         status = s['index'].capitalize()
         if s['index'] not in s['profile'].lower():
             status += ' · profile: ' + s['profile']
-        cue = CUES.get(code, 'Compare the opening and repetition with the linked profile. This designation awaits an editorial listening note.')
+        cue = CUES.get(code, 'Use the station profile to check the opening call, its timing and any repeats before assigning this designation.')
         where = escape(dial + ' kHz' if dial and dial != 'Various' else 'Variable or unlisted')
         if s['schedule']:
             where += '<br>' + a(s['schedule'],'Timetable and legend')
@@ -177,15 +182,16 @@ def render(content, output, search_index, chapter):
                           escape(status), escape(s['mode'] or 'See profile'), escape(cue), where])
         directory_csv.append((code,s['name'],s['index'],s['profile'],s['mode'],cue,dial,s['url'],s['schedule']))
     for code in calendar_only:
-        directory.append([escape(code),'Calendar only','See calendar','Format awaits catalogue identification.',a(CALENDAR,'Calendar')])
-        directory_csv.append((code,'','calendar only','','','Format awaits catalogue identification.','',CALENDAR,''))
+        cue = 'The calendar lists this code. Its entry alone does not identify a distinctive sound.'
+        directory.append([escape(code),'Calendar only','See calendar',cue,a(CALENDAR,'Calendar')])
+        directory_csv.append((code,'','calendar only','','',cue,'',CALENDAR,''))
     csv_file(folder,'stations',('code','name','index_status','profile_status','mode','recognition','profile_kHz','profile_url','timetable_url'),directory_csv,start)
     for code,name,index,status,mode,cue,dial,url,schedule in directory_csv:
         query = urlencode({'stations':code})
         search_index.append(dict(chapter=chapter,title=f'{code} · {name or "Station recognition"}',
                                  body=f'{mode} {index}. {cue} {dial}',
                                  url=f'26-frequency.html?{query}#section-2'))
-    pieces['STATIONS'] = (f'<p>{download("stations","Download station directory (CSV)")}</p>' + control('stations','Find a station','E11, Morse or hibernated')
+    pieces['STATIONS'] = (download('stations','Download station directory (CSV)') + control('stations','Find a station','E11, Morse or hibernated')
         + '<div id="register-stations">' + table('Station directory',['Station','Activity label','Mode','Listen for','Profile dial or timetable'],directory) + '</div>')
     cal_rows = []
     for (utc,code,dial,detail), days in sorted(listings.items()):
@@ -200,7 +206,7 @@ def render(content, output, search_index, chapter):
                   f'Enter {Decimal(dial)/1000} MHz, select USB and listen for the three-digit call and “oblique”. '
                   f'{a("operator-log.html?"+query,"Start an E11 log entry")} and add the time and what you heard.</p>')
     pieces['CALENDAR'] = (f'<p><strong>{start} to {end} UTC</strong> · {len(events):,} dated entries. '
-        f'{download("calendar","Download every UTC occurrence (CSV)")} · {a(CALENDAR,"Original calendar and legend")}</p>'
+        f'{a(CALENDAR,"Priyom calendar and legend")}</p>' + download('calendar','Download every UTC occurrence (CSV)')
         + worked + control('calendar','Find a calendar entry','M12, 07:30 or Search',True) + '<div id="register-calendar">'
         + table('UTC calendar',['Start UTC','Station','Dial kHz','Mode and source notes','Dates in UTC'],cal_rows) + '</div>')
     reports = defaultdict(list)
@@ -238,7 +244,7 @@ def render(content, output, search_index, chapter):
         '<em>Timetable</em> = listed on a source schedule, including other months and entries with special status. '
         '<em>Profile</em> = listed dial. <em>Last used</em> = historical search hint. A shared F03/P03 timetable lists channels for both families collectively. '
         'The log column gives the latest source entry for each designation on that dial and the number of matching entries.</p>'
-        f'<p>{download("frequencies","Download the complete frequency index (CSV)")}</p><p>Jump by dial band · {band_links}</p>'
+        + download('frequencies','Download the complete frequency index (CSV)') + f'<p>Jump by dial band · {band_links}</p>'
         + control('frequencies','Find a dial or designation','7842, E11 or 2974.6') + '<div id="register-frequencies">'+band_html+'</div>')
     prog_rows = defaultdict(set)
     for name,itu,utc,days,lang,target,first,last,dial,site,persist in programmes['rows']:
@@ -261,7 +267,7 @@ def render(content, output, search_index, chapter):
         'Blank day means daily. In a numeric day mask 1 is Monday and 7 is Sunday. The CSV retains the language and target codes. TB / FE means Tibetan for the Far East. '
         'P gives the persistence code. 0 is this season only, 1 carries forward, 4 and 5 apply to winter and summer respectively, 6 has a limited date range. '
         'Check seasonal flags before tuning. The final column retains the site code, dates and last-report flags. '
-        f'{a("http://www.eibispace.de/dx/README.TXT","Full code key")} · {download("programmes","Download each frequency and slot (CSV)")}</p>'
+        f'{a("http://www.eibispace.de/dx/README.TXT","EiBi language, target and site codes")}</p>' + download('programmes','Download each frequency and slot (CSV)')
         + control('programmes','Find a programme','Voice of Tibet, 9864 or CLA') + '<div id="register-programmes">'
         + table('Cross-border broadcasts',['Programme · class','UTC · days','Language / target','Dial kHz','Validity · site · P'],broadcast) + '</div>')
     counts = Counter(s['index'] for s in stations.values())
@@ -280,12 +286,11 @@ def render(content, output, search_index, chapter):
          'Every distinct CLA row, plus entries for Shiokaze, Radio Dabanga, Radio Tamazuj, Radio Marti, Sound of Hope and Sound of Hope-RFA when present. Additional services retain their original country codes.'],
     ]
     pieces['SOURCES'] = (table('Source coverage',['Publisher','Original material','Coverage in this edition'],sources)
-        + '<p>The site checks for a new edition daily. An unsuccessful build leaves the last published edition available. '
-        'Compare the snapshot date with the UTC date on your clock. If the calendar window has expired, use the original calendar. '
-        'The installed handbook and print editions show the snapshot they contain. Reopen the website online for a newer edition.</p>'
+        + '<p>The website checks the source listings daily. Use the date marked “Source check” at the start of this appendix. '
+        'If your planned listening date is outside the calendar in your copy, open the latest web edition or consult Priyom’s calendar.</p>'
         '<p>Catalogue and prediction data adapted from Priyom.org under '+a('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')+
         '. Monitoring log statistics derived from Numbers &amp; Oddities. Seasonal broadcast tables compiled by Eike Bierwirth. '
-        'All four downloads use UTF-8 CSV. When importing into a spreadsheet, set UTC times and date codes to text to preserve leading zeros.</p>')
+        'The web tables are available as UTF-8 CSV files. When importing into a spreadsheet, set UTC times and date codes to text to preserve leading zeros.</p>')
     for key, value in pieces.items():
         marker = f'<p>MONITORING-{key}</p>'
         if content.count(marker)!=1:
