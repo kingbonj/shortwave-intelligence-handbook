@@ -248,7 +248,7 @@ When documenting a discovery, keep three short lines: **I heard** (audible featu
 
 Ofcom distinguishes general reception from obtaining information about messages intended for others. Section 48 of the Wireless Telegraphy Act 2006 addresses unauthorised interception and disclosure. A public schedule or a clear signal does not by itself grant permission to intercept, record or share a message. Use publicly released examples for study and consult the applicable regulator elsewhere. [Ofcom guidance](https://www.ofcom.org.uk/spectrum/radio-equipment/radio-spectrum-and-the-law) · [Section 48](https://www.legislation.gov.uk/ukpga/2006/36/section/48)
 
-To compare recordings from different collections, use the evidence card in [Read a station archive](20-archives.md).
+To compare recordings from different collections, use the [archive evidence card](20-archives.md#section-5). For the story of the AIR engineer who identified the E22 tests, the conflicting last dates for M901, and the documents behind G02’s music-box tune, follow the [Signalshed investigations](20-archives.md#section-8). The [annotated directory](20-archives.md#section-12) gives a starting point for each of Signalshed’s 14 listings.
 
 > [!NOTE]
 > **The audience matters in UK reception law**

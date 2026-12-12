@@ -1,6 +1,6 @@
 # Read a station archive like a listening log
 
-**Chapter route.** Listen once with the label hidden, then examine who preserved the recording and what the catalogue entry covers. Compare those findings with a live listening note.
+**Chapter route.** Listen once with the label hidden, then examine who preserved the recording and what the catalogue entry covers. After the listening exercises, trace a musical misidentification and a broadcaster’s reply through the [Signalshed case histories](20-archives.md#section-7), or go straight to the [guide to all 14 directory entries](20-archives.md#section-12).
 
 An archive can supply what the radio cannot: an identified recording made before you owned a receiver, the programme notes behind a broadcast or a schedule that explains a long-silent frequency. It can also preserve errors. A file’s upload date may be decades later than its transmission date. An editor’s title may describe a service while listeners remember a tune. The skill is to give each source a question it can actually answer.
 
@@ -150,7 +150,143 @@ Keep the historical and live entries distinct. The older clip may have been edit
 - Choose a feature that can be compared without assuming continuity of station identity.
 - End the session with a new search term, source or testable question.
 
+## 20.7 Before station IDs, listeners had a tune and a clock
+
+**Section summary.** Two books from the listening desks of the 1980s and 1990s preserve something a modern database rarely does. Their authors explain what made them turn the dial back to a signal they could barely identify.
+
+Open *Uno, Dos, Cuatro* by “Havana Moon”. The scanned copyright page dates this edition to 1987. Turn to printed page 48 (PDF page 56). The left column looks like an ordinary list of frequencies. Read across and it becomes a notebook. One entry records two kinds of transmission heard on the same channel at different times. Another passes along a rumour about a transmitter site and admits the location is unknown. A logbook, a correspondent and a guess could all contribute to one line of type. The wording tells you which you are reading. [Havana Moon’s annotated frequency list](http://www.signalshed.com/docs/unodoscuatro.pdf#page=56)
+
+Now turn to printed page 56 (PDF page 64). The same book organises frequencies under UTC times. Imagine sitting down after supper with a receiver, a clock and only half an hour to spare. An index by time answers “where shall I listen now?” An index by frequency answers “what else has somebody heard here?” The printed tables preserve both ways of exploring the dial in 1987. For a listening session today, take that pair of questions to the handbook’s [dated monitoring appendix](26-frequency.md).
+
+Simon Mason opens the *Silent Stations* part of his 1991 *Secret Signals* with a sound he remembered from 1971. Four rising notes preceded a German-speaking voice. He describes the tune cycling for five minutes before the hour and the digits arriving with the same inflection each time. That last detail was his clue that he was hearing recorded speech. His explanation of how a recipient might use the announcements is a separate inference. Try reading the passage twice, first for everything Mason could hear and again for everything he had to work out. [Mason’s account, PDF page 2](http://www.signalshed.com/docs/Secret_Signals.pdf#page=2)
+
+> [!NOTE]
+> **When “still active” stays on the page for years**
+>
+> Dirk Rijmenants’s illustrated essay records how listeners remembered the Lincolnshire Poacher and its Asia-Pacific counterpart, Cherry Ripe. It still describes Cherry Ripe in the present tense. Priyom’s E03a profile dates the last report to December 2009. A page can preserve the experience of hearing an opening tune long after the verbs in its caption have gone stale. Record the last reported reception alongside the date you consulted the page. [Rijmenants’s historical essay](https://www.ciphermachinesandcryptology.com/en/numbers.htm) · [Priyom’s E03a chronology](https://priyom.org/number-stations/english/e03a)
+
+**Key points · Reading period books**
+
+- For an unidentified entry, distinguish the author’s reception, a contributor’s report and a proposed explanation.
+- Record both the printed page and the PDF page when a scanned book numbers them differently.
+
+## 20.8 Three investigations with three different endings
+
+**Section summary.** An engineering reply, a carefully selected logbook and an unresolved disagreement show how much a listener can discover, and where to stop.
+
+**E22 and the engineer who wrote back.** In December 2005, the listener Mikesndbs tried to identify short, puzzling calls. Instead of asking a broadcaster whether it ran a “spy station”, the listener supplied times and examples. The published report reproduces replies from Sunil Bhatia, an engineering deputy director at All India Radio. He identified the examples as AIR test transmissions, said the tests were unplanned and said he did not know what the call signs meant. That last detail is worth keeping. The reply identifies who made those tests while leaving the words themselves unexplained. For a reception enquiry today, a short UTC extract and an accurate description give an engineer something concrete to recognise. [E22 report and correspondence, PDF page 4](http://www.signalshed.com/docs/E22secrets.pdf#page=4)
+
+**E25 and the record that started halfway through.** In March 2007, Manolis of Greece described sometimes hearing the Egyptian singer Umm Kulthum during tuning. The music could begin partway through a long song, and some sessions began with a tone. Reading this as an eyewitness account changes the listening question from “did I hear the right tune?” to “which part of the opening did this recording capture?” The author gives unusually good information about the evidence behind the analysis. It drew on 271 logs from 22 August 2003 through 25 February 2007, mainly personal observations, supplemented by database entries judged sufficiently complete. That count describes selected receptions. It cannot tell you how many sessions went unheard or how many independent witnesses there were. [Manolis’s sample and observations, PDF pages 3–4](http://www.signalshed.com/docs/E25report.pdf#page=3)
+
+**M901 and the last message numbered 100.** In January 2014 a listener caught the tail end of an unfamiliar Morse transmission. ENIGMA 2000 assigned it a temporary number while monitors compared notes. The case report follows a changing exchange from Morse into radioteletype. It records a reply on 31 March and a final observed message with serial 100. The author wondered whether the round number meant anything. The log supports a much narrower entry in your notebook. It was the last serial heard on the schedule this group had followed. [M901 case report, PDF pages 1–3](http://www.signalshed.com/docs/M901.pdf)
+
+> [!NOTE]
+> **March or May? Keep both records**
+>
+> The case narrative says 31 March 2014. ENIGMA 2000’s separate 900-series register gives 31 May 2014 as the cessation date and records withdrawal of the temporary ID under the M42 family. The documents do not explain the two-month difference. If you cite the last exchange described in the narrative, use March. If you transcribe the register, keep May and flag the discrepancy. A later reception log would help resolve it. A third website repeating either date would only help if it cited a further observation. [Case narrative, PDF page 2](http://www.signalshed.com/docs/M901.pdf#page=2) · [Temporary-assignment register](http://www.signalshed.com/docs/900.pdf)
+
+**Key points · Following an investigation**
+
+- Quote the scope of a confirmation precisely. An engineer can identify a test without knowing the meaning of a call.
+- A last observation, the date an identifier was withdrawn and the end of a service can be different events.
+
+## 20.9 The music box, the voice and the machine
+
+**Section summary.** Trace the opening of G02 through a recording and a documentary correction, then examine a surviving machine from the same era to understand how a voice could go on air.
+
+Many listeners know the Polish station G02 as *Swedish Rhapsody*. Its music-box opening and high, mechanical voice are memorable enough to identify a recording by ear. They also helped perpetuate two assumptions. Priyom describes an automated female voice that listeners sometimes mistook for a child. It explains that the short musical phrase on air occurs in both the presumed rhapsody and the *Luxembourg Polka*. More attentive listening to those same bars cannot determine which piece supplied them. [Priyom’s G02 format and recording](https://priyom.org/number-stations/german/g02)
+
+The trail changes in the May 2014 issue of *Numbers & Oddities*. On page 3, editor Ary Boender reports that a correspondent revisiting Polish documents found a note naming the polka. The same issue corrects summer and winter schedules that an earlier article had transposed. Now look at the credits on Priyom. The profile cites that issue and credits *Numbers & Oddities* for the audio. These are two valuable routes into a story, with a shared source for the musical identification. Keep *Swedish Rhapsody* in your index. It remains the name under which decades of observations can be found. [Numbers & Oddities 200, page 3](https://www.numbersoddities.nl/N&O-200.pdf#page=3)
+
+**Where could an unchanging voice come from?** At Crypto Museum, look at the front panel of the East German *Gerät 32620*. The sloping box has a keypad, a narrow display and a five-level paper-tape reader. The operator could enter a message, store it and use that stored sequence to generate either Morse or a digitised voice. Repeated inflection makes physical sense when each occurrence of a digit calls up the same recorded sound. This is an example of a documented production method. Connecting a particular aircheck to this particular unit would require its own evidence. [Museum photographs, technical description and demonstration](https://www.cryptomuseum.com/spy/owvl/32620/index.htm) · [ENIGMA 2000’s illustrated Stasi account](http://www.signalshed.com/docs/stasi.pdf)
+
+> [!NOTE]
+> **A serial number gives one voice box a birthday**
+>
+> Crypto Museum dates prototype tests to 1983 and production to 1984. The specific model 32620.2 in its photographs bears serial 8704 and was made in February 1987. All three dates belong in a history, each answering a different question. The museum also identifies the earlier tape-based machine that the digital unit replaced. A recording with a regular, repeated delivery on its own cannot distinguish the two generations. [Crypto Museum’s specimen record](https://www.cryptomuseum.com/spy/owvl/32620/index.htm)
+
+**Key points · Sound and attribution**
+
+- Preserve a familiar nickname as a search term even after the musical identification changes.
+- Follow a catalogue’s credits back to the documentary report and the source of its recording.
+
+## 20.10 When the other sound is the story
+
+**Section summary.** A cartoon in the middle of a radio signal, music played over a broadcaster and memories from a remote listening post each preserve a different part of shortwave history.
+
+**The Yosemite Sam transmission.** In December 2004 a US listener sent B. Rogers a clip containing a brief data-like burst and garbled speech. In south-east England Rogers could receive the signal weakly. Other listeners with clearer reception recognised a fragment of the cartoon *Bunker Hill Bunny*. Rogers’s account preserves both the weak-signal experience and the story of two New Mexico radio amateurs who investigated locally in February 2005. It leaves the purpose of the transmission open. If you retell it, credit the person who recognised the voice separately from the people who investigated the source. None of those observations establishes why someone selected that cartoon. [Rogers’s account and off-air sample](http://www.mysterysignals.signalshed.com/yosemite.html)
+
+**When the music was the interference.** Rimantas Pleikys records an easily overlooked piece of Cold War broadcasting history. From 1971 to 1980 light instrumental music was used to mask the Polish service of Radio Free Europe/Radio Liberty. His sound catalogue distinguishes music from noise and speech-like interference. Imagine hearing a few bars during a deep fade. They might be part of the intended programme, another broadcaster on the channel, or the very sound intended to obscure the programme. A short clip alone cannot settle which. For this case there is both a labelled sound collection and a historical account that specifies the service and period. [Pleikys’s history](http://www.radiojamming.puslapiai.lt/article_en.htm) · [Sound catalogue, item 5](http://www.radiojamming.puslapiai.lt/sound.htm)
+
+**The people who sat at the receivers.** Chris Boyd’s *Electronic Espionage* survives in archived copies. Its introduction distinguishes his own experience from photographs and stories supplied by former colleagues. In the Ascension Island chapter he says explicitly that he never served at Two Boats. A colleague recalls the queue in the US mess and the awkwardness of visiting RAF officers confronted with different customs of rank. It is a small, unusually vivid account of life at an isolated receiving post. Cite it as a colleague’s recollection published by Boyd. His separate hobby page points readers back to Mason, Priyom and ENIGMA. Those recommendations and the receiving-post memoir document different activities. [Boyd’s archived introduction](https://web.archive.org/web/20190125214732/http://www.electronicspy.fr/) · [Archived Ascension Island account](https://web.archive.org/web/20190823023501/http://www.electronicspy.fr/425488187)
+
+> [!NOTE]
+> **What became of a jammer when it went quiet?**
+>
+> On page 55 of his book, Pleikys follows the equipment beyond its last shift. He reports that a former jamming site in Šiauliai became a café, while in Vilnius a shortwave jamming transmitter was retuned for medium wave and leased to the commercial broadcaster Radiocentras. One site acquired a different use. Another machine kept putting a signal on the dial, now carrying a programme listeners were meant to hear. [Pleikys’s account of the Lithuanian sites](https://www.oldradio.lt/jamming/page055.htm)
+
+**Key points · Hearing the setting around a signal**
+
+- Identify the recorder, the witness and the author of a retrospective account separately.
+- A recognisable cartoon or tune can settle what a recording contains while its purpose remains open.
+
+## 20.11 A four-minute archive exercise on Debian
+
+**Section summary.** Use an archived G02 recording and Audacity to make a measurement another reader can repeat. The receiver can stay unplugged for this exercise.
+
+1. Open Priyom’s G02 profile. Find **Download audio sample** and save the MP3 to a local folder. Its filename identifies 23 August 1987 at 1300 UTC. Enter the filename and Priyom’s credit to Numbers & Oddities in an evidence card. If you are reading on paper, the full source addresses are printed at the foot of the page. [Station profile](https://priyom.org/number-stations/german/g02) · [Dated G02 recording](https://priyom.org/media/87009/g02-1987-08-23-1300utc.mp3)
+2. In Audacity choose **File → Open** and select the MP3. Return the playhead to the start. Play the first ten seconds before reading the format table. Write down where a louder, sustained sound emerges from the much quieter background. Count elapsed seconds from the start of the file. The complete clip runs about 3 minutes 56 seconds, so an imported track lasting only a few seconds is a cue to check the file.
+3. Stop playback. Open the track menu beside the track name and choose **Spectrogram**. Zoom horizontally into the first ten seconds. Time runs left to right and audio frequency runs upwards. Look near two seconds for a short horizontal trace around 1.1 kHz. Select its middle and replay it. Switch back to **Waveform** with the selection in place. The same interval should now stand out in amplitude. If your screen shows only a single broad block, select a few seconds and use **Zoom to Selection**. [Audacity’s illustrated guide to the track views](https://manual.audacityteam.org/man/spectrogram_view.html)
+4. Record a result you can check. A decode of the linked MP3 gave a duration of 236.3 seconds. In a 0.20-second window starting 2.10 seconds into the left channel, the strongest spectral peak was about 1.07 kHz. A nearby window starting at 2.90 seconds was considerably quieter. Your cursor and display resolution may give a slightly different reading. This measures the audio preserved in the file. A claim about the transmitter’s frequency accuracy would also need the recording receiver’s tuning and calibration.
+5. Listen further and mark one transition you can recognise without seeing the catalogue. Then open Priyom’s format description. Write one sentence for the cue you heard and a second for the catalogue’s interpretation. As a follow-up, open the ENIGMA *Oddities* page and find the February 2021 M23/E11a example in the station-clashes group. It illustrates why sounds sharing one recording need not originate at one transmitter. [ENIGMA’s indexed recordings of overlapping signals](http://www.signalshed.com/samples05.html)
+
+> [!NOTE]
+> **What a horizontal line can identify**
+>
+> Before naming a mysterious tone, compare it with two documented families of sounds. The Signal Identification Guide’s WEFAX entry includes weather-chart examples. Leif Dehio’s multi-frequency shift-keying gallery includes amateur modes such as DominoEX. A steady pitch, a changing pitch and a sequence of discrete pitches leave different tracks over time. Matching one feature gives you a family to investigate. Confirm an identification against the timing and overall pattern. [WEFAX examples](https://www.sigidwiki.com/wiki/WEFAX) · [Dehio’s MFSK gallery](http://www.signals.taunus.de/TABLES/MFSK.HTML)
+
+**Key points · Repeating an archive measurement**
+
+- Save the file identity, channel and elapsed time with every measurement so someone else can reproduce it.
+- An MP3 spectrogram measures audio after reception, demodulation and compression.
+
+## 20.12 A reader’s guide to all 14 Signalshed listings
+
+**Section summary.** Choose a source by the question you want answered. All 14 entries in the directory’s “Links – Sites of Interest” block are accounted for below, in their original order. The two period books and the legacy software download are separate entries.
+
+| Source | Where to start and what it preserves |
+| --- | --- |
+| [Numbers & Oddities](https://www.numbersoddities.nl/no-newsletters.html) | Start with a dated issue. The archive begins with a 1995–1997 collection. Use issue 200 for the G02 correction, then compare its source credit with a later catalogue. |
+| [Priyom](https://priyom.org/number-stations/german/g02) | A station profile joins an identifier, a description, recordings where available and a bibliography. In G02, distinguish the last reported reception on 9 April 1998 from the subsequent handover described in the history. |
+| [Number Stations, Dirk Rijmenants](https://www.ciphermachinesandcryptology.com/en/numbers.htm) | An illustrated historical introduction to the voices, tunes and appeal of numbers stations. Check present-tense activity claims against dated reports, especially Cherry Ripe. |
+| [Havana Moon, *Uno, Dos, Cuatro*](http://www.signalshed.com/docs/unodoscuatro.pdf) | A 1987 scan. The contents page (PDF page 8) leads to reception anecdotes, reproduced correspondence and the two differently sorted frequency lists. Browse the page images if text search finds nothing. |
+| [Simon Mason, *Secret Signals*](http://www.signalshed.com/docs/Secret_Signals.pdf) | A 1991 listener’s account. Start at *Silent Stations* for an earwitness description of the four-note rising scale and the way announcements were timed. |
+| [Signal Identification Guide](https://www.sigidwiki.com/wiki/Category:HF) | A community-maintained comparison library. Choose a known HF mode, compare both the sound and the spectrum and check the linked references before assigning the same label to your recording. |
+| [Leif Dehio’s Digital Modes](http://www.signals.taunus.de/DIG_intro.htm) | A technical gallery organised by modulation family. Its comparative tables are especially useful when several modes sound similar but use different numbers of tones. |
+| [Mystery Signals of the Short Wave](http://www.mysterysignals.signalshed.com/yosemite.html) | B. Rogers preserves accounts, dated reports and recordings of oddities such as Yosemite Sam. The site’s 2021 update also explains why material from 2014 was added years later. |
+| [Electronic Espionage, archived copy](https://web.archive.org/web/20190125214732/http://www.electronicspy.fr/) | The original domain did not resolve during this review. The recovered site includes personal recollections, stories contributed by colleagues and a separate introduction to hobby listening. |
+| [Crypto Museum](https://www.cryptomuseum.com/spy/owvl/32620/index.htm) | Start with the object catalogue. A serial number, controls and photographs give a claim about a particular machine a physical point of reference. |
+| [Cipher Machines & Cryptology](https://www.ciphermachinesandcryptology.com/en/onetimepad.htm) | The wider Rijmenants site. Its one-time-pad history explains how an audible message could remain private. Group length by itself establishes neither the cipher nor the content. |
+| [Radio Jamming Info](http://www.radiojamming.puslapiai.lt/article_en.htm) | Rimantas Pleikys brings together regional histories, illustrations, documents and sound examples. Read the historical period attached to an example before interpreting a modern recording. |
+| [Audacity](https://www.audacityteam.org/download/) | Maintained audio software. Use the official manual’s spectrogram instructions with the dated recording in §20.11. |
+| [Spectrogram V16.0 listing](http://www.signalshed.com/links.html) | The directory’s last entry points directly to a legacy Windows installer. Its download responded during the review. The Debian exercise above uses Audacity for the same type of visual comparison. |
+
+**Beyond the 14 listings.** Three newsletter indexes cover issues 1–53, 54–100 and 101–127. For newer issues, use the dated directories. Cite the November 2026 issue by number, 157, because the “Latest Newsletter” address changes. Use the abbreviations guide to read an unfamiliar log, the M01 notes to compare related Morse formats and the M89 paper to trace earlier observations. [Issue directories](http://www.signalshed.com/links.html) · [Issue 157](http://www.signalshed.com/newsletters/En157.pdf) · [Abbreviations](http://www.signalshed.com/docs/ABBREV.pdf) · [M01 notes](http://www.signalshed.com/docs/M01notes.pdf) · [M89 report](http://www.signalshed.com/docs/M89report.pdf)
+
+**The sound shelves and workbench.** Five banks cover English/German, Slavic/other languages, Morse/polytone, digital/hybrid and oddities. Look for recorder credits, including examples explicitly marked unknown. For equipment history, Ian Wraith’s Rivet notes describe feeding receiver audio through a sound card. ENIGMA’s loop is a hobby design. For the GA800, see the [hardware chapter](01-hardware.md). [Sample index](http://www.signalshed.com/samples01.html) · [Rivet documentation](http://www.signalshed.com/rivet/index.html) · [ENIGMA loop](http://www.signalshed.com/docs/E2kloop.pdf)
+
+> [!NOTE]
+> **How far this review reaches**
+>
+> All 53 link occurrences on 12 December 2026 were checked, including navigation and credits. Selected books, case reports, recordings and archived pages were examined. The ARTE audio, Stasi film and legacy installer received availability checks only. Electronic Espionage was recovered in the Internet Archive. A CSS validator and the template credit were unreachable. [Original directory](http://www.signalshed.com/links.html)
+
+**Key points · Using the source directory**
+
+- For a historical question, begin with the item closest to the event and record whose observation it preserves.
+- For current monitoring, use the [dated frequency appendix](26-frequency.md) and check the source’s observation or validity period.
+
 **Chapter key points**
 
 - Keep audible features, attribution and catalogue identifiers in separate fields.
 - Trace two copies to their sources before counting them as independent evidence.
+- Keep a historical nickname searchable after an identification changes, and record conflicting dates with their sources.
