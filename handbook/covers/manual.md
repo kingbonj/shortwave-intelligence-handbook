@@ -1,5 +1,5 @@
 # The Shortwave Intelligence Monitoring Handbook
 
-When the fading lifts, a few seconds can be enough to hear a broadcaster give its name. Elsewhere on the dial, a voice reads five digits, pauses and reads five more. A recording can preserve every digit and still leave the identity of the sender a mystery.
+The complete edition combines the field manual and frequency supplement. It covers GA800 antenna assembly, SDRplay RSP1B setup on Debian Linux, receiver controls, interference diagnosis, and the capture and replay of audio and IQ samples.
 
-This handbook brings the receiver, the listening craft and the history of the shortwave bands into one volume. The operating chapters follow the GA800 and SDRplay RSP1B from the first cable connection to replaying recorded spectrum on Debian. The archives and frequency tables give a listener somewhere to take an unfamiliar sound, and a way to judge how firmly it can be identified.
+Reference tables list station designations, receiver modes, dial frequencies in kHz and transmission times in UTC. The historical chapters use archived recordings and reception reports to document numbers stations and clandestine broadcasting.
