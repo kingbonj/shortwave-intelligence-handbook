@@ -2,6 +2,8 @@
 
 **Start here.** With both USB leads unplugged, [identify the antenna and receiver cables](#section-1). If SDRconnect already shows a moving waterfall, [choose a broadcast for your region and UTC time](#section-4).
 
+Compare the GA800 controller with the illustrations on both pages of the [DESHIBO instruction sheet](https://www.deltron.nl/cdn/shop/files/Deshibo_GA-800.pdf?v=12549481100541645324). Page 2 gives the supply rating and shows the loop and controller dimensions.
+
 For a two-page route through the setup, open the [illustrated desk card](desk-card.md). Use this chapter when a fitting, signal or software check needs a fuller explanation.
 
 Before the kit arrives you can [tune the offline practice broadcast](practice.html), hear a spoken station name and compare your first log with the worked entry. At the receiver, keep the [annotated SDRconnect control map](03-operation.md#sdrconnect-map) open alongside the instructions.

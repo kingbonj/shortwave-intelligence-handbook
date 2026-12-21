@@ -2,6 +2,8 @@
 
 **Start here.** If SDRconnect already plays a programme, [save and replay a short recording](#section-2). If you hear it in the speakers but a decoder’s input meter stays still, [route the receiver audio through PipeWire](#section-3).
 
+If SDRconnect starts but reception is noisy, first check the RF gain and filter width. Use the [SDRplay noise-processing guide](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf) to select a blanker for short impulses or noise reduction for background noise.
+
 If you have yet to hear a programme, begin with the [first broadcast desk card](desk-card.md). Debian 13 (trixie) supplies the stable package examples. Sid users can check an optional package in the [sid guide](25-sid.md#section-1).
 
 | Goal | Install or use | Signal or file path | Success looks like |

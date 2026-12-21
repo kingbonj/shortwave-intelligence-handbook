@@ -220,6 +220,60 @@ Read the unit printed *beside* the digits before moving the dial. In a schedule 
 - Use a model specification for electrical limits, a dated schedule for plans and an observation log for reception.
 - Keep the document version or archive identifier with the observation so another reader can retrace it.
 
+## 8.9 Hardware manuals and software guides
+
+**Section summary.** Choose the document for the equipment model, application and interface you are using. PDF version labels identify the edition linked here.
+
+**SDRplay RSP1B**
+
+| Document | When to use it |
+| --- | --- |
+| [RSP1B datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) | Check input limits, preselector ranges and ADC resolution for the selected sample rate. |
+| [RSP1B getting started](https://sdrplay.com/product/rsp1b/) | Identify the SMA antenna socket and USB connection before starting acquisition. |
+| [RSP1B product flyer](https://sdrplay.com/wp-content/uploads/2026/03/SDRplay-nRSP1b-Marketing-Flier-R1P2.pdf) | Use the photographs to identify the receiver and its USB port. |
+| [RSP1B declaration of conformity](https://sdrplay.com/wp-content/uploads/2026/03/SDRplay-RSP1B-Declaration-of-Conformity.pdf) | Consult the manufacturer’s signed declaration for this model. |
+| [RSP1A and SDRuno newcomers guide](https://api.sdrplay.com/wp-content/uploads/2019/01/NewcomersGuideto-SDRplay.pdf) | Historical Windows walkthrough for the earlier RSP1A. Use the RSP1B setup procedure for this station. |
+
+**DESHIBO GA800**
+
+| Document | When to use it |
+| --- | --- |
+| [DESHIBO GA800 instruction sheet · Deltron copy](https://www.deltron.nl/cdn/shop/files/Deshibo_GA-800.pdf?v=12549481100541645324) | Page 1 shows direct and feeder connections. Page 2 identifies the 260 mm loop, USB-C charging and the specified 5 V / 1 A supply. Match the controller to the drawing. |
+| [Chelegance GA800 description and FAQ](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) | Compare the parts supplied, placement options and frequency range with the instruction sheet. |
+| [GOOZEEZOO GA800 operating guidance](https://www.goozeezoo.net/products/goozeezoo-ga800-active-loop-antenna-10khz-159mhz-no-tuning-shortwave-radio-receiving-antenna) | Compare the illustrated controller with your unit before following its operating guidance. |
+| [Distributor GA800 product sheet](https://shopwired-business-files.s3.eu-west-1.amazonaws.com/7/226987/product-pdfs/product-13838069.pdf?v=1741960191) | Use the seller’s equipment description to identify the advertised kit. |
+
+**SDRconnect**
+
+| Document | When to use it |
+| --- | --- |
+| [SDRconnect installation](https://sdrplay.com/sdrconnect/) | Select the Linux build for your processor and check the vendor’s setup instructions. |
+| [SDRconnect 1.0.12 release notes](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf) | Check the installed version before following a menu path. |
+| [Noise blanking and noise reduction](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf) | Compare the blanker on impulsive noise and noise reduction on steady background noise. Keep the frequency and filter width fixed. |
+| [SDRplay support FAQ](https://sdrplay.com/support/) | Look up device detection and installation symptoms before changing packages. |
+| [SDRconnect WebSocket API 1.0.4](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_WebSocket_API.pdf) | Check event names, property types and sample framing for a client connected to SDRconnect. |
+| [SDRconnect WebSocket examples](https://sdrplay.com/websocket-api/) | Find maintained client examples and compare them with the API version in use. |
+| [Node-RED module example](https://sdrplay.com/wp-content/uploads/2026/04/NodeRed_Module_Example.pdf) | Follow the four-page example when configuring a Node-RED flow for SDRconnect. |
+
+**SDR++ and the hardware API**
+
+| Document | When to use it |
+| --- | --- |
+| [SDR++ user guide](https://www.sdrpp.org/manual.pdf) | This 77-page guide covers SDR++ through version 1.1 (December 2022). Use it for the source selector, VFO and demodulator controls. |
+| [SDR++ upstream README](https://raw.githubusercontent.com/AlexandreRouma/SDRPlusPlus/master/readme.md) | Use the current Linux build and installation instructions alongside the older guide. |
+| [SDRplay hardware API installation](https://sdrplay.com/hardware-api/) | Install the vendor runtime required by compatible third-party receiver backends. |
+| [SDRplay hardware API specification 3.15](https://sdrplay.com/wp-content/uploads/2026/04/SDRplay_API_Specification_v3.15.pdf) | Look up device selection, stream callbacks and sample formats when working directly with the receiver. |
+
+> [!NOTE]
+> **Identifying the GA800 instruction sheet**
+>
+> The two-page DESHIBO sheet hosted by Deltron specifies a 260 mm loop and 10 kHz to 159 MHz. The Passion Radio leaflet linked in section 8.1 specifies 2 to 30 MHz. Before applying charging or placement instructions, compare the controller, connector drawing and supply rating with your kit.
+
+**Key points · Hardware manuals and software guides**
+
+- Match the receiver model and application version before using a control diagram.
+- Use the hardware API for a receiver backend and the WebSocket specification for a client of SDRconnect.
+
 **Chapter key points**
 
 - Write down the model or build that a quoted value applies to.
