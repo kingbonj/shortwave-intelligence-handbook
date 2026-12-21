@@ -112,6 +112,29 @@ For a repeatable gain comparison, sideband selection during fading and FFT inter
 >
 > A receiver stage driven beyond its linear range can create energy at frequencies absent from its input. A strong local signal can therefore cause interference on a different frequency. Reduce gain before the affected stage if the controls allow it. If several apparent stations collapse together while one wanted voice becomes clearer, note that pattern.
 
+### Noise controls along the receive path
+
+**Section summary.** Follow a click through the captured band, selected channel and recovered audio. Choose one processor for the comparison.
+
+![The wideband blanker processes full-band IQ, the narrowband blanker processes the filtered channel and noise reduction processes demodulated audio.](../docs/assets/noise-control-path.svg)
+
+**Figure reading.** Read down the arrows. An impulse visible across the main spectrum reaches the top stage before the channel filter. The middle stage sees only the selected channel. At the bottom, evaluate speech by ear. Moving the audio control cannot change the RF energy entering the receiver.
+
+Begin with both blankers and audio noise reduction off. Keep the frequency, filter, gain and audio level fixed. Compare the clicks between words as well as the sound of the words themselves.
+
+| Control | Where it acts | Adjustment and check |
+| --- | --- | --- |
+| Wideband noise blanker, in **AGC/Squelch** in the documented layout | Full-band IQ before channel selection | Enable the blanker and adjust its threshold slowly. Observe an unoccupied part of Primary SP while listening. If the spectrum collapses or wanted speech breaks up, back off the threshold or disable the blanker. |
+| Narrowband noise blanker, accessed from the top of **Aux SP** | Downsampled, filtered channel | Turn the wideband blanker off. Open the Aux SP blanker controls and compare the same clicks with narrowband blanking enabled. Restore the setting if consonants disappear along with the clicks. |
+| Noise reduction, in **Audio** | Recovered audio | Try it on already intelligible speech with steady background noise. Compare the same recorded sentence with reduction off and on. If syllables become less distinct, reduce the processing or switch it off. |
+
+Build 1.0.12 also provides a ten-band audio equaliser. Leave it flat for these comparisons. Equalisation changes the balance of audible frequencies. To exclude an adjacent RF carrier, adjust the receiver passband. [SDRplay noise-processing note, pages 1–3](https://api.sdrplay.com/docs/SDRconnectNBNRappnote.pdf) · [SDRconnect release notes](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf)
+
+**Key points · Noise controls along the receive path**
+
+- Change one processor at a time and replay the same interval.
+- Restore the bypassed setting if wanted speech deteriorates.
+
 **Key points · 3.4 Gain and overload**
 
 - Watch for new signals appearing together as gain rises.

@@ -63,6 +63,12 @@ bash install.sh
 >
 > The radio application and the Debian libraries it uses have separate release schedules. Record the application build and the distribution release. If a working application stops launching after an update, start it from a terminal and check for a missing-library error before investigating USB detection.
 
+**Install on a machine without a network connection.**
+
+1. On the target run `dpkg --print-architecture`. For amd64 choose SDRplay’s x64 Linux files. For arm64 choose its ARM64 files. On a connected computer download the installer script and matching offline archive from the same release.
+2. Copy both to a new directory on the Debian machine. Extract the archive alongside `install.sh` as the download page directs. Open a terminal in that directory, inspect the script with `less install.sh`, then run `DONOTDOWNLOAD=1 bash install.sh`. This selects the local payload. Debian dependencies still need to be installed.
+3. Read the installer result before connecting the RSP1B. If a payload is missing, check the extracted filenames and architecture. If a shared library is missing, resolve that package on the target. Start SDRconnect as your desktop user and check its release in the title bar. The vendor lists Ubuntu LTS as its tested Linux configuration. [SDRconnect installation and offline files](https://sdrplay.com/sdrconnect/)
+
 **Key points · 2.2 Install the desktop software**
 
 - Keep the downloaded script and note the release it installed.

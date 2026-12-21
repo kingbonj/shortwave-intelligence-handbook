@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 285" width="510" height="285">
+<title>Noise controls along the receive path</title>
+<desc>Full-band IQ reaches the wideband blanker first. Channel filtering and downsampling precede the narrowband blanker. The audio noise reduction operates after demodulation.</desc>
+<rect width="510" height="285" fill="#f6f7ef"/>
+<g font-family="system-ui,sans-serif" fill="#17392e">
+<g fill="#e5f1e8" stroke="#62796f"><rect x="12" y="12" width="486" height="60" rx="5"/><rect x="12" y="110" width="486" height="60" rx="5"/><rect x="12" y="208" width="486" height="64" rx="5"/></g>
+<g stroke="#23684f" stroke-width="3" fill="none"><path d="M38 72v32m-6 -7 6 7 6 -7M38 170v32m-6 -7 6 7 6 -7"/></g>
+<g font-weight="bold" font-size="19"><text x="26" y="37">Wideband blanker</text><text x="26" y="135">Narrowband blanker</text><text x="26" y="234">Audio noise reduction</text></g>
+<g font-size="16"><text x="26" y="60">Full IQ band · compare impulse peaks in Primary SP</text><text x="57" y="97">Select channel, filter and downsample</text><text x="26" y="158">Selected channel · open blanker controls in Aux SP</text><text x="57" y="196">Demodulate the tuned channel</text><text x="26" y="258">Recovered audio · compare words in the same phrase</text></g></g></svg>

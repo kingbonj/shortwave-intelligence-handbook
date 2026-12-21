@@ -51,6 +51,8 @@ Compare your parts with the [manufacturer’s photograph of the controller and l
 
 A hanging length of coax can put sideways pressure on the SMA socket. Lay the cable on the desk with a relaxed curve near the RSP1B. Moving the computer slightly should take up slack before it pulls on that fitting.
 
+**Match the power instructions to your controller.** On the DESHIBO sheet, page 1 shows the loop seated on the controller and page 2 shows the separate feeder arrangement. The illustrated 260 mm model specifies a 5 V / 1 A USB-C charging supply. Start an HF session with the charged controller switched on and the charger unplugged. For the GOOZEEZOO version, the recommendation to switch the controller off applies to FM and higher-frequency reception. Keep the receiver bias-T off in both cases. [DESHIBO assembly and specifications](https://www.deltron.nl/cdn/shop/files/Deshibo_GA-800.pdf?v=12549481100541645324) · [GOOZEEZOO operating guidance](https://www.goozeezoo.net/products/goozeezoo-ga800-active-loop-antenna-10khz-159mhz-no-tuning-shortwave-radio-receiving-antenna)
+
 **Key points · Assemble up to the receiver end of the coax**
 
 - Seat the loop and support the controller on a firm surface.

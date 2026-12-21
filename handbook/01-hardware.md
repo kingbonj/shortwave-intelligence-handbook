@@ -26,6 +26,8 @@ A suitable ferrite-equipped USB data cable can help reduce conducted interferenc
 >
 > At 6 MHz a free-space wavelength is about 50 metres, found by dividing the speed of light by frequency. The GA800 fits on a desk. Its usefulness therefore depends on how the small loop picks up a changing field and how its electronics deliver that signal to the receiver. Its physical size alone tells you little about which station will be clearest.
 
+**Identify the receiver before configuring software.** Read the model from the case. The RSP1B flyer shows one antenna input and a USB connection. The receiver has one hardware tuner. Several software receivers can demodulate different channels within its acquired band, but changing the hardware centre moves that band for all of them. To compare two services simultaneously, check that both carriers and their sidebands fit inside the usable span. For input limits use the model datasheet. For a compliance record use the declaration naming **RSP1B**, dated 30 June 2024. [Product flyer](https://sdrplay.com/wp-content/uploads/2026/03/SDRplay-nRSP1b-Marketing-Flier-R1P2.pdf) · [Getting started](https://sdrplay.com/product/rsp1b/) · [Datasheet](https://sdrplay.com/wp-content/uploads/2026/06/RSP1B_Datasheet.pdf) · [Declaration](https://sdrplay.com/wp-content/uploads/2026/03/SDRplay-RSP1B-Declaration-of-Conformity.pdf)
+
 **Key points · 1.1 Reference station**
 
 - Antenna coverage and receiver coverage must overlap at your target frequency.
@@ -99,6 +101,10 @@ The GA800 is advertised as tune-free: it does not require the physical resonant-
 
 - Insert the extension on the loop side of the controller.
 - Repeat the original position after trying the window.
+
+**Fit the extension after checking direct reception.** Record the frequency and loop angle of a readable broadcast. Switch off the controller and disconnect receiver USB power before rearranging the fittings. Use the kit’s loop extension between the loop base and the controller’s loop input. Leave the separate radio-output cable running from the controller to the RSP1B. Support the ring on a dry, stable mount, reconnect power and tune the same broadcast. Check reception first with the ring near its original position, then move it away from the computer. This sequence lets you distinguish a loose extension fitting from a change in local noise. Chelegance describes temporary sheltered placement. The DESHIBO sheet identifies the outdoor assembly as susceptible to water. [Chelegance placement guidance](https://chelegance.com/products/deshibo-ga800-active-loop-antenna/) · [DESHIBO connection drawings](https://www.deltron.nl/cdn/shop/files/Deshibo_GA-800.pdf?v=12549481100541645324)
+
+**Identify the dimensions before choosing a mount.** The illustrated sheet labels 280 × 50 × 280 mm as packaging dimensions and shows the controller about 107 mm across. A distributor assigns the packaging dimensions to the controller. Measure your own controller for a bracket and allow clearance for the BNC collar and cable bend. [DESHIBO dimension drawing, page 2](https://www.deltron.nl/cdn/shop/files/Deshibo_GA-800.pdf?v=12549481100541645324) · [Distributor specification](https://shopwired-business-files.s3.eu-west-1.amazonaws.com/7/226987/product-pdfs/product-13838069.pdf?v=1741960191)
 
 **Key points · 1.3 Indoor placement**
 

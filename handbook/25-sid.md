@@ -91,6 +91,8 @@ Expect **1.14.0**. The build and dependency installation need network access. Fi
 >
 > Two builds described as “from main” can contain different source. A release tag gives a useful human name and a commit identifier pins the exact revision. Save both with the compiler and dependency versions. If the build later needs a patch, keep that change alongside the identifier so the actual source remains reconstructable.
 
+**SDR++ starts but the SDRplay source is absent.** First check whether File playback works, then inspect the available source modules. The upstream build table identifies the native module as `sdrplay_source`, its dependency as the SDRplay API and its CMake switch as `OPT_BUILD_SDRPLAY_SOURCE`. A Soapy probe exercises a different backend. If building SDR++ from source, install the vendor runtime and headers for your architecture before configuring. Add `-DOPT_BUILD_SDRPLAY_SOURCE=ON` to the maintainer’s CMake configuration command for the checkout. Read the configure output for missing API files. After building, launch the new binary with its matching modules, stop other receiver clients and check whether SDRplay appears in Source. Start the RSP1B and tune a known broadcast to confirm the module delivers samples. [SDR++ module dependency and build table](https://raw.githubusercontent.com/AlexandreRouma/SDRPlusPlus/master/readme.md) · [Vendor Linux API installer](https://sdrplay.com/hardware-api/)
+
 **Key points · Build a missing receiver module or decoder**
 
 - Keep source revisions and private installation paths with the test log.

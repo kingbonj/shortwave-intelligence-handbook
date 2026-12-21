@@ -39,6 +39,8 @@ Include distribution and version, architecture, kernel, SDRconnect version, RSP1
 >
 > A kernel message at 20:11:03 and a dropout near the fourth minute of a recording may refer to the same event. Record the file’s start time and whether the log uses UTC or local time. Add the elapsed recording time to the start time before comparing the two.
 
+**Distinguish USB interference from loss of the USB connection.** With the receiver stopped, change one item: the data cable or the host USB port. Run `lsusb` before restarting SDRconnect. If the receiver appears on both ports, tune the same broadcast with the same gain and note any change in noise. If a port loses the device altogether, record the kernel message and whether a direct port restores acquisition. Include the model, OS, software build and port or cable used when contacting support. Older newcomers’ screenshots show SDRuno with an RSP1A. Use the RSP1B device selector and SDRconnect Play control for the Debian check. [SDRplay support FAQ](https://sdrplay.com/support/) · [Earlier RSP1A guide](https://api.sdrplay.com/wp-content/uploads/2019/01/NewcomersGuideto-SDRplay.pdf)
+
 **Key points · 7.2 Collect a useful diagnostic report**
 
 - Keep software versions and the exact error text.

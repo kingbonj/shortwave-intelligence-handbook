@@ -99,6 +99,8 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 >
 > A narrow AM passband can leave much of the vowel sound while removing higher audio frequencies that distinguish consonants. A familiar phrase can still seem clear because you know the missing words. An unfamiliar voice reading names makes a more revealing test of what the filter has removed.
 
+**Check the noise controls on one phrase.** If you have an IQ recording containing intermittent clicks, replay a ten-second interval with both blankers off. Enable only the wideband blanker under AGC/Squelch, adjust its threshold and replay from the same point. Note whether a click disappears and whether you can still transcribe the same words. Turn blanking off, then try audio noise reduction alone. Restore both settings. If your sample contains no impulses, record that observation and use it to practise locating the controls. [Noise controls and comparison table](03-operation.md#section-4)
+
 **Key points · 04. Put names to the controls by ear**
 
 - A volume change should affect loudness.
@@ -116,6 +118,8 @@ Use the loop’s foot as a pointer and make a removable mark. For each position,
 **Checkpoint.** The row must survive a restart and tune the intended frequency. The last-used channel reappearing on startup alone does not test recall. [SDRplay release notes, Stored frequency module](https://api.sdrplay.com/docs/SDRconnect_Release_Notes.pdf)
 
 **Desk diagram.** [Where audio and IQ recordings branch](06-logging.md#field-diagram)
+
+**Find the saved channel in SDRconnect 1.0.12.** In Frequencies, use Search to locate the name you saved. Select the entry, compare the VFO frequency with your log and check the mode and width. Clear the search to see the other entries. This release remembers sort preference and column order, so the row may appear in a different position after restarting. [Release notes, page 2](https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_Release_Notes-1.pdf)
 
 **Key points · 05. Make a bookmark that survives a restart**
 

@@ -4,14 +4,14 @@
 <style>text{font:16px system-ui,sans-serif;fill:#17392e}.head{font-size:18px;font-weight:bold}.small{font-size:14px}</style>
 <rect width="630" height="360" rx="8" fill="#f6f7ef"/>
 <g fill="#e5f1e8"><rect x="12" y="13" width="606" height="53" rx="5"/><rect x="12" y="76" width="354" height="180" rx="5"/><rect x="12" y="260" width="354" height="87" rx="5"/><rect x="375" y="76" width="243" height="157" rx="5"/><rect x="375" y="241" width="243" height="106" rx="5"/></g>
-<text x="26" y="46" class="head">1. Play  ▸  RSP1B</text><text x="387" y="46">5. Speaker / volume</text>
+<text x="26" y="46" class="head">1. Play  â–¸  RSP1B</text><text x="387" y="46">5. Speaker / volume</text>
 <text x="26" y="105" class="head">2.  7.375.000 Hz</text><text x="26" y="132">Primary SP</text>
 <rect x="164" y="143" width="72" height="82" fill="#f5dfcc" stroke="#62796f" stroke-width="1.5" stroke-dasharray="5 3"/>
 <path d="M25 215l30 -2 18 3 27 -4 21 3 19 -3 16 2 15 -9 6 -13 9 12 9 -12 5 -45 6 44 9 9 9 -10 8 15 13 9 18 -4 22 4 21 -3 18 2 26 -2" fill="none" stroke="#23684f" stroke-width="3"/>
 <path d="M200 143v82" stroke="#b14c22" stroke-dasharray="3 4"/>
 <text x="26" y="246" class="small">3. Carrier at centre of shaded filter</text>
-<text x="26" y="286">Waterfall · new rows show time passing</text>
+<text x="26" y="286">Waterfall Â· new rows show time passing</text>
 <g stroke="#62796f" fill="none"><path d="M27 303h324M27 314h324M27 325h324M27 336h324"/><path d="M199 298v42" stroke="#23684f" stroke-width="4"/></g>
-<text x="388" y="103" class="head">4. Receiver controls</text><text x="388" y="133">Mode · AM</text><text x="388" y="158">Filter · 6 kHz total</text><text x="388" y="186">AGC / Squelch · open</text><text x="388" y="213" class="small">Device settings · RF gain</text>
+<text x="388" y="103" class="head">4. Receiver controls</text><text x="388" y="133">Mode Â· AM</text><text x="388" y="158">Filter Â· 6 kHz total</text><text x="388" y="186">AGC / Squelch Â· open</text><text x="388" y="213" class="small">Device settings Â· RF gain</text>
 <text x="388" y="272" class="head">6. Aux SP</text><path d="M397 309h30l10 -8 11 3 14 -10 10 4 17 -21 7 22 11 -4 14 9 17 -4 7 9h48" fill="none" stroke="#23684f" stroke-width="2"/>
 <text x="388" y="335" class="small">Close view of the tuned channel</text></svg>

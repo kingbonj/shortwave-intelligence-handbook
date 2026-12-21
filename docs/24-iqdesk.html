@@ -56,6 +56,7 @@ fi
 <li>Look for the <strong>sdrplay</strong> factory, your device model or serial and an RX channel with supported rates. If another Soapy installation appears in the search path, compare the ABI and module directory printed by <code>--info</code>. If discovery works but opening fails, check which application owns the device. Open an alternative receiver below <strong>only after the probe has exited</strong>. Save the module path to your station notes and repeat the export in a new terminal. <a href="https://github.com/pothosware/SoapySDRPlay3">SoapySDRPlay3 source and requirements</a> · <a href="https://github.com/pothosware/SoapySDR">SoapySDR project</a></li>
 </ol>
 <aside class="field-note" id="note-discovery-is-a-chain-of-agreements" aria-label="Field note. RSP1B detection at each software interface"><p class="field-note-title">RSP1B detection at each software interface</p><div class="field-note-body"><p>The USB device, vendor runtime, Soapy module and application each provide a different interface. A successful Soapy probe verifies more of this chain than a USB listing, but still leaves the application’s stream settings to test. Save both outputs from the same session so a later failure can be located before or after the bridge.</p></div></aside>
+<p><strong>If the bridge loads but the receiver will not open.</strong> The v3 runtime includes a background service and a client shared library. Page 40 of the specification requires matching versions. After an upgrade, inspect the library path reported by <code>ldconfig -p</code> and the status of the installed service. If an old local library is taking precedence, identify which installation supplied it before changing any paths. Close other device owners, use the vendor installer to restore matching components, then repeat discovery and the device probe. A successful probe lists capabilities. Start a live stream to test sample delivery. <a href="https://sdrplay.com/hardware-api/">Hardware API installation</a> · <a href="https://sdrplay.com/wp-content/uploads/2026/04/SDRplay_API_Specification_v3.15.pdf">API 3.15 specification</a></p>
 <div class="section-points"><strong>Key points · Install the SDRplay runtime and SoapySDRPlay3 bridge</strong><ul>
 <li>Finding the <code>.so</code> file confirms installation at that path. Check that <code>SoapySDRUtil --info</code> lists the <code>sdrplay</code> factory to verify loading.</li>
 <li>A successful probe adds evidence that the hardware opens and reports receive capabilities.</li>
@@ -201,6 +202,13 @@ flatpak run org.sdrangel.SDRangel
 <li>For live use stop playback, close SDRconnect, and look for the <strong>SDRplay</strong> source or a <strong>SoapySDR</strong> source in the installed build. Select the RSP1B and an advertised rate, check bias-T off, then start. Tune the same AM broadcast. If no compatible source is listed, inspect the module list and the vendor library. Successful file playback establishes the display and demodulator independently of device access. <a href="https://github.com/AlexandreRouma/SDRPlusPlus">SDR++ project and source modules</a></li>
 </ol>
 <aside class="field-note" id="note-a-sample-rate-error-stretches-the-frequency-ruler" aria-label="Field note. Frequency and duration errors at the wrong sample rate"><p class="field-note-title">Frequency and duration errors at the wrong sample rate</p><div class="field-note-body"><p>Give a replay source twice the true sample rate and it will label a known +1 kHz baseband tone near +2 kHz. It also runs through the file twice as quickly when paced at that declared rate. Check the measured offset and playback duration against the file’s known values.</p></div></aside>
+<p><strong>Set the SDR++ dial, filter and output independently.</strong></p>
+<ol>
+<li>Download the <a href="assets/alder-beacon-iq.wav">Alder Beacon stereo IQ WAV</a> and start it in <strong>File</strong> and choose the <strong>Radio</strong> VFO. Set AM and a 6 kHz total bandwidth for the practice broadcast. With a zero-centred file source the Alder Beacon carrier is at +8 kHz. With the assigned recording centre of 7367 kHz it reads 7375 kHz.</li>
+<li>Select <strong>Normal tuning</strong> with the tuning-mode button beside the frequency readout. Click the carrier and check that the VFO band moves to it. <strong>Centre tuning</strong> recentres the spectrum when tuning. If clicking places the marker consistently beside the peak, reduce <strong>Snap interval</strong> in Radio or set the frequency digits directly.</li>
+<li>In <strong>Sinks</strong>, find the output for that Radio VFO and select the intended audio device. Unmute, raise the volume gradually and listen for the spoken identification. If you see the carrier but hear silence, check the VFO mode, shaded filter, squelch and sink in that order.</li>
+<li>For a live comparison stop playback, select the installed SDRplay source and confirm bias-T off before starting acquisition. Tune a scheduled analogue service. Controls offered by a source depend on the build. Refer to the current upstream README for installation and the version 1.1 guide for tuning and routing. <a href="practice.html">Practice recording</a> · <a href="https://www.sdrpp.org/manual.pdf">SDR++ guide, pages 25–43</a> · <a href="https://raw.githubusercontent.com/AlexandreRouma/SDRPlusPlus/master/readme.md">Upstream README</a></li>
+</ol>
 <div class="section-points"><strong>Key points · SDR++: install and compare file and live sources</strong><ul>
 <li>Choose a build appropriate to the Debian suite.</li>
 <li>Check mode and sample encoding before comparing file and live spectra.</li>
@@ -279,7 +287,7 @@ PY
 <ol>
 <li>The same SDRconnect installer provides the vendor components. For a private LAN <strong>SDRconnect client</strong> session, stop local desktop acquisition and run <code>/opt/sdrconnect/SDRconnect --server --help</code> on the Debian receiver host. Review that build’s device/port options and launch <code>/opt/sdrconnect/SDRconnect --server</code> in the foreground. Note its listening port (normally <strong>50000</strong>) and host LAN address. On the listening desktop open SDRconnect, add/select the remote server using that address and port, select its receiver and press <strong>Play</strong>. Tune a known AM carrier, change the VFO and verify the returned spectrum and audio follow. Stop the server with Ctrl+C when finished. <a href="https://sdrplay.com/sdrconnect/">Vendor software and documentation</a></li>
 <li>For <strong>WebSocket</strong> control or sample events, use the SDRconnect WebSocket facility instead. First use the desktop receiver locally with acquisition already running. Enable the WebSocket service in its settings and note the configured port. Alternatively stop the GUI and run <code>/opt/sdrconnect/SDRconnect_headless --help</code>, then <code>/opt/sdrconnect/SDRconnect_headless --websocket_port=5454</code> if supported by the installed build. Keep the test on your own machine. The headless executable is a separate device owner; a LAN server port speaks a different protocol.</li>
-<li>Install <code>sudo apt install python3-websockets</code>. With SDRconnect already acquiring a known station, run the following local test. It reads the VFO, enables audio and IQ separately, prints the size of one binary frame from each subscription, then disables the subscription. Set the port to the one configured on your host. For an idle headless instance with <strong>only your RSP1B attached</strong>, set <code>headless_start</code> to True to select device index zero and request acquisition first. This example uses a local endpoint configured for plain WebSocket; installations configured for TLS or login need the matching vendor client settings.</li>
+<li>Install <code>sudo apt install python3-websockets</code>. With SDRconnect already acquiring a known station, run the following local test. It reads the VFO, enables audio and IQ separately, checks the primary stream identifier and counts stereo frames or I/Q pairs in one binary message per subscription, then disables the subscription. Set the port to the one configured on your host. For an idle headless instance with <strong>only your RSP1B attached</strong>, set <code>headless_start</code> to True to select device index zero and request acquisition first. This example uses a local endpoint configured for plain WebSocket; installations configured for TLS or login need the matching vendor client settings.</li>
 </ol>
 <pre><code class="language-sh">/usr/bin/python3 - &lt;&lt;'PY'
 import json
@@ -314,12 +322,23 @@ with connect(url, compression=None, open_timeout=6) as ws:
     send(ws, &quot;get_property&quot;, &quot;device_vfo_frequency&quot;)
     print(&quot;VFO (Hz):&quot;, wait_for(ws, vfo))
 # Use a fresh subscription on each connection so old audio cannot count as IQ.
-for event in (&quot;audio_stream_enable&quot;, &quot;iq_stream_enable&quot;):
+def sample_count(message, expected_type):
+    if not isinstance(message, bytes) or len(message) &lt; 2:
+        return None
+    if int.from_bytes(message[:2], &quot;little&quot;) != expected_type:
+        return None
+    size = len(message) - 2
+    if size % 4:
+        raise ValueError(&quot;Incomplete stereo frame or I/Q pair&quot;)
+    return size // 4 if size else None
+
+for event, kind, unit in ((&quot;audio_stream_enable&quot;, 1, &quot;stereo frames&quot;),
+                          (&quot;iq_stream_enable&quot;, 2, &quot;I/Q pairs&quot;)):
     with connect(url, compression=None, open_timeout=6) as ws:
         send(ws, event, value=&quot;true&quot;)
         try:
-            length = wait_for(ws, lambda msg: len(msg) if isinstance(msg, bytes) and msg else None)
-            print(event, &quot;binary frame bytes:&quot;, length)
+            count = wait_for(ws, lambda msg: sample_count(msg, kind))
+            print(event, count, unit)
         finally:
             send(ws, event, value=&quot;false&quot;)
 PY
@@ -331,6 +350,8 @@ PY
 </li>
 </ol>
 <aside class="field-note" id="note-two-network-links-can-carry-very-different-material" aria-label="Field note. Bandwidth requirements for receiver control, audio and IQ"><p class="field-note-title">Bandwidth requirements for receiver control, audio and IQ</p><div class="field-note-body"><p>Remote tuning controls require little data compared with streaming a broad band of IQ. Stereo programme audio is another workload again. Before diagnosing a remote receiver by a smooth control response, identify which stream the client is actually requesting. A responsive dial can coexist with insufficient sustained delivery of the selected signal stream.</p></div></aside>
+<p><strong>Read the binary stream identifier.</strong> In WebSocket specification 1.0.4 the first two bytes are an unsigned little-endian message type. On the primary receiver, type 1 carries signed 16-bit stereo PCM at 48 kHz (left then right), type 2 carries signed 16-bit I then Q, and type 3 carries unsigned display bins. Exclude the two header bytes before counting samples. Each complete stereo frame or I/Q pair uses four payload bytes. For IQ, read the acquisition settings before interpreting frequency offsets. A spectrum frame uses a different scale tied to the visible range. <a href="https://sdrplay.com/wp-content/uploads/2026/04/SDRconnect_WebSocket_API.pdf">WebSocket specification, page 7</a> · <a href="https://sdrplay.com/websocket-api/">Official clients and examples</a></p>
+<p><strong>Check a Node-RED connection on the local desktop.</strong> Start SDRconnect, select the RSP1B and start reception. Enable the WebSocket server in Preferences and note its port. With Node-RED running, open its local editor (normally port 1880). Configure a WebSocket input to connect to the SDRconnect endpoint (normally port 5454), connect it to a Debug node and deploy. Look for the connected indication. Move the VFO and inspect the property-change messages. Compare the frequency in Hz with the dial. For the vendor’s dashboard, download the example ZIP linked on page 4, extract the JSON and select <strong>Import</strong> in the Node-RED editor menu. Check the endpoint before deploying. The Node-RED server makes the connection, so loopback addresses work when that server and SDRconnect run on the same machine. Its RDS display calls for an FM station carrying RDS. <a href="https://sdrplay.com/wp-content/uploads/2026/04/NodeRed_Module_Example.pdf">Node-RED example, pages 2–4</a></p>
 <div class="section-points"><strong>Key points · SDRconnect server, headless WebSocket and the Windows alternative</strong><ul>
 <li>Confirm local acquisition before testing a network session.</li>
 <li>Record the server version and the transport supported by that client.</li>
